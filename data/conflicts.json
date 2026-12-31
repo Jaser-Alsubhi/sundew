@@ -1,0 +1,253 @@
+[
+ {
+  "id": "slow-reply",
+  "title": "Replies to requests too slowly",
+  "title_ar": "يتأخر في الرد على الطلبات",
+  "source": "regulation",
+  "article": "3",
+  "law_quote": "within a period not exceeding (30) days and without delay",
+  "why": "The rule is 30 days, with one possible extension of up to 30 more if the person is told in advance.",
+  "why_ar": "المدة النظامية 30 يوماً، ويجوز تمديدها 30 يوماً أخرى بشرط إشعار صاحب البيانات مسبقاً.",
+  "patterns": [
+   "(?:request|respond|reply|answer|response)[^.\\n]{0,80}?\\b(?P<n>\\d{1,3}|sixty|ninety)\\s*(?:working |business |calendar )?(?P<unit>days|months)",
+   "(?:الرد|نرد|نستجيب|طلبك|طلبات)[^.\\n]{0,60}?(?P<n>\\d{1,3})\\s*(?P<unit>يوم|أشهر|شهر)"
+  ],
+  "limit": 30
+ },
+ {
+  "id": "late-breach",
+  "title": "Allows itself too long to report a breach",
+  "title_ar": "يمنح نفسه مهلة طويلة للإبلاغ عن التسرب",
+  "source": "regulation",
+  "article": "24",
+  "law_quote": "within a delay not exceeding (72) hours of becoming aware of the incident",
+  "why": "The authority must be told within 72 hours of learning about a harmful breach.",
+  "why_ar": "يجب إبلاغ الجهة المختصة خلال 72 ساعة من العلم بحادثة قد تسبب ضرراً.",
+  "patterns": [
+   "(?:breach|leak|incident)[^.\\n]{0,80}?\\b(?P<n>\\d{1,3})\\s*(?:working |business )?(?P<unit>days|weeks|months)",
+   "(?:تسرب|اختراق|حادثة)[^.\\n]{0,60}?(?P<n>\\d{1,3})\\s*(?P<unit>يوم|أيام|أسبوع|شهر)"
+  ],
+  "limit": 3
+ },
+ {
+  "id": "silent-breach",
+  "title": "Keeps the right to hide a breach",
+  "title_ar": "يحتفظ بحق إخفاء التسرب",
+  "source": "regulation",
+  "article": "24",
+  "law_quote": "The Controller shall, without undue delay, notify the Data Subject of a Personal Data Breach",
+  "why": "People must be told without undue delay when a breach may harm them.",
+  "why_ar": "يجب إشعار صاحب البيانات دون تأخير إذا كان التسرب قد يضر به.",
+  "patterns": [
+   "(?:not|never) (?:be )?(?:notify|notified|inform|informed|tell|told|obliged to tell)[^.\\n]{0,60}(?:breach|leak|incident)",
+   "(?:breach|leak|incident)[^.\\n]{0,60}(?:at our (?:sole )?discretion|may choose not to|will not (?:notify|inform|tell))",
+   "(?:لن نبلغك|لا نلتزم بإبلاغك)[^.\\n]{0,50}(?:تسرب|اختراق)"
+  ],
+  "limit": null
+ },
+ {
+  "id": "no-withdrawal",
+  "title": "Says consent cannot be withdrawn",
+  "title_ar": "يمنع الرجوع عن الموافقة",
+  "source": "law",
+  "article": "5",
+  "law_quote": "Data Subject may withdraw the consent mentioned in Paragraph (1) of this Article at any time",
+  "why": "Consent can be withdrawn at any time.",
+  "why_ar": "يحق لصاحب البيانات الرجوع عن موافقته في أي وقت.",
+  "patterns": [
+   "consent[^.\\n]{0,40}(?:irrevocable|cannot be (?:withdrawn|revoked|cancelled)|is final|is permanent)",
+   "(?:cannot|can not|may not|can't) (?:withdraw|revoke|cancel|take back)[^.\\n]{0,30}(?:consent|permission|agreement)|(?:consent|permission)[^.\\n]{0,30}(?:cannot|can not|may not|can't) (?:withdraw|revoke|cancel|take back)",
+   "irrevocabl[ey][^.\\n]{0,30}consent",
+   "(?:لا يمكنك|لا يجوز لك|لا يحق لك) (?:سحب|الرجوع عن|العدول عن)[^.\\n]{0,20}(?:موافق)",
+   "موافقتك[^.\\n]{0,20}(?:نهائية|غير قابلة)"
+  ],
+  "limit": null
+ },
+ {
+  "id": "blanket-consent",
+  "title": "Treats using the site as consent to everything",
+  "title_ar": "يعد استخدام الموقع موافقة على كل شيء",
+  "source": "regulation",
+  "article": "11",
+  "law_quote": "Independent consent shall be obtained for each Processing purpose",
+  "why": "Each purpose needs its own free and documented consent.",
+  "why_ar": "كل غرض يحتاج إلى موافقة مستقلة وموثقة تُمنح بحرية.",
+  "patterns": [
+   "by (?:using|visiting|accessing|browsing|continuing)[^.\\n]{0,60}you (?:agree|consent|accept)[^.\\n]{0,60}(?:any purpose|all purposes|all processing|everything|any use)",
+   "(?:using|visiting) (?:our|this|the) (?:site|website|app|service)[^.\\n]{0,30}(?:counts as|means|constitutes|is deemed)[^.\\n]{0,20}consent",
+   "(?:باستخدامك|استخدامك)[^.\\n]{0,40}(?:موافقة على جميع|يعد موافقة|توافق على جميع)"
+  ],
+  "limit": null
+ },
+ {
+  "id": "forever",
+  "title": "Keeps data with no end",
+  "title_ar": "يحتفظ بالبيانات بلا نهاية",
+  "source": "law",
+  "article": "18",
+  "law_quote": "Destroy the Personal Data when no longer necessary for the purpose for which they were collected",
+  "why": "Data has to be destroyed once it is no longer needed.",
+  "why_ar": "يجب إتلاف البيانات فور انتهاء الغرض من جمعها.",
+  "patterns": [
+   "(?:keep|kept|retain|retained|store|stored|hold|held)[^.\\n]{0,60}(?:forever|indefinitely|permanently|without (?:a )?(?:time )?limit|for an unlimited)",
+   "(?:never|do not|will not) (?:delete|destroy|erase) (?:your|any|personal|customer)",
+   "(?:نحتفظ|تُحفظ|نحفظ)[^.\\n]{0,40}(?:إلى الأبد|بشكل دائم|دون حد زمني|لأجل غير مسمى)"
+  ],
+  "limit": null
+ },
+ {
+  "id": "no-opt-out",
+  "title": "Gives no way out of marketing",
+  "title_ar": "لا يتيح إيقاف الرسائل التسويقية",
+  "source": "law",
+  "article": "25",
+  "law_quote": "enables the targeted recipient to request stopping receiving such materials",
+  "why": "Marketing messages need prior consent and an easy way to stop them.",
+  "why_ar": "الرسائل التسويقية تتطلب موافقة مسبقة وآلية سهلة لإيقافها.",
+  "patterns": [
+   "(?:cannot|can not|can't|not possible to|no way to) (?:opt out|unsubscribe|stop (?:the |our |these |receiving )*(?:market|promot|advert|offers|messages|emails))",
+   "(?:marketing|promotional|advertising)[^.\\n]{0,60}without (?:asking|your (?:prior )?(?:consent|permission))",
+   "(?:لا يمكنك|لا يمكن) (?:إيقاف|إلغاء)[^.\\n]{0,30}(?:الرسائل|الإعلانات|العروض|الاشتراك)"
+  ],
+  "limit": null
+ },
+ {
+  "id": "paid-opt-out",
+  "title": "Charges for stopping messages",
+  "title_ar": "يفرض رسوماً لإيقاف الرسائل",
+  "source": "regulation",
+  "article": "28",
+  "law_quote": "The cessation of receiving advertising or awareness materials shall be free of charge",
+  "why": "Stopping marketing messages has to be free.",
+  "why_ar": "يجب أن يكون إيقاف الرسائل التسويقية مجانياً.",
+  "patterns": [
+   "(?:fee|charge|cost|SAR \\d+|\\d+ (?:riyals|SAR))[^.\\n]{0,50}(?:unsubscrib(?:e|ing)|opt(?:ing)? out|stop (?:the )?(?:messages|marketing|offers))",
+   "(?:unsubscrib(?:e|ing)|opt(?:ing)? out|stop (?:the )?(?:messages|marketing|offers))[^.\\n]{0,40}(?:for a|costs|a) (?:small )?(?:fee|charge)"
+  ],
+  "limit": null
+ },
+ {
+  "id": "purpose-change",
+  "title": "Lets itself change the purpose freely",
+  "title_ar": "يغيّر الغرض دون موافقة",
+  "source": "law",
+  "article": "5",
+  "law_quote": "neither Personal Data may be processed nor the purpose of Personal Data Processing may be changed without the consent of the Data Subject",
+  "why": "A new purpose needs new consent, unless the law makes an exception.",
+  "why_ar": "تغيير الغرض يتطلب موافقة جديدة ما لم يستثنِ النظام ذلك.",
+  "patterns": [
+   "(?:any other|any|other|new) purposes?[^.\\n]{0,60}(?:we (?:see|think|find|consider) fit|at our (?:sole )?discretion|without (?:notice|telling|asking|informing))",
+   "(?:change|use)[^.\\n]{0,50}purposes?[^.\\n]{0,40}without (?:notice|telling|asking|informing|your consent)",
+   "(?:تغيير|نغير)[^.\\n]{0,20}(?:الغرض|أغراض)[^.\\n]{0,30}(?:دون|بدون) (?:إشعار|موافق|إبلاغ)"
+  ],
+  "limit": null
+ },
+ {
+  "id": "sale",
+  "title": "Sells data without consent",
+  "title_ar": "يبيع البيانات دون موافقة",
+  "source": "law",
+  "article": "15",
+  "law_quote": "The Controller may not Disclose Personal Data except in the following situations",
+  "why": "Passing data to others needs consent or one of the few listed exceptions.",
+  "why_ar": "لا يجوز الإفصاح عن البيانات إلا بموافقة صاحبها أو في الحالات المحددة نظاماً.",
+  "patterns": [
+   "(?<!not )(?<!never )(?:we (?:may |can |will )?|right to )sell[^.\\n]{0,50}(?:data|information|details)",
+   "(?<!لا )(?:نبيع|يجوز لنا بيع|قد نبيع)[^.\\n]{0,30}(?:بيانات|معلومات)"
+  ],
+  "limit": null
+ },
+ {
+  "id": "no-deletion",
+  "title": "Refuses to delete data on request",
+  "title_ar": "يرفض إتلاف البيانات عند الطلب",
+  "source": "law",
+  "article": "4",
+  "law_quote": "The right to request a Destruction of their Personal Data held by the Controller",
+  "why": "People can ask for their data to be destroyed when it is no longer needed.",
+  "why_ar": "يحق لصاحب البيانات طلب إتلاف بياناته عند انتهاء الحاجة إليها.",
+  "patterns": [
+   "(?:cannot|can not|can't|do not have the right to|have no right to|may not) (?:ask|request|demand|require)[^.\\n]{0,30}(?:delet|eras|remov|destr)",
+   "(?:refuse|reject|ignore)[^.\\n]{0,20}(?:requests? (?:to|for) (?:delet|eras|destr))",
+   "(?:لا يحق لك|لا يمكنك) (?:طلب )?(?:حذف|إتلاف|مسح)[^.\\n]{0,20}"
+  ],
+  "limit": null
+ },
+ {
+  "id": "over-collection",
+  "title": "Collects more than it needs",
+  "title_ar": "يجمع أكثر مما يحتاج",
+  "source": "law",
+  "article": "11",
+  "law_quote": "limited to the minimum amount necessary to achieve the purpose of the Collection",
+  "why": "Only the minimum data needed for the purpose may be collected.",
+  "why_ar": "يجب الاقتصار على الحد الأدنى من البيانات اللازم لتحقيق الغرض.",
+  "patterns": [
+   "collect[^.\\n]{0,40}(?:as much|as many|everything we can|all (?:the )?data we can|any (?:and all )?(?:data|information) (?:available|we can|we want))",
+   "(?:data|information)[^.\\n]{0,30}(?:may be useful|might be useful|could be useful)[^.\\n]{0,20}(?:later|future|one day)?",
+   "نجمع[^.\\n]{0,30}(?:أكبر قدر|كل ما يمكن)"
+  ],
+  "limit": null
+ },
+ {
+  "id": "no-responsibility",
+  "title": "Denies responsibility for its suppliers",
+  "title_ar": "يتنصل من مسؤولية مزوديه",
+  "source": "law",
+  "article": "8",
+  "law_quote": "The Controller shall also monitor the compliance of said Processors with the provisions of this Law and the Regulations",
+  "why": "A company stays responsible for the suppliers that handle data for it.",
+  "why_ar": "تبقى الجهة مسؤولة عن المزودين الذين يعالجون البيانات نيابةً عنها.",
+  "patterns": [
+   "(?:not (?:be )?(?:responsible|liable)|no (?:responsibility|liability))[^.\\n]{0,70}(?:service providers?|suppliers?|processors?|partners?|contractors?|vendors?)",
+   "(?:لسنا|غير) مسؤولي?ن?[^.\\n]{0,40}(?:مزود|شركائنا|المورد)"
+  ],
+  "limit": null
+ },
+ {
+  "id": "no-complaint",
+  "title": "Asks people to give up complaints",
+  "title_ar": "يطلب التنازل عن الشكوى",
+  "source": "law",
+  "article": "34",
+  "law_quote": "A Data Subject may submit to the Competent Authority any complaint",
+  "why": "Anyone can complain to the authority. A policy cannot take that away.",
+  "why_ar": "لأي شخص تقديم شكوى إلى الجهة المختصة، ولا تملك السياسة منعه.",
+  "patterns": [
+   "(?:waive|give up|surrender)[^.\\n]{0,40}(?:right to )?(?:complain|complaints?|sue|claims?|compensation)",
+   "(?:may not|cannot|can not|agree not to) (?:complain|file (?:a )?complaints?)",
+   "(?:تتنازل|التنازل)[^.\\n]{0,30}(?:الشكوى|شكوى|المطالبة|التعويض)"
+  ],
+  "limit": null
+ },
+ {
+  "id": "id-copy",
+  "title": "Copies identity documents as routine",
+  "title_ar": "يصوّر الوثائق الرسمية بشكل معتاد",
+  "source": "law",
+  "article": "28",
+  "law_quote": "It is not permissible to copy official documents where Data Subjects are identifiable",
+  "why": "Official documents may be copied only where a law requires it or an authority asks.",
+  "why_ar": "لا يجوز تصوير الوثائق الرسمية إلا تنفيذاً لنظام أو بطلب من جهة عامة مختصة.",
+  "patterns": [
+   "(?:copy|copies|photo|photograph|scan|picture)s? of (?:your|the|every|each)[^.\\n]{0,40}(?:national id|identity card|id card|iqama|passport)",
+   "(?:صورة|نسخة) (?:من )?(?:هويتك|الهوية|بطاقة الهوية|الإقامة|جواز)"
+  ],
+  "limit": null
+ },
+ {
+  "id": "sensitive-marketing",
+  "title": "Uses health or other sensitive data for marketing",
+  "title_ar": "يستخدم بيانات حساسة للتسويق",
+  "source": "law",
+  "article": "26",
+  "law_quote": "With the exception of Sensitive Data, Personal Data may be processed for marketing purposes",
+  "why": "Sensitive data, such as health data, cannot be used for marketing.",
+  "why_ar": "لا يجوز استخدام البيانات الحساسة مثل البيانات الصحية في التسويق.",
+  "patterns": [
+   "(?<!not use )(?<!never use )(?:health|medical|genetic|biometric|religious)[^.\\n]{0,60}(?:to (?:market|advertise|promote)|for (?:marketing|advertising|promotion)|offers)",
+   "(?:الصحية|الطبية|الوراثية)[^.\\n]{0,40}(?:للتسويق|تسويقية|العروض|إعلانات)"
+  ],
+  "limit": null
+ }
+]
