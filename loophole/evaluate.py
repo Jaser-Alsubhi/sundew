@@ -51,11 +51,11 @@ def paste_all(ask):
     return method
 
 
-def recall(index, k: int = 3) -> float:
+def recall(index, k: int = 3, links: bool = False) -> float:
     """Share of requirements whose own article is among the top k found."""
     needs = requirements()
     hits = sum(any(c.source == ("law" if n["law"] == "PDPL" else "regulation") and c.article == str(n["article"])
-                   for c in index.search(n["ask"], limit=k, links=False)) for n in needs)
+                   for c in index.search(n["ask"], limit=k, links=links)) for n in needs)
     return hits / len(needs)
 
 
@@ -67,13 +67,18 @@ def main() -> None:
     index = Index(chunks, llm.embed if llm.available() else None) if chunks else None
     if index:
         result["right article in top 3"] = recall(index)
+        result["right article in top 3, following links"] = recall(index, links=True)
+        if index.meaning:
+            result["right article in top 3, keyword only"] = recall(Index(chunks))
     if llm.available():  # these cost model calls, so they use fewer policies
         tests = cases(count=10)
         result["paste it all"] = score(tests, method=paste_all(llm.ask))
         result["audit, no second check"] = score(tests, llm.ask, index, check=False)
         result["audit, full"] = score(tests, llm.ask, index)
         result["audit fooled by trick sentences"] = traps(llm.ask, index)
-    print(json.dumps(result, indent=2))
+    text = json.dumps(result, indent=2)
+    (DATA / "scores.json").write_text(text + "\n", encoding="utf-8")
+    print(text)
 
 
 if __name__ == "__main__":
