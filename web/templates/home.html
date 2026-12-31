@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="hero" id="tool">
+<div class="hero-text">
+<h1>{{ w.h1 }}</h1>
+<p class="lead">{{ w.lead }}</p>
+<form id="form" novalidate>
+<label for="text">{{ w.label }}</label>
+<textarea id="text" dir="auto" rows="9" placeholder="{{ w.holder }}" required></textarea>
+<div class="under">
+<label class="file"><input type="file" id="file" accept=".pdf,.txt,.md"><span>{{ w.file }}</span></label>
+<span class="tries">{{ w.try }} {% for s in samples %}<button type="button" class="link" data-sample="{{ s.id }}">{{ s.name }}</button>{% endfor %}</span>
+</div>
+<button id="go" class="main">{{ w.go }}</button>
+<p id="say" class="say" role="status"></p>
+<p class="quiet">{{ w.short_privacy }}</p>
+</form>
+</div>
+<figure class="plant">
+<svg id="plant" viewBox="-9 -9 118 118" role="img" aria-label="{{ w.chart_idle }}"></svg>
+<figcaption id="caption">{{ w.chart_idle }}</figcaption>
+</figure>
+</section>
+
+<section id="result" class="result" hidden aria-live="polite" tabindex="-1">
+<div class="result-head"><h2 id="summary"></h2>
+<div class="acts"><button type="button" id="copyAll" class="line">{{ w.r_all }}</button><button type="button" id="save" class="line">{{ w.r_save }}</button><button type="button" id="again" class="line">{{ w.r_again }}</button></div></div>
+<p id="note" class="note" hidden></p>
+<div id="groups"></div>
+<p class="quiet">{{ w.legal }} <a href="https://github.com/Jaser-Alsubhi/sundew/issues/new?template=wrong-result.md" rel="noopener">{{ w.r_wrong }}</a></p>
+</section>
+
+<div id="more">
+<section class="wide two">
+<div>
+<h2>{% if ar %}الوعود المخالفة أخطر من النواقص{% else %}A bad promise is worse than a missing one{% endif %}</h2>
+<p>{% if ar %}قد تذكر السياسة كل شيء وتخالف النظام مع ذلك. لذلك يقارن Sundew كل جملة بالنظام كاملاً، ولا يعرض مخالفة إلا إذا وجد النص الحرفي في الطرفين.{% else %}A policy can mention everything and still break the law. So Sundew also holds every sentence up against the whole law, and it only reports a clash when it can quote both sides word for word.{% endif %}</p>
+</div>
+<div class="clash">
+<p class="tag">{{ w.r_policy }}</p>
+<blockquote>{% if ar %}نرد على طلبات الاطلاع على بياناتك خلال 90 يوماً.{% else %}If you ask to see your data, we will reply within 90 days.{% endif %}</blockquote>
+<p class="tag">{{ w.law_regulation }}{{ "،" if ar else "," }} {{ w.article }} 3</p>
+<blockquote class="law" dir="ltr">within a period not exceeding (30) days and without delay</blockquote>
+</div>
+</section>
+
+<section class="wide">
+<h2>{% if ar %}ستة عشر أمراً يجب أن تذكرها السياسة{% else %}Sixteen things a policy has to say{% endif %}</h2>
+<p class="intro">{% if ar %}مأخوذة من المادتين 12 و13 من النظام والمادة 4 من لائحته التنفيذية.{% else %}They come from Articles 12 and 13 of the law and Article 4 of its Implementing Regulation.{% endif %}</p>
+<ol class="needs">{% for n in needs %}<li><span>{{ n.ask_ar if ar else n.ask }}</span><a href="{{ base }}/law#{{ n.source }}-{{ n.article }}">{{ w["law_" ~ n.source] }} {{ n.article }}</a></li>{% endfor %}</ol>
+</section>
+
+{% set checks = scores.get("Checking a policy", {}) %}
+<section class="wide two">
+<div>
+<h2>{% if ar %}لماذا لا تلصقها في أي روبوت محادثة؟{% else %}Why not just paste it into a chatbot?{% endif %}</h2>
+<p>{% if ar %}لأن الروبوت يجيب بثقة حتى عندما يخطئ، ولا يبيّن لك من أين جاء بكلامه.{% else %}Because a chatbot sounds just as sure when it is wrong, and it cannot show you where an answer came from.{% endif %}</p>
+</div>
+<ul class="plain">
+<li>{% if ar %}<b>كل اقتباس حقيقي.</b> إذا لم توجد الكلمات حرفياً في سياستك أو في النظام، تُحذف النتيجة.{% else %}<b>Every quote is real.</b> If the words are not in your policy or in the law, exactly, the result is thrown away.{% endif %}</li>
+<li>{% if ar %}<b>قراءة ثانية تعترض على الأولى.</b> وما اتفقتا عليه فقط يُعرض على أنه مؤكد.{% else %}<b>A second reading argues with the first.</b> Only what survives is shown as certain.{% endif %}</li>
+<li>{% if ar %}<b>النتائج منشورة،</b> ومنها ما يخطئ فيه. <a href="{{ base }}/scores">اطلع على الاختبارات</a>{% else %}<b>The test results are public,</b> including what it gets wrong. <a href="{{ base }}/scores">See the tests</a>{% endif %}</li>
+</ul>
+</section>
+</div>
+{% endblock %}
+{% block script %}
+<script type="application/json" id="data">{{ {"w": w, "ar": ar, "base": base, "samples": samples, "needs": needs} | tojson }}</script>
+<script src="/static/check.js" defer></script>
+{% endblock %}

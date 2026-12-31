@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ w.n_law }} | Sundew{% endblock %}
+{% block main %}
+<section class="page reader">
+<h1>{% if ar %}النظام كما يقرؤه Sundew{% else %}The law, as Sundew reads it{% endif %}</h1>
+<p class="lead">{% if ar %}النص الإنجليزي الرسمي المنشور من سدايا. النص العربي هو المرجع النظامي، وعند الاختلاف يُعتمد العربي.{% else %}The official English text published by SDAIA. The Arabic original is the legally binding one, so where they differ, the Arabic wins.{% endif %}</p>
+<label for="filter">{% if ar %}ابحث في المواد (بالإنجليزية){% else %}Search the articles{% endif %}</label>
+<input id="filter" type="search" autocomplete="off" dir="auto">
+<p id="count" class="quiet" role="status"></p>
+{% for law in laws %}
+<section class="book" id="{{ law.id }}">
+<h2>{{ law.title_ar if ar else law.title }}</h2>
+<p class="quiet">{{ law.version_ar if ar else law.version }}. <a href="{{ law.url }}" rel="noopener">{% if ar %}الملف الرسمي{% else %}Official PDF{% endif %}</a></p>
+{% for a in law.articles %}
+<details class="art" id="{{ law.id }}-{{ a.number }}"><summary><b>{{ w.article }} {{ a.number }}</b> <span dir="ltr">{{ a.title or (a.parts[0].text | truncate(78, end="…")) }}</span></summary>
+<div dir="ltr" lang="en">{% for p in a.parts %}<p{% if p.level %} class="in"{% endif %}>{{ p.text }}</p>{% endfor %}</div></details>
+{% endfor %}
+</section>
+{% endfor %}
+</section>
+{% endblock %}
+{% block script %}<script src="/static/law.js" defer></script>{% endblock %}

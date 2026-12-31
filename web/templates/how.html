@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ w.n_how }} | Sundew{% endblock %}
+{% block main %}
+<article class="page text">
+{% if ar %}
+<h1>كيف يعمل Sundew</h1>
+<p class="lead">الندية (Sundew) نبتة تصطاد الحشرات بقطرات لزجة. قطرة المطر لا تكاد تحركها، أما الطعام الحقيقي فتلتف حوله. وهذه الأداة تعمل بالفكرة نفسها: لا تكفيها الكلمات الجميلة.</p>
+<h2>1. يقرأ النظام مادةً مادة</h2>
+<p>قُسم النظام ولائحتاه إلى 495 مقطعاً، مقطع لكل فقرة. يحمل كل مقطع عنوان مادته والجملة التي يتفرع منها، لأن عبارة مثل «بناءً على طلب صاحب البيانات» لا معنى لها وحدها.</p>
+<h2>2. يبحث بطريقتين</h2>
+<p>البحث بالكلمات يلتقط الأرقام والمصطلحات الدقيقة، والبحث بالمعنى يلتقط الصياغات المختلفة. تُدمج النتيجتان، ويربط معجم صغير الكلمات اليومية والعربية بمصطلحات النظام، فتقود كلمة «تسرب» إلى مادة الإشعار بالحوادث.</p>
+<h2>3. يطرح سؤالين</h2>
+<p>ما الذي أغفلته السياسة من ستة عشر متطلباً؟ وما الذي وعدت به ويمنعه النظام؟ للسؤال الثاني تُقارن كل جملة في السياسة بالنظام كاملاً.</p>
+<h2>4. يتحقق من كل اقتباس</h2>
+<p>يجب أن يقتبس الذكاء الاصطناعي من السياسة ومن النظام. ثم يبحث برنامج عادي عن الكلمات نفسها في النص الأصلي، فإن لم يجدها سقطت النتيجة.</p>
+<h2>5. يجادل نفسه</h2>
+<p>تحاول قراءة ثانية هدم الأولى في الاتجاهين: هل ما قيل إنه مذكور مذكور فعلاً؟ وهل ما قيل إنه ناقص موجود في مكان آخر؟ وما يبقى يُعرض على أنه مؤكد.</p>
+<h2>ما الذي لا يستطيعه</h2>
+<ul><li>يقرأ ما تقوله السياسة، ولا يعرف ما تفعله الشركة فعلاً.</li><li>يعتمد على النص الإنجليزي الرسمي، والنص العربي هو الملزم.</li><li>لا يشمل أنظمة القطاعات مثل أنظمة البنك المركزي أو الصحة.</li><li>قد يخطئ. <a href="/ar/scores">نتائج الاختبار</a> تبيّن كم مرة.</li></ul>
+{% else %}
+<h1>How Sundew works</h1>
+<p class="lead">A sundew is a plant that catches insects with drops of glue. Rain hardly moves it. Real food makes it curl. This tool works on the same idea: it is not satisfied by words that merely sound right.</p>
+<ol class="flow" aria-hidden="true"><li>Policy</li><li>Hide personal details</li><li>Search the law</li><li>Judge and quote</li><li>Check the quotes</li><li>Argue back</li><li>Result</li></ol>
+<h2>1. It reads the law clause by clause</h2>
+<p>The law and its two regulations are cut into 495 passages, one per clause. Each passage carries the title of its article and the sentence it hangs from, because “upon the Data Subject’s request” means nothing on its own.</p>
+<h2>2. It searches in two ways</h2>
+<p>Keyword search is good at exact terms and numbers. Meaning search is good at different wording. Their results are merged. A small glossary links everyday words, and Arabic ones, to the law’s own terms, so “leak” and «تسرب» both lead to the article on breaches.</p>
+<h2>3. It asks two questions</h2>
+<p>Which of sixteen required things does the policy leave out? And what does it promise that the law forbids? For the second question, every sentence of the policy is searched against the whole law. Sixteen written rules also catch well known problems without any AI.</p>
+<h2>4. It checks every quote</h2>
+<p>The AI has to quote the policy, and for a broken promise it has to quote the law as well. Ordinary code then looks for those exact words in the original texts. If they are not there, the result is dropped, however convincing it sounds. When you ask a question, every figure in the answer must also appear in the article it cites.</p>
+<h2>5. It argues with itself</h2>
+<p>A second reading tries to prove the first one wrong, in both directions. Is something marked as covered really explained? Is something marked as missing hiding in another paragraph? What survives is shown as confirmed. The rest is marked for you to check.</p>
+<h2>What it cannot do</h2>
+<ul><li>It reads what a policy says. It cannot know what a company really does.</li><li>It uses the official English text. The Arabic original is the binding one.</li><li>It does not cover sector rules, such as those of the Saudi Central Bank or the Ministry of Health.</li><li>It makes mistakes. The <a href="/scores">test results</a> show how many.</li></ul>
+{% endif %}
+</article>
+{% endblock %}

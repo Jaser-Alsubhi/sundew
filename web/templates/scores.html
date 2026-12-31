@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ w.n_scores }} | Sundew{% endblock %}
+{% macro bar(s, good=True) %}{% if s and s.value is not none %}<span class="bar{{ '' if good else ' bad' }}"><i style="width:{{ (s.value * 100) | round }}%"></i></span><b>{{ (s.value * 100) | round | int }}%</b><small>{{ s.hits }}/{{ s.of }}, {{ (s.low * 100) | round | int }}–{{ (s.high * 100) | round | int }}%</small>{% else %}<small>–</small>{% endif %}{% endmacro %}
+{% block main %}
+{% set names = {
+ "Sundew": "Sundew", "Sundew, Arabic": "Sundew، سياسات عربية", "Whole law pasted into the same model": "لصق النظام كاملاً في النموذج نفسه",
+ "Sundew without the second reader": "Sundew دون القراءة الثانية", "Sundew without the law text": "Sundew دون نص النظام",
+ "Word check, no AI": "فحص الكلمات دون ذكاء اصطناعي", "Word check, no AI, Arabic": "فحص الكلمات، سياسات عربية",
+ "Keywords only": "الكلمات فقط", "Keywords with the glossary": "الكلمات مع المعجم", "Keywords with the glossary, Arabic questions": "الكلمات مع المعجم، أسئلة عربية",
+ "Meaning only": "المعنى فقط", "Keywords and meaning": "الكلمات والمعنى", "Keywords and meaning, Arabic questions": "الكلمات والمعنى، أسئلة عربية",
+ "With rewriting and re-ranking": "مع إعادة الصياغة والترتيب"} %}
+<article class="page">
+<h1>{% if ar %}ما مدى دقته؟{% else %}How often is it right?{% endif %}</h1>
+<p class="lead">{% if ar %}نكتب سياسات نعرف عيوبها مسبقاً: نحذف ثلاثة بنود، ونستبدل ثلاثة بجمل خادعة تستخدم الكلمات الصحيحة ولا تقول شيئاً، ونزرع وعدين مخالفين للنظام. ثم نعدّ ما يكتشفه.{% else %}We write policies whose faults we already know. Three items are left out, three are swapped for trick sentences that use the right words and say nothing, and two illegal promises are planted. Then we count what gets caught.{% endif %}</p>
+{% set checks = scores.get("Checking a policy", {}) %}
+{% if checks %}
+<h2>{% if ar %}فحص السياسات{% else %}Checking policies{% endif %}</h2>
+<div class="scroll"><table><thead><tr><th></th><th>{% if ar %}النواقص المكتشفة{% else %}Missing items caught{% endif %}</th><th>{% if ar %}الجمل الخادعة المكتشفة{% else %}Trick sentences caught{% endif %}</th><th>{% if ar %}الوعود المخالفة المكتشفة{% else %}Illegal promises caught{% endif %}</th><th>{% if ar %}بنود سليمة عُدّت خطأً (الأقل أفضل){% else %}Good items wrongly flagged (lower is better){% endif %}</th></tr></thead><tbody>
+{% for key in ("Sundew", "Sundew, Arabic", "Whole law pasted into the same model", "Sundew without the second reader", "Sundew without the law text", "Word check, no AI", "Word check, no AI, Arabic") if key in checks %}{% set r = checks[key] %}
+<tr{% if key == "Sundew" %} class="us"{% endif %}><th>{{ names.get(key, key) if ar else key }}<small>{{ r.policies }} {% if ar %}سياسة{% else %}policies{% endif %}</small></th><td>{{ bar(r["missing items caught"]) }}</td><td>{{ bar(r["trick sentences caught"]) }}</td><td>{{ bar(r["illegal promises caught"]) }}</td><td>{{ bar(r["covered items wrongly flagged"], False) }}</td></tr>
+{% endfor %}</tbody></table></div>
+{% endif %}
+{% if "Sundew" not in checks %}<p class="note">{% if ar %}لم تُقس نتائج الذكاء الاصطناعي بعد. لا تظهر هنا إلا أرقام اختبارات أُجريت فعلاً.{% else %}The AI rows have not been measured yet. Only tests that have really been run appear here.{% endif %}</p>{% endif %}
+{% set asked = scores.get("Answering questions about the law", {}).get("Sundew") %}
+{% if asked %}
+<h2>{% if ar %}الإجابة عن الأسئلة{% else %}Answering questions{% endif %}</h2>
+<div class="scroll"><table><tbody>
+<tr><th>{% if ar %}إجابة صحيحة من المادة الصحيحة{% else %}Right, and from the right article{% endif %}</th><td>{{ bar(asked["right, with the right article"]) }}</td></tr>
+<tr><th>{% if ar %}رفض الإجابة عما ليس في النظام{% else %}Refused when the law has no answer{% endif %}</th><td>{{ bar(asked["refused when the law has no answer"]) }}</td></tr>
+</tbody></table></div>
+{% endif %}
+{% set found = scores.get("Finding the right article", {}) %}
+{% if found %}
+<h2>{% if ar %}الوصول إلى المادة الصحيحة{% else %}Finding the right article{% endif %}</h2>
+<p>{% if ar %}أربعون سؤالاً نعرف المادة التي تجيب عن كل منها.{% else %}Forty questions, each with an article known to answer it.{% endif %}</p>
+<div class="scroll"><table><thead><tr><th></th><th>{% if ar %}النتيجة الأولى{% else %}First result{% endif %}</th><th>{% if ar %}ضمن أول ثلاث{% else %}In the first three{% endif %}</th><th>{% if ar %}ضمن أول ثمان{% else %}In the first eight{% endif %}</th></tr></thead><tbody>
+{% for key, r in found.items() %}<tr><th>{{ names.get(key, key) if ar else key }}</th><td>{{ bar(r["in top 1"]) }}</td><td>{{ bar(r["in top 3"]) }}</td><td>{{ bar(r["in top 8"]) }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endif %}
+<h2>{% if ar %}كيف تقرأ هذه الأرقام{% else %}How to read these numbers{% endif %}</h2>
+<ul>
+{% if ar %}
+<li>الرقمان الصغيران هما العدد ومدى الثقة 95%. المدى الواسع يعني أن الاختبار صغير.</li>
+<li>كُتبت الجمل بأيدينا وهي أقصر من السياسات الحقيقية، لذلك قد تكون النتائج على سياسات حقيقية أقل.</li>
+<li>الجمل المستخدمة أثناء البناء ليست ضمن هذه الأرقام.</li>
+{% else %}
+<li>The small print shows the count and the 95% range. A wide range means a small test.</li>
+<li>We wrote the sentences ourselves, and they are shorter than real policies. Expect lower numbers on real ones.</li>
+<li>Sentences used while building are kept out of these numbers.</li>
+{% endif %}
+<li>{% if scores.about %}{% if ar %}النموذج{% else %}Model{% endif %}: {{ scores.about.model }}, {{ scores.about.date }}. {% endif %}<a href="https://github.com/Jaser-Alsubhi/sundew/tree/main/data/eval" rel="noopener">{% if ar %}كل ملفات الاختبار{% else %}Every test file{% endif %}</a></li>
+</ul>
+</article>
+{% endblock %}
