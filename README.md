@@ -1,55 +1,96 @@
-# Loophole
+<p align="center"><img src="docs/banner.png" alt="Sundew" width="100%"></p>
 
-Checks a privacy policy against what Saudi Arabia's Personal Data Protection Law (Articles 12 and 13)
-and Article 4 of its Implementing Regulation ask a company to tell people: 16 requirements. Study
-project, not legal advice.
+<p align="center">
+<a href="https://github.com/Jaser-Alsubhi/sundew/actions/workflows/ci.yml"><img src="https://github.com/Jaser-Alsubhi/sundew/actions/workflows/ci.yml/badge.svg" alt="Tests"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-c5dc5c" alt="MIT licence"></a>
+</p>
 
-## Status
+Sundew checks a privacy policy against Saudi Arabia's Personal Data Protection Law, in Arabic and English. It answers two questions:
 
-| Part | State |
-|---|---|
-| Website, keyword screen, report download | Works |
-| Article and clause splitting, keyword search, link following | Works, tested on the real law |
-| Meaning search, re-ranker, AI audit | Written, not yet run against a real model |
-| Official law text | Loaded: the law (43 articles), the Implementing Regulation (38) and the Transfer Regulation v2.0 (9). SDAIA refuses downloads from GitHub, so PDFs go in `data/raw/` by hand |
-| Arabic sources, guidelines | Not started |
+1. **What did the policy leave out?** Sixteen things the law requires a policy to say.
+2. **What does it promise that the law forbids?** For example, "we reply within 90 days" when the limit is 30.
+
+Every result comes with the exact sentence from the policy and the article behind it. You can also ask the law a question and get an answer with sources.
+
+**[Try it](https://loophole-ea43.onrender.com)** · [How it works](docs/HOW_IT_WORKS.md) · [Test results](docs/RESULTS.md)
+
+![A checked policy: the logo turns into the result](docs/result.png)
+
+## Why it is hard
+
+The easy version of this pastes a policy into a chatbot. It sounds right and is often wrong, and nobody can tell which parts. Three ideas do most of the work here:
+
+- **Quotes are checked by code, not by the model.** For every finding the model must copy the words it relies on. If those words are not in the policy, or not in the law, the finding is dropped.
+- **Every sentence of the policy is a search query.** That is how a promise in one paragraph meets the one clause, out of 495, that forbids it.
+- **A second reading argues against the first, in both directions.** It attacks what was marked as covered and looks for what was marked as missing. Only what survives is shown as confirmed.
+
+The name comes from a plant that ignores rain and curls around real food.
 
 ## How it works
 
 ```mermaid
 flowchart LR
-  P[Privacy policy] --> R[Hide personal details]
-  R --> A[Audit each requirement]
-  L[Official law text] --> S[Keyword and meaning search] --> K[Re-rank and follow links] --> A
-  A --> Q[Is the quote really in the policy?] --> C[Second check] --> F[Findings]
+  P[Policy] --> H[Hide personal details,<br>flag planted instructions]
+  H --> J[Judge 16 requirements]
+  H --> C[Look for forbidden promises]
+  R[16 written rules] --> C
+  L[(Law and 2 regulations<br>495 clauses)] --> S[Keyword + meaning search,<br>merged]
+  S --> C
+  L --> J
+  J --> Q[Check every quote<br>against the source]
+  C --> Q
+  Q --> A[Second reading<br>argues back]
+  A --> F[Findings with<br>confidence]
 ```
 
-## Score so far
+| Part | What it does | File |
+|---|---|---|
+| Reading the law | One passage per clause. Each carries its article title and the sentence it hangs from | [`corpus.py`](sundew/corpus.py) |
+| Search | BM25 with an Arabic and English glossary, embeddings, reciprocal rank fusion, re-ranking, links between articles | [`search.py`](sundew/search.py) |
+| Missing items | One call judges all sixteen. Quotes are checked, then challenged | [`audit.py`](sundew/audit.py) |
+| Forbidden promises | Written rules plus a model that must quote both sides | [`conflicts.py`](sundew/conflicts.py) |
+| Questions | Every sentence needs a source, and every figure must appear in it | [`ask.py`](sundew/ask.py) |
+| Safety | Hides emails, phones, IDs, cards and IBANs. Removes invisible characters | [`safety.py`](sundew/safety.py) |
+| Testing | Planted faults, trick sentences, look-alikes, baselines | [`evaluate.py`](sundew/evaluate.py) |
 
-Keyword screen on 30 generated policies with planted gaps (`make score`). In English it catches 85%
-of gaps, but only 46% of its "missing" calls are right. The test sentences are our own and simple.
-The Arabic score means little: one sentence per requirement, written to match the screen.
-It is also fooled by 14 of 16 trick sentences that use the right words but say nothing. Beating that
-is the job of the AI audit, which has not been run yet, and neither has the paste-it-all baseline.
+## Results
 
-Keyword search alone puts the right article in the top 3 for only 8 of 16 requirements, so the audit
-always sends each requirement's own article to the model and uses search only for extra context.
-Meaning search and re-ranking have not been run.
+<!-- scores -->
+| | Missing items caught | Trick sentences caught | Illegal promises caught | Good items wrongly flagged |
+|---|---|---|---|---|
+| Word check, no AI | 87% | 63% | 8% | 72% |
 
-One check makes two model calls (judge all requirements, then challenge every "met").
+Only the word check, which uses no AI, has been measured on this test so far. The AI rows appear once they have really been run.
+<!-- /scores -->
 
-The Implementing Regulation PDF ends with the older transfer rules. The loader drops them because
-version 2.0 (August 2024) replaced them.
+## Run it
 
-## On the site
+```sh
+git clone https://github.com/Jaser-Alsubhi/sundew && cd sundew
+make setup
+make run        # http://localhost:8000
+```
 
-Each finding links to the full article. `/scores` shows the results above from `data/scores.json`,
-and a wrong finding can be reported as a GitHub issue.
+It works without a key, using the word check and the written rules. For the full check, get a free [Gemini key](https://aistudio.google.com/apikey) and put it in the environment as `LLM_API_KEY`.
 
-## Run
+```sh
+make test       # the tests, no key needed
+make score      # what can be measured without AI
+make score-ai   # everything, needs a key
+```
 
-    make setup
-    make run
-    make test
+With Docker: `docker build -t sundew . && docker run -p 8000:8000 -e LLM_API_KEY sundew`
 
-For the AI check, set `LLM_API_KEY` (see `.env.example`).
+The API is described at `/api/docs` on the running site.
+
+## Limits
+
+- It reads what a policy says. It cannot know what a company does.
+- It uses SDAIA's official English text. The Arabic original is the binding one.
+- It does not cover sector rules (central bank, health, telecoms).
+- The test sentences are written by hand and shorter than real policies.
+- It is not legal advice, and it has no connection to SDAIA.
+
+## Licence
+
+Code: [MIT](LICENSE). The legal texts in `data/raw` are published by SDAIA.
