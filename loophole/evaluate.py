@@ -54,7 +54,7 @@ def paste_all(ask):
 def recall(index, k: int = 3) -> float:
     """Share of requirements whose own article is among the top k found."""
     needs = requirements()
-    hits = sum(any(c.source == "law" and c.article == str(n["article"])
+    hits = sum(any(c.source == ("law" if n["law"] == "PDPL" else "regulation") and c.article == str(n["article"])
                    for c in index.search(n["ask"], limit=k, links=False)) for n in needs)
     return hits / len(needs)
 

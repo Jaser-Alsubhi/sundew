@@ -34,7 +34,13 @@ class Policy(BaseModel):
 @lru_cache
 def index():
     chunks = load()
-    return Index(chunks, llm.embed if llm.available() else None) if chunks else None
+    if not chunks:
+        return None
+    try:
+        return Index(chunks, llm.embed if llm.available() else None)
+    except httpx.HTTPError:  # out of quota: keyword search still works
+        log.warning("embeddings unavailable, using keyword search only")
+        return Index(chunks)
 
 
 @app.get("/")

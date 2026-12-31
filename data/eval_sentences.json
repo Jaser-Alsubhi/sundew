@@ -50,5 +50,17 @@
  "consequences": [
   "If you do not provide your address we cannot deliver.",
   "Without a phone number your order may fail."
+ ],
+ "retention": [
+  "We keep it for two years.",
+  "The retention period is six months."
+ ],
+ "withdraw": [
+  "You can withdraw your consent in your account settings.",
+  "To opt out, write to us at any time."
+ ],
+ "officer": [
+  "Our data protection officer can be reached at the office.",
+  "You may write to our DPO."
  ]
 }

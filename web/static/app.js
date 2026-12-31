@@ -1,11 +1,11 @@
 const $ = (id) => document.getElementById(id);
 const SAMPLE = "We are Example Trading Company in Riyadh. We collect your name and phone number when you register, to deliver your orders. We store it on secured servers and share it with our delivery partner.";
 const T = {
-  en: { met: "Covered", mentioned: "Mentioned", weak: "Weak", missing: "Missing", unsure: "Not sure", law: "PDPL article",
+  en: { met: "Covered", mentioned: "Mentioned", weak: "Weak", missing: "Missing", unsure: "Not sure", law: "PDPL article", reg: "Implementing Regulation article",
         go: "Check policy", busy: "Checking", count: (g, n) => `${g} of ${n} items are missing` },
-  ar: { met: "موجود", mentioned: "مذكور", weak: "ضعيف", missing: "ناقص", unsure: "غير مؤكد", law: "نظام حماية البيانات، المادة",
+  ar: { met: "موجود", mentioned: "مذكور", weak: "ضعيف", missing: "ناقص", unsure: "غير مؤكد", law: "نظام حماية البيانات، المادة", reg: "اللائحة التنفيذية، المادة",
         go: "افحص السياسة", busy: "جارٍ الفحص", count: (g, n) => `البنود الناقصة: ${g} من ${n}`,
-        file: "أو اختر ملف PDF أو ملفاً نصياً", title: "ما الذي تغفله سياسة الخصوصية لديك؟", intro: "الصق السياسة هنا، وستفحصها Loophole وفق ما تطلبه المادتان 12 و13 من نظام حماية البيانات الشخصية.",
+        file: "أو اختر ملف PDF أو ملفاً نصياً", title: "ما الذي تغفله سياسة الخصوصية لديك؟", intro: "الصق السياسة هنا، وستفحصها Loophole وفق ما تطلبه المادتان 12 و13 من نظام حماية البيانات الشخصية والمادة 4 من لائحته التنفيذية.",
         label: "سياسة الخصوصية، بالعربية أو الإنجليزية", sample: "جرّب مثالاً", download: "تنزيل التقرير" },
 };
 let lang = "en", last = null;
@@ -75,7 +75,7 @@ function show(data) {
     const item = add($("findings"), "li", "", f.status);
     add(item, "span", `${words[f.status]}: `, "status");
     add(item, "span", `${lang === "ar" ? f.ask_ar : f.ask} `);
-    add(item, "small", `${words.law} ${f.article}`);
+    add(item, "small", `${f.law === "PDPL" ? words.law : words.reg} ${f.article}`);
     if (f.evidence) add(item, "blockquote", f.evidence).dir = "auto";
     const fix = lang === "ar" && data.mode === "keyword screen" && f.fix ? `أضف جملة تغطي: ${f.ask_ar}.` : f.fix;
     if (fix) add(item, "div", fix, "note").dir = "auto";
