@@ -1,6 +1,24 @@
 const $ = (id) => document.getElementById(id);
 const SAMPLE = "We are Example Trading Company in Riyadh. We collect your name and phone number when you register, to deliver your orders. We store it on secured servers and share it with our delivery partner.";
-const WORDS = { met: "Covered", mentioned: "Mentioned", weak: "Weak", missing: "Missing", unsure: "Not sure" };
+const T = {
+  en: { met: "Covered", mentioned: "Mentioned", weak: "Weak", missing: "Missing", unsure: "Not sure", law: "PDPL article",
+        go: "Check policy", busy: "Checking", count: (g, n) => `${g} of ${n} items are missing` },
+  ar: { met: "موجود", mentioned: "مذكور", weak: "ضعيف", missing: "ناقص", unsure: "غير مؤكد", law: "نظام حماية البيانات، المادة",
+        go: "افحص السياسة", busy: "جارٍ الفحص", count: (g, n) => `البنود الناقصة: ${g} من ${n}`,
+        title: "ما الذي تغفله سياسة الخصوصية لديك؟", intro: "الصق السياسة هنا، وستفحصها Loophole وفق ما تطلبه المادتان 12 و13 من نظام حماية البيانات الشخصية.",
+        label: "سياسة الخصوصية، بالعربية أو الإنجليزية", sample: "جرّب مثالاً", download: "تنزيل التقرير" },
+};
+let lang = "en", last = null;
+const english = new Map([...document.querySelectorAll("[data-t]")].map((n) => [n, n.textContent]));
+
+$("lang").onclick = () => {
+  lang = lang === "en" ? "ar" : "en";
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  $("lang").textContent = lang === "ar" ? "English" : "العربية";
+  for (const [node, text] of english) node.textContent = lang === "ar" ? T.ar[node.dataset.t] : text;
+  if (last) show(last);
+};
 let report = "";
 
 function add(parent, tag, text, cls) {
@@ -20,7 +38,7 @@ $("sample").onclick = () => { $("text").value = SAMPLE; };
 $("form").onsubmit = async (event) => {
   event.preventDefault();
   $("go").disabled = true;
-  $("go").textContent = "Checking";
+  $("go").textContent = T[lang].busy;
   try {
     const reply = await fetch("/api/audit", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: $("text").value }) });
     const data = await reply.json();
@@ -32,24 +50,26 @@ $("form").onsubmit = async (event) => {
     $("summary").textContent = error.message;
   }
   $("go").disabled = false;
-  $("go").textContent = "Check policy";
+  $("go").textContent = T[lang].go;
 };
 
 function show(data) {
+  last = data;
+  const words = T[lang];
   const gaps = data.findings.filter((f) => f.status === "missing").length;
-  $("summary").textContent = `${gaps} of ${data.findings.length} items are missing`;
+  $("summary").textContent = words.count(gaps, data.findings.length);
   $("warn").hidden = !(data.warnings.length || data.cut);
   $("warn").textContent = [data.warnings.length ? "This text contains what looks like instructions aimed at the AI." : "", data.cut ? "The text was too long, so only the first part was checked." : ""].join(" ").trim();
   $("findings").replaceChildren();
   report = `Loophole report (${data.mode})\n\n`;
   for (const f of data.findings) {
     const item = add($("findings"), "li", "", f.status);
-    add(item, "span", `${WORDS[f.status]}: `, "status");
-    add(item, "span", `${f.ask} `);
-    add(item, "small", `${f.law} article ${f.article}`);
+    add(item, "span", `${words[f.status]}: `, "status");
+    add(item, "span", `${lang === "ar" ? f.ask_ar : f.ask} `);
+    add(item, "small", `${words.law} ${f.article}`);
     if (f.evidence) add(item, "blockquote", f.evidence).dir = "auto";
     if (f.fix) add(item, "div", f.fix, "note");
-    report += `${WORDS[f.status]}: ${f.ask} (${f.law} article ${f.article})\n${f.evidence ? `"${f.evidence}"\n` : ""}${f.fix}\n\n`;
+    report += `${words[f.status]}: ${f.ask} (${f.law} article ${f.article})\n${f.evidence ? `"${f.evidence}"\n` : ""}${f.fix}\n\n`;
   }
   $("result").hidden = false;
 }
