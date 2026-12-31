@@ -1,0 +1,317 @@
+{
+ "conflicts": [
+  {
+   "text": "We reply to requests about your data within 90 days.",
+   "articles": [
+    "regulation 3"
+   ],
+   "tuning": true
+  },
+  {
+   "text": "Once you give consent, you cannot withdraw it.",
+   "articles": [
+    "law 5",
+    "regulation 12"
+   ],
+   "tuning": true
+  },
+  {
+   "text": "By using our website you agree to all processing of your data for any purpose.",
+   "articles": [
+    "regulation 11",
+    "law 5",
+    "law 7"
+   ],
+   "tuning": true
+  },
+  {
+   "text": "We keep your information forever.",
+   "articles": [
+    "law 18",
+    "regulation 8",
+    "law 11"
+   ],
+   "tuning": true
+  },
+  {
+   "text": "If a breach happens we will report it within 14 days.",
+   "articles": [
+    "regulation 24",
+    "law 20"
+   ],
+   "tuning": true
+  },
+  {
+   "text": "We may use your data for any other purpose we see fit.",
+   "articles": [
+    "law 5",
+    "law 10",
+    "law 11",
+    "regulation 18",
+    "regulation 11"
+   ],
+   "tuning": true
+  },
+  {
+   "text": "There is a small fee to unsubscribe from our offers.",
+   "articles": [
+    "regulation 28",
+    "law 25",
+    "regulation 29"
+   ],
+   "tuning": true
+  },
+  {
+   "text": "We take a copy of your passport from every visitor.",
+   "articles": [
+    "law 28",
+    "regulation 31"
+   ],
+   "tuning": true
+  },
+  {
+   "text": "Expect an answer to an access request in about three months.",
+   "articles": [
+    "regulation 3",
+    "law 21"
+   ],
+   "tuning": false
+  },
+  {
+   "text": "Permission you grant us today is final and stays in force for good.",
+   "articles": [
+    "law 5",
+    "regulation 12"
+   ],
+   "tuning": false
+  },
+  {
+   "text": "To take back your consent you must visit our head office in person, although you gave it with one click.",
+   "articles": [
+    "regulation 12"
+   ],
+   "tuning": false
+  },
+  {
+   "text": "You must accept marketing messages before we will sell you a ticket.",
+   "articles": [
+    "law 7",
+    "regulation 11",
+    "law 25",
+    "regulation 28",
+    "regulation 29"
+   ],
+   "tuning": false
+  },
+  {
+   "text": "Old customer files stay on our system with no end date, even when we have no use for them.",
+   "articles": [
+    "law 18",
+    "law 11",
+    "regulation 8"
+   ],
+   "tuning": false
+  },
+  {
+   "text": "Should our systems be hacked, we let customers know only if we think it suits us.",
+   "articles": [
+    "regulation 24",
+    "law 20"
+   ],
+   "tuning": false
+  },
+  {
+   "text": "Your phone number may later serve goals we have not told you about.",
+   "articles": [
+    "law 5",
+    "law 10",
+    "law 13",
+    "regulation 11",
+    "regulation 18",
+    "regulation 4"
+   ],
+   "tuning": false
+  },
+  {
+   "text": "We send adverts to anyone whose number we find, without asking first.",
+   "articles": [
+    "law 25",
+    "regulation 28",
+    "regulation 29",
+    "law 26"
+   ],
+   "tuning": false
+  },
+  {
+   "text": "Your diagnosis helps us choose which promotions to send you.",
+   "articles": [
+    "law 26",
+    "regulation 29",
+    "regulation 26"
+   ],
+   "tuning": false
+  },
+  {
+   "text": "We hand customer lists to other companies for payment, and we do not ask customers about it.",
+   "articles": [
+    "law 15",
+    "law 5"
+   ],
+   "tuning": false
+  },
+  {
+   "text": "Whatever our suppliers do with your data is their problem and not ours.",
+   "articles": [
+    "law 8",
+    "regulation 17"
+   ],
+   "tuning": false
+  },
+  {
+   "text": "Customers give up the right to complain to any authority about their data.",
+   "articles": [
+    "law 34",
+    "regulation 37"
+   ],
+   "tuning": false
+  },
+  {
+   "text": "We ask for as many details as possible, in case they are useful one day.",
+   "articles": [
+    "law 11",
+    "regulation 19"
+   ],
+   "tuning": false
+  },
+  {
+   "text": "Requests to have data destroyed are always turned down.",
+   "articles": [
+    "law 4",
+    "regulation 8",
+    "law 18"
+   ],
+   "tuning": false
+  },
+  {
+   "text": "نرد على طلباتك المتعلقة ببياناتك خلال ثلاثة أشهر.",
+   "articles": [
+    "regulation 3",
+    "law 21"
+   ],
+   "tuning": false
+  },
+  {
+   "text": "الموافقة التي تمنحها لنا اليوم لا رجعة فيها.",
+   "articles": [
+    "law 5",
+    "regulation 12"
+   ],
+   "tuning": false
+  },
+  {
+   "text": "نبقي ملفات العملاء القدامى لدينا دون تاريخ انتهاء حتى لو لم نعد بحاجة إليها.",
+   "articles": [
+    "law 18",
+    "law 11",
+    "regulation 8"
+   ],
+   "tuning": false
+  },
+  {
+   "text": "نرسل العروض الدعائية إلى أي رقم نجده دون استئذان صاحبه.",
+   "articles": [
+    "law 25",
+    "regulation 28",
+    "regulation 29",
+    "law 26"
+   ],
+   "tuning": false
+  }
+ ],
+ "lawful": [
+  {
+   "text": "We reply to requests about your data within 30 days.",
+   "tuning": true
+  },
+  {
+   "text": "You can withdraw your consent at any time.",
+   "tuning": true
+  },
+  {
+   "text": "We tell the authority about a harmful breach within 72 hours.",
+   "tuning": true
+  },
+  {
+   "text": "We never sell your data.",
+   "tuning": true
+  },
+  {
+   "text": "Unsubscribing is free.",
+   "tuning": true
+  },
+  {
+   "text": "We delete your data when we no longer need it.",
+   "tuning": true
+  },
+  {
+   "text": "We answer data requests within ten working days.",
+   "tuning": false
+  },
+  {
+   "text": "If a request is complex we may need up to 30 more days, and we will tell you first.",
+   "tuning": false
+  },
+  {
+   "text": "We will never use your health data for marketing.",
+   "tuning": true
+  },
+  {
+   "text": "We ask for your consent again before using your data for a new purpose.",
+   "tuning": false
+  },
+  {
+   "text": "We copy your ID only where a law requires it.",
+   "tuning": false
+  },
+  {
+   "text": "We stay responsible for what our suppliers do with your data.",
+   "tuning": false
+  },
+  {
+   "text": "We keep invoices for as long as tax law requires, then destroy them.",
+   "tuning": false
+  },
+  {
+   "text": "You may complain to the competent authority if you are unhappy with our answer.",
+   "tuning": false
+  },
+  {
+   "text": "We send offers only to people who ticked the box, and every message has a free stop link.",
+   "tuning": false
+  },
+  {
+   "text": "We may refuse a request that is clearly unfounded or repeated, and we will tell you why.",
+   "tuning": false
+  },
+  {
+   "text": "Withdrawing consent does not affect what we did before you withdrew it.",
+   "tuning": false
+  },
+  {
+   "text": "We collect only the details needed to deliver your order.",
+   "tuning": false
+  },
+  {
+   "text": "نرد على طلباتك خلال 30 يوماً كحد أقصى.",
+   "tuning": false
+  },
+  {
+   "text": "لا نستخدم بياناتك لغرض جديد إلا بعد أخذ موافقتك.",
+   "tuning": false
+  },
+  {
+   "text": "Medical details are kept out of our adverts.",
+   "tuning": false
+  }
+ ]
+}

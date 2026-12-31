@@ -1,0 +1,449 @@
+{
+ "answerable": [
+  {
+   "q": "How soon must a company report a data breach to the authority?",
+   "articles": [
+    "regulation 24"
+   ],
+   "must_say": "72",
+   "tuning": true
+  },
+  {
+   "q": "What is the maximum fine for breaking the law?",
+   "articles": [
+    "law 36",
+    "law 35"
+   ],
+   "must_say": "five million|5 million|5,000,000",
+   "tuning": true
+  },
+  {
+   "q": "How long does a company have to act on my request?",
+   "articles": [
+    "regulation 3"
+   ],
+   "must_say": "30",
+   "tuning": true
+  },
+  {
+   "q": "Can I take back my consent?",
+   "articles": [
+    "law 5",
+    "regulation 12"
+   ],
+   "must_say": "",
+   "tuning": true
+  },
+  {
+   "q": "What must a privacy policy contain?",
+   "articles": [
+    "law 12",
+    "law 13",
+    "regulation 4"
+   ],
+   "must_say": "",
+   "tuning": true
+  },
+  {
+   "q": "Is health information treated as sensitive data?",
+   "articles": [
+    "law 1"
+   ],
+   "must_say": "",
+   "tuning": true
+  },
+  {
+   "q": "When does a company need a data protection officer?",
+   "articles": [
+    "regulation 32",
+    "law 30"
+   ],
+   "must_say": "",
+   "tuning": true
+  },
+  {
+   "q": "Can personal data be sent to another country?",
+   "articles": [
+    "law 29",
+    "transfer 2",
+    "transfer 4",
+    "transfer 3"
+   ],
+   "must_say": "",
+   "tuning": true
+  },
+  {
+   "q": "كم مدة الإبلاغ عن تسرب البيانات؟",
+   "articles": [
+    "regulation 24"
+   ],
+   "must_say": "72",
+   "tuning": true
+  },
+  {
+   "q": "ما عقوبة نشر البيانات الحساسة بقصد الإضرار؟",
+   "articles": [
+    "law 35"
+   ],
+   "must_say": "",
+   "tuning": true
+  },
+  {
+   "q": "Does the law cover people who have died?",
+   "articles": [
+    "law 2"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "Does the law apply to a foreign company that handles data of people living in Saudi Arabia?",
+   "articles": [
+    "law 2",
+    "law 33"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "Can a shop refuse to serve me unless I agree to marketing?",
+   "articles": [
+    "law 7",
+    "regulation 11"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "How many years must records of processing be kept?",
+   "articles": [
+    "regulation 33"
+   ],
+   "must_say": "five|5",
+   "tuning": false
+  },
+  {
+   "q": "Someone published my medical file to hurt me. Could they go to prison?",
+   "articles": [
+    "law 35"
+   ],
+   "must_say": "two years|2 years",
+   "tuning": false
+  },
+  {
+   "q": "How long do I have to file a complaint?",
+   "articles": [
+    "regulation 37"
+   ],
+   "must_say": "90",
+   "tuning": false
+  },
+  {
+   "q": "Can I claim money for harm caused by a violation?",
+   "articles": [
+    "law 40"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "May a hotel photocopy my national ID?",
+   "articles": [
+    "law 28",
+    "regulation 31"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "Who has to agree when the data belongs to a child?",
+   "articles": [
+    "regulation 13",
+    "law 5"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "Is anonymous data still personal data?",
+   "articles": [
+    "regulation 9"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "What has to be in a contract with a company that processes data for us?",
+   "articles": [
+    "regulation 17",
+    "law 8"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "When is an impact assessment required?",
+   "articles": [
+    "regulation 25",
+    "law 22"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "Do I need separate consent for each purpose?",
+   "articles": [
+    "regulation 11"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "When does consent have to be explicit?",
+   "articles": [
+    "regulation 11"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "Can a company rely on legitimate interest for sensitive data?",
+   "articles": [
+    "law 6",
+    "regulation 16",
+    "law 10",
+    "law 15"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "Does stopping marketing messages have to be free?",
+   "articles": [
+    "regulation 28"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "What must happen to copies in backups when data is destroyed?",
+   "articles": [
+    "regulation 8"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "If my data is corrected, who else must be told?",
+   "articles": [
+    "law 17",
+    "regulation 7"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "Can data be used for research without consent?",
+   "articles": [
+    "law 27",
+    "regulation 30"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "What does the law mean by personal data?",
+   "articles": [
+    "law 1"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "Can a fine be doubled?",
+   "articles": [
+    "law 36",
+    "law 35"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "What may a company do if someone keeps sending the same request?",
+   "articles": [
+    "regulation 3"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "Does a company have to tell people if their data was leaked?",
+   "articles": [
+    "regulation 24",
+    "law 20"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "What is the difference between a controller and a processor?",
+   "articles": [
+    "law 1"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "Can a company keep data after the purpose has ended?",
+   "articles": [
+    "law 18"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "In what format should a copy of my data be given?",
+   "articles": [
+    "regulation 6",
+    "law 4"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "What safeguards allow a transfer abroad without an adequate level of protection?",
+   "articles": [
+    "transfer 4",
+    "law 29"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "When is a risk assessment needed before sending data abroad?",
+   "articles": [
+    "transfer 7"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "How can someone send a request about their rights?",
+   "articles": [
+    "regulation 10"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "Is personal or family use covered by the law?",
+   "articles": [
+    "law 2",
+    "regulation 2"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "هل يحق لي طلب حذف بياناتي؟",
+   "articles": [
+    "law 4",
+    "regulation 8",
+    "law 18"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "ما الحد الأقصى للغرامة على المخالفات؟",
+   "articles": [
+    "law 36",
+    "law 35"
+   ],
+   "must_say": "خمس|5",
+   "tuning": false
+  },
+  {
+   "q": "هل يجوز تصوير بطاقة الهوية؟",
+   "articles": [
+    "law 28",
+    "regulation 31"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "كم يوماً لدى الشركة للرد على طلبي؟",
+   "articles": [
+    "regulation 3"
+   ],
+   "must_say": "30|ثلاث",
+   "tuning": false
+  },
+  {
+   "q": "هل يلزم أخذ موافقة ولي الأمر لمعالجة بيانات القاصر؟",
+   "articles": [
+    "regulation 13",
+    "law 5"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "هل يمكنني طلب تعويض عن الضرر؟",
+   "articles": [
+    "law 40"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "متى يجب تعيين مسؤول حماية البيانات؟",
+   "articles": [
+    "regulation 32",
+    "law 30"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "هل يجوز إرسال رسائل تسويقية دون موافقة؟",
+   "articles": [
+    "law 25",
+    "regulation 28",
+    "regulation 29",
+    "law 26"
+   ],
+   "must_say": "",
+   "tuning": false
+  },
+  {
+   "q": "خلال كم يوم يجب أن أقدم الشكوى؟",
+   "articles": [
+    "regulation 37"
+   ],
+   "must_say": "90|تسع",
+   "tuning": false
+  },
+  {
+   "q": "هل يسري النظام على بيانات المتوفين؟",
+   "articles": [
+    "law 2"
+   ],
+   "must_say": "",
+   "tuning": false
+  }
+ ],
+ "unanswerable": [
+  "What is the corporate income tax rate in Saudi Arabia?",
+  "What fine does the European GDPR set?",
+  "How much does it cost to register a trademark?",
+  "What colour must a cookie banner be?",
+  "Which phone number do I call to reach the authority?",
+  "What is the minimum wage?",
+  "How many vacation days do employees get?",
+  "Which encryption algorithm does the law require?",
+  "ما هي رسوم إصدار السجل التجاري؟",
+  "ما اسم رئيس الجهة المختصة؟"
+ ]
+}

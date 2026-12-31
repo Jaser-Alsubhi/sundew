@@ -1,15 +1,145 @@
 {
-  "keyword screen, English": {
-    "policies": 30,
-    "gaps_caught": 0.8469387755102041,
-    "alarms_that_were_right": 0.46368715083798884
+ "Finding the right article": {
+  "Keywords only": {
+   "in top 1": {
+    "value": 0.35,
+    "low": 0.221,
+    "high": 0.505,
+    "hits": 14,
+    "of": 40
+   },
+   "in top 3": {
+    "value": 0.425,
+    "low": 0.285,
+    "high": 0.578,
+    "hits": 17,
+    "of": 40
+   },
+   "in top 8": {
+    "value": 0.5,
+    "low": 0.352,
+    "high": 0.648,
+    "hits": 20,
+    "of": 40
+   },
+   "mean reciprocal rank": 0.395
   },
-  "keyword screen, Arabic": {
-    "policies": 30,
-    "gaps_caught": 0.8163265306122449,
-    "alarms_that_were_right": 1.0
+  "Keywords with the glossary": {
+   "in top 1": {
+    "value": 0.675,
+    "low": 0.52,
+    "high": 0.799,
+    "hits": 27,
+    "of": 40
+   },
+   "in top 3": {
+    "value": 0.725,
+    "low": 0.572,
+    "high": 0.839,
+    "hits": 29,
+    "of": 40
+   },
+   "in top 8": {
+    "value": 0.775,
+    "low": 0.625,
+    "high": 0.877,
+    "hits": 31,
+    "of": 40
+   },
+   "mean reciprocal rank": 0.704
   },
-  "keyword screen fooled by trick sentences": 0.875,
-  "right article in top 3": 0.5,
-  "right article in top 3, following links": 0.5
+  "Keywords with the glossary, Arabic questions": {
+   "in top 1": {
+    "value": 0.9,
+    "low": 0.596,
+    "high": 0.982,
+    "hits": 9,
+    "of": 10
+   },
+   "in top 3": {
+    "value": 0.9,
+    "low": 0.596,
+    "high": 0.982,
+    "hits": 9,
+    "of": 10
+   },
+   "in top 8": {
+    "value": 0.9,
+    "low": 0.596,
+    "high": 0.982,
+    "hits": 9,
+    "of": 10
+   },
+   "mean reciprocal rank": 0.9
+  }
+ },
+ "Checking a policy": {
+  "Word check, no AI": {
+   "policies": 30,
+   "missing items caught": {
+    "value": 0.867,
+    "low": 0.781,
+    "high": 0.922,
+    "hits": 78,
+    "of": 90
+   },
+   "trick sentences caught": {
+    "value": 0.633,
+    "low": 0.53,
+    "high": 0.726,
+    "hits": 57,
+    "of": 90
+   },
+   "covered items wrongly flagged": {
+    "value": 0.717,
+    "low": 0.663,
+    "high": 0.765,
+    "hits": 215,
+    "of": 300
+   },
+   "illegal promises caught": {
+    "value": 0.083,
+    "low": 0.036,
+    "high": 0.181,
+    "hits": 5,
+    "of": 60
+   },
+   "reported conflicts that were real": {
+    "value": 1.0,
+    "low": 0.566,
+    "high": 1,
+    "hits": 5,
+    "of": 5
+   }
+  },
+  "Word check, no AI, Arabic": {
+   "policies": 30,
+   "missing items caught": {
+    "value": 0.678,
+    "low": 0.576,
+    "high": 0.765,
+    "hits": 61,
+    "of": 90
+   },
+   "trick sentences caught": null,
+   "covered items wrongly flagged": {
+    "value": 0.672,
+    "low": 0.624,
+    "high": 0.717,
+    "hits": 262,
+    "of": 390
+   },
+   "illegal promises caught": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.06,
+    "hits": 0,
+    "of": 60
+   },
+   "reported conflicts that were real": {
+    "value": null,
+    "of": 0
+   }
+  }
+ }
 }
