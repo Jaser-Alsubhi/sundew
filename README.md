@@ -1,7 +1,8 @@
 # Loophole
 
 Checks a privacy policy against what Saudi Arabia's Personal Data Protection Law (Articles 12 and 13)
-asks a company to tell people. Study project, not legal advice.
+and Article 4 of its Implementing Regulation ask a company to tell people: 16 requirements. Study
+project, not legal advice.
 
 ## Status
 
@@ -10,7 +11,7 @@ asks a company to tell people. Study project, not legal advice.
 | Website, keyword screen, report download | Works |
 | Article and clause splitting, keyword search, link following | Works, tested on the real law |
 | Meaning search, re-ranker, AI audit | Written, not yet run against a real model |
-| Official law text | The law is loaded (43 articles). The two regulations are not yet. SDAIA refuses downloads from GitHub, so PDFs go in `data/raw/` by hand |
+| Official law text | Loaded: the law (43 articles), the Implementing Regulation (38) and the Transfer Regulation v2.0 (9). SDAIA refuses downloads from GitHub, so PDFs go in `data/raw/` by hand |
 | Arabic sources, guidelines | Not started |
 
 ## How it works
@@ -25,15 +26,20 @@ flowchart LR
 
 ## Score so far
 
-Keyword screen on 30 generated policies with planted gaps: see `make score`. In English it catches 88%
-of gaps, but only 50% of its "missing" calls are right. The test sentences are our own and simple.
-The Arabic score is meaningless for now: one sentence per requirement, written to match the screen.
-It is also fooled by 12 of 13 trick sentences that use the right words but say nothing, such as
-"All rights reserved". Beating that is the job of the AI audit.
-The paste-it-all baseline and the AI audit have not been run yet.
+Keyword screen on 30 generated policies with planted gaps (`make score`). In English it catches 85%
+of gaps, but only 46% of its "missing" calls are right. The test sentences are our own and simple.
+The Arabic score means little: one sentence per requirement, written to match the screen.
+It is also fooled by 14 of 16 trick sentences that use the right words but say nothing. Beating that
+is the job of the AI audit, which has not been run yet, and neither has the paste-it-all baseline.
 
-Keyword search puts the right article in the top 3 for only 6 of 13 requirements. Meaning search and
-re-ranking have to fix this, and have not been run yet.
+Keyword search alone puts the right article in the top 3 for only 8 of 16 requirements, so the audit
+always sends each requirement's own article to the model and uses search only for extra context.
+Meaning search and re-ranking have not been run.
+
+One check makes two model calls (judge all requirements, then challenge every "met").
+
+The Implementing Regulation PDF ends with the older transfer rules. The loader drops them because
+version 2.0 (August 2024) replaced them.
 
 ## Run
 
