@@ -178,6 +178,17 @@ def remembered(ask):
     return wrapped
 
 
+def patient(texts: list[str]) -> list[list[float]]:
+    """Query embeddings that wait for the limit instead of quietly doing without, which would spoil the test."""
+    new = list(dict.fromkeys(t for t in texts if t not in _queries))
+    if new:
+        _queries.update(zip(new, llm.embed_slowly(new, 90, 62, llm.embed_queries)))
+    return [_queries[t] for t in texts]
+
+
+_queries: dict = {}
+
+
 def without_ai(chunks) -> dict:
     index = Index(chunks)
     plain = Index(chunks)
@@ -194,8 +205,11 @@ def without_ai(chunks) -> dict:
 
 def with_ai(chunks, result: dict, policies: int, questions: int, save) -> None:
     vectors = saved_vectors([c.context for c in chunks])
-    index = Index(chunks, llm.embed, llm.embed_queries, vectors)
-    if vectors is None:
+    fresh = vectors is None
+    if fresh:
+        vectors = llm.embed_slowly([c.context for c in chunks])
+    index = Index(chunks, llm.embed, patient, vectors)
+    if fresh:
         save_vectors(index)
     ask = remembered(llm.ask)
     found, checked = result["Finding the right article"], result["Checking a policy"]
