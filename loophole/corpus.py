@@ -7,7 +7,17 @@ from pathlib import Path
 from loophole.articles import split
 
 DATA = Path(__file__).resolve().parent.parent / "data"
-CLAUSE = re.compile(r"(?m)^(?=[ \t]*(?:\d{1,2}[ \t]*[-.)]|[a-z]\))[ \t]*)")
+CLAUSE = re.compile(r"(?m)^(?=[ \t]*(?:\d{1,2}[ \t]*[-.)]|[a-z]\)|[A-Z]\.)[ \t]*)")
+# In SDAIA's PDF of the law, the heading of article 30 comes out as these symbols.
+GARBLED = {"!\"#$%&'()*(": "Article 30"}
+FOOTER = re.compile(r"(?m)^[ \t]*(?:(?:Public ?)+|!)[ \t]*$\n?")
+
+
+def clean(text: str) -> str:
+    """Remove page footers and stray marks left by reading a PDF."""
+    for wrong, right in GARBLED.items():
+        text = text.replace(wrong, right)
+    return re.sub(r"([-.])![ \t]*", r"\1 ", FOOTER.sub("", text))
 
 
 @dataclass
@@ -27,7 +37,7 @@ class Chunk:
 def read(path: Path) -> str:
     if path.suffix == ".pdf":
         from pypdf import PdfReader
-        return "\n".join(page.extract_text() or "" for page in PdfReader(path).pages)
+        return clean("\n".join(page.extract_text() or "" for page in PdfReader(path).pages))
     return path.read_text(encoding="utf-8")
 
 
