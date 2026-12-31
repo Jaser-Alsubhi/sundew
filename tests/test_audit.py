@@ -9,7 +9,7 @@ def test_screen_finds_a_gap():
 
 
 def test_invented_quote_is_rejected():
-    reply = '{"status": "met", "evidence": "we never say this", "fix": ""}'
+    reply = '[{"id": "purpose", "status": "met", "evidence": "we never say this", "fix": ""}]'
     assert {f["status"] for f in audit("Hello.", ask=lambda _: reply)["findings"]} == {"unsure"}
 
 
@@ -23,9 +23,14 @@ def test_planted_gap_cases_are_repeatable():
     assert 0 <= score(cases(count=5))["gaps_caught"] <= 1
 
 
-def test_second_check_downgrades_a_weak_met():
+def test_second_check_downgrades_a_weak_met_in_two_calls():
+    calls = []
+
     def ask(prompt):
-        if prompt.startswith("Does the quote"):
-            return "no"
-        return '{"status": "met", "evidence": "Hello.", "fix": ""}'
-    assert {f["status"] for f in audit("Hello.", ask=ask)["findings"]} == {"weak"}
+        calls.append(prompt)
+        if prompt.startswith("For each item"):
+            return '["purpose"]'
+        return '[{"id": "purpose", "status": "met", "evidence": "Hello.", "fix": ""}]'
+
+    assert audit("Hello.", ask=ask)["findings"][0]["status"] == "weak"
+    assert len(calls) == 2
