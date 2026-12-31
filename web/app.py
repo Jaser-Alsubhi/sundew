@@ -1,4 +1,6 @@
 """The website. Uploaded policies are checked in memory and never stored."""
+import io
+import logging
 import time
 from collections import defaultdict
 from functools import lru_cache
@@ -9,13 +11,17 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
+from pypdf import PdfReader
 
 from loophole import llm
 from loophole.audit import audit
 from loophole.corpus import load
+from loophole.safety import LIMIT
 from loophole.search import Index
 
 STATIC = Path(__file__).parent / "static"
+MAX_FILE = 5_000_000
+log = logging.getLogger("uvicorn.error")
 app = FastAPI(title="Loophole")
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 _recent = defaultdict(list)
@@ -42,6 +48,31 @@ def status():
     return {"ai": llm.available(), "chunks": len(chunks), "sources": sorted({c.source for c in chunks})}
 
 
+@app.post("/api/extract")
+async def extract(request: Request):
+    """Turn an uploaded PDF or text file into text. Held in memory only."""
+    data = bytearray()
+    async for piece in request.stream():
+        data += piece
+        if len(data) > MAX_FILE:
+            raise HTTPException(413, "The file is larger than 5 MB.")
+    try:
+        if data.startswith(b"%PDF"):
+            text = "\n".join(page.extract_text() or "" for page in PdfReader(io.BytesIO(bytes(data))).pages[:60])
+        else:
+            text = data.decode("utf-8")
+    except Exception:  # pypdf raises many kinds of error on a damaged file
+        raise HTTPException(400, "That file could not be read. Use a PDF or a text file.")
+    if not text.strip():
+        raise HTTPException(400, "No text found. A scanned PDF will not work.")
+    return {"text": text[:LIMIT]}
+
+
+@app.get("/health")
+def health():
+    return {"ok": True}
+
+
 @app.post("/api/audit")
 def check(policy: Policy, request: Request):
     who, now = request.client.host, time.time()
@@ -50,6 +81,8 @@ def check(policy: Policy, request: Request):
         raise HTTPException(429, "Too many checks. Wait a minute.")
     _recent[who].append(now)
     try:
-        return audit(policy.text, llm.ask if llm.available() else None, index())
+        result = audit(policy.text, llm.ask if llm.available() else None, index())
+        log.info("audit mode=%s seconds=%.1f", result["mode"], time.time() - now)  # never the text
+        return result
     except httpx.HTTPError:
         raise HTTPException(503, "The AI model did not answer. Try again later.")
