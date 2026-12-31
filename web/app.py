@@ -24,7 +24,7 @@ from sundew.ask import answer
 from sundew.audit import audit, requirements
 from sundew.corpus import DATA, load, sources
 from sundew.safety import LIMIT
-from sundew.search import Index, saved_vectors
+from sundew.search import Index, pack, saved_vectors
 from web import brand
 from web.words import WORDS
 
@@ -43,8 +43,8 @@ _samples: dict = {}  # results for the built-in samples only, never for a visito
 
 @asynccontextmanager
 async def start(_):
-    # Loading the law and its vectors takes a while, so it happens before the first visitor needs it.
-    threading.Thread(target=index, daemon=True).start()
+    # Loading the law takes a moment, so it happens before the first visitor needs it.
+    threading.Thread(target=prepare, daemon=True).start()
     yield
 
 
@@ -63,18 +63,25 @@ class Question(BaseModel):
 
 
 def index() -> Index:
+    """The search index. Keyword search is ready at once, and meaning search joins when its vectors are."""
     with _building:
         if "index" not in _ready:
             chunks = load()
-            texts = [c.context for c in chunks]
-            try:
-                on = llm.available()
-                _ready["index"] = Index(chunks, llm.embed if on else None, llm.embed_queries if on else None,
-                                        saved_vectors(texts) if on else None)
-            except llm.Busy:  # out of quota: keyword search still works
-                log.warning("embeddings unavailable, using keyword search only")
-                return Index(chunks)
+            vectors = saved_vectors([c.context for c in chunks]) if llm.available() else None
+            _ready["index"] = Index(chunks, None if vectors is None else llm.embed, llm.embed_queries, vectors)
         return _ready["index"]
+
+
+def prepare() -> None:
+    ready = index()
+    if ready.meaning or not llm.available():
+        return
+    try:
+        vectors = llm.embed_slowly(ready.texts)
+        _ready["index"] = Index(ready.chunks, llm.embed, llm.embed_queries, vectors)
+        log.info("meaning search is ready")
+    except llm.Busy as error:
+        log.warning("no meaning search for now: %s", error)
 
 
 def limit(request: Request) -> None:
@@ -201,6 +208,15 @@ def article(source: str, number: str):
     raise HTTPException(404, "No such article.")
 
 
+@app.get("/api/vectors", include_in_schema=False)
+def vectors():
+    """The embeddings of the public law text, so a new copy of the site can start without making them again."""
+    ready = _ready.get("index")
+    if not ready or not ready.meaning:
+        raise HTTPException(404, "Not ready yet.")
+    return Response(pack(ready), media_type="application/octet-stream")
+
+
 @app.get("/api/scores")
 def score_file():
     """Every test result shown on the scores page."""
@@ -258,7 +274,7 @@ def question(asked: Question, request: Request):
         result = answer(asked.text, index(), llm.ask if llm.available() else None)
     except llm.Busy as error:
         log.warning("model unavailable: %s", error)
-        result, note = answer(asked.text, Index(load())), "busy"
+        result, note = answer(asked.text, index()), "busy"
     result["note"] = note
     result["seconds"] = round(time.time() - began, 1)
     log.info("ask mode=%s seconds=%s", result["mode"], result["seconds"])

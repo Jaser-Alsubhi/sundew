@@ -1,5 +1,6 @@
 """Keyword search, meaning search, merging, re-ranking and link following."""
 import hashlib
+import io
 import json
 import math
 import re
@@ -8,6 +9,7 @@ from collections import Counter
 import numpy as np
 
 from sundew.corpus import DATA
+from sundew.llm import Busy
 from sundew.text import expand, tokens
 
 VECTORS = DATA / "vectors.npz"
@@ -92,8 +94,11 @@ class Index:
         """For each query, what each kind of search found. Meaning search runs as one batch."""
         out = [[("keywords", self.keyword.rank(q))] for q in queries]
         if self.meaning and queries:
-            for ranks, meaning in zip(out, self.meaning.rank_many(queries)):
-                ranks.append(("meaning", meaning))
+            try:
+                for ranks, meaning in zip(out, self.meaning.rank_many(queries)):
+                    ranks.append(("meaning", meaning))
+            except Busy:  # over the limit for this minute: keyword search carries on alone
+                pass
         return out
 
     def search(self, query: str, limit: int = 5, ask=None, links: bool = True) -> list:
@@ -123,5 +128,11 @@ def saved_vectors(texts: list[str]):
         return data["vectors"].astype(np.float32) if str(data["fingerprint"]) == fingerprint(texts) else None
 
 
+def pack(index: Index) -> bytes:
+    out = io.BytesIO()
+    np.savez_compressed(out, vectors=index.meaning.vectors.astype(np.float16), fingerprint=fingerprint(index.texts))
+    return out.getvalue()
+
+
 def save_vectors(index: Index) -> None:
-    np.savez_compressed(VECTORS, vectors=index.meaning.vectors.astype(np.float16), fingerprint=fingerprint(index.texts))
+    VECTORS.write_bytes(pack(index))

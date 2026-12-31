@@ -65,7 +65,7 @@ def by_rule(policy: str) -> list[dict]:
 
 def passages(policy: str, index, limit: int = 40) -> list:
     """The parts of the law nearest to what this policy talks about."""
-    lines = [s.strip() for s in re.split(r"(?<=[.!?؟])\s+|\n+", policy) if len(s.split()) > 3][:80]
+    lines = [s.strip() for s in re.split(r"(?<=[.!?؟])\s+|\n+", policy) if len(s.split()) > 3][:60]
     found = []
     for near in zip(*(hits + [None] * (3 - len(hits)) for hits in index.search_many(lines, limit=3))):
         for chunk in near:  # every sentence's best match first, then the second bests
