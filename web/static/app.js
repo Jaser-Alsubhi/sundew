@@ -5,7 +5,7 @@ const T = {
         go: "Check policy", busy: "Checking", count: (g, n) => `${g} of ${n} items are missing` },
   ar: { met: "موجود", mentioned: "مذكور", weak: "ضعيف", missing: "ناقص", unsure: "غير مؤكد", law: "نظام حماية البيانات، المادة",
         go: "افحص السياسة", busy: "جارٍ الفحص", count: (g, n) => `البنود الناقصة: ${g} من ${n}`,
-        title: "ما الذي تغفله سياسة الخصوصية لديك؟", intro: "الصق السياسة هنا، وستفحصها Loophole وفق ما تطلبه المادتان 12 و13 من نظام حماية البيانات الشخصية.",
+        file: "أو اختر ملف PDF أو ملفاً نصياً", title: "ما الذي تغفله سياسة الخصوصية لديك؟", intro: "الصق السياسة هنا، وستفحصها Loophole وفق ما تطلبه المادتان 12 و13 من نظام حماية البيانات الشخصية.",
         label: "سياسة الخصوصية، بالعربية أو الإنجليزية", sample: "جرّب مثالاً", download: "تنزيل التقرير" },
 };
 let lang = "en", last = null;
@@ -32,6 +32,15 @@ fetch("/api/status").then((r) => r.json()).then((s) => {
   $("mode").textContent = s.ai ? "AI check is on."
     : "AI check is off. This is a word screen: it shows whether a topic is mentioned, not whether it is covered properly.";
 });
+
+$("file").onchange = async () => {
+  const file = $("file").files[0];
+  if (!file) return;
+  const reply = await fetch("/api/extract", { method: "POST", body: file });
+  const data = await reply.json();
+  if (reply.ok) $("text").value = data.text;
+  else { $("result").hidden = false; $("findings").replaceChildren(); $("summary").textContent = data.detail; }
+};
 
 $("sample").onclick = () => { $("text").value = SAMPLE; };
 
