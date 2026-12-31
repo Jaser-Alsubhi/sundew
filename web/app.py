@@ -1,89 +1,216 @@
-"""The website. Uploaded policies are checked in memory and never stored."""
+"""The website and its API. Policies are checked in memory and never stored."""
 import io
 import json
 import logging
+import os
+import re
+import threading
 import time
 from collections import defaultdict
+from contextlib import asynccontextmanager
 from functools import lru_cache
 from pathlib import Path
 
-import httpx
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, PlainTextResponse, Response
 from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, Field
 from pypdf import PdfReader
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from loophole import llm
-from loophole.ask import answer
-from loophole.audit import audit
-from loophole.corpus import DATA, load
-from loophole.safety import LIMIT
-from loophole.search import Index
+from sundew import llm
+from sundew.ask import answer
+from sundew.audit import audit, requirements
+from sundew.corpus import DATA, load, sources
+from sundew.safety import LIMIT
+from sundew.search import Index, saved_vectors
+from web import brand
+from web.words import WORDS
 
-STATIC = Path(__file__).parent / "static"
+HERE = Path(__file__).parent
+SITE = os.environ.get("RENDER_EXTERNAL_URL", "http://localhost:8000")
 MAX_FILE = 5_000_000
+PER_MINUTE = 10
+PAGES = {"": "home", "ask": "ask", "law": "law", "how-it-works": "how", "scores": "scores",
+         "about": "about", "privacy": "privacy", "terms": "terms"}
 log = logging.getLogger("uvicorn.error")
-app = FastAPI(title="Loophole")
-app.mount("/static", StaticFiles(directory=STATIC), name="static")
 _recent = defaultdict(list)
+_building = threading.Lock()
+_ready: dict = {}
+_samples: dict = {}  # results for the built-in samples only, never for a visitor's text
+
+
+@asynccontextmanager
+async def start(_):
+    # Loading the law and its vectors takes a while, so it happens before the first visitor needs it.
+    threading.Thread(target=index, daemon=True).start()
+    yield
+
+
+app = FastAPI(title="Sundew", description="Checks a privacy policy against Saudi data protection law.",
+              docs_url="/api/docs", redoc_url=None, openapi_url="/api/openapi.json", lifespan=start)
+app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
+templates = Jinja2Templates(directory=HERE / "templates", trim_blocks=True, lstrip_blocks=True)
 
 
 class Policy(BaseModel):
     text: str = Field(min_length=20, max_length=200_000)
 
 
+class Question(BaseModel):
+    text: str = Field(min_length=3, max_length=500)
+
+
+def index() -> Index:
+    with _building:
+        if "index" not in _ready:
+            chunks = load()
+            texts = [c.context for c in chunks]
+            try:
+                on = llm.available()
+                _ready["index"] = Index(chunks, llm.embed if on else None, llm.embed_queries if on else None,
+                                        saved_vectors(texts) if on else None)
+            except llm.Busy:  # out of quota: keyword search still works
+                log.warning("embeddings unavailable, using keyword search only")
+                return Index(chunks)
+        return _ready["index"]
+
+
+def limit(request: Request) -> None:
+    """Ten checks a minute each. The host puts a proxy in front, so the visitor is the first forwarded address."""
+    who = request.headers.get("x-forwarded-for", request.client.host).split(",")[0].strip()
+    now = time.time()
+    for key in [k for k, times in _recent.items() if now - times[-1] > 60]:
+        del _recent[key]
+    if len([t for t in _recent[who] if now - t < 60]) >= PER_MINUTE:
+        raise HTTPException(429, "Too many requests. Wait a minute.")
+    _recent[who] = [t for t in _recent[who] if now - t < 60] + [now]
+
+
+# Pages
+
 @lru_cache
-def corpus():
-    return load()
+def articles() -> list[dict]:
+    out = []
+    for source in sources():
+        numbers = {}
+        for chunk in load():
+            if chunk.source == source["id"]:
+                numbers.setdefault(chunk.article, {"number": chunk.article, "title": chunk.title, "parts": []})["parts"].append(
+                    {"text": chunk.text, "level": 0 if re.match(r"\d", chunk.text) or not chunk.lead else 1})
+        out.append({**source, "articles": list(numbers.values())})
+    return out
 
 
-@lru_cache
-def index():
-    chunks = corpus()
-    if not chunks:
-        return None
-    try:
-        return Index(chunks, llm.embed if llm.available() else None)
-    except httpx.HTTPError:  # out of quota: keyword search still works
-        log.warning("embeddings unavailable, using keyword search only")
-        return Index(chunks)
+def scores() -> dict:
+    path = DATA / "scores.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
-@app.get("/")
-def home():
-    return FileResponse(STATIC / "index.html")
+def samples() -> list[dict]:
+    return json.loads((DATA / "samples.json").read_text(encoding="utf-8"))
 
 
-@app.get("/scores")
-def scores_page():
-    return FileResponse(STATIC / "scores.html")
+def page(request: Request, name: str, language: str, status: int = 200):
+    word = {key: text[language == "ar"] for key, text in WORDS.items()}
+    path = next((p for p, n in PAGES.items() if n == name), "")
+    base = "/ar" if language == "ar" else ""
+    other = ("/" if language == "ar" else "/ar/") + path if path else ("/" if language == "ar" else "/ar")
+    data = {"w": word, "ar": language == "ar", "base": base, "name": name, "path": path, "other": other, "site": SITE,
+            "mark": brand.mark(), "laws": articles() if name in ("law", "how", "home") else [],
+            "needs": requirements(), "scores": scores() if name in ("scores", "home", "how") else {},
+            "samples": [{"id": s["id"], "name": s["name_ar" if language == "ar" else "name"], "text": s["text"]} for s in samples()],
+            "ai": llm.available()}
+    return templates.TemplateResponse(request, f"{name}.html", data, status_code=status)
+
+
+def _route(path: str, name: str, language: str):
+    prefix = "/ar" if language == "ar" else ""
+    address = f"{prefix}/{path}" if path else prefix or "/"
+
+    @app.get(address, include_in_schema=False, name=f"{language}-{name}")
+    def show(request: Request):
+        return page(request, name, language)
+
+
+for _path, _name in PAGES.items():
+    for _language in ("en", "ar"):
+        _route(_path, _name, _language)
+
+
+@app.exception_handler(StarletteHTTPException)
+async def problem(request: Request, error: StarletteHTTPException):
+    if request.url.path.startswith("/api/") or error.status_code != 404:
+        return Response(json.dumps({"detail": error.detail}), error.status_code, media_type="application/json")
+    return page(request, "missing", "ar" if request.url.path.startswith("/ar") else "en", 404)
+
+
+@app.middleware("http")
+async def headers(request: Request, call_next):
+    reply = await call_next(request)
+    reply.headers["X-Content-Type-Options"] = "nosniff"
+    reply.headers["Referrer-Policy"] = "no-referrer"
+    reply.headers["X-Frame-Options"] = "DENY"
+    if not request.url.path.startswith("/api/docs"):
+        reply.headers["Content-Security-Policy"] = "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:"
+    if request.url.path.startswith("/static/fonts"):
+        reply.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+    return reply
+
+
+@app.get("/robots.txt", include_in_schema=False)
+def robots():
+    return PlainTextResponse(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+
+
+@app.get("/sitemap.xml", include_in_schema=False)
+def sitemap():
+    rows = "".join(f"<url><loc>{SITE}{prefix}/{path}</loc></url>" for path in PAGES for prefix in ("", "/ar"))
+    return Response(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{rows}</urlset>',
+                    media_type="application/xml")
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon():
+    return FileResponse(HERE / "static" / "icon.svg", media_type="image/svg+xml")
+
+
+@app.get("/health", include_in_schema=False)
+def health():
+    return {"ok": True}
+
+
+# API
+
+@app.get("/api/status")
+def status():
+    """Whether AI is on, and how much of the law is loaded."""
+    meaning = bool(_ready.get("index") and _ready["index"].meaning)
+    return {"ai": llm.available(), "meaning_search": meaning, "passages": len(load()),
+            "sources": [s["id"] for s in sources()], "model": llm.model() if llm.available() else None}
 
 
 @app.get("/api/article/{source}/{number}")
 def article(source: str, number: str):
     """The full text of one article, so every finding can be checked against the law."""
-    parts = [c.text for c in corpus() if c.source == source and c.article == number]
-    if not parts:
-        raise HTTPException(404, "No such article.")
-    return {"text": "\n".join(parts)}
+    for law in articles():
+        for item in law["articles"]:
+            if law["id"] == source and item["number"] == number:
+                return {"source": law["title"], "title": item["title"], "text": "\n".join(p["text"] for p in item["parts"])}
+    raise HTTPException(404, "No such article.")
 
 
 @app.get("/api/scores")
-def scores():
-    path = DATA / "scores.json"
-    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-
-
-@app.get("/api/status")
-def status():
-    chunks = corpus()
-    return {"ai": llm.available(), "chunks": len(chunks), "sources": sorted({c.source for c in chunks})}
+def score_file():
+    """Every test result shown on the scores page."""
+    return scores()
 
 
 @app.post("/api/extract")
 async def extract(request: Request):
     """Turn an uploaded PDF or text file into text. Held in memory only."""
+    limit(request)
     data = bytearray()
     async for piece in request.stream():
         data += piece
@@ -91,7 +218,7 @@ async def extract(request: Request):
             raise HTTPException(413, "The file is larger than 5 MB.")
     try:
         if data.startswith(b"%PDF"):
-            text = "\n".join(page.extract_text() or "" for page in PdfReader(io.BytesIO(bytes(data))).pages[:60])
+            text = "\n".join(p.extract_text() or "" for p in PdfReader(io.BytesIO(bytes(data))).pages[:60])
         else:
             text = data.decode("utf-8")
     except Exception:  # pypdf raises many kinds of error on a damaged file
@@ -101,41 +228,38 @@ async def extract(request: Request):
     return {"text": text[:LIMIT]}
 
 
-@app.get("/health")
-def health():
-    return {"ok": True}
-
-
-class Question(BaseModel):
-    text: str = Field(min_length=3, max_length=500)
-
-
-def limit(who: str) -> None:
-    now = time.time()
-    _recent[who] = [t for t in _recent[who] if now - t < 60]
-    if len(_recent[who]) >= 10:
-        raise HTTPException(429, "Too many requests. Wait a minute.")
-    _recent[who].append(now)
+@app.post("/api/audit")
+def check(policy: Policy, request: Request):
+    """Check a privacy policy: what it leaves out, and what it promises that the law forbids."""
+    limit(request)
+    built_in = policy.text.strip() in {s["text"] for s in samples()}
+    if built_in and policy.text.strip() in _samples:
+        return _samples[policy.text.strip()]
+    began, note = time.time(), None
+    try:
+        result = audit(policy.text, llm.ask if llm.available() else None, index())
+    except llm.Busy as error:
+        log.warning("model unavailable: %s", error)
+        result, note = audit(policy.text), "busy"
+    result["note"] = note
+    result["seconds"] = round(time.time() - began, 1)
+    log.info("audit mode=%s seconds=%s total=%s", result["mode"], result["seconds"], llm.usage)  # never the text
+    if built_in and result["mode"] == "ai":
+        _samples[policy.text.strip()] = result
+    return result
 
 
 @app.post("/api/ask")
 def question(asked: Question, request: Request):
-    limit(request.client.host)
-    if not index():
-        raise HTTPException(503, "The law is not loaded.")
+    """Answer a question about the law, with the articles it rests on."""
+    limit(request)
+    began, note = time.time(), None
     try:
-        return answer(asked.text, index(), llm.ask if llm.available() else None)
-    except httpx.HTTPError:
-        raise HTTPException(503, "The AI model did not answer. Try again later.")
-
-
-@app.post("/api/audit")
-def check(policy: Policy, request: Request):
-    limit(request.client.host)
-    now = time.time()
-    try:
-        result = audit(policy.text, llm.ask if llm.available() else None, index())
-        log.info("audit mode=%s seconds=%.1f", result["mode"], time.time() - now)  # never the text
-        return result
-    except httpx.HTTPError:
-        raise HTTPException(503, "The AI model did not answer. Try again later.")
+        result = answer(asked.text, index(), llm.ask if llm.available() else None)
+    except llm.Busy as error:
+        log.warning("model unavailable: %s", error)
+        result, note = answer(asked.text, Index(load())), "busy"
+    result["note"] = note
+    result["seconds"] = round(time.time() - began, 1)
+    log.info("ask mode=%s seconds=%s", result["mode"], result["seconds"])
+    return result

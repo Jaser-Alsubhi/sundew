@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{% if ar %}الصفحة غير موجودة{% else %}Page not found{% endif %} | Sundew{% endblock %}
+{% block main %}
+<section class="page">
+<h1>{% if ar %}هذه الصفحة غير موجودة{% else %}This page is not here{% endif %}</h1>
+<p class="lead">{% if ar %}ربما تغيّر الرابط أو كُتب خطأً.{% else %}The link may be old, or mistyped.{% endif %}</p>
+<p><a class="main" href="{{ base or '/' }}">{{ w.n_home }}</a></p>
+</section>
+{% endblock %}

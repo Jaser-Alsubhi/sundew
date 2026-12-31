@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ w.n_terms }} | Sundew{% endblock %}
+{% block main %}
+<article class="page text">
+{% if ar %}
+<h1>شروط الاستخدام</h1>
+<p class="lead">باختصار: استخدمه مجاناً، ولا تعتمد عليه وحده.</p>
+<h2>ليس استشارة قانونية</h2><p>Sundew أداة قراءة آلية وليست محامياً. قد تفوتها مشكلة، وقد تشير إلى مشكلة غير موجودة. راجع مختصاً قبل اتخاذ أي قرار.</p>
+<h2>النتيجة السليمة ليست شهادة</h2><p>خلو النتيجة من الملاحظات لا يعني أن السياسة أو الشركة ملتزمة بالنظام، ولا يجوز عرضها على أنها كذلك.</p>
+<h2>لا صلة لنا بأي جهة حكومية</h2><p>هذا مشروع مستقل لا صلة له بسدايا ولا تعتمده. نصوص النظام منشورة من سدايا، والنص العربي الرسمي هو المرجع.</p>
+<h2>الاستخدام العادل</h2><p>لا تلصق أسراراً أو بيانات شخصية، ولا ترسل طلبات آلية كثيفة. الخدمة مجانية، وقد تتوقف أو تتغير دون إشعار.</p>
+<h2>الشيفرة</h2><p>الشيفرة المصدرية متاحة برخصة MIT على <a href="https://github.com/Jaser-Alsubhi/sundew" rel="noopener">GitHub</a>.</p>
+{% else %}
+<h1>Terms of use</h1>
+<p class="lead">In short: use it freely, and do not rely on it alone.</p>
+<h2>This is not legal advice</h2><p>Sundew is an automatic reader, not a lawyer. It can miss a problem, and it can point at one that is not there. Ask a professional before you act on a result.</p>
+<h2>A clean result is not a certificate</h2><p>If nothing is flagged, that does not mean the policy or the company follows the law, and the result must not be presented that way.</p>
+<h2>No link to any authority</h2><p>This is an independent project. It is not connected to SDAIA or approved by it. The legal texts are published by SDAIA, and the official Arabic version is the reference.</p>
+<h2>Fair use</h2><p>Do not paste secrets or personal data, and do not send heavy automated traffic. The service is free, and it may stop or change without notice.</p>
+<h2>The code</h2><p>The source code is available under the MIT licence on <a href="https://github.com/Jaser-Alsubhi/sundew" rel="noopener">GitHub</a>.</p>
+{% endif %}
+</article>
+{% endblock %}

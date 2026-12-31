@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ w.n_ask }} | Sundew{% endblock %}
+{% block description %}{{ w.ask_lead }}{% endblock %}
+{% block main %}
+<section class="page">
+<h1>{{ w.ask_title }}</h1>
+<p class="lead">{{ w.ask_lead }}</p>
+<form id="askForm" class="ask" novalidate>
+<label for="question">{{ w.ask_label }}</label>
+<div class="row"><input id="question" dir="auto" maxlength="500" autocomplete="off" required><button id="askGo" class="main">{{ w.ask_go }}</button></div>
+</form>
+<p class="tries">{{ w.try }}
+{% for q in (["متى يجب الإبلاغ عن تسرب البيانات؟", "هل يحق للمتجر رفض خدمتي إن لم أوافق على التسويق؟", "كم الغرامة على مخالفة النظام؟"] if ar else ["When must a data breach be reported?", "Can a shop refuse to serve me unless I agree to marketing?", "How large can a fine be?"]) %}
+<button type="button" class="link" data-q>{{ q }}</button>{% endfor %}</p>
+<p id="say" class="say" role="status"></p>
+<div id="answerBox" hidden aria-live="polite">
+<p id="note" class="note" hidden></p>
+<div id="answer" class="answer" dir="auto"></div>
+<h2 id="fromTitle"></h2>
+<ol id="passages" class="passages"></ol>
+<details id="restBox"><summary>{{ w.ask_more }}</summary><ol id="rest" class="passages"></ol></details>
+</div>
+</section>
+{% endblock %}
+{% block script %}
+<script type="application/json" id="data">{{ {"w": w, "ar": ar, "base": base} | tojson }}</script>
+<script src="/static/ask.js" defer></script>
+{% endblock %}
