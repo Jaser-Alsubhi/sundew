@@ -15,8 +15,9 @@ asks a company to tell people. Study project, not legal advice.
 
 ## Score so far
 
-Keyword screen on 30 generated policies with planted gaps: 88% of gaps caught, but only 50% of its
-"missing" calls were right. The test sentences are our own and simple. This is the baseline to beat.
+Keyword screen on 30 generated policies with planted gaps: see `make score`. In English it catches 88%
+of gaps, but only 50% of its "missing" calls are right. The test sentences are our own and simple.
+The paste-it-all baseline and the AI audit have not been run yet.
 
 ## Run
 
