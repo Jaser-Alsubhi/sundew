@@ -15,6 +15,7 @@ from pydantic import BaseModel, Field
 from pypdf import PdfReader
 
 from loophole import llm
+from loophole.ask import answer
 from loophole.audit import audit
 from loophole.corpus import DATA, load
 from loophole.safety import LIMIT
@@ -105,13 +106,33 @@ def health():
     return {"ok": True}
 
 
-@app.post("/api/audit")
-def check(policy: Policy, request: Request):
-    who, now = request.client.host, time.time()
+class Question(BaseModel):
+    text: str = Field(min_length=3, max_length=500)
+
+
+def limit(who: str) -> None:
+    now = time.time()
     _recent[who] = [t for t in _recent[who] if now - t < 60]
     if len(_recent[who]) >= 10:
-        raise HTTPException(429, "Too many checks. Wait a minute.")
+        raise HTTPException(429, "Too many requests. Wait a minute.")
     _recent[who].append(now)
+
+
+@app.post("/api/ask")
+def question(asked: Question, request: Request):
+    limit(request.client.host)
+    if not index():
+        raise HTTPException(503, "The law is not loaded.")
+    try:
+        return answer(asked.text, index(), llm.ask if llm.available() else None)
+    except httpx.HTTPError:
+        raise HTTPException(503, "The AI model did not answer. Try again later.")
+
+
+@app.post("/api/audit")
+def check(policy: Policy, request: Request):
+    limit(request.client.host)
+    now = time.time()
     try:
         result = audit(policy.text, llm.ask if llm.available() else None, index())
         log.info("audit mode=%s seconds=%.1f", result["mode"], time.time() - now)  # never the text
