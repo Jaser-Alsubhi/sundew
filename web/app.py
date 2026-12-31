@@ -1,7 +1,6 @@
 """The website. Uploaded policies are checked in memory and never stored."""
 import io
 import json
-import json
 import logging
 import time
 from collections import defaultdict
@@ -64,21 +63,6 @@ def scores_page():
 def article(source: str, number: str):
     """The full text of one article, so every finding can be checked against the law."""
     parts = [c.text for c in corpus() if c.source == source and c.article == number]
-    if not parts:
-        raise HTTPException(404, "No such article.")
-    return {"text": "\n".join(parts)}
-
-
-@app.get("/api/scores")
-def scores():
-    path = DATA / "scores.json"
-    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-
-
-@app.get("/api/article/{source}/{number}")
-def article(source: str, number: str):
-    """The full text of one article, so every finding can be checked against the law."""
-    parts = [c.text for c in load() if c.source == source and c.article == number]
     if not parts:
         raise HTTPException(404, "No such article.")
     return {"text": "\n".join(parts)}
