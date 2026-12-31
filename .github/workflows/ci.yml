@@ -1,11 +1,26 @@
 name: ci
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
+        with: { python-version: "3.12", cache: pip }
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
+      - name: The scores that need no AI can be reproduced
+        run: python -m sundew.evaluate
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t sundew .
+      - name: The site starts and answers
+        run: |
+          docker run -d -p 8000:8000 sundew
+          for i in $(seq 30); do curl -sf localhost:8000/health && break; sleep 1; done
+          curl -sf localhost:8000/api/audit -H 'content-type: application/json' -d '{"text":"We reply to requests within 90 days."}' | grep -q slow-reply

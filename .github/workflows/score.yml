@@ -1,0 +1,46 @@
+# Measures Sundew. With the LLM_API_KEY secret it runs every test, and without it it tests the live site.
+# When the free daily limit is reached it stops, keeps the replies it has, and the next run carries on.
+name: score
+on:
+  workflow_dispatch:
+    inputs:
+      site: { description: "Address of the live site", default: "" }
+      policies: { description: "Policies to test", default: "10" }
+      questions: { description: "Questions to test", default: "40" }
+permissions:
+  contents: write
+concurrency: score
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+      SITE: ${{ inputs.site }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: .cache
+          key: replies-${{ github.run_id }}
+          restore-keys: replies-
+      - name: Run
+        run: |
+          if [ -n "$SITE" ]; then
+            python -m sundew.evaluate --site "$SITE" --policies ${{ inputs.policies || 10 }} --questions ${{ inputs.questions || 40 }}
+          elif [ -n "$LLM_API_KEY" ]; then
+            python -m sundew.evaluate --ai --policies ${{ inputs.policies || 10 }} --questions ${{ inputs.questions || 40 }} || [ $? -eq 4 ]
+          else
+            echo "No key and no site address, nothing to run."
+          fi
+      - name: Save the results
+        run: |
+          python -m sundew.report
+          git config user.name "Jaser Alsubhi"
+          git config user.email "145990967+Jaser-Alsubhi@users.noreply.github.com"
+          git add data docs README.md
+          git diff --cached --quiet || { git commit -m "test: update measured scores" && git pull --rebase && git push; }

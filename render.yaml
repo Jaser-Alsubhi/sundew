@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: loophole
+    name: sundew
     runtime: docker
     plan: free
     healthCheckPath: /health
