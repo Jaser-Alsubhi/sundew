@@ -1,0 +1,8 @@
+[
+ {"id": "law", "title": "Personal Data Protection Law", "file": "PersonalDataProtectionLaw.pdf", "language": "en",
+  "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/PersonalDataProtectionLaw.pdf"},
+ {"id": "regulation", "title": "Implementing Regulation", "file": "ImplementingRegulation.pdf", "language": "en",
+  "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulation.pdf"},
+ {"id": "transfer", "title": "Regulation on Personal Data Transfer Outside the Kingdom", "file": "RegulationonPersonalData.pdf", "language": "en",
+  "url": "https://sdaia.gov.sa/en/Research/Documents/RegulationonPersonalData.pdf"}
+]
