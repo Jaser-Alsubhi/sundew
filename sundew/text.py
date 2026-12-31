@@ -1,0 +1,66 @@
+"""Normalise and tokenise English and Arabic."""
+import json
+import re
+from functools import lru_cache
+from pathlib import Path
+
+GLOSSARY = Path(__file__).resolve().parent.parent / "data" / "glossary.json"
+_MARKS = re.compile(r"[\u0610-\u061a\u064b-\u065f\u0670\u0640]")  # diacritics and tatweel
+_LETTERS = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ى": "ي", "ة": "ه"})
+_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
+_STOP = set("a an and any are as at be been but by can do does for from has have how i if in into is it its may "
+            "me my of on or our shall so such than that the their them then there these they this to under upon "
+            "was we what when where which who whom will with would you your must should need".split())
+_ENDINGS = ("isation", "ization", "ation", "ition", "ments", "ment", "ions", "ion", "ings", "ing", "ures",
+            "ure", "ers", "er", "ed", "es", "s", "ly")
+
+
+def normalise(text: str) -> str:
+    return _MARKS.sub("", text).translate(_LETTERS).translate(_DIGITS).casefold()
+
+
+def squash(text: str) -> str:
+    """Words only, so a quote still matches after line breaks and punctuation change."""
+    return " ".join(re.findall(r"\w+", normalise(text)))
+
+
+def stem(word: str) -> str:
+    """A light English stemmer: enough for collect, collected and collection to meet."""
+    if not word.isascii() or len(word) < 5:
+        return word
+    for ending in _ENDINGS:
+        if word.endswith(ending) and len(word) - len(ending) >= 4:
+            word = word[:-len(ending)]
+            break
+    if word[-1] == word[-2] and word[-1] not in "aeiouls":
+        word = word[:-1]
+    return word.rstrip("e") if len(word) > 4 else word
+
+
+def tokens(text: str) -> list[str]:
+    out = []
+    for word in re.findall(r"\w+", normalise(text)):
+        if word in _STOP:
+            continue
+        # Drop the Arabic definite article so "البيانات" matches "بيانات".
+        out.append(word[2:] if word.startswith("ال") and len(word) > 4 else stem(word))
+    return out
+
+
+@lru_cache
+def _glossary() -> dict:
+    raw = json.loads(GLOSSARY.read_text(encoding="utf-8")) if GLOSSARY.exists() else {}
+    return {" ".join(tokens(term)): tokens(meaning) for term, meaning in raw.items()}
+
+
+def expand(query: str) -> list[str]:
+    """Query words plus the law's own words for them, across both languages."""
+    words, known = tokens(query), _glossary()
+    # Arabic joins "and", "by", "for" and "the" to the next word, so try the word without them too.
+    bare = [re.sub(r"^(?:و|ف)?(?:بال|لل|كال|ب|ل|ال)?", "", w) if not w.isascii() and len(w) > 4 else w for w in words]
+    extra = []
+    for form in (words, bare):
+        for size in (1, 2, 3):
+            for i in range(len(form) - size + 1):
+                extra += known.get(" ".join(form[i:i + size]), [])
+    return words + list(dict.fromkeys(extra))
