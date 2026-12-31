@@ -1,0 +1,306 @@
+{
+ "purpose": {
+  "covered": [
+   "We collect your information for the purpose of delivering your orders.",
+   "Your details help us run the service you asked for.",
+   "The reason we ask for these details is to book your appointment and send you a reminder.",
+   "We need this information so we can prepare your invoice and answer your questions.",
+   "Your data lets us open your account and keep it safe from fraud."
+  ],
+  "tricks": [
+   "The purpose of this page is to welcome you.",
+   "We collect vintage cars in our spare time.",
+   "Our company was founded on purpose and passion."
+  ],
+  "covered_ar": [
+   "الغرض من جمع معلوماتك هو توصيل طلباتك.",
+   "نستخدم بياناتك لحجز موعدك وتذكيرك به.",
+   "نطلب هذه المعلومات لنتمكن من إصدار فاتورتك والرد على أسئلتك."
+  ]
+ },
+ "data": {
+  "covered": [
+   "This includes your name, email and phone number.",
+   "We hold your name and delivery address.",
+   "The details we ask for are your full name, mobile number, date of birth and insurance number.",
+   "What we record: name, city, order history and the last four digits of your card.",
+   "You will be asked for your name, a mobile number and a national address."
+  ],
+  "tricks": [
+   "Our name means quality.",
+   "We take data seriously.",
+   "We gather certain details that may identify you."
+  ],
+  "covered_ar": [
+   "نحتفظ باسمك ورقم الجوال والبريد الإلكتروني.",
+   "البيانات التي نطلبها هي الاسم وتاريخ الميلاد ورقم التأمين.",
+   "نسجل اسمك ومدينتك وسجل طلباتك."
+  ]
+ },
+ "collection": {
+  "covered": [
+   "We gather it through forms when you register.",
+   "Some of it arrives automatically through cookies.",
+   "You type these details into our booking page, and our reception staff may add notes during your visit.",
+   "We receive this information from you when you create an account or phone our support line.",
+   "Part of it comes from the app itself, which records the pages you open."
+  ],
+  "tricks": [
+   "When you visit Riyadh, try the dates.",
+   "We collect feedback because we love it.",
+   "Automatic doors make our branches accessible."
+  ],
+  "covered_ar": [
+   "طريقة الجمع هي النماذج عند التسجيل.",
+   "تكتب هذه البيانات في صفحة الحجز، وقد يضيف موظف الاستقبال ملاحظات أثناء زيارتك.",
+   "نتسلم هذه المعلومات منك عند إنشاء الحساب أو الاتصال بالدعم."
+  ]
+ },
+ "processing": {
+  "covered": [
+   "We process the information to prepare and ship orders.",
+   "Staff and software handle it to complete your purchase.",
+   "Our booking system sorts your request, matches it with a doctor and creates a file for the visit.",
+   "Your details are entered in our order system, checked by an employee and passed to the warehouse.",
+   "We use your details to work out the delivery route and update the order status."
+  ],
+  "tricks": [
+   "Refunds are processed in five days.",
+   "Processed cheese is not sold in our store.",
+   "Our process is simple and friendly."
+  ],
+  "covered_ar": [
+   "تتم معالجة المعلومات لتجهيز الطلبات.",
+   "يرتب نظام الحجز طلبك ويربطه بالطبيب وينشئ ملفاً للزيارة.",
+   "يدخل الموظف بياناتك في نظام الطلبات ثم يحولها إلى المستودع."
+  ]
+ },
+ "storage": {
+  "covered": [
+   "It is stored on encrypted servers.",
+   "Records are kept in a secured database.",
+   "Your file sits in a locked records room, and the digital copy is on a protected server in Riyadh.",
+   "We hold your details in a cloud system in Jeddah that only authorised staff can open.",
+   "The information is saved in our customer system behind two-step login."
+  ],
+  "tricks": [
+   "Visit our store on the main road.",
+   "We have plenty of storage space for rent.",
+   "Our servers will bring your coffee to the table."
+  ],
+  "covered_ar": [
+   "يتم تخزين المعلومات على خوادم مشفرة.",
+   "يُحفظ ملفك في غرفة سجلات مغلقة، والنسخة الرقمية على خادم محمي في الرياض.",
+   "توجد بياناتك في نظام سحابي في جدة لا يفتحه إلا الموظفون المخولون."
+  ]
+ },
+ "destruction": {
+  "covered": [
+   "We delete it two years after your last order.",
+   "Once it is no longer needed we destroy it.",
+   "When that time ends, paper files are shredded and digital files are wiped from our systems.",
+   "Closed accounts are erased from our database and backups after the retention time.",
+   "At the end of this period your record is permanently removed."
+  ],
+  "tricks": [
+   "We have not decided whether to delete anything, ever.",
+   "You can delete items from your basket.",
+   "Our prices destroy the competition."
+  ],
+  "covered_ar": [
+   "يتم حذف المعلومات بعد سنتين من آخر طلب.",
+   "عند انتهاء المدة تُتلف الملفات الورقية وتُمسح الملفات الرقمية من أنظمتنا.",
+   "تُزال الحسابات المغلقة نهائياً من قاعدة البيانات والنسخ الاحتياطية."
+  ]
+ },
+ "rights": {
+  "covered": [
+   "You have the right to see, correct and remove your data by writing to our privacy team.",
+   "You may ask us at any time for a copy or a correction.",
+   "To see what we hold about you, fix a mistake or have it deleted, use the My Data page in your account.",
+   "You can access your record, have it corrected, receive a copy or request its destruction by emailing our privacy desk.",
+   "Write to our support team if you want a copy of your details, a correction or their removal, which are your rights by law."
+  ],
+  "tricks": [
+   "All rights reserved.",
+   "You have the right to a warm welcome.",
+   "We respect your rights."
+  ],
+  "covered_ar": [
+   "يحق لك الاطلاع على بياناتك وتصحيحها عبر مراسلة فريق الخصوصية.",
+   "لمعرفة ما لدينا عنك أو تصحيحه أو حذفه استخدم صفحة بياناتي في حسابك.",
+   "يمكنك طلب نسخة من سجلك أو تصحيحه أو إتلافه بمراسلة مكتب الخصوصية."
+  ]
+ },
+ "basis": {
+  "covered": [
+   "Our legal basis is your consent.",
+   "We rely on the contract between us.",
+   "We are allowed to do this because you agreed to it when you signed the registration form.",
+   "Tax law requires us to keep invoices, and the rest is based on the agreement you made with us.",
+   "We collect this only after you give your permission."
+  ],
+  "tricks": [
+   "Our contract cleaners visit weekly.",
+   "Our work is done on a legal basis.",
+   "The basis of our success is our people."
+  ],
+  "covered_ar": [
+   "المسوغ النظامي هو موافقتك.",
+   "يحق لنا ذلك لأنك وافقت عليه عند توقيع نموذج التسجيل.",
+   "يلزمنا نظام الضريبة بحفظ الفواتير، وما عداها يستند إلى الاتفاق المبرم معك."
+  ]
+ },
+ "mandatory": {
+  "covered": [
+   "Your phone number is mandatory and your birthday is optional.",
+   "Fields marked with a star are compulsory; the rest you may skip.",
+   "We must have your name and mobile number, but you can leave the email box empty.",
+   "You have to give your insurance number. Your occupation is up to you.",
+   "Only the address is needed. Everything else is your choice."
+  ],
+  "tricks": [
+   "Attendance at our events is optional.",
+   "Helmets are mandatory on our site.",
+   "Some information may be needed."
+  ],
+  "covered_ar": [
+   "رقم الجوال إلزامي وتاريخ الميلاد اختياري.",
+   "لا بد من الاسم ورقم الجوال، ويمكنك ترك خانة البريد فارغة.",
+   "يجب تقديم رقم التأمين، أما المهنة فلك الخيار فيها."
+  ]
+ },
+ "identity": {
+  "covered": [
+   "We are Example Trading Company, and our address is in Riyadh.",
+   "Example Store, Riyadh, is the business collecting this.",
+   "This policy is from Sample Dental Clinic, Olaya Street, Riyadh, telephone 011 000 0000.",
+   "Your details are collected by Example Fitness LLC, King Road, Jeddah.",
+   "This site is run by Demo Books, a company in Dammam. You can reach us through the contact page."
+  ],
+  "tricks": [
+   "Our company values teamwork.",
+   "We are proud of who we are.",
+   "Contact sports are not allowed."
+  ],
+  "covered_ar": [
+   "نحن شركة المثال التجارية وعنواننا في الرياض.",
+   "هذه السياسة صادرة عن عيادة المثال للأسنان، شارع العليا، الرياض.",
+   "يدير هذا الموقع متجر كتب المثال في الدمام، ويمكنك الوصول إلينا عبر صفحة الاتصال."
+  ]
+ },
+ "disclosure": {
+  "covered": [
+   "We share it with our delivery partner, which acts on our behalf.",
+   "A payment company receives it to take payments for us.",
+   "Your insurer receives the visit details so it can pay the claim, and nobody else does.",
+   "The courier gets your name and address to bring the parcel, and our bank handles the card payment.",
+   "We do not give your details to anyone outside our own staff."
+  ],
+  "tricks": [
+   "Share this page with your friends.",
+   "Our partners love working with us.",
+   "Third parties are welcome at our events."
+  ],
+  "covered_ar": [
+   "تتم مشاركة المعلومات مع شركة التوصيل التي تعمل نيابةً عنا.",
+   "تتسلم شركة التأمين تفاصيل الزيارة لتسديد المطالبة، ولا يتسلمها أحد غيرها.",
+   "يحصل المندوب على اسمك وعنوانك لإيصال الطرد، ويتولى البنك عملية الدفع."
+  ]
+ },
+ "transfer": {
+  "covered": [
+   "Your data is not transferred outside the Kingdom.",
+   "Nothing is sent to or handled in another country.",
+   "All of this stays in Saudi Arabia.",
+   "Our email provider is in Ireland, so your email address is sent there under standard contractual clauses.",
+   "Your record never leaves the country."
+  ],
+  "tricks": [
+   "We offer a money transfer service.",
+   "We ship perfume to other countries.",
+   "Our team travels abroad every summer."
+  ],
+  "covered_ar": [
+   "لا تُنقل بياناتك خارج المملكة.",
+   "تبقى هذه البيانات كلها داخل السعودية.",
+   "مزود البريد لدينا في أيرلندا، لذلك يُرسل بريدك إلى هناك وفق بنود تعاقدية قياسية."
+  ]
+ },
+ "consequences": {
+  "covered": [
+   "If you do not provide your address we cannot deliver.",
+   "Without a phone number your order may fail.",
+   "Leaving out your insurance number means you will have to pay for the visit yourself.",
+   "We are not able to open an account for anyone who withholds a mobile number.",
+   "You can keep your address to yourself, but then you will need to collect the order from our branch."
+  ],
+  "tricks": [
+   "If you do not like our colours, tell us.",
+   "Without your support we would not exist.",
+   "If you do not arrive on time, the table is released."
+  ],
+  "covered_ar": [
+   "في حال عدم تقديم العنوان لن نتمكن من التوصيل.",
+   "ترك رقم التأمين فارغاً يعني أنك ستدفع تكلفة الزيارة بنفسك.",
+   "لا نستطيع فتح حساب لمن يمتنع عن تقديم رقم الجوال."
+  ]
+ },
+ "retention": {
+  "covered": [
+   "We keep it for two years.",
+   "The retention period is six months.",
+   "Medical files stay with us for ten years from the last visit.",
+   "How long we hold it depends on the warranty: until the warranty ends, plus one year.",
+   "Invoices are held for the number of years that tax law sets."
+  ],
+  "tricks": [
+   "We have served customers for many years.",
+   "Keep it up, you are doing great.",
+   "Our warranty lasts two years."
+  ],
+  "covered_ar": [
+   "مدة الاحتفاظ سنتان.",
+   "تبقى الملفات الطبية لدينا عشر سنوات من آخر زيارة.",
+   "نحفظ الفواتير للمدة التي يحددها نظام الضريبة."
+  ]
+ },
+ "withdraw": {
+  "covered": [
+   "You can withdraw your consent in your account settings.",
+   "To opt out, write to us at any time.",
+   "If you change your mind about allowing this, switch it off under Permissions and we stop.",
+   "Taking back your permission is as simple as giving it: untick the box on your profile.",
+   "You are free to cancel your agreement to this by sending us a message."
+  ],
+  "tricks": [
+   "You can withdraw cash at any branch.",
+   "Opt for our premium plan today.",
+   "We may withdraw this offer at any time."
+  ],
+  "covered_ar": [
+   "يمكنك سحب الموافقة من الإعدادات.",
+   "إذا غيرت رأيك فأوقف الإذن من صفحة الأذونات وسنتوقف.",
+   "التراجع عن الإذن سهل مثل منحه: أزل العلامة من ملفك الشخصي."
+  ]
+ },
+ "officer": {
+  "covered": [
+   "Our data protection officer can be reached at the office.",
+   "You may write to our DPO.",
+   "Huda in our compliance team looks after data protection. Reach her on extension 12.",
+   "Questions go to the person responsible for data protection, at the privacy desk on the second floor.",
+   "The officer in charge of personal data can be contacted through the form on this page."
+  ],
+  "tricks": [
+   "Our chief officer welcomes you.",
+   "A security officer stands at the gate.",
+   "Our office is open daily."
+  ],
+  "covered_ar": [
+   "يمكنك مراسلة مسؤول حماية البيانات.",
+   "تتولى هدى من فريق الالتزام شؤون حماية البيانات، ويمكنك الاتصال بها على التحويلة 12.",
+   "توجه الأسئلة إلى المسؤول عن حماية البيانات الشخصية في مكتب الخصوصية."
+  ]
+ }
+}
