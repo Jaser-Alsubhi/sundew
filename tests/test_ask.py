@@ -1,29 +1,37 @@
-from loophole.ask import NOT_FOUND, answer
-from loophole.corpus import Chunk
-from loophole.search import Index
+from sundew.ask import NOT_FOUND, NOT_FOUND_AR, answer, supported
+from sundew.corpus import Chunk
+from sundew.search import Index
 
-INDEX = Index([Chunk("law", "20", 1, "The controller shall notify any leak of personal data.", []),
+INDEX = Index([Chunk("regulation", "24", 1, "The controller shall notify any breach within (72) hours.", []),
                Chunk("law", "29", 1, "Transfer of data outside the Kingdom.", [])])
 
 
 def model(reply):
     def ask(prompt):
         if prompt.startswith("Rewrite"):
-            return "notify leak\npersonal data breach"
-        return "1, 0" if prompt.startswith("Order") else reply
+            return "notify breach\npersonal data breach"
+        return "0, 1" if prompt.startswith("Order") else reply
     return ask
 
 
 def test_without_a_model_only_passages_are_returned():
-    result = answer("leak of personal data", INDEX)
-    assert result["answer"] == "" and result["passages"][0]["article"] == "20"
+    result = answer("a leak", INDEX)
+    assert result["answer"] == "" and result["passages"][0]["article"] == "24"
 
 
-def test_cited_answer_is_kept():
-    result = answer("leak?", INDEX, model('{"found": true, "answer": "You must notify it [1]."}'))
-    assert result["answer"] == "You must notify it [1]."
+def test_a_cited_answer_is_kept():
+    text = "Report it within 72 hours [1]."
+    assert answer("leak?", INDEX, model(f'{{"found": true, "answer": "{text}"}}'))["answer"] == text
 
 
-def test_uncited_or_wrongly_cited_answers_are_not_shown():
-    for reply in ('{"found": true, "answer": "Trust me."}', '{"found": true, "answer": "Yes [9]."}', "no json"):
-        assert answer("leak?", INDEX, model(reply))["answer"] == NOT_FOUND
+def test_answers_without_real_support_are_not_shown():
+    for reply in ("Trust me.", "Yes [9].", "Report it within 48 hours [1].", "Within 72 hours [1]. Also pay a fee."):
+        assert answer("leak?", INDEX, model(f'{{"found": true, "answer": "{reply}"}}'))["answer"] == NOT_FOUND
+    assert answer("متى؟ تسرب", INDEX, model("no json"))["answer"] == NOT_FOUND_AR
+
+
+def test_citations_after_the_full_stop_and_arabic_figures():
+    passages = [{"n": 1, "article": "24", "lead": "", "text": "within (72) hours"}, {"n": 2, "article": "3", "lead": "", "text": "(30) days"}]
+    assert supported("Within 72 hours. [1] Requests get 30 days. [2]", passages)
+    assert supported("خلال ٧٢ ساعة [1]. والرد خلال 30 يوماً [2].", passages)
+    assert not supported("Within 72 hours [2].", passages)
