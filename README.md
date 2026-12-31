@@ -1,0 +1,27 @@
+# Loophole
+
+Checks a privacy policy against what Saudi Arabia's Personal Data Protection Law (Articles 12 and 13)
+asks a company to tell people. Study project, not legal advice.
+
+## Status
+
+| Part | State |
+|---|---|
+| Website, keyword screen, report download | Works |
+| Article and clause splitting, keyword search, link following | Works, tested on invented text only |
+| Meaning search, re-ranker, AI audit | Written, not yet run against a real model |
+| Official law text | Not loaded yet: put the PDFs from `data/sources.json` in `data/raw/` |
+| Arabic sources, guidelines | Not started |
+
+## Score so far
+
+Keyword screen on 30 generated policies with planted gaps: 88% of gaps caught, but only 50% of its
+"missing" calls were right. The test sentences are our own and simple. This is the baseline to beat.
+
+## Run
+
+    make setup
+    make run
+    make test
+
+For the AI check, set `LLM_API_KEY` (see `.env.example`).
