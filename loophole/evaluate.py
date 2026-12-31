@@ -1,13 +1,16 @@
 """Planted-gap tests: build policies with known holes and see whether they are caught."""
 import json
 import random
+import re
 
-from loophole.audit import audit
-from loophole.corpus import DATA
+from loophole import llm
+from loophole.audit import audit, requirements
+from loophole.corpus import DATA, load
+from loophole.search import Index
 
 
-def cases(seed: int = 7, count: int = 30) -> list[dict]:
-    lines = json.loads((DATA / "eval_sentences.json").read_text(encoding="utf-8"))
+def cases(seed: int = 7, count: int = 30, name: str = "eval_sentences.json") -> list[dict]:
+    lines = json.loads((DATA / name).read_text(encoding="utf-8"))
     rng = random.Random(seed)
     out = []
     for _ in range(count):
@@ -17,10 +20,12 @@ def cases(seed: int = 7, count: int = 30) -> list[dict]:
     return out
 
 
-def score(tests: list[dict], ask=None, index=None) -> dict:
+def score(tests: list[dict], ask=None, index=None, method=None, check: bool = True) -> dict:
+    method = method or (lambda policy: {f["id"] for f in audit(policy, ask, index, check)["findings"]
+                                        if f["status"] == "missing"})
     hit = missed = false_alarm = 0
     for test in tests:
-        found = {f["id"] for f in audit(test["policy"], ask, index)["findings"] if f["status"] == "missing"}
+        found = method(test["policy"])
         hit += len(found & set(test["gaps"]))
         missed += len(set(test["gaps"]) - found)
         false_alarm += len(found - set(test["gaps"]))
@@ -28,5 +33,38 @@ def score(tests: list[dict], ask=None, index=None) -> dict:
             "alarms_that_were_right": hit / max(hit + false_alarm, 1)}
 
 
+def paste_all(ask):
+    """The baseline to beat: one call with every requirement and the whole policy."""
+    def method(policy):
+        wanted = "\n".join(f"{n['id']}: {n['ask']}" for n in requirements())
+        reply = ask(f"List the ids of the requirements this privacy policy does not cover, "
+                    f"separated by commas.\n{wanted}\n<policy>\n{policy}\n</policy>")
+        return {n["id"] for n in requirements() if re.search(rf"\b{n['id']}\b", reply)}
+    return method
+
+
+def recall(index, k: int = 3) -> float:
+    """Share of requirements whose own article is among the top k found."""
+    needs = requirements()
+    hits = sum(any(c.source == "law" and c.article == str(n["article"])
+                   for c in index.search(n["ask"], limit=k, links=False)) for n in needs)
+    return hits / len(needs)
+
+
+def main() -> None:
+    result = {"keyword screen, English": score(cases()),
+              "keyword screen, Arabic": score(cases(name="eval_sentences_ar.json"))}
+    chunks = load()
+    index = Index(chunks, llm.embed if llm.available() else None) if chunks else None
+    if index:
+        result["right article in top 3"] = recall(index)
+    if llm.available():  # these cost model calls, so they use fewer policies
+        tests = cases(count=10)
+        result["paste it all"] = score(tests, method=paste_all(llm.ask))
+        result["audit, no second check"] = score(tests, llm.ask, index, check=False)
+        result["audit, full"] = score(tests, llm.ask, index)
+    print(json.dumps(result, indent=2))
+
+
 if __name__ == "__main__":
-    print(json.dumps(score(cases()), indent=2))
+    main()
