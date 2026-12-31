@@ -1,5 +1,7 @@
 """The website. Uploaded policies are checked in memory and never stored."""
 import io
+import json
+import json
 import logging
 import time
 from collections import defaultdict
@@ -15,7 +17,7 @@ from pypdf import PdfReader
 
 from loophole import llm
 from loophole.audit import audit
-from loophole.corpus import load
+from loophole.corpus import DATA, load
 from loophole.safety import LIMIT
 from loophole.search import Index
 
@@ -32,8 +34,13 @@ class Policy(BaseModel):
 
 
 @lru_cache
+def corpus():
+    return load()
+
+
+@lru_cache
 def index():
-    chunks = load()
+    chunks = corpus()
     if not chunks:
         return None
     try:
@@ -48,9 +55,44 @@ def home():
     return FileResponse(STATIC / "index.html")
 
 
+@app.get("/scores")
+def scores_page():
+    return FileResponse(STATIC / "scores.html")
+
+
+@app.get("/api/article/{source}/{number}")
+def article(source: str, number: str):
+    """The full text of one article, so every finding can be checked against the law."""
+    parts = [c.text for c in corpus() if c.source == source and c.article == number]
+    if not parts:
+        raise HTTPException(404, "No such article.")
+    return {"text": "\n".join(parts)}
+
+
+@app.get("/api/scores")
+def scores():
+    path = DATA / "scores.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+@app.get("/api/article/{source}/{number}")
+def article(source: str, number: str):
+    """The full text of one article, so every finding can be checked against the law."""
+    parts = [c.text for c in load() if c.source == source and c.article == number]
+    if not parts:
+        raise HTTPException(404, "No such article.")
+    return {"text": "\n".join(parts)}
+
+
+@app.get("/api/scores")
+def scores():
+    path = DATA / "scores.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
 @app.get("/api/status")
 def status():
-    chunks = load()
+    chunks = corpus()
     return {"ai": llm.available(), "chunks": len(chunks), "sources": sorted({c.source for c in chunks})}
 
 
