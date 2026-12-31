@@ -1,0 +1,200 @@
+[
+ {
+  "id": "purpose",
+  "article": 12,
+  "law": "PDPL",
+  "ask": "Why personal data is collected",
+  "terms": [
+   "purpose",
+   "we collect",
+   "in order to",
+   "used to",
+   "الغرض",
+   "نجمع"
+  ]
+ },
+ {
+  "id": "data",
+  "article": 12,
+  "law": "PDPL",
+  "ask": "Which personal data is collected",
+  "terms": [
+   "name",
+   "email",
+   "phone",
+   "address",
+   "identity number",
+   "البيانات التي",
+   "الاسم",
+   "الجوال",
+   "البريد"
+  ]
+ },
+ {
+  "id": "collection",
+  "article": 12,
+  "law": "PDPL",
+  "ask": "How the data is collected",
+  "terms": [
+   "when you register",
+   "when you",
+   "forms",
+   "cookies",
+   "automatically",
+   "طريقة الجمع",
+   "عند التسجيل",
+   "ملفات تعريف"
+  ]
+ },
+ {
+  "id": "processing",
+  "article": 12,
+  "law": "PDPL",
+  "ask": "How the data is processed",
+  "terms": [
+   "process",
+   "use your",
+   "analyse",
+   "analyze",
+   "معالجة"
+  ]
+ },
+ {
+  "id": "storage",
+  "article": 12,
+  "law": "PDPL",
+  "ask": "How the data is stored",
+  "terms": [
+   "store",
+   "stored",
+   "storage",
+   "servers",
+   "encrypt",
+   "تخزين",
+   "نخزن",
+   "حفظ"
+  ]
+ },
+ {
+  "id": "destruction",
+  "article": 12,
+  "law": "PDPL",
+  "ask": "How and when the data is destroyed",
+  "terms": [
+   "delete",
+   "destroy",
+   "destruction",
+   "erase",
+   "retention",
+   "retain",
+   "إتلاف",
+   "حذف",
+   "الاحتفاظ"
+  ]
+ },
+ {
+  "id": "rights",
+  "article": 13,
+  "law": "PDPL",
+  "ask": "The person's rights and how to use them",
+  "terms": [
+   "your right",
+   "right to",
+   "you may request",
+   "access your",
+   "حقوقك",
+   "يحق لك",
+   "الحق في"
+  ]
+ },
+ {
+  "id": "basis",
+  "article": 13,
+  "law": "PDPL",
+  "ask": "The legal basis for collecting",
+  "terms": [
+   "legal basis",
+   "consent",
+   "legitimate interest",
+   "required by law",
+   "contract",
+   "المسوغ النظامي",
+   "الأساس النظامي",
+   "موافقتك"
+  ]
+ },
+ {
+  "id": "mandatory",
+  "article": 13,
+  "law": "PDPL",
+  "ask": "Which data is mandatory and which is optional",
+  "terms": [
+   "mandatory",
+   "optional",
+   "required field",
+   "voluntary",
+   "إلزامي",
+   "اختياري"
+  ]
+ },
+ {
+  "id": "identity",
+  "article": 13,
+  "law": "PDPL",
+  "ask": "Who collects the data, with an address if needed",
+  "terms": [
+   "we are",
+   "our address",
+   "registered",
+   "company",
+   "contact us",
+   "عنوان",
+   "شركة",
+   "تواصل"
+  ]
+ },
+ {
+  "id": "disclosure",
+  "article": 13,
+  "law": "PDPL",
+  "ask": "Who receives the data, and in what role",
+  "terms": [
+   "share",
+   "disclose",
+   "third part",
+   "service provider",
+   "مشاركة",
+   "الإفصاح",
+   "طرف ثالث"
+  ]
+ },
+ {
+  "id": "transfer",
+  "article": 13,
+  "law": "PDPL",
+  "ask": "Whether data is transferred or processed outside the Kingdom",
+  "terms": [
+   "outside the kingdom",
+   "outside saudi",
+   "transfer",
+   "internationally",
+   "خارج المملكة",
+   "نقل"
+  ]
+ },
+ {
+  "id": "consequences",
+  "article": 13,
+  "law": "PDPL",
+  "ask": "What happens if the data is not provided",
+  "terms": [
+   "if you do not",
+   "if you don't",
+   "unable to",
+   "cannot provide",
+   "failure to provide",
+   "في حال عدم",
+   "إذا لم"
+  ]
+ }
+]
