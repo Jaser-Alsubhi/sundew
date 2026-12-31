@@ -8,9 +8,9 @@ asks a company to tell people. Study project, not legal advice.
 | Part | State |
 |---|---|
 | Website, keyword screen, report download | Works |
-| Article and clause splitting, keyword search, link following | Works, tested on invented text only |
+| Article and clause splitting, keyword search, link following | Works, tested on the real law |
 | Meaning search, re-ranker, AI audit | Written, not yet run against a real model |
-| Official law text | Not loaded. SDAIA refused the automatic download from GitHub, so the PDFs go in `data/raw/` by hand |
+| Official law text | The law is loaded (43 articles). The two regulations are not yet. SDAIA refuses downloads from GitHub, so PDFs go in `data/raw/` by hand |
 | Arabic sources, guidelines | Not started |
 
 ## How it works
@@ -31,6 +31,9 @@ The Arabic score is meaningless for now: one sentence per requirement, written t
 It is also fooled by 12 of 13 trick sentences that use the right words but say nothing, such as
 "All rights reserved". Beating that is the job of the AI audit.
 The paste-it-all baseline and the AI audit have not been run yet.
+
+Keyword search puts the right article in the top 3 for only 6 of 13 requirements. Meaning search and
+re-ranking have to fix this, and have not been run yet.
 
 ## Run
 
