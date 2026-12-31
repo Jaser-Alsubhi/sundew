@@ -5,7 +5,7 @@ from datetime import date
 
 import httpx
 
-from loophole.corpus import DATA
+from sundew.corpus import DATA
 
 
 def fetch(folder=DATA / "raw", get=httpx.get) -> dict:

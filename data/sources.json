@@ -1,8 +1,13 @@
 [
- {"id": "law", "title": "Personal Data Protection Law", "file": "PersonalDataProtectionLaw.pdf", "language": "en",
+ {"id": "law", "title": "Personal Data Protection Law", "title_ar": "نظام حماية البيانات الشخصية", "file": "PersonalDataProtectionLaw.pdf", "language": "en",
+  "version": "Royal Decree M/19 (9/2/1443 AH), amended by M/148 (5/9/1444 AH)",
+  "version_ar": "المرسوم الملكي م/19 وتاريخ 9/2/1443هـ، المعدل بالمرسوم م/148 وتاريخ 5/9/1444هـ",
   "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/PersonalDataProtectionLaw.pdf"},
- {"id": "regulation", "title": "Implementing Regulation", "file": "ImplementingRegulation.pdf", "language": "en",
+ {"id": "regulation", "title": "Implementing Regulation", "title_ar": "اللائحة التنفيذية", "file": "ImplementingRegulation.pdf", "language": "en",
+  "version": "Articles 1 to 38. Its old transfer rules are left out because version 2.0 replaced them",
+  "version_ar": "المواد 1 إلى 38. استُبعدت أحكام النقل القديمة لأن الإصدار 2.0 حل محلها",
   "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulation.pdf"},
- {"id": "transfer", "title": "Regulation on Personal Data Transfer Outside the Kingdom", "file": "RegulationonPersonalData.pdf", "language": "en",
+ {"id": "transfer", "title": "Regulation on Personal Data Transfer Outside the Kingdom", "title_ar": "لائحة نقل البيانات الشخصية إلى خارج المملكة", "file": "RegulationonPersonalData.pdf", "language": "en",
+  "version": "Version 2.0, August 2024", "version_ar": "الإصدار 2.0، أغسطس 2024",
   "url": "https://sdaia.gov.sa/en/Research/Documents/RegulationonPersonalData.pdf"}
 ]
