@@ -209,5 +209,49 @@
    "إذا لم"
   ],
   "ask_ar": "ماذا يحدث إذا لم تُقدم البيانات"
+ },
+ {
+  "id": "retention",
+  "article": 4,
+  "law": "Regulation",
+  "ask": "How long the data is kept, or how that is decided",
+  "ask_ar": "مدة الاحتفاظ بالبيانات أو معيار تحديدها",
+  "terms": [
+   "years",
+   "months",
+   "days",
+   "retention period",
+   "as long as",
+   "سنوات",
+   "أشهر",
+   "مدة الاحتفاظ"
+  ]
+ },
+ {
+  "id": "withdraw",
+  "article": 4,
+  "law": "Regulation",
+  "ask": "How to withdraw consent",
+  "ask_ar": "كيفية الرجوع عن الموافقة",
+  "terms": [
+   "withdraw",
+   "opt out",
+   "unsubscribe",
+   "revoke",
+   "سحب الموافقة",
+   "الرجوع عن الموافقة"
+  ]
+ },
+ {
+  "id": "officer",
+  "article": 4,
+  "law": "Regulation",
+  "ask": "Contact details of the data protection officer, if one is appointed",
+  "ask_ar": "بيانات التواصل مع مسؤول حماية البيانات إن وُجد",
+  "terms": [
+   "data protection officer",
+   "dpo",
+   "مسؤول حماية البيانات"
+  ]
  }
 ]
