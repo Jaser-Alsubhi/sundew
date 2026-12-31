@@ -13,11 +13,23 @@ asks a company to tell people. Study project, not legal advice.
 | Official law text | Not loaded. SDAIA refused the automatic download from GitHub, so the PDFs go in `data/raw/` by hand |
 | Arabic sources, guidelines | Not started |
 
+## How it works
+
+```mermaid
+flowchart LR
+  P[Privacy policy] --> R[Hide personal details]
+  R --> A[Audit each requirement]
+  L[Official law text] --> S[Keyword and meaning search] --> K[Re-rank and follow links] --> A
+  A --> Q[Is the quote really in the policy?] --> C[Second check] --> F[Findings]
+```
+
 ## Score so far
 
 Keyword screen on 30 generated policies with planted gaps: see `make score`. In English it catches 88%
 of gaps, but only 50% of its "missing" calls are right. The test sentences are our own and simple.
 The Arabic score is meaningless for now: one sentence per requirement, written to match the screen.
+It is also fooled by 12 of 13 trick sentences that use the right words but say nothing, such as
+"All rights reserved". Beating that is the job of the AI audit.
 The paste-it-all baseline and the AI audit have not been run yet.
 
 ## Run
