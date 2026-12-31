@@ -68,7 +68,8 @@ function show(data) {
     add(item, "span", `${lang === "ar" ? f.ask_ar : f.ask} `);
     add(item, "small", `${words.law} ${f.article}`);
     if (f.evidence) add(item, "blockquote", f.evidence).dir = "auto";
-    if (f.fix) add(item, "div", f.fix, "note");
+    const fix = lang === "ar" && data.mode === "keyword screen" && f.fix ? `أضف جملة تغطي: ${f.ask_ar}.` : f.fix;
+    if (fix) add(item, "div", fix, "note").dir = "auto";
     report += `${words[f.status]}: ${f.ask} (${f.law} article ${f.article})\n${f.evidence ? `"${f.evidence}"\n` : ""}${f.fix}\n\n`;
   }
   $("result").hidden = false;
