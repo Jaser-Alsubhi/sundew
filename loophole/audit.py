@@ -91,7 +91,19 @@ def law_for(needs: list, index) -> str:
     found = [c for c in index.chunks if (c.source, c.article) in wanted]
     for need in needs:
         found += [c for c in index.search(need["ask"], limit=2, links=False) if c not in found]
+    found += [c for c in definitions(needs, index.chunks) if c not in found]
     return "\n".join(c.context for c in found)
+
+
+def definitions(needs: list, chunks: list) -> list:
+    """The law's own meaning of any defined term that a requirement uses."""
+    asked = " ".join(n["ask"] for n in needs).lower()
+    out = []
+    for chunk in chunks:
+        term = re.match(r"\d+\s*-\s*([^:\n]+):", chunk.text)
+        if chunk.source == "law" and chunk.article == "1" and term and term.group(1).strip().lower() in asked:
+            out.append(chunk)
+    return out
 
 
 def audit(policy: str, ask=None, index=None, check: bool = True) -> dict:
