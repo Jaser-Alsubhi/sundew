@@ -53,7 +53,21 @@ def judge(need: dict, policy: str, law_text: str, ask) -> dict:
     return {"status": status, "evidence": evidence, "fix": fix}
 
 
-def audit(policy: str, ask=None, index=None) -> dict:
+CHECK = """Does the quote on its own satisfy the requirement? Reply yes or no.
+Requirement: {ask}
+Quote: {quote}"""
+
+
+def second_opinion(need: dict, result: dict, ask) -> dict:
+    """A separate call tries to knock down every "met"."""
+    if result["status"] == "met":
+        reply = ask(CHECK.format(ask=need["ask"], quote=result["evidence"]))
+        if not reply.strip().lower().startswith("yes"):
+            return {**result, "status": "weak"}
+    return result
+
+
+def audit(policy: str, ask=None, index=None, check: bool = True) -> dict:
     warnings = suspicious(policy)
     safe = redact(policy[:LIMIT]).replace("<policy>", "").replace("</policy>", "")
     findings = []
@@ -61,6 +75,8 @@ def audit(policy: str, ask=None, index=None) -> dict:
         law = index.search(f"{need['ask']} article {need['article']}", limit=4) if index else []
         law_text = "\n".join(c.context for c in law)
         result = judge(need, safe, law_text, ask) if ask else screen(need, safe)
-        findings.append({**{k: need[k] for k in ("id", "law", "article", "ask")}, **result})
+        if ask and check:
+            result = second_opinion(need, result, ask)
+        findings.append({**{k: need[k] for k in ("id", "law", "article", "ask", "ask_ar")}, **result})
     return {"mode": "ai" if ask else "keyword screen", "findings": findings,
             "warnings": warnings, "cut": len(policy) > LIMIT}

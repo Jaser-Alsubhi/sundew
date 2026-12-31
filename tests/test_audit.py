@@ -21,3 +21,11 @@ def test_personal_details_and_planted_instructions():
 def test_planted_gap_cases_are_repeatable():
     assert cases(count=3) == cases(count=3)
     assert 0 <= score(cases(count=5))["gaps_caught"] <= 1
+
+
+def test_second_check_downgrades_a_weak_met():
+    def ask(prompt):
+        if prompt.startswith("Does the quote"):
+            return "no"
+        return '{"status": "met", "evidence": "Hello.", "fix": ""}'
+    assert {f["status"] for f in audit("Hello.", ask=ask)["findings"]} == {"weak"}
