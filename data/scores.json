@@ -1,0 +1,15 @@
+{
+  "keyword screen, English": {
+    "policies": 30,
+    "gaps_caught": 0.8469387755102041,
+    "alarms_that_were_right": 0.46368715083798884
+  },
+  "keyword screen, Arabic": {
+    "policies": 30,
+    "gaps_caught": 0.8163265306122449,
+    "alarms_that_were_right": 1.0
+  },
+  "keyword screen fooled by trick sentences": 0.875,
+  "right article in top 3": 0.5,
+  "right article in top 3, following links": 0.5
+}
