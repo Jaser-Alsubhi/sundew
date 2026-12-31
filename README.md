@@ -41,6 +41,11 @@ One check makes two model calls (judge all requirements, then challenge every "m
 The Implementing Regulation PDF ends with the older transfer rules. The loader drops them because
 version 2.0 (August 2024) replaced them.
 
+## On the site
+
+Each finding links to the full article. `/scores` shows the results above from `data/scores.json`,
+and a wrong finding can be reported as a GitHub issue.
+
 ## Run
 
     make setup

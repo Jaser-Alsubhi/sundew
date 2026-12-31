@@ -23,3 +23,8 @@ button:disabled { opacity: .6; }
 .missing .status, .weak .status { color: #9a4b00; }
 .met .status, .mentioned .status { color: var(--green); }
 blockquote { margin: .4rem 0 0; padding: .2rem .5rem; background: #fdf1cf; }
+summary { cursor: pointer; color: var(--green); font-size: .9rem; }
+.law-text { white-space: pre-line; font-size: .9rem; border-inline-start: 3px solid var(--line); padding-inline-start: .75rem; }
+a { color: var(--green); }
+table { width: 100%; border-collapse: collapse; }
+td { border-top: 1px solid var(--line); padding: .6rem .4rem; vertical-align: top; }

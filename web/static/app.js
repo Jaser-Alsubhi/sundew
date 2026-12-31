@@ -2,11 +2,11 @@ const $ = (id) => document.getElementById(id);
 const SAMPLE = "We are Example Trading Company in Riyadh. We collect your name and phone number when you register, to deliver your orders. We store it on secured servers and share it with our delivery partner.";
 const T = {
   en: { met: "Covered", mentioned: "Mentioned", weak: "Weak", missing: "Missing", unsure: "Not sure", law: "PDPL article", reg: "Implementing Regulation article",
-        go: "Check policy", busy: "Checking", count: (g, n) => `${g} of ${n} items are missing` },
+        read: "Read the article", go: "Check policy", busy: "Checking", count: (g, n) => `${g} of ${n} items are missing` },
   ar: { met: "موجود", mentioned: "مذكور", weak: "ضعيف", missing: "ناقص", unsure: "غير مؤكد", law: "نظام حماية البيانات، المادة", reg: "اللائحة التنفيذية، المادة",
-        go: "افحص السياسة", busy: "جارٍ الفحص", count: (g, n) => `البنود الناقصة: ${g} من ${n}`,
+        read: "اقرأ المادة (بالإنجليزية)", go: "افحص السياسة", busy: "جارٍ الفحص", count: (g, n) => `البنود الناقصة: ${g} من ${n}`,
         file: "أو اختر ملف PDF أو ملفاً نصياً", title: "ما الذي تغفله سياسة الخصوصية لديك؟", intro: "الصق السياسة هنا، وستفحصها Loophole وفق ما تطلبه المادتان 12 و13 من نظام حماية البيانات الشخصية والمادة 4 من لائحته التنفيذية.",
-        label: "سياسة الخصوصية، بالعربية أو الإنجليزية", sample: "جرّب مثالاً", download: "تنزيل التقرير" },
+        label: "سياسة الخصوصية، بالعربية أو الإنجليزية", sample: "جرّب مثالاً", download: "تنزيل التقرير", feedback: "أبلغ عن نتيجة خاطئة", scores: "ما مدى دقته؟" },
 };
 let lang = "en", last = null;
 const english = new Map([...document.querySelectorAll("[data-t]")].map((n) => [n, n.textContent]));
@@ -62,6 +62,19 @@ $("form").onsubmit = async (event) => {
   $("go").textContent = T[lang].go;
 };
 
+function showArticle(item, finding, words) {
+  const box = item.appendChild(document.createElement("details"));
+  add(box, "summary", words.read);
+  const body = add(box, "p", "", "law-text");
+  body.dir = "ltr";
+  box.ontoggle = async () => {
+    if (!box.open || body.textContent) return;
+    const source = finding.law === "PDPL" ? "law" : "regulation";
+    const reply = await fetch(`/api/article/${source}/${finding.article}`);
+    body.textContent = reply.ok ? (await reply.json()).text.replace(/\s*\n(?!\s*(\d+\s*[-.)]|[a-z]\)|[A-Z]\.))/g, " ") : "The article is not loaded.";
+  };
+}
+
 function show(data) {
   last = data;
   const words = T[lang];
@@ -76,6 +89,7 @@ function show(data) {
     add(item, "span", `${words[f.status]}: `, "status");
     add(item, "span", `${lang === "ar" ? f.ask_ar : f.ask} `);
     add(item, "small", `${f.law === "PDPL" ? words.law : words.reg} ${f.article}`);
+    showArticle(item, f, words);
     if (f.evidence) add(item, "blockquote", f.evidence).dir = "auto";
     const fix = lang === "ar" && data.mode === "keyword screen" && f.fix ? `أضف جملة تغطي: ${f.ask_ar}.` : f.fix;
     if (fix) add(item, "div", fix, "note").dir = "auto";

@@ -17,3 +17,11 @@ def test_file_upload_and_limits():
     assert client.post("/api/extract", content=b"%PDF-broken").status_code == 400
     assert client.post("/api/extract", content=b"x" * 5_000_001).status_code == 413
     assert client.get("/health").json() == {"ok": True}
+
+
+def test_article_viewer_and_scores():
+    client = TestClient(app)
+    assert "purpose" in client.get("/api/article/law/12").json()["text"].lower()
+    assert client.get("/api/article/law/999").status_code == 404
+    assert "How accurate" in client.get("/scores").text
+    assert "keyword screen, English" in client.get("/api/scores").json()
