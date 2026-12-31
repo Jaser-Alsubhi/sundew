@@ -1,30 +1,52 @@
-:root { --ink: #16221f; --paper: #fbfcfb; --green: #0e5a47; --amber: #e8a317; --line: #d9e0dd; }
+@font-face { font-family: "LH Display"; font-weight: 800; font-display: swap; src: url(fonts/display.woff2) format("woff2"); }
+@font-face { font-family: "LH Text"; font-weight: 400; font-display: swap; src: url(fonts/text.woff2) format("woff2"); }
+@font-face { font-family: "LH Text"; font-weight: 600; font-display: swap; src: url(fonts/text-bold.woff2) format("woff2"); }
+@font-face { font-family: "LH Arabic"; font-weight: 400; font-display: swap; src: url(fonts/arabic.woff2) format("woff2"); }
+@font-face { font-family: "LH Arabic"; font-weight: 600; font-display: swap; src: url(fonts/arabic-bold.woff2) format("woff2"); }
+:root { --ground: #17246b; --sheet: #f6f1e4; --ink: #101536; --soft: #4a4f72; --line: #dcd4bf; --marigold: #ffb81f; --on: #f6f1e4; --onsoft: #c3c8ee; --covered: #1d7a58; --gap: #c23b22; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 "IBM Plex Sans", "IBM Plex Sans Arabic", sans-serif; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--ground); color: var(--on); font: 17px/1.6 "LH Text", "LH Arabic", system-ui, sans-serif; }
+header, main { max-width: 46rem; margin: 0 auto; padding: 1rem 1.25rem; }
 header { display: flex; justify-content: space-between; align-items: center; }
-blockquote { margin-inline: 0; }
-header, main { max-width: 44rem; margin: 0 auto; padding: 1rem 1.25rem; }
-header a { display: inline-flex; gap: .5rem; align-items: center; color: inherit; text-decoration: none; font-weight: 600; }
-h1, h2 { font-family: "Source Serif 4", "IBM Plex Sans Arabic", serif; line-height: 1.2; }
-h1 { font-size: clamp(2rem, 6vw, 2.9rem); margin: 2rem 0 .5rem; }
-label { display: block; font-weight: 600; margin: 1.5rem 0 .4rem; }
-textarea { width: 100%; padding: .9rem; font: inherit; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
-.actions { display: flex; gap: .75rem; margin-top: .75rem; flex-wrap: wrap; }
-button { font: inherit; font-weight: 600; padding: .6rem 1.2rem; border: 1px solid var(--green); border-radius: 4px; background: var(--green); color: #fff; cursor: pointer; }
-button.plain { background: transparent; color: var(--green); }
+.brand { display: inline-flex; gap: .6rem; align-items: center; color: inherit; text-decoration: none; font: 800 1.35rem "LH Display", "LH Arabic", sans-serif; }
+h1 { font: 800 clamp(2.3rem, 8vw, 3.8rem)/1.05 "LH Display", "LH Arabic", sans-serif; letter-spacing: -.02em; margin: 2.5rem 0 1rem; }
+html[lang="ar"] h1 { letter-spacing: 0; line-height: 1.3; }
+.lead { color: var(--onsoft); max-width: 34rem; }
+.tabs { display: flex; gap: .25rem; margin-top: 2rem; }
+.tabs button { border: 0; border-radius: 14px 14px 0 0; background: rgba(246, 241, 228, .12); color: var(--on); }
+.tabs button[aria-selected="true"] { background: var(--sheet); color: var(--ink); }
+.sheet { background: var(--sheet); color: var(--ink); border-radius: 18px; padding: 1.5rem; margin-bottom: 1.5rem; }
+.tabs + .sheet, .tabs ~ #askPanel { border-start-start-radius: 0; }
+label { display: block; font-weight: 600; margin: 0 0 .4rem; }
+form label ~ label { margin-top: 1rem; }
+textarea, input:not([type="file"]) { width: 100%; padding: .9rem; font: inherit; color: inherit; border: 2px solid var(--line); border-radius: 10px; background: #fffdf7; }
+input[type="file"] { max-width: 100%; font: inherit; }
+.actions { display: flex; gap: .75rem; margin-top: 1rem; flex-wrap: wrap; }
+button { font: inherit; font-weight: 600; padding: .65rem 1.3rem; border: 2px solid var(--marigold); border-radius: 999px; background: var(--marigold); color: var(--ink); cursor: pointer; }
+button.plain { background: transparent; border-color: currentColor; color: inherit; }
 button:disabled { opacity: .6; }
-:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
-.note { color: #55645f; font-size: .9rem; }
-.warn { border: 1px solid var(--amber); padding: .75rem; }
-#findings { list-style: none; padding: 0; }
-#findings li { border-top: 1px solid var(--line); padding: .9rem 0; }
-#findings small { color: #55645f; }
+:focus-visible { outline: 3px solid var(--marigold); outline-offset: 3px; }
+.sheet :focus-visible { outline-color: var(--ground); }
+h2 { font: 800 1.6rem/1.2 "LH Display", "LH Arabic", sans-serif; margin: 2rem 0 .75rem; }
+.bar { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; height: 14px; }
+.bar i { border-radius: 3px; background: var(--covered); }
+.bar i.weak, .bar i.unsure { background: var(--marigold); }
+.bar i.missing { background: transparent; border: 2px dashed var(--gap); }
+.warn { border: 2px solid var(--marigold); border-radius: 10px; padding: .75rem; }
+#findings, #passages { list-style: none; padding: 0; }
+#findings li, #passages li { border-top: 1px solid var(--line); padding: 1rem 0; }
+small { color: var(--soft); }
+#findings small { display: block; }
 .status { font-weight: 600; }
-.missing .status, .weak .status { color: #9a4b00; }
-.met .status, .mentioned .status { color: var(--green); }
-blockquote { margin: .4rem 0 0; padding: .2rem .5rem; background: #fdf1cf; }
-summary { cursor: pointer; color: var(--green); font-size: .9rem; }
-.law-text { white-space: pre-line; font-size: .9rem; border-inline-start: 3px solid var(--line); padding-inline-start: .75rem; }
-a { color: var(--green); }
+.missing .status { color: var(--gap); }
+.weak .status, .unsure .status { color: #8a5a00; }
+.met .status, .mentioned .status { color: var(--covered); }
+blockquote { margin: .5rem 0 0; padding: .3rem .6rem; background: #ffe7a8; border-radius: 6px; }
+summary { cursor: pointer; font-size: .9rem; font-weight: 600; margin-top: .25rem; }
+.law-text { white-space: pre-line; font-size: .92rem; border-inline-start: 4px solid var(--line); padding-inline-start: .8rem; }
+.answer { font-size: 1.1rem; white-space: pre-line; }
+.small { font-size: .9rem; color: var(--onsoft); }
+.small a { color: var(--on); margin-inline-end: 1rem; }
 table { width: 100%; border-collapse: collapse; }
-td { border-top: 1px solid var(--line); padding: .6rem .4rem; vertical-align: top; }
+td { border-top: 1px solid var(--line); padding: .7rem .4rem; vertical-align: top; }

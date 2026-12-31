@@ -2,7 +2,7 @@
 
 - Name: Loophole
 - Line: What is your privacy policy leaving out?
-- Mark: a ring with a gap, and an amber dot sitting in the gap
-- Colours: ink #16221F, paper #FBFCFB, green #0E5A47, amber #E8A317
-- Type: Source Serif 4 for headings, IBM Plex Sans (and Arabic) for text
+- Mark: a shutter of six blades with one slipping out, leaving a gap (logo not yet locked)
+- Colours: ultramarine #17246B, sheet #F6F1E4, ink #101536, marigold #FFB81F
+- Type: Bricolage Grotesque for headings, IBM Plex Sans (and Arabic) for text, served from the app
 - Voice: plain and specific. Say what is missing. Never call a policy "compliant".
