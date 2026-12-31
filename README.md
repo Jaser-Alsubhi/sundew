@@ -10,7 +10,7 @@ asks a company to tell people. Study project, not legal advice.
 | Website, keyword screen, report download | Works |
 | Article and clause splitting, keyword search, link following | Works, tested on invented text only |
 | Meaning search, re-ranker, AI audit | Written, not yet run against a real model |
-| Official law text | `make setup` or the Docker build downloads it from SDAIA. Not yet tried against the real site |
+| Official law text | Not loaded. SDAIA refused the automatic download from GitHub, so the PDFs go in `data/raw/` by hand |
 | Arabic sources, guidelines | Not started |
 
 ## Score so far
