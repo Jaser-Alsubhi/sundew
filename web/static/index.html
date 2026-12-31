@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loophole: check a privacy policy against Saudi law</title>
+<link rel="icon" href="/static/logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><a href="/"><img src="/static/logo.svg" alt="" width="28" height="28">Loophole</a></header>
+<main>
+<h1>What is your privacy policy leaving out?</h1>
+<p>Paste it in. Loophole checks it against what Articles 12 and 13 of Saudi Arabia's Personal Data Protection Law ask a company to tell people.</p>
+<form id="form">
+<label for="text">Privacy policy, in English or Arabic</label>
+<textarea id="text" dir="auto" rows="12" required minlength="20"></textarea>
+<div class="actions"><button id="go">Check policy</button><button type="button" id="sample" class="plain">Use a sample</button></div>
+</form>
+<p id="mode" class="note"></p>
+<section id="result" hidden aria-live="polite">
+<h2 id="summary"></h2>
+<p id="warn" class="warn" hidden></p>
+<ol id="findings"></ol>
+<button type="button" id="download" class="plain">Download report</button>
+</section>
+<p class="note">Loophole is a study project, not legal advice. Your text is not stored. When the AI check is on, it is sent to Google's Gemini after emails, phone and ID numbers are hidden.</p>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
