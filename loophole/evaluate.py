@@ -33,6 +33,14 @@ def score(tests: list[dict], ask=None, index=None, method=None, check: bool = Tr
             "alarms_that_were_right": hit / max(hit + false_alarm, 1)}
 
 
+def traps(ask=None, index=None) -> float:
+    """Share of trick sentences wrongly accepted as covering their requirement. Lower is better."""
+    cases_ = json.loads((DATA / "eval_traps.json").read_text(encoding="utf-8"))
+    fooled = sum(f["id"] == key and f["status"] in ("met", "mentioned")
+                 for key, sentence in cases_.items() for f in audit(sentence, ask, index)["findings"])
+    return fooled / len(cases_)
+
+
 def paste_all(ask):
     """The baseline to beat: one call with every requirement and the whole policy."""
     def method(policy):
@@ -54,6 +62,7 @@ def recall(index, k: int = 3) -> float:
 def main() -> None:
     result = {"keyword screen, English": score(cases()),
               "keyword screen, Arabic": score(cases(name="eval_sentences_ar.json"))}
+    result["keyword screen fooled by trick sentences"] = traps()
     chunks = load()
     index = Index(chunks, llm.embed if llm.available() else None) if chunks else None
     if index:
@@ -63,6 +72,7 @@ def main() -> None:
         result["paste it all"] = score(tests, method=paste_all(llm.ask))
         result["audit, no second check"] = score(tests, llm.ask, index, check=False)
         result["audit, full"] = score(tests, llm.ask, index)
+        result["audit fooled by trick sentences"] = traps(llm.ask, index)
     print(json.dumps(result, indent=2))
 
 
