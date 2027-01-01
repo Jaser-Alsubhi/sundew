@@ -1,6 +1,6 @@
 """Has an official document changed? Runs every week and prints what a person should look at.
 
-    python -m sundew.watch        exit code 1 when something changed or could not be reached
+    python -m sundew.watch        exit code 1 when something changed
 """
 import hashlib
 import json
@@ -19,7 +19,8 @@ def changes(get=httpx.get) -> list[str]:
             reply = get(source["url"], follow_redirects=True, timeout=90)
             reply.raise_for_status()
         except httpx.HTTPError as error:
-            out.append(f"{source['title']}: could not be reached ({type(error).__name__}). {source['url']}")
+            # SDAIA turns away some foreign servers. That is not news about the law, so it is printed and nothing more.
+            print(f"::warning::{source['title']} could not be reached ({type(error).__name__}), so it was not checked")
             continue
         if not reply.content.startswith(b"%PDF"):
             out.append(f"{source['title']}: the address no longer gives a PDF. {source['url']}")

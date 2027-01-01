@@ -21,7 +21,7 @@ Around that sits a small kit:
 | **Use your rights** | Writes the request a person can send to any company, with the article and the 30 day deadline |
 | **Data leaked?** | A 72 hour clock, the notice to SDAIA and the message to the people affected |
 | **Anywhere** | Chrome extension, phone app with Share, AI assistants through MCP, command line, API and a [GitHub Action](action.yml) |
-| **Law watch** | Looks at the official documents every week and opens an issue when one changes |
+| **Law watch** | Looks at the official documents every week and opens an issue when one changes. SDAIA's site often refuses GitHub's servers, and then it only says so |
 
 Every result comes with the exact sentence from the policy and the article behind it. You can also ask the law a question and get an answer with sources.
 
