@@ -96,7 +96,6 @@
 </ul></div></section>
 <section id="laws"><div><h3>{{ "استكشف" if ar else "Explore" }}</h3><ul class="jobs">
 {% if library %}{{ job("/laws", "All the laws", "كل الأنظمة", "The whole library, free to read", "المكتبة كاملة، مجاناً") }}{% endif %}
-{% if library %}{{ job("/map", "Map of Saudi law", "خريطة الأنظمة", "Every law, and which ones lean on which", "كل نظام وما يستند إليه") }}{% endif %}
 {% if library %}{{ job("/time-machine", "Law time machine", "آلة الزمن للأنظمة", "Any law on any past date, and what changed since", "أي نظام في أي يوم مضى وما تغيّر بعده") }}{% endif %}
 {% if library %}{{ job("/affects-me", "What changed for you", "ما الذي تغيّر لك", "New laws that touch your life", "الأنظمة الجديدة التي تعنيك") }}{% endif %}
 {{ job("/law", "Data protection", "حماية البيانات", "The law and both regulations, article by article", "النظام واللائحتان، مادة مادة") }}

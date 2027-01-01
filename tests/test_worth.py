@@ -34,7 +34,7 @@ def test_insurance_and_raises_can_beat_a_bigger_salary():
     assert small[0] < big[0] and small[1] > big[1]
 
 
-@pytest.mark.parametrize("path", ["/my-job", "/should-i-sue", "/two-offers", "/company-check", "/map", "/sign", "/prove-us-wrong", "/is-it-true", "/two-languages"])
+@pytest.mark.parametrize("path", ["/my-job", "/should-i-sue", "/two-offers", "/company-check", "/sign", "/prove-us-wrong", "/is-it-true", "/two-languages"])
 def test_the_pages_open_in_both_languages(path):
     visitor = TestClient(app)
     assert visitor.get(path).status_code == visitor.get("/ar" + path).status_code == 200

@@ -239,8 +239,6 @@ def write(raw: Path, rules: Path | None = None, path: Path = FILE) -> int:
     path.write_bytes(gzip.compress(json.dumps(laws, ensure_ascii=False).encode(), 9, mtime=0))
     Library(laws).save(path.with_name("index.npz"))
     load.cache_clear()
-    from sundew import atlas
-    atlas.save()
     return len(laws)
 
 

@@ -17,7 +17,6 @@ GUIDE = """Pages of the site, by address:
 /policy: check a privacy policy or a website, and see trackers the policy never mentions
 /write: write a privacy policy from a few answers
 /rights: write a letter: resign, ask for late salary or end of service pay, get a refund, or see, correct or delete personal data
-/map: a map of every Saudi law in force and which laws name which
 /company-check: a two minute yes or no check of a company's main legal duties, with what to fix first
 /sign: two people sign the same agreement from different places with one link, and any later change shows
 /study: what 24 well known Saudi websites load against what their privacy policies say
