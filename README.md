@@ -1,4 +1,4 @@
-<p align="center"><a href="https://sundew.onrender.com/demo"><img src="docs/demo.webp" alt="Sundew reads a contract, marks five illegal lines and fixes them" width="100%"></a><br><a href="https://sundew.onrender.com/demo"><b>Watch the demo</b></a> (80 seconds, with sound)</p>
+<p align="center"><a href="https://sundew.onrender.com/demo"><img src="docs/demo.webp" alt="Sundew reads a contract, marks five illegal lines and fixes them" width="100%"></a><br><a href="https://sundew.onrender.com/demo"><b>Watch Sundew in a nutshell</b></a></p>
 
 <p align="center">
 <a href="https://github.com/Jaser-Alsubhi/sundew/actions/workflows/ci.yml"><img src="https://github.com/Jaser-Alsubhi/sundew/actions/workflows/ci.yml/badge.svg" alt="Tests"></a>
