@@ -20,7 +20,7 @@
 
 **No AI where a rule will do.** End of service pay, court fees and Hijri deadlines are ordinary functions with tests. A signature is checked with cryptography. A fake Absher address is caught by a rule, which no message can talk its way around.
 
-**Doing the slow work first.** The free server has a tenth of a processor. Opening the library made the first page so heavy that the host's health check gave up and restarted the site in a loop. I found one function preparing the same 568 titles 21 times over, cut that work from 1.2 seconds to 0.03, and moved the rest to before the site opens its door.
+**Doing the slow work first.** The server has a tenth of a processor. Opening the library made the first page so heavy that the host's health check gave up and restarted the site in a loop. I found one function preparing the same 568 titles 21 times over, cut that work from 1.2 seconds to 0.03, and moved the rest to before the site opens its door.
 
 ## Results
 
@@ -47,4 +47,4 @@ The plain AI often knows the answer. In 19 of its 31 right answers, though, the 
 
 ## Built with
 
-Python, FastAPI, plain JavaScript, PostgreSQL, Gemini, GitHub Actions, Docker and Render. Built by [Jaser Alsubhi](https://jaser-alsubhi.vercel.app).
+Python, FastAPI, plain JavaScript, PostgreSQL, Gemini, GitHub Actions, Docker and Render.
