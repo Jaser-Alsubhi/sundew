@@ -5,6 +5,6 @@
 <form class="narrow" role="search"><label for="q">{{ "ابحث" if ar else "Search by name, in Arabic" }}</label><input id="q" type="search" dir="rtl" autocomplete="off" placeholder="العمل، المرور، الشركات"></form>
 <p class="quiet" id="count" role="status"></p>
 <ul class="shelf" id="shelf">{% for law in every %}<li><a href="{{ base }}/laws/{{ law.id }}" lang="ar" dir="rtl">{{ law.title }}</a></li>{% endfor %}</ul>
-<p class="quiet">{{ "المصدر: هيئة الخبراء بمجلس الوزراء." if ar else "Source: the Bureau of Experts at the Council of Ministers." }}</p>
+<p class="quiet">{{ "المصدر: هيئة الخبراء بمجلس الوزراء، ومنصة بلدي." if ar else "Sources: the Bureau of Experts at the Council of Ministers, and Balady." }}</p>
 </section>{% endblock %}
 {% block script %}<script src="/static/kit.js" defer></script><script src="/static/laws.js" defer></script>{% endblock %}

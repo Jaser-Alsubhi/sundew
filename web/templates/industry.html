@@ -6,5 +6,5 @@
 <ul class="asks">{% for q in (field.ask_ar if ar else field.ask) %}<li><button type="button" data-ask="{{ q }}">{{ q }}</button></li>{% endfor %}</ul>
 <h2>{{ "الأنظمة" if ar else "The laws" }}</h2>
 <ul class="shelf">{% for law in field.laws %}<li><a href="{{ base }}/laws/{{ law.id }}" lang="ar" dir="rtl">{{ law.title }}</a></li>{% endfor %}</ul>
-<p class="quiet">{% if ar %}المصدر: هيئة الخبراء بمجلس الوزراء. لا تشمل كل قواعد الوزارات والهيئات.{% else %}Source: the Bureau of Experts at the Council of Ministers, in Arabic. Ministry and authority rules are not all included.{% endif %}</p>
+<p class="quiet">{% if ar %}المصدر: هيئة الخبراء بمجلس الوزراء، ومنصة بلدي. لا تشمل كل قواعد الوزارات والهيئات.{% else %}Sources: the Bureau of Experts at the Council of Ministers, and Balady, in Arabic. Ministry and authority rules are not all included.{% endif %}</p>
 </section>{% endblock %}
