@@ -15,6 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 300
     env:
+      GH_TOKEN: ${{ github.token }}
       LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
       SITE: ${{ inputs.site }}
     steps:
@@ -40,7 +41,5 @@ jobs:
       - name: Save the results
         run: |
           python -m sundew.report
-          git config user.name "Jaser Alsubhi"
-          git config user.email "145990967+Jaser-Alsubhi@users.noreply.github.com"
           git add data docs README.md
-          git diff --cached --quiet || { git commit -m "test: update measured scores" && git pull --rebase && git push; }
+          python .github/commit.py "test: update measured scores"
