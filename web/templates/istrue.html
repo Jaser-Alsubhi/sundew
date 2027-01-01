@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}{{ "هل هذا صحيح؟" if ar else "Is this true?" }} | Sundew{% endblock %}
+{% block main %}<section class="page">
+<h1>{{ "قالوا لك شيئاً عن النظام؟" if ar else "Someone told you it's the law?" }}</h1>
+<p class="lead">{{ "الصق الرسالة أو اكتب ما سمعت. نقول لك هل هو صحيح، ونريك المادة." if ar else "Paste the message or type what you heard. You get a straight answer, and the article that settles it." }}</p>
+<form id="f" class="narrow"><label for="text">{{ "ماذا سمعت؟" if ar else "What did you hear?" }}</label><textarea id="text" rows="4" dir="auto" maxlength="500"></textarea>
+<div class="chips small" role="group" aria-label="{{ 'أمثلة' if ar else 'Examples' }}">{% for en, a in (("My employer can keep me on trial for a year", "يحق لصاحب العمل تمديد التجربة سنة كاملة"), ("A deposit always comes back if I change my mind", "العربون يرجع دائماً إذا غيرت رأيي"), ("If I resign I lose my whole end of service award", "إذا استقلت خسرت كل مكافأة نهاية الخدمة"), ("I can return anything I bought online within 7 days", "يحق لي إرجاع أي شيء اشتريته من الإنترنت خلال 7 أيام")) %}<button type="button" data-try="{{ a if ar else en }}">{{ a if ar else en }}</button>{% endfor %}</div>
+<p class="under"><button class="main" id="go">{{ "تحقق" if ar else "Check it" }}</button></p><p class="say" id="say" role="status"></p></form>
+<section id="out" class="narrow" hidden tabindex="-1" aria-live="polite"><p class="stamp" id="stamp"></p><p class="answer" id="answer"></p><div id="law"></div><p class="quiet" id="why"></p><p class="under"><button type="button" class="line" id="share">{{ "أرسله لمن قاله لك" if ar else "Send it back to them" }}</button><a class="link" id="read">{{ "اقرأ النظام" if ar else "Read the law" }}</a></p></section>
+<p class="quiet">{{ w.legal }}</p></section>{% endblock %}
+{% block script %}<script src="/static/kit.js" defer></script><script src="/static/istrue.js" defer></script>{% endblock %}

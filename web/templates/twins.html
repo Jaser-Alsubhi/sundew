@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}{{ "العربي أمام الإنجليزي" if ar else "Arabic against English" }} | Sundew{% endblock %}
+{% block main %}<section class="page">
+<h1>{{ "هل يقول نصفا العقد الشيء نفسه؟" if ar else "Do both halves say the same thing?" }}</h1>
+<p class="lead">{{ "عقدك بالعربية والإنجليزية؟ في عقد العمل يُعتمد النص العربي وحده. نريك كل موضع يختلف فيه النصان." if ar else "Your contract is in Arabic and English. In a job contract only the Arabic counts. See every place where the two part ways." }}</p>
+<form id="f"><div class="sides">{% for n, en, arabic in (("first", "The Arabic, or the whole contract", "النص العربي، أو العقد كاملاً"), ("second", "The English, if it is separate", "النص الإنجليزي إن كان منفصلاً")) %}
+<div class="side-box"><label for="{{ n }}">{{ arabic if ar else en }}</label><textarea id="{{ n }}" dir="auto" rows="9"></textarea><label class="file line"><input type="file" data-into="{{ n }}" accept=".pdf,.docx,.odt,.rtf,.html,.htm,.txt,.md,image/*"><span>{{ w.file }}</span></label></div>{% endfor %}</div>
+<p class="under"><button class="main" id="go">{{ "قارن النصين" if ar else "Compare the two" }}</button></p><p class="say" id="say" role="status"></p><p class="quiet">{{ w.short_privacy }}</p></form>
+<section class="result" id="out" hidden tabindex="-1" aria-live="polite"><h2 id="verdict"></h2><div id="points"></div><p class="quiet">{{ "نظام العمل، المادة 9" if ar else "Labour Law, Article 9" }}. {{ w.legal }}</p></section>
+</section>{% endblock %}
+{% block script %}<script src="/static/kit.js" defer></script><script src="/static/twins.js" defer></script>{% endblock %}

@@ -700,3 +700,10 @@ textarea.drop { border-color: var(--leaf); outline: 2px dashed var(--leaf); outl
 .tricks { padding-inline-start: 1.15rem; margin: 0; font-size: 1.08rem; }
 .tricks li { margin-bottom: .55rem; } .tricks li::marker { color: var(--dew); }
 .exam { padding-inline-start: 1.15rem; color: var(--soft); columns: 20rem; }
+/* Is this true? */
+.stamp { display: inline-block; font: 800 clamp(2rem, 5vw, 3.2rem)/1.1 var(--display); margin: 1.6rem 0 .2rem; color: var(--soft); }
+.stamp.yes { color: var(--leaf); } .stamp.no { color: var(--dew); } .stamp.half { color: var(--amber); }
+.stamp.none { font-size: 1.6rem; }
+.p-istrue .answer { margin: .8rem 0 1.4rem; }
+.chips.small { margin: 1rem 0; } .chips.small button { padding: .5rem 1rem; font-size: .95rem; text-align: start; }
+.point .cost { color: var(--dew-text); font-weight: 600; }

@@ -21,6 +21,8 @@ GUIDE = """Pages of the site, by address:
 /company-check: a two minute yes or no check of a company's main legal duties, with what to fix first
 /sign: two people sign the same agreement from different places with one link, and any later change shows
 /prove-us-wrong: the mistakes Sundew was caught making, how each was fixed, and how to report a new one
+/is-it-true: paste a rumour or something you were told about the law and see whether it is true
+/two-languages: a contract in Arabic and English, and every place where the two do not say the same
 /my-job: for someone still in a job: what they would be owed if they left today, and the next date when leaving pays more
 /two-offers: two job offers compared in money over the years, after insurance and end of service
 /should-i-sue: whether a claim is still in time, the court fee, who pays it, and what proof counts
