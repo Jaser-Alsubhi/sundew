@@ -25,6 +25,7 @@ from sundew.ask import answer
 from sundew.audit import audit, requirements
 from sundew.brief import brief
 from sundew.case import case
+from sundew.court import draft
 from sundew.corpus import DATA, load, sources
 from sundew.history import archived, changes, explain
 from sundew.page import Unreadable, picture, text_from, text_of
@@ -41,7 +42,7 @@ HERE = Path(__file__).parent
 SITE = os.environ.get("RENDER_EXTERNAL_URL", "http://localhost:8000")
 MAX_FILE = 5_000_000
 PER_MINUTE = 10
-PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "changes": "changes", "app": "app", "data-map": "datamap", "risk": "risk", "watchlist": "watchlist", "end-of-service": "reward", "deadlines": "deadlines", "what-now": "whatnow", "contract": "contract", "compare": "compare", "start-a-business": "business", "translate": "translate", "case": "case", "pay": "pay", "how-it-works": "how", "scores": "scores",
+PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "changes": "changes", "app": "app", "data-map": "datamap", "risk": "risk", "watchlist": "watchlist", "end-of-service": "reward", "deadlines": "deadlines", "what-now": "whatnow", "contract": "contract", "compare": "compare", "start-a-business": "business", "laws": "laws", "translate": "translate", "case": "case", "pay": "pay", "inheritance": "inheritance", "zakat": "zakat", "court": "court", "maintenance": "maintenance", "how-it-works": "how", "scores": "scores",
          "about": "about", "privacy": "privacy", "terms": "terms"}
 log = logging.getLogger("uvicorn.error")
 _recent = defaultdict(list)
@@ -142,7 +143,7 @@ def samples() -> list[dict]:
 def numbers() -> dict:
     """What the front page boasts about. Counted here, never typed in, so it cannot drift from the truth."""
     laws = library.shown()
-    tools = [p for p, n in PAGES.items() if n not in ("start", "how", "scores", "about", "privacy", "terms", "anywhere", "law") and (laws.laws or n not in ("business",))]
+    tools = [p for p, n in PAGES.items() if n not in ("start", "how", "scores", "about", "privacy", "terms", "anywhere", "law", "laws") and (laws.laws or n not in ("business",))]
     clauses = sum(len(law["articles"]) for law in laws.laws) if laws.laws else len(load())
     return {"tools": len(tools), "laws": len(laws.laws) or 3, "clauses": clauses}
 
@@ -162,7 +163,7 @@ def page(request: Request, name: str, language: str, status: int = 200, path: st
             "mark": brand.mark(), "laws": articles() if name in ("law", "how", "home") else [],
             "needs": requirements(), "scores": scores() if name in ("scores", "home", "how") else {},
             "samples": [{"id": s["id"], "name": s["name_ar" if language == "ar" else "name"], "text": s["text"]} for s in samples()],
-            "ai": llm.available(), "library": bool(library.shown().laws), "industries": fields(), "numbers": numbers() if name == "start" else {}, **_data(name), **more}
+            "ai": llm.available(), "library": bool(library.shown().laws), "industries": fields(), "every": library.shown().laws if name == "laws" else [], "numbers": numbers() if name == "start" else {}, **_data(name), **more}
     return templates.TemplateResponse(request, f"{name}.html", data, status_code=status)
 
 
@@ -518,6 +519,26 @@ def redline(what: Fix, request: Request):
     except Unreadable as error:
         raise HTTPException(400, str(error))
     return Response(made, media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document", headers={"X-Changed": str(count)})
+
+
+class Paper(BaseModel):
+    kind: str = Field(pattern="^(claim|reply|objection)$")
+    story: str = Field(min_length=80, max_length=40_000)
+    wants: str = Field("", max_length=600)
+    language: str = Field("", pattern="^(en|ar|)$")
+
+
+@app.post("/api/court")
+def court_paper(what: Paper, request: Request):
+    """A claim, a reply or an objection, drafted from a person's own story and the articles that support it."""
+    limit(request)
+    laws = library.load()
+    if not laws.laws:
+        raise HTTPException(503, "The wider laws are not loaded yet.")
+    try:
+        return draft(what.kind, what.story, what.wants, laws, busy_ask(), what.language)
+    except llm.Busy:
+        raise HTTPException(503, "The AI is overloaded right now. Try again in a minute.")
 
 
 @app.post("/api/library/start")

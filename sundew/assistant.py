@@ -21,6 +21,10 @@ GUIDE = """Pages of the site, by address:
 /what-now: steps to take after losing a job, late pay, a bad online purchase or a data problem
 /deadlines: legal deadlines counted from a date, saved to a calendar
 /contract: write a job contract in Arabic and English, checked against the Labour Law while typing
+/court: draft a court claim, a reply to a claim, or an objection to a judgment, in Arabic
+/inheritance: who inherits and each share, by the Personal Status Law
+/maintenance: how much family maintenance (alimony, child support) to ask for, and how far back
+/zakat: zakat on money, gold, silver, shares and goods
 /pay: take-home salary after social insurance, and what an employee costs the company
 /case: sum up a dispute: the facts, the proof and what the other side will say
 /translate: legal translation between Arabic and English
@@ -32,6 +36,7 @@ GUIDE = """Pages of the site, by address:
 /risk: find out if a privacy risk assessment is needed and write it
 /watchlist: check several websites together
 /law: read the data protection law
+/laws: read any Saudi law in force, with its amendments
 /scores: test results, including the mistakes
 /how-it-works: how Sundew works
 /anywhere: Chrome extension, phone app, AI assistants, command line and API
