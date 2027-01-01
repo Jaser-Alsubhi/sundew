@@ -58,3 +58,13 @@ def test_fields_and_law_pages(monkeypatch):
         text = client.get("/ar/laws/w").text
         assert text.index("مائة وثمانين") < text.index("تسعين يوماً")
     site.fields.cache_clear()
+
+
+def test_the_newest_amendment_wins_and_is_not_printed_twice():
+    old, new = "عدلت بالمرسوم وتاريخ 5 / 6 / 1436 هـ: تسعين يوماً ويجوز تمديدها", "عدلت بالمرسوم وتاريخ 1446/2/8هـ: مائة وثمانين يوماً"
+    page = {"id": "w", "title": "نظام العمل", "info": "الحالة\nساري", "items": [
+        {"k": "article", "c": "changed-article", "h": ["المادة الثالثة والخمسون :"], "t": f"{new}\n{old}\nتسعين يوماً فقط"},
+        {"k": "change", "c": "", "h": ["المادة الثالثة والخمسون :"], "t": new}, {"k": "change", "c": "", "h": ["المادة الثالثة والخمسون :"], "t": old}]}
+    article = build([page])[0]["articles"][0]
+    assert article["changes"] == [old, new] and article["text"] == "تسعين يوماً فقط"
+    assert Library(build([page])).passages[0].now.index("مائة وثمانين") < 120

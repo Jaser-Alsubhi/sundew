@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% block title %}{{ "اكتب عقد عمل" if ar else "Write a job contract" }} | Sundew{% endblock %}
+{% macro field(id, en, arabic, extra="") %}<label for="{{ id }}">{{ arabic if ar else en }}</label><input id="{{ id }}" autocomplete="off" {{ extra | safe }}>{% endmacro %}
+{% block main %}<section class="page">
+<h1>{{ "عقد عمل عادل وجاهز" if ar else "A fair job contract, ready to sign" }}</h1>
+<p class="lead">{{ "املأ التفاصيل ويُكتب العقد بالعربية والإنجليزية. وإن كتبت ما يخالف نظام العمل نبهناك فوراً." if ar else "Fill in the details and the contract writes itself, in Arabic and English. Enter something the Labour Law forbids and you will be told on the spot." }}</p>
+<div class="letter"><form id="f">
+<h2 class="part" style="margin-top:0">{{ "الطرفان" if ar else "Who" }}</h2>
+{{ field("boss", "Employer", "صاحب العمل") }}{{ field("bossAt", "Employer's address", "عنوان صاحب العمل") }}{{ field("worker", "Worker", "العامل") }}
+<label for="nation">{{ "جنسية العامل" if ar else "Worker's nationality" }}</label><select id="nation"><option value="saudi">{{ "سعودي" if ar else "Saudi" }}</option><option value="other">{{ "غير سعودي" if ar else "Not Saudi" }}</option></select>
+<h2 class="part">{{ "العمل" if ar else "The job" }}</h2>
+{{ field("job", "Job title", "المسمى الوظيفي") }}{{ field("place", "Place of work", "مكان العمل") }}
+<label for="start">{{ "تاريخ المباشرة" if ar else "First day" }}</label><input id="start" type="date">
+<label for="term">{{ "مدة العقد" if ar else "How long" }}</label><select id="term"><option value="12">{{ "سنة" if ar else "One year" }}</option><option value="24">{{ "سنتان" if ar else "Two years" }}</option><option value="open">{{ "دون تاريخ انتهاء" if ar else "No end date" }}</option></select><p class="warn" data-for="term"></p>
+{{ field("trial", "Trial period, in days", "فترة التجربة بالأيام", 'inputmode="numeric" dir="ltr" value="90"') }}<p class="warn" data-for="trial"></p>
+<h2 class="part">{{ "الأجر والوقت" if ar else "Pay and time" }}</h2>
+{{ field("wage", "Basic monthly pay, in riyals", "الأجر الأساسي الشهري بالريال", 'inputmode="decimal" dir="ltr"') }}{{ field("housing", "Housing allowance", "بدل السكن", 'inputmode="decimal" dir="ltr"') }}{{ field("transport", "Transport allowance", "بدل النقل", 'inputmode="decimal" dir="ltr"') }}
+{{ field("hours", "Hours a week", "ساعات العمل في الأسبوع", 'inputmode="numeric" dir="ltr" value="40"') }}<p class="warn" data-for="hours"></p>
+{{ field("leave", "Yearly leave, in days", "الإجازة السنوية بالأيام", 'inputmode="numeric" dir="ltr" value="21"') }}<p class="warn" data-for="leave"></p>
+<div id="noticeBox" hidden>{{ field("notice", "Worker's notice, in days", "إشعار العامل بالأيام", 'inputmode="numeric" dir="ltr" value="30"') }}<p class="warn" data-for="notice"></p></div>
+<h2 class="part">{{ "إضافات" if ar else "Extras" }}</h2>
+<label class="tick"><input type="checkbox" id="secret">{{ "الحفاظ على سرية أعمال الشركة" if ar else "Keep the company's secrets" }}</label>
+<label class="tick"><input type="checkbox" id="rival">{{ "عدم العمل لدى المنافسين بعد انتهاء العقد" if ar else "No working for competitors afterwards" }}</label>
+<div id="rivalBox" hidden>{{ field("compete", "For how many months?", "كم شهراً؟", 'inputmode="numeric" dir="ltr" value="12"') }}{{ field("area", "In which city or area?", "في أي مدينة أو منطقة؟") }}{{ field("work", "What kind of work?", "ما نوع العمل؟") }}<p class="warn" data-for="compete"></p></div>
+<label for="more">{{ "بند آخر" if ar else "Another clause" }}</label><textarea id="more" rows="3" dir="auto"></textarea>
+<p class="quiet">{{ "يُكتب في متصفحك ولا يصلنا شيء." if ar else "Written in your own browser. Nothing is sent to us." }}</p></form>
+<div class="stay"><div class="acts"><button type="button" class="main" id="word">{{ "تنزيل لبرنامج Word" if ar else "Download for Word" }}</button><button type="button" class="line" id="print">{{ "طباعة أو PDF" if ar else "Print or PDF" }}</button></div><p class="say" id="state" role="status"></p><article class="paper-sheet" id="sheet"></article></div></div>
+<p class="quiet">{{ "النص العربي هو المعتمد (المادة 9). ويجب كذلك توثيق العقد (المادة 51)، ويتم ذلك عبر منصة قوى. هذه مسودة وليست استشارة قانونية." if ar else "The Arabic text is the one that counts (Article 9). The employer also has to register the contract (Article 51), which is done on the Qiwa platform. This is a draft, not legal advice." }}</p>
+</section>{% endblock %}
+{% block script %}<script src="/static/kit.js" defer></script><script src="/static/contract.rules.js" defer></script><script src="/static/contract.js" defer></script>{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}{{ "ماذا أفعل الآن؟" if ar else "What do I do now?" }} | Sundew{% endblock %}
+{% set WHEN = {"now": ("Today", "اليوم"), "week": ("This week", "هذا الأسبوع"), "then": ("After that", "بعد ذلك"), "good": ("Good to know", "من المفيد أن تعرف")} %}
+{% block main %}<section class="page">
+<h1>{% if ar %}ماذا أفعل الآن؟{% else %}Something happened. Now what?{% endif %}</h1>
+<p class="lead">{% if ar %}اختر ما حدث، وخذ الخطوات بالترتيب.{% else %}Pick what happened and take the steps in order.{% endif %}</p>
+<div class="chips" role="group" aria-label="{{ 'ماذا حدث' if ar else 'What happened' }}">{% for c in whatnow %}<button type="button" data-case="{{ c.id }}" aria-pressed="false">{{ c.ar if ar else c.en }}</button>{% endfor %}<button type="button" data-ask="{{ 'حدثت لي مشكلة وأريد أن أعرف ماذا أفعل' if ar else 'Something happened to me and I want to know what to do' }}">{{ "شيء آخر" if ar else "Something else" }}</button></div>
+{% for c in whatnow %}<section class="guide" id="case-{{ c.id }}" hidden tabindex="-1"><h2>{{ c.ar if ar else c.en }}</h2><ol>
+{% for s in c.steps %}<li><p class="when">{{ WHEN[s.when][1 if ar else 0] }}</p><div><p>{{ s.ar if ar else s.en }}</p>{% if s.law %}<p class="quiet">{{ s.law_ar if ar else s.law }}</p>{% endif %}{% if s.tool %}<a class="line small" href="{{ base }}{{ s.tool }}">{{ s.tool_ar if ar else s.tool_en }}</a>{% endif %}</div></li>{% endfor %}
+</ol></section>{% endfor %}
+<p class="quiet">{% if ar %}خطوات عامة من نص النظام، وليست استشارة قانونية. إن كنت في خطر فاتصل بـ 911.{% else %}General steps from the text of the law, not legal advice. If you are in danger, call 911.{% endif %}</p>
+</section>{% endblock %}
+{% block script %}<script src="/static/whatnow.js" defer></script>{% endblock %}
