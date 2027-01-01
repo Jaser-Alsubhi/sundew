@@ -17,6 +17,7 @@ GUIDE = """Pages of the site, by address:
 /policy: check a privacy policy or a website, and see trackers the policy never mentions
 /write: write a privacy policy from a few answers
 /rights: write a letter: resign, ask for late salary or end of service pay, get a refund, or see, correct or delete personal data
+/saudization: which Nitaqat band a company is in, how many Saudis to hire for the next band, and what changes in April 2027
 /company-check: a two minute yes or no check of a company's main legal duties, with what to fix first
 /sign: two people sign the same agreement from different places with one link, and any later change shows
 /study: what 45 well known Saudi websites load against what their privacy policies say

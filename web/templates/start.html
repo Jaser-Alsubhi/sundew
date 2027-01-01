@@ -85,6 +85,7 @@
 {{ job("/changes", "What did they change?", "ماذا غيّروا؟", "A policy today and a year ago", "السياسة اليوم وقبل سنة") }}
 </ul></div></section>
 <section id="business"><div><h3>{{ "إدارة المنشأة" if ar else "Run the company" }}</h3><ul class="jobs">
+{{ job("/saudization", "Saudization (Nitaqat)", "السعودة ونطاقات", "Your band, and how many Saudis reach the next one", "نطاقك، وكم سعودياً تحتاج للنطاق الأعلى") }}
 {{ job("/company-check", "Company health check", "فحص المنشأة", "What is missing, what it could cost, what to fix first", "ما ينقصك وما قد يكلفك وبماذا تبدأ") }}
 {% if library %}{{ job("/start-a-business", "Start a business", "ابدأ مشروعاً", "What the law asks before you open", "ما يطلبه النظام قبل الافتتاح") }}{% endif %}
 {{ job("/fines", "City fines", "غرامات البلدية", "290 violations, and the amount in your city", "290 مخالفة ومبلغها في مدينتك") }}
