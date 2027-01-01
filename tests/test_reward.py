@@ -53,3 +53,13 @@ def test_hijri_dates_follow_umm_al_qura_both_ways():
             "console.log(JSON.stringify([H.of(n('2026-12-25')),H.of(n('2027-01-01')),bad,H.back(1448,1,99)]))")
     found = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
     assert found == [[1448, 7, 16], [1448, 7, 23], 0, None]  # the first two are printed in the official gazette
+
+
+def test_social_insurance_follows_the_published_rates():
+    def pay(**given):
+        code = f"console.log(JSON.stringify(require({json.dumps(str(FILE.parent / 'pay.calc.js'))}).insurance({json.dumps({'basic': 8000, 'housing': 2000, 'on': '2027-01-01', **given})})))"
+        found = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+        return found["worker"], found["employer"]
+    assert pay() == (975, 1175) and pay(joinedNew=True) == (1075, 1275) and pay(saudi=False) == (0, 200)
+    assert pay(joinedNew=True, on="2027-07-01") == (1125, 1325) and pay(joinedNew=True, on="2029-01-01") == (1175, 1375)
+    assert pay(basic=60000) == (4387.5, 5287.5)  # nothing above 45,000 counts
