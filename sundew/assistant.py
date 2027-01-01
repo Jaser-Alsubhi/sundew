@@ -17,6 +17,9 @@ GUIDE = """Pages of the site, by address:
 /policy: check a privacy policy or a website, and see trackers the policy never mentions
 /write: write a privacy policy from a few answers
 /rights: write a letter: resign, ask for late salary or end of service pay, get a refund, or see, correct or delete personal data
+/my-job: for someone still in a job: what they would be owed if they left today, and the next date when leaving pays more
+/two-offers: two job offers compared in money over the years, after insurance and end of service
+/should-i-sue: whether a claim is still in time, the court fee, who pays it, and what proof counts
 /end-of-service: work out the end of service reward and unused leave after leaving a job
 /what-now: steps to take after losing a job, late pay, a bad online purchase or a data problem
 /deadlines: legal deadlines counted from a date, saved to a calendar

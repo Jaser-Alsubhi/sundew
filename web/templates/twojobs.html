@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}{{ "عرضا عمل" if ar else "Two job offers" }} | Sundew{% endblock %}
+{% macro box(k, label, mark) %}<label for="{{ k }}{{ mark }}">{{ label }}</label><input id="{{ k }}{{ mark }}" inputmode="decimal" dir="ltr" autocomplete="off">{% endmacro %}
+{% block main %}<section class="page">
+<h1>{{ "أي العرضين أعلى قيمة فعلاً؟" if ar else "Which offer is really worth more?" }}</h1>
+<p class="lead">{{ "الراتب الأعلى لا يعني العرض الأفضل دائماً. ضع العرضين، وشاهد ما يصلك بعد التأمينات وما يبقى لك عند المغادرة." if ar else "The bigger salary is not always the better offer. Put both in and see what reaches you after insurance, and what you leave with." }}</p>
+<div class="letter"><form id="f">
+{% for mark, title in (("A", "العرض الأول" if ar else "First offer"), ("B", "العرض الثاني" if ar else "Second offer")) %}<fieldset class="side"><legend>{{ title }}</legend><div class="pairs">
+<div>{{ box("basic", "الراتب الأساسي" if ar else "Basic pay a month", mark) }}</div><div>{{ box("housing", "بدل السكن" if ar else "Housing allowance", mark) }}</div>
+<div>{{ box("other", "بدلات أخرى" if ar else "Other allowances", mark) }}</div><div>{{ box("bonus", "مكافأة سنوية، بعدد الرواتب الأساسية" if ar else "Yearly bonus, in basic salaries", mark) }}</div></div>
+<details class="more"><summary>{{ "الإجازة والساعات والزيادة" if ar else "Leave, hours and raises" }}</summary><div class="pairs"><div>{{ box("leave", "أيام الإجازة في السنة" if ar else "Leave days a year", mark) }}</div><div>{{ box("hours", "ساعات العمل في اليوم" if ar else "Hours a day", mark) }}</div>
+<div>{{ box("week", "أيام العمل في الأسبوع" if ar else "Days a week", mark) }}</div><div>{{ box("raise", "الزيادة السنوية %" if ar else "Yearly raise, %", mark) }}</div></div></details></fieldset>{% endfor %}
+<div class="pairs"><div><label for="years">{{ "كم سنة تنوي البقاء؟" if ar else "Years you plan to stay" }}</label><input id="years" inputmode="decimal" dir="ltr" value="3" autocomplete="off"></div>
+<div><label for="who">{{ "أنت" if ar else "You are" }}</label><select id="who"><option value="old">{{ "سعودي، اشتركت قبل 3 يوليو 2024" if ar else "Saudi, insured before 3 July 2024" }}</option><option value="new">{{ "سعودي، اشتركت بعده" if ar else "Saudi, insured since then" }}</option><option value="other">{{ "غير سعودي" if ar else "Not Saudi" }}</option></select></div></div>
+<p class="quiet">{{ "يجري الحساب في متصفحك، ولا يصلنا شيء." if ar else "Worked out in your own browser. Nothing is sent to us." }}</p></form>
+<div class="stay"><p class="quiet" id="ask">{{ "اكتب الراتب الأساسي في العرضين." if ar else "Type the basic pay in both offers." }}</p>
+<div id="out" hidden aria-live="polite"><p class="clock money" id="gap"></p><p class="bigsay" id="who-wins"></p>
+<table class="versus"><thead><tr><td></td><th scope="col">{{ "الأول" if ar else "First" }}</th><th scope="col">{{ "الثاني" if ar else "Second" }}</th></tr></thead><tbody id="rows"></tbody></table><ol id="steps" class="records"></ol></div></div></div>
+<p class="quiet">{% if ar %}نفترض 21 يوم إجازة وثماني ساعات وخمسة أيام إن تركتها فارغة، وأنك ستستقيل في النهاية. ولا نحسب العطل الرسمية لأنها واحدة في العرضين.{% else %}If you leave them empty we take 21 leave days, 8 hours and 5 days a week, and that you resign at the end. Public holidays are left out, since both jobs have the same ones.{% endif %}</p>
+</section>{% endblock %}
+{% block script %}{% for f in ("kit.js", "pay.calc.js", "reward.calc.js", "offers.calc.js", "offers.js") %}<script src="/static/{{ f }}" defer></script>{% endfor %}{% endblock %}
