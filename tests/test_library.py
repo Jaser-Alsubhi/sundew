@@ -69,3 +69,22 @@ def test_the_newest_amendment_wins_and_is_not_printed_twice():
     article = build([page])[0]["articles"][0]
     assert article["changes"] == [old, new] and article["text"] == "تسعين يوماً فقط"
     assert Library(build([page])).passages[0].now.index("مائة وثمانين") < 120
+
+
+def test_an_amendment_without_its_wording_is_a_warning():
+    from sundew.library import STALE
+    page = {"id": "t", "title": "نظام المرور", "info": "الحالة\nجاري العمل", "items": [
+        {"k": "article", "c": "changed-article", "h": ["جدول المخالفات رقم (1)"], "t": "غرامة لا تقل عن خمسمائة ريال"},
+        {"k": "change", "c": "", "h": ["جدول المخالفات رقم (1)"], "t": "- تعديل جدول المخالفات رقم (1)، وذلك بموجب المرسوم الملكي رقم (م/115) وتاريخ 1439/12/5هـ."}]}
+    assert Library(build([page])).passages[0].now.startswith(STALE)
+
+
+def test_a_long_schedule_is_searched_page_by_page_and_the_saved_index_is_the_same(tmp_path):
+    import numpy as np
+    text = "\n".join(f"المخالفة رقم {n}: وقوف المركبة في مكان ممنوع" for n in range(200)) + "\nقطع الإشارة الحمراء"
+    laws = build([{"id": "t", "title": "نظام المرور", "info": "الحالة\nساري", "items": [{"k": "article", "c": "", "h": ["جدول المخالفات"], "t": text}]}])
+    library = Library(laws)
+    assert len(library.passages) > 2 and "قطع الإشارة" in library.find(["قطع الإشارة الحمراء"])[0].text
+    library.save(tmp_path / "index.npz")
+    again = Library(laws, dict(np.load(tmp_path / "index.npz")))
+    assert again.rank("قطع الإشارة") == library.rank("قطع الإشارة")
