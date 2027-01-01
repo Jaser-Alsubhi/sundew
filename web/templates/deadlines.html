@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}{{ "متى ينتهي حقك؟" if ar else "Deadlines" }} | Sundew{% endblock %}
+{% block main %}<section class="page">
+<h1>{% if ar %}متى تنتهي المهلة؟{% else %}How long do you have?{% endif %}</h1>
+<p class="lead">{% if ar %}الحقوق لها مواعيد. اختر ما حدث وتاريخه، واحفظ الموعد في تقويمك.{% else %}Rights come with dates. Pick what happened and when, then save the date to your calendar.{% endif %}</p>
+<form id="f" class="narrow"><label for="what">{{ "ماذا حدث؟" if ar else "What happened?" }}</label><select id="what" class="pick"></select><label for="day" id="dayLabel" style="margin-top:1.1rem"></label><input id="day" type="date"><p class="under"><button class="main">{{ "أضف الموعد" if ar else "Add it" }}</button></p></form>
+<h2 style="margin-top:3rem">{{ "مواعيدك" if ar else "Your dates" }}</h2><p class="quiet" id="empty"></p><ol id="list" class="records narrow"></ol>
+<p class="quiet">{{ "تُحفظ في هذا المتصفح فقط. المهل من نص النظام، لكن حالتك قد تختلف." if ar else "Saved in this browser only. The periods come from the text of the law, but your case may differ." }}</p>
+</section>{% endblock %}
+{% block script %}<script type="application/json" id="data">{{ deadlines | tojson }}</script><script src="/static/kit.js" defer></script><script src="/static/deadlines.js" defer></script>{% endblock %}

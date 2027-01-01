@@ -18,13 +18,17 @@ Around that sits a small kit:
 |---|---|
 | **Says vs does** | Opens a website, finds its policy, and lists the trackers, forms and cookies the policy never mentions |
 | **Policy writer** | Turns a few answers into a full policy, in Arabic or English, and checks it |
-| **Use your rights** | Writes the request a person can send to any company, with the article and the 30 day deadline |
+| **Letters** | Resignation, late salary, end of service pay, refunds and data requests, each with the article behind it |
+| **End of service calculator** | What a worker is owed on leaving, step by step. Runs in the browser and is tested against cases worked out by hand |
+| **Job contract builder** | Writes the contract in Arabic and English, and warns at once when a term breaks the Labour Law |
+| **Compare two contracts** | Point by point, quoting both. A point with an invented quote is dropped |
+| **What now, and deadlines** | The steps to take when something goes wrong, and the legal dates, saved to a calendar |
 | **Data leaked?** | A 72 hour clock, the notice to SDAIA and the message to the people affected |
 | **Does reject mean reject?** | A Chrome extension that watches which trackers a site calls before you answer its cookie banner, and after you say no |
 | **What did they change?** | A policy today against the copy the Internet Archive kept a year ago |
 | **Check an app** | The privacy label in the store against the policy |
 | **Data map, risk assessment** | The two records the law asks companies to write |
-| **Ask Sundew** | An assistant on every page that answers from the law or says it cannot |
+| **Ask Sundew** | An assistant on every page that answers from the law or says it cannot. You can talk to it, and it can read its answer aloud |
 | **Anywhere** | Chrome extension, phone app with Share, AI assistants through MCP, command line, API and a [GitHub Action](action.yml) |
 | **Law watch** | Looks at the official documents every week and opens an issue when one changes. SDAIA's site often refuses GitHub's servers, and then it only says so |
 

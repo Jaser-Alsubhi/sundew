@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}{{ "ابدأ مشروعاً" if ar else "Start a business" }} | Sundew{% endblock %}
+{% block main %}<section class="page">
+<h1>{{ "ماذا تريد أن تفتح؟" if ar else "What do you want to open?" }}</h1>
+<p class="lead">{{ "اكتب نوع المشروع وخذ ما يطلبه النظام منك، مع المادة وراء كل خطوة." if ar else "Name the business and get what the law asks of you, with the article behind every step." }}</p>
+{% if library %}<form id="f" class="narrow"><label for="kind">{{ "نوع المشروع" if ar else "Kind of business" }}</label><div class="row"><input id="kind" maxlength="80" autocomplete="off" placeholder="{{ 'مثل: مقهى أو عيادة أو متجر إلكتروني' if ar else 'A café, a clinic, an online shop' }}"><button class="main" id="go">{{ "أرني" if ar else "Show me" }}</button></div><label class="tick"><input type="checkbox" id="foreign">{{ "أحد الملاك غير سعودي" if ar else "One of the owners is not Saudi" }}</label><p class="say" id="say" role="status"></p></form>
+<section class="result" id="out" hidden tabindex="-1" aria-live="polite"><ol id="steps" class="records narrow"></ol><p class="quiet">{{ w.legal }}</p></section>
+{% else %}<p class="bigsay">{{ "يُفتح هذا الدليل بعد تحميل أنظمة التجارة والشركات والاستثمار واختبارها." if ar else "This guide opens once the commerce, company and investment laws are loaded and tested." }}</p><p><a class="main" href="{{ base }}/contract">{{ "اكتب عقد عمل" if ar else "Write a job contract" }}</a></p>{% endif %}
+</section>{% endblock %}
+{% block script %}{% if library %}<script src="/static/kit.js" defer></script><script src="/static/business.js" defer></script>{% endif %}{% endblock %}

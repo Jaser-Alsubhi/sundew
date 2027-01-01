@@ -1,0 +1,334 @@
+[
+ {
+  "id": "fired",
+  "en": "I lost my job",
+  "ar": "فقدت عملي",
+  "steps": [
+   {
+    "when": "now",
+    "en": "Ask for the reason in writing, and keep every message, your contract and your payslips.",
+    "ar": "اطلب السبب كتابةً، واحتفظ بكل الرسائل وعقدك وكشوف راتبك.",
+    "law": "",
+    "law_ar": "",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "now",
+    "en": "Do not sign a paper that says you received everything unless you did.",
+    "ar": "لا توقع على ورقة تفيد بأنك استلمت كل حقوقك إلا إذا استلمتها فعلاً.",
+    "law": "",
+    "law_ar": "",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "week",
+    "en": "Work out what you are owed: the end of service reward and unused leave.",
+    "ar": "احسب مستحقاتك: مكافأة نهاية الخدمة والإجازات المتبقية.",
+    "law": "Labour Law, Articles 84 and 111",
+    "law_ar": "نظام العمل، المادتان 84 و111",
+    "tool": "/end-of-service",
+    "tool_en": "Open the calculator",
+    "tool_ar": "افتح الحاسبة"
+   },
+   {
+    "when": "week",
+    "en": "They have one week from your last day to pay you everything.",
+    "ar": "أمامهم أسبوع من آخر يوم عمل لدفع جميع حقوقك.",
+    "law": "Labour Law, Article 88",
+    "law_ar": "نظام العمل، المادة 88",
+    "tool": "/deadlines?what=fired",
+    "tool_en": "Save the date",
+    "tool_ar": "احفظ الموعد"
+   },
+   {
+    "when": "then",
+    "en": "If they do not pay, send a written demand.",
+    "ar": "إن لم يدفعوا فأرسل مطالبة مكتوبة.",
+    "law": "",
+    "law_ar": "",
+    "tool": "/rights?want=settle",
+    "tool_en": "Write the letter",
+    "tool_ar": "اكتب الخطاب"
+   },
+   {
+    "when": "then",
+    "en": "Still nothing? File a labour complaint with the Ministry of Human Resources. It starts with a settlement meeting before any court.",
+    "ar": "لم يتغير شيء؟ قدّم شكوى عمالية لدى وزارة الموارد البشرية. تبدأ بجلسة تسوية ودية قبل المحكمة.",
+    "law": "",
+    "law_ar": "",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "good",
+    "en": "If there was no valid reason, you may also be owed compensation of at least two months' pay, unless your contract names another sum.",
+    "ar": "إذا لم يكن هناك سبب مشروع فقد تستحق تعويضاً لا يقل عن أجر شهرين، ما لم يحدد عقدك تعويضاً آخر.",
+    "law": "Labour Law, Article 77",
+    "law_ar": "نظام العمل، المادة 77",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   }
+  ]
+ },
+ {
+  "id": "unpaid",
+  "en": "My salary is late",
+  "ar": "راتبي متأخر",
+  "steps": [
+   {
+    "when": "now",
+    "en": "Write down each month that is late or short, and save your bank statement.",
+    "ar": "دوّن كل شهر تأخر فيه الراتب أو نقص، واحفظ كشف حسابك البنكي.",
+    "law": "",
+    "law_ar": "",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "now",
+    "en": "Monthly pay has to arrive every month, through a bank.",
+    "ar": "يجب دفع الأجر الشهري كل شهر وعبر البنك.",
+    "law": "Labour Law, Article 90",
+    "law_ar": "نظام العمل، المادة 90",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "week",
+    "en": "Send a written request with a clear date.",
+    "ar": "أرسل طلباً مكتوباً بتاريخ محدد.",
+    "law": "",
+    "law_ar": "",
+    "tool": "/rights?want=salary",
+    "tool_en": "Write the letter",
+    "tool_ar": "اكتب الخطاب"
+   },
+   {
+    "when": "then",
+    "en": "No answer? File a labour complaint with the Ministry of Human Resources.",
+    "ar": "لا رد؟ قدّم شكوى عمالية لدى وزارة الموارد البشرية.",
+    "law": "",
+    "law_ar": "",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "good",
+    "en": "An employer who breaks their main duties gives you the right to leave without notice and keep all your rights. Get advice before you do it.",
+    "ar": "إخلال صاحب العمل بالتزاماته الجوهرية يعطيك حق ترك العمل دون إشعار مع الاحتفاظ بحقوقك. استشر مختصاً قبل ذلك.",
+    "law": "Labour Law, Article 81",
+    "law_ar": "نظام العمل، المادة 81",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   }
+  ]
+ },
+ {
+  "id": "quit",
+  "en": "I want to leave my job",
+  "ar": "أريد ترك عملي",
+  "steps": [
+   {
+    "when": "now",
+    "en": "Look at your contract: does it have an end date? Leaving a fixed contract early can cost you the pay for the time that is left.",
+    "ar": "انظر إلى عقدك: هل له تاريخ انتهاء؟ فترك العقد المحدد مبكراً قد يكلفك أجر المدة الباقية.",
+    "law": "Labour Law, Article 77",
+    "law_ar": "نظام العمل، المادة 77",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "now",
+    "en": "Count your years. Under two years you get no reward when you resign, and two to five years gives you a third.",
+    "ar": "احسب سنواتك. أقل من سنتين لا مكافأة عند الاستقالة، ومن سنتين إلى خمس تستحق الثلث.",
+    "law": "Labour Law, Article 85",
+    "law_ar": "نظام العمل، المادة 85",
+    "tool": "/end-of-service",
+    "tool_en": "See what you would get",
+    "tool_ar": "شاهد ما ستحصل عليه"
+   },
+   {
+    "when": "week",
+    "en": "With no end date and monthly pay, give at least 30 days' written notice.",
+    "ar": "إذا كان عقدك غير محدد وأجرك شهرياً فقدّم إشعاراً مكتوباً قبل 30 يوماً على الأقل.",
+    "law": "Labour Law, Article 75",
+    "law_ar": "نظام العمل، المادة 75",
+    "tool": "/rights?want=resign",
+    "tool_en": "Write the resignation",
+    "tool_ar": "اكتب الاستقالة"
+   },
+   {
+    "when": "then",
+    "en": "After your last day they have two weeks to pay you everything.",
+    "ar": "بعد آخر يوم أمامهم أسبوعان لدفع جميع حقوقك.",
+    "law": "Labour Law, Article 88",
+    "law_ar": "نظام العمل، المادة 88",
+    "tool": "/deadlines?what=left",
+    "tool_en": "Save the date",
+    "tool_ar": "احفظ الموعد"
+   }
+  ]
+ },
+ {
+  "id": "online",
+  "en": "Something I bought online went wrong",
+  "ar": "مشكلة في شراء من الإنترنت",
+  "steps": [
+   {
+    "when": "now",
+    "en": "Keep the order, the receipt, photos and the shop's messages.",
+    "ar": "احتفظ بالطلب والفاتورة والصور ورسائل المتجر.",
+    "law": "",
+    "law_ar": "",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "now",
+    "en": "Changed your mind? You have seven days from delivery to cancel, if you have not used it. You usually pay the cost of returning it.",
+    "ar": "غيّرت رأيك؟ أمامك سبعة أيام من الاستلام لفسخ العقد إذا لم تستخدمه. وتتحمل عادةً تكلفة الإرجاع.",
+    "law": "E-Commerce Law, Article 13",
+    "law_ar": "نظام التجارة الإلكترونية، المادة 13",
+    "tool": "/deadlines?what=bought",
+    "tool_en": "Save the date",
+    "tool_ar": "احفظ الموعد"
+   },
+   {
+    "when": "now",
+    "en": "Not delivered? If it is more than 15 days late you can cancel and get your money back.",
+    "ar": "لم يصل؟ إذا تأخر أكثر من 15 يوماً يحق لك الفسخ واسترداد ما دفعته.",
+    "law": "E-Commerce Law, Article 14",
+    "law_ar": "نظام التجارة الإلكترونية، المادة 14",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "week",
+    "en": "Ask the shop in writing for your money.",
+    "ar": "اطلب من المتجر استرداد المبلغ كتابةً.",
+    "law": "",
+    "law_ar": "",
+    "tool": "/rights?want=refund",
+    "tool_en": "Write the letter",
+    "tool_ar": "اكتب الخطاب"
+   },
+   {
+    "when": "then",
+    "en": "No answer? Complain to the Ministry of Commerce.",
+    "ar": "لا رد؟ قدّم بلاغاً إلى وزارة التجارة.",
+    "law": "",
+    "law_ar": "",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   }
+  ]
+ },
+ {
+  "id": "data",
+  "en": "A company will not leave my data alone",
+  "ar": "شركة لا تحترم بياناتي",
+  "steps": [
+   {
+    "when": "now",
+    "en": "Save the messages or calls, with the dates.",
+    "ar": "احفظ الرسائل أو المكالمات مع تواريخها.",
+    "law": "",
+    "law_ar": "",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "now",
+    "en": "Write to the company: stop marketing, delete my data, or send me a copy.",
+    "ar": "خاطب الشركة: إيقاف التسويق أو إتلاف بياناتك أو إعطاؤك نسخة منها.",
+    "law": "",
+    "law_ar": "",
+    "tool": "/rights?want=destroy",
+    "tool_en": "Write the letter",
+    "tool_ar": "اكتب الخطاب"
+   },
+   {
+    "when": "then",
+    "en": "They have 30 days to act.",
+    "ar": "أمامهم 30 يوماً للتنفيذ.",
+    "law": "PDPL Implementing Regulation, Article 3",
+    "law_ar": "اللائحة التنفيذية لنظام حماية البيانات، المادة 3",
+    "tool": "/deadlines?what=asked",
+    "tool_en": "Save the date",
+    "tool_ar": "احفظ الموعد"
+   },
+   {
+    "when": "then",
+    "en": "Still ignored? You can complain to SDAIA within 90 days of finding out.",
+    "ar": "ما زالوا يتجاهلونك؟ يحق لك تقديم شكوى إلى سدايا خلال 90 يوماً من علمك.",
+    "law": "PDPL Implementing Regulation, Article 37",
+    "law_ar": "اللائحة التنفيذية لنظام حماية البيانات، المادة 37",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   }
+  ]
+ },
+ {
+  "id": "leak",
+  "en": "My company leaked customer data",
+  "ar": "شركتي سرّبت بيانات العملاء",
+  "steps": [
+   {
+    "when": "now",
+    "en": "Stop the leak, and write down when you found out. The clock started then.",
+    "ar": "أوقف التسرب ودوّن وقت علمكم به، فالمهلة بدأت منه.",
+    "law": "",
+    "law_ar": "",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "now",
+    "en": "You have 72 hours to tell SDAIA if people could be harmed.",
+    "ar": "أمامكم 72 ساعة لإبلاغ سدايا إذا كان قد يضر الناس.",
+    "law": "PDPL Implementing Regulation, Article 24",
+    "law_ar": "اللائحة التنفيذية لنظام حماية البيانات، المادة 24",
+    "tool": "/breach",
+    "tool_en": "Open the clock and the notices",
+    "tool_ar": "افتح العداد والإشعارات"
+   },
+   {
+    "when": "week",
+    "en": "Tell the people affected in plain words, without delay.",
+    "ar": "أبلغوا المتأثرين بلغة واضحة ودون تأخير.",
+    "law": "PDPL Implementing Regulation, Article 24",
+    "law_ar": "اللائحة التنفيذية لنظام حماية البيانات، المادة 24",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "then",
+    "en": "Keep a copy of everything you sent and did.",
+    "ar": "احتفظوا بنسخة من كل ما أرسلتموه وفعلتموه.",
+    "law": "PDPL Implementing Regulation, Article 24",
+    "law_ar": "اللائحة التنفيذية لنظام حماية البيانات، المادة 24",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   }
+  ]
+ }
+]
