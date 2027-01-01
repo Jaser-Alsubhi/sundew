@@ -81,6 +81,9 @@ def test_a_slow_or_failing_model_is_overtaken(monkeypatch):
 def test_uploads(client):
     assert client.post("/api/extract", content=b"We delete data.").json()["text"] == "We delete data."
     assert client.post("/api/extract", content=b"%PDF-broken").status_code == 400
+    assert client.post("/api/extract", content=b"<html><body><p>We delete data.</p></body></html>").json()["text"] == "We delete data."
+    assert client.post("/api/extract", content=rb"{\rtf1 We \b delete\b0  data.\par}").json()["text"].split() == ["We", "delete", "data."]
+    assert "AI" in client.post("/api/extract", content=b"\x89PNG\r\n\x1a\nxxxx").json()["detail"]
     assert client.post("/api/extract", content=b"x" * 5_000_001).status_code == 413
 
 

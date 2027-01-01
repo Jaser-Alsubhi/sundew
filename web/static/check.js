@@ -144,6 +144,55 @@ function corrected(text, data) {
   return { text: [text.trim(), ...add].join("\n\n"), left };
 }
 
+// What the website itself does, next to what its policy admits.
+function deed(d) {
+  const item = make("li", "", `item ${d.status}`);
+  item.append(make("h4", `${w[`s_${d.kind}`]} ${ar ? d.name_ar : d.name}`));
+  if (d.does) item.append(make("p", ar ? d.does_ar : d.does));
+  item.append(make("p", w[`s_${d.status}`], "verdict"));
+  if (d.evidence) item.append(quote(w.r_policy, d.evidence, ""));
+  const foot = make("p", "", "meta");
+  foot.append(lawLink(d));
+  item.append(foot);
+  return item;
+}
+
+function deeds() {
+  const box = group(w.s_title, "deeds", site.does.map(deed), true);
+  const line = make("p", "", "quiet");
+  if (site.policy) {
+    const link = make("a", site.policy.replace(/^https?:\/\//, "").slice(0, 70));
+    link.href = site.policy;
+    link.target = "_blank";
+    link.rel = "noopener";
+    line.append(`${w.s_found} `, link, ". ");
+  }
+  line.append(`${w.s_cookies} ${site.cookies}. ${w.s_note}`);
+  box.querySelector("summary").after(line);
+  return box;
+}
+
+function noPolicy() {
+  $("go").disabled = false;
+  $("say").textContent = "";
+  $("summary").textContent = site.site;
+  $("note").textContent = w.s_nopolicy;
+  $("note").hidden = false;
+  $("groups").replaceChildren(deeds());
+  $("copyAll").hidden = $("fix").hidden = true;
+  draw(Object.fromEntries(needs.map((n) => [n.id, "missing"])));
+  $("caption").textContent = w.s_nopolicy;
+  reveal();
+}
+
+function reveal() {
+  document.body.classList.add("has-result");
+  $("more").hidden = true;
+  $("result").hidden = false;
+  $("result").focus({ preventScroll: true });
+  $("result").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+
 function group(title, cls, items, open) {
   const box = make("details", "", `group ${cls}`);
   box.open = open;
@@ -164,6 +213,7 @@ function show(data) {
     ["r_weak", "weak", by("weak").map(finding), true], ["r_unsure", "unsure", by("unsure").map(finding), true],
     ["r_coming", "coming", ((data.upcoming || {}).items || []).map((i) => soon(i, data.upcoming)), false], ["r_mentioned", "met", by("mentioned").map(finding), false], ["r_met", "met", by("met").map(finding), false]].filter((g) => g[2].length);
   $("groups").replaceChildren(...groups.map(([key, cls, items, open]) => group(w[key], cls, items, open)));
+  if (site && (site.does.length || site.cookies)) $("groups").prepend(deeds());
   const coming = document.querySelector("details.coming summary");
   if (coming) coming.after(make("p", ar ? data.upcoming.status_ar : data.upcoming.status, "quiet"));
   const covered = by("met").length + by("mentioned").length;
@@ -178,32 +228,33 @@ function show(data) {
   $("fix").hidden = !(missing.length || data.conflicts.length || by("weak").length);
   draw(Object.fromEntries(data.findings.map((f) => [f.id, f.status])));
   $("caption").textContent = $("summary").textContent;
-  document.body.classList.add("has-result");
-  $("more").hidden = true;
-  $("result").hidden = false;
-  $("result").focus({ preventScroll: true });
-  $("result").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  reveal();
 }
 
 async function open(url) {
-  const reply = await fetch("/api/page", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ url }) });
+  const reply = await fetch("/api/site", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ url }) });
   const data = await reply.json().catch(() => ({}));
   if (!reply.ok) throw new Error(reply.status === 429 ? w.too_many : typeof data.detail === "string" ? data.detail : w.error);
-  return data.text;
+  return data;
 }
 
 const isLink = (text) => /^(https?:\/\/\S+|[\w-]+(\.[\w-]+)*\.[a-z]{2,}(\/\S*)?)$/i.test(text.trim());
 let from = "";
+let site = null;
 
 async function check() {
   if ($("go").disabled) return;
   let text = $("text").value.trim();
   from = "";
+  site = null;
   if (isLink(text)) {
     from = text;
     $("go").disabled = true;
     $("say").textContent = w.opening;
-    try { text = $("text").value = await open(text); } catch (error) {
+    try {
+      site = await open(text);
+      text = $("text").value = site.text;
+    } catch (error) {
       $("say").textContent = error instanceof TypeError ? w.error : error.message;
       $("go").disabled = false;
       return;
@@ -211,6 +262,7 @@ async function check() {
   }
   history.replaceState(null, "", from ? `?check=${encodeURIComponent(from)}` : location.pathname);
   $("share").hidden = !from;
+  if (site && !text) { noPolicy(); return; }
   if (text.length < 20) { $("go").disabled = false; $("say").textContent = w.too_short; $("text").focus(); return; }
   $("go").disabled = true;
   $("go").textContent = w.busy;
@@ -313,5 +365,11 @@ $("save").onclick = () => {
   print();
 };
 draw(null);
-const given = new URLSearchParams(location.search).get("check");
+// Phones share a page either as a link or inside a line of text.
+const sent = new URLSearchParams(location.search);
+const given = sent.get("check") || ((sent.get("shared") || "").match(/https?:\/\/\S+/) || [""])[0];
+try {
+  // The policy writer sends its draft here to be checked.
+  if (sessionStorage.getItem("go")) { sessionStorage.removeItem("go"); setTimeout(check); }
+} catch { /* storage is off */ }
 if (given && isLink(given)) { $("text").value = given; check(); }

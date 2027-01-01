@@ -3,12 +3,14 @@
 Visitors choose the address, so it must never lead back into the server's own network. Every hop is looked up first,
 private addresses are refused, and the request goes to the very address that was checked.
 """
+import codecs
 import io
 import ipaddress
 import re
 import socket
 import zipfile
 from collections import Counter
+from dataclasses import dataclass
 from html import unescape
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
@@ -66,8 +68,21 @@ def safe_address(host: str, port: int) -> str:
     return sorted(found, key=lambda a: ":" in a)[0]  # IPv4 first
 
 
-def download(url: str, transport=None) -> tuple[bytes, str]:
-    """The page's bytes and its character set."""
+@dataclass
+class Page:
+    url: str
+    data: bytes
+    charset: str
+    cookies: int = 0  # how many were set before the visitor agreed to anything
+
+    @property
+    def html(self) -> str:
+        return "" if self.data.startswith((b"%PDF", b"PK")) else self.data.decode(self.charset, "replace")
+
+
+def download(url: str, transport=None) -> Page:
+    """Open a public page, checking every address on the way."""
+    cookies = 0
     for _ in range(5):
         parts = urlsplit(url)
         if parts.scheme not in ("http", "https") or not parts.hostname or parts.username or parts.port not in (None, 80, 443):
@@ -80,6 +95,7 @@ def download(url: str, transport=None) -> tuple[bytes, str]:
                     "GET", pinned, headers={"host": parts.netloc, "accept": "text/html,application/pdf",
                                             "user-agent": "Mozilla/5.0 (compatible; Sundew; +https://sundew.onrender.com/about)"},
                     extensions={"sni_hostname": parts.hostname}) as reply:
+                cookies += len(reply.headers.get_list("set-cookie"))
                 if reply.is_redirect:
                     url = urljoin(url, reply.headers.get("location", ""))
                     continue
@@ -90,7 +106,7 @@ def download(url: str, transport=None) -> tuple[bytes, str]:
                     data += piece
                     if len(data) > LARGEST:
                         raise Unreadable("That page is larger than 5 MB.")
-                return bytes(data), reply.charset_encoding or "utf-8"
+                return Page(url, bytes(data), _charset(reply.charset_encoding), cookies)
         except (httpx.HTTPError, httpx.InvalidURL):
             raise Unreadable("That website did not answer. Copy the text and paste it here.") from None
     raise Unreadable("That address keeps sending us somewhere else.")
@@ -112,26 +128,64 @@ def unwrap(text: str) -> str:
     return "\n".join(out)
 
 
+def picture(data: bytes) -> str:
+    """The kind of photo this is, or nothing."""
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return "image/png"
+    if data[:3] == b"\xff\xd8\xff":
+        return "image/jpeg"
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return "image/webp"
+    return "image/heic" if data[4:12] in (b"ftypheic", b"ftypheix", b"ftypmif1") else ""
+
+
+def _rtf(text: str) -> str:
+    text = re.sub(r"\{\\(?:fonttbl|colortbl|stylesheet|info|\*)[^{}]*(?:\{[^{}]*\}[^{}]*)*\}", "", text)
+    text = re.sub(r"\\u(-?\d+) ?\??", lambda m: chr(int(m[1]) % 65536), text)
+    text = re.sub(r"\\'([0-9a-f]{2})", lambda m: bytes.fromhex(m[1]).decode("cp1256", "replace"), text)
+    return re.sub(r"\\[a-z]+-?\d* ?|[{}]", "", re.sub(r"\\(?:par|line)\b ?", "\n", text))
+
+
 def text_from(data: bytes, charset: str = "utf-8") -> str:
-    """Text from a PDF, a Word file or plain text."""
+    """Text from a PDF, a Word or OpenDocument file, RTF, a saved web page or plain text."""
     if data.startswith(b"%PDF"):
         return unwrap("\n".join(p.extract_text() or "" for p in PdfReader(io.BytesIO(data)).pages[:60]))
     if data.startswith(b"PK"):
-        with zipfile.ZipFile(io.BytesIO(data)) as box, box.open("word/document.xml") as body:
-            xml = body.read(LARGEST * 4 + 1)  # a small file can unpack into a huge one
+        with zipfile.ZipFile(io.BytesIO(data)) as box:
+            inside = next((n for n in ("word/document.xml", "content.xml") if n in box.namelist()), None)
+            if not inside:
+                raise Unreadable("That kind of file is not supported. Use a PDF, a Word file, a photo or plain text.")
+            with box.open(inside) as body:
+                xml = body.read(LARGEST * 4 + 1)  # a small file can unpack into a huge one
         if len(xml) > LARGEST * 4:
             raise Unreadable("That file is too large.")
-        words = re.sub(r"<w:(?:tab|br)[^>]*>", " ", xml.decode("utf-8")).replace("</w:p>", "\n")
-        return unescape(re.sub(r"<[^>]+>", "", words))
-    return data.decode(charset)
+        words = re.sub(r"<(?:w:(?:tab|br)|text:(?:s|tab|line-break))\b[^>]*>", " ", xml.decode("utf-8"))
+        return unescape(re.sub(r"<[^>]+>", "", re.sub(r"</(?:w:p|text:p|text:h)>", "\n", words)))
+    if data.startswith(b"{\\rtf"):
+        return _rtf(data.decode("latin-1"))
+    if data.startswith((b"\xff\xfe", b"\xfe\xff")):
+        return data.decode("utf-16")
+    text = data.decode(charset)
+    return text_of(text) if re.match(r"\s*<(?:!doctype html|html|body|div|p)\b", text, re.IGNORECASE) else text
 
 
-def read_page(url: str, transport=None) -> str:
-    data, charset = download(url, transport)
+def _charset(name: str | None) -> str:
     try:
-        text = text_from(data) if data.startswith((b"%PDF", b"PK")) else text_of(data.decode(charset, "replace"))
-    except Exception:  # damaged files and unknown character sets fail in many ways
+        return codecs.lookup(name or "utf-8").name
+    except LookupError:
+        return "utf-8"
+
+
+def text_of_file(page: Page) -> str:
+    """The readable text of a page, or a clear reason why there is none."""
+    try:
+        text = text_from(page.data) if page.data.startswith((b"%PDF", b"PK")) else text_of(page.html)
+    except Exception:  # damaged files fail in many ways
         raise Unreadable("That page could not be read. Copy the text and paste it here.") from None
     if len(text.split()) < 60:
         raise Unreadable("There is almost no text on that page. Some sites load it later, so copy the text and paste it here.")
     return text
+
+
+def read_page(url: str, transport=None) -> str:
+    return text_of_file(download(url, transport))
