@@ -17,6 +17,8 @@ jobs:
         run: '[ -n "$DATABASE_URL" ] && [ -n "$BACKUP_KEY" ] && echo "yes=1" >> "$GITHUB_OUTPUT" || echo "Accounts are not switched on yet."'
       - if: steps.on.outputs.yes
         run: |
+          # The project is public, so a short key would leave the copy open to guessing.
+          [ "${#BACKUP_KEY}" -ge 24 ] || { echo "BACKUP_KEY is too short."; exit 1; }
           set -o pipefail
           docker run --rm -e DATABASE_URL postgres:18-alpine sh -c 'pg_dump --no-owner --clean --if-exists "$DATABASE_URL"' \
             | openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -pass env:BACKUP_KEY -out accounts.sql.enc
