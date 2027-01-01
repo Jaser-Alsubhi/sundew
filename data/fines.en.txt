@@ -1,0 +1,293 @@
+Air conditioning that is broken or too weak to keep the shop at 25°C or below
+Water leaking from the air conditioning, or standing water
+An inside layout that does not let work, staff and equipment move easily and in order
+Floors that do not meet the requirements
+No clear glass that lets people see into the shop front
+Faults in the shop front glass, such as scratches, weld marks or holes
+An outside staircase made of unsafe or slippery material
+Dirty, cracked or damaged walls or ceilings
+Ceilings that are not smooth or not painted
+A false ceiling that is affected by damp
+No ramp, toilet or parking space for people with disabilities
+Tools and equipment that are not maintained, cleaned and sterilised regularly, or are not fit for use
+Not having the working equipment the job needs
+Not having at least one insect or rodent trap
+No water heater in a barbershop or women's salon
+Any other breach of the premises or equipment rules that has no fine of its own
+Using an ordinary bulb in the steriliser instead of the ultraviolet lamp
+Not using single-use shaving items for each customer, such as the blade, cape, neck strip, brush and wipe
+Using a sponge or reusable brush to put powder on the skin or head, or to remove hair after shaving
+No cabinet for sterilised tools, for shaving supplies, or for cleaning products
+No basin for washing hair
+Using cloth towels or aprons instead of absorbent paper towels
+Not serving a customer with a disability in their own wheelchair, or in the shop's chair if they prefer
+Children's haircutting set up without being separated from the men's chairs
+Shaving a customer who has a rash on the face or signs of illness on the scalp
+Doing medical work, such as treating skin conditions of the face or head
+Keeping a customer's own shaving kit in the shop
+Using devices meant for medical use
+Using hair dyes, products or mixtures that are not allowed, not up to standard, unlicensed, of unknown origin, or that claim to be medical
+No posters that explain good health practice
+No service table, cracked or faulty mirrors, or chairs that are rough or cracked
+More service chairs than allowed, or chairs closer together than the required distance
+No chairs that suit a child's size and age in a children's barbershop
+Using alum
+Any other breach of the barbershop rules that has no fine of its own
+A shop front that lets people see inside a women's salon
+Cameras inside a women's salon
+Not having at least one toilet and one hand basin in a women's salon
+More than one entrance to a women's salon, apart from the emergency exit
+No "Men not allowed" sign at a women's salon
+Not having at least one service chair
+Using powders or products that do not meet the approved standards
+Making or inventing mixtures for beauty or medical purposes, to use or to sell
+Breaking the rules on storing beauty products
+Leaving beauty tools uncovered when they are not in use
+Using beauty products that have expired
+Any other breach of the women's salon rules that has no fine of its own
+Putting clothes straight on the floor in a laundry
+Not separating the place for collecting clean clothes from the ironing area
+No proper collection counter with a surface that is easy to clean, such as marble or granite
+No posters in a self-service laundry on how to use the washers and dryers
+Not connecting the steam outlet to the drain
+No electric conveyors or rustproof rails in a laundry
+Not following the rules on receiving patients' clothes or hospital linen, washing them, or protecting staff
+No separate place and washers for hospital clothes
+No separate place and washers for hospital clothes
+Not covering the ironing table with a clean cloth
+Not separating the sections of the laundry as the rules require
+No proper place for the generator and steam outlet, or not leaving the space around machines that the manual asks for
+No plastic or rustproof containers for items waiting to be washed, or dirty ones
+Breaking the storeroom rules for laundries
+No contract between the hospital or health centre and the laundry that washes its linen
+Taking healthy people's clothes in a laundry for patients
+Receiving patients' clothes in bags that are not sealed, or with no colour to show the risk
+Using untrained staff in a laundry for patients' clothes and hospital linen
+Washing clothes in a shop that is only for drop-off and collection
+No thermometer in the sections of a laundry
+Not writing the laundry's details on its delivery vehicles as required
+No record of home deliveries
+Not fixing equipment firmly inside the delivery vehicle
+Not hanging clean clothes properly during delivery
+Any other breach of the laundry rules that has no fine of its own
+Letting waste pile up
+Dirty hand basins or toilets
+Using cloth towels more than once to clean surfaces and tools
+Dust and dirt on ceilings, walls, floors or lights, or insects on them
+No clear sign or poster about hygiene rules
+No covered bin that opens without using hands
+Pests in the premises, alive or dead, or their traces
+Any other breach of the hygiene rules that has no fine of its own
+No health certificate for a worker who needs one
+Not renewing the health certificate of a worker who needs one
+Changing the details on a health certificate
+A health certificate so damaged that it is hard to recognise
+No health inspection record, or not showing it to inspectors, where the electronic system is not used
+Tampering with the health inspection record by scratching, erasing or any other way
+Workers with signs of illness, wounds or sores
+Poor personal hygiene, such as unwashed hands, long nails or uncovered long hair
+Staff not wearing gloves, masks, hair covers and uniform during working hours
+Laundry staff not wearing work clothes and non-slip plastic shoes
+Employing someone whose medical tests show a germ, virus or disease that can spread
+Unhealthy habits while working, such as touching the nose or mouth, or spitting
+Eating or drinking at work outside the place meant for it
+Keeping workers' personal things outside the place meant for them
+Sleeping or smoking in the workplace
+No barriers or space between sewing machines
+Not using cabinets or shelves for rolls of fabric
+Display shelves higher than 2 metres, including the goods on them
+Putting goods on the shop floor
+Any other breach of the tailoring shop rules that has no fine of its own
+Display shelves higher than 2 metres, including the goods on them
+Putting goods on the shop floor
+Aisles between shelves narrower than 70 cm
+Displaying goods on the checkout counter
+Any other breach of the spare parts shop rules that has no fine of its own
+Serving shisha without a permit
+Preparing shisha at the front of the café or restaurant
+Mixing tobacco inside the café or restaurant
+Storing shisha tobacco badly or in dirty conditions
+Not giving each customer their own mouthpiece
+Serving shisha to anyone under 18
+Selling cigarettes in a shop or outlet smaller than the allowed size
+Any other breach of the tobacco and shisha rules that has no fine of its own
+No commercial waste contract, or one that has expired
+Commercial waste containers so full that they look bad and spill over
+No containers for a central market
+No containers for a place of lodging
+Not enough containers for the waste the business makes each day
+Not sorting waste into the place meant for each type
+Putting unlicensed containers in public places
+Getting a street cleaner to do private work during their shift
+Running a business without a licence
+Not showing the licence in a clear place
+Licence details that are not clear
+Not renewing the licence after it expires
+Carrying on business with an expired licence
+Not showing the licence QR code where people can reach it when the shop is closed
+Adding another activity without a licence for it
+Running a different activity from the one on the licence
+Opening before the licensing steps are finished
+Opening after midnight without a 24-hour permit (all businesses except women's salons)
+Opening after 11 pm without a 24-hour permit (women's salons)
+Working outside the licensed premises, or using the pavement or setback without a permit
+No sign, sticker or screen in the shop with the numbers for reporting problems
+A size or name on the shop sign that does not match the licence
+The owner not going to the municipality to finish the steps after two official notices in a row
+No sign, sticker or screen in reception that shows the prices of services or products
+Giving incorrect documents for an instant licence, after two official notices
+The shop or business does not exist at the address
+A street vendor working in a place that is not allowed
+A street vendor working with an expired licence
+A street vendor doing a different activity from the licensed one
+A street vendor doing an activity that is not allowed
+Any other breach of the licensing rules that has no fine of its own
+Breaking the seals and reopening before the municipality's closure period ends
+Removing or covering the closure notice the municipality put on the premises
+Workers running away from the premises during an inspection
+The manager helping workers to run away, or stopping or getting in the way of the inspection
+No outside sign that shows the opening hours
+Taking down the shop sign while still doing business
+Closing off parking, or putting up "customers only" parking signs
+No childcare centre of at least 50 m² in an enclosed mall of 40,000 m² or more
+No breastfeeding room of the required size in a mall or shopping centre
+Dropping litter while walking, or from a car window
+Putting stickers on traffic lights, lamp posts, shop fronts, buildings or house doors
+Writing on walls
+Leaving a wrecked or broken-down vehicle in a public place, car park or street for more than seven days
+Damaging children's play equipment or benches in parks and public squares
+Lighting a fire on grass
+A carrier's containers left full for more than a day
+Dirty commercial waste containers
+Dirty vehicles that carry commercial waste
+The carrier not being registered on the electronic tracking platforms
+No tracking device on the vehicle and container to the municipality's specification
+No weight sensors on the vehicle and container
+Changing the stickers on the vehicle that show the type of waste
+No transport permit for the vehicle
+Tampering with the tracking device or weight sensors
+No contractor's name on the safety barriers
+The contractor not putting in crossings for pedestrians
+Digging without a licence, or in a different place from the one on the licence
+Not renewing a digging licence, or going beyond it
+Not cutting the asphalt and base layers the way the municipality requires
+Not filling the hole and putting the site back as it was
+Not clearing the rubble after the work ends
+No fence, signs or reflective warnings where the work is a danger to pedestrians or traffic
+Not maintaining the fence or warning signs at the work site
+No signs with the names of the client, the supervising consultant and the contractor
+Damaging asphalt or paved streets with tracked vehicles or other equipment
+Closing a street without a permit
+Cutting lamp post cables
+Damaging pavements, kerbs, lamp posts, distribution boards or other municipal property, or the pavement outside homes
+Removing plants or trees, or damaging public gardens, palms, tree guards or watering systems
+Soil, ready-mix concrete or similar falling from trucks, or not covering the load
+Sewage leaking into the street from a home
+Sewage leaking into the street from a commercial building
+Sewage leaking into the street from a suction tanker
+Mixing cement on the asphalt or pavement
+Pumping water into flood channels or places that are not allowed
+Adding speed bumps without approval
+The supervising consultant not following the contractor's digging, filling and reinstatement to the end
+Using filling material that does not meet the approved standards
+Blocking pedestrians on pavements or crossings in any way
+Using a digging licence for something it does not cover
+Cutting a main or branch line of a public service, such as water, sewage or firefighting
+Not using a paving machine for asphalt work
+A dirty site during or after the work
+Not securing road crossings to the required standard
+Storing materials outside the line of the digging
+Site workers not using personal safety equipment
+Not pumping the water out of the bottom of the trench
+Not supporting the sides of the trench
+Using an emergency digging permit for work that is not an emergency
+No cover on a manhole, or not maintaining the cover
+Leaving concrete blocks on empty land for 48 hours
+Removing an official speed bump, or part of it, without permission
+Any other breach of the road rules that has no fine of its own
+Building over a larger share of the land than the licence and the building rules allow, when there is a building licence
+Building more floors than the licence and the building rules allow
+Not keeping the required setbacks, while staying within the allowed building share
+Going beyond the licence in any other way that the building rules do not allow
+A building that conflicts with the planning lines
+A building that fits the planning lines and building rules and does not harm the neighbours, or whose harm can be removed
+A building that breaks the building rules and harms the neighbours in a way that cannot be put right
+Starting to build, demolish or renovate without a licence
+Building, demolishing or renovating without a contract with an approved waste carrier
+Not renewing the building licence
+Building differently from the licensed plans, without breaking the building rules
+An engineering office supervising work that follows the building rules but has no licence
+An engineering office supervising work that breaks the building rules
+An engineering office not meeting the requirements and documents for a building licence
+A contractor who takes part in building without a licence
+A contractor who takes part in going beyond a building licence or its conditions
+Not removing a building at risk of collapse within two months of the owner being told
+Not removing building or renovation waste
+Dumping building waste on other people's land or in public places
+Taking soil from a place that is not meant for it
+Leaving cesspits without protective covers
+Not fencing or planting around land in the areas the municipality names
+No sign at the building site that shows the licence details
+Using a building for something other than its purpose
+Not providing the parking the building licence requires
+Turning a parking floor into something else
+A ready-mix plant supplying concrete to a site with no building licence
+Building a mobile tower or antenna without a licence, when it meets the technical rules
+Building a mobile tower or antenna without a licence, when it does not meet the technical rules
+Involving the contractor in building a tower that has no permit
+Placing mobile units and electrical loads without a licence
+Not keeping the required setbacks for towers
+Not keeping to the allowed tower height
+Not keeping to the licensed area
+Any other breach of the tower and antenna rules that has no fine of its own
+Not providing the basic services at a petrol station
+Dirty toilets at a petrol station
+A dirty petrol station
+No free air service at a petrol station
+No operating licence for a petrol station
+Not renewing a petrol station's operating licence
+No public toilets at a petrol station
+No signs at the entrance and exit of a petrol station
+No price screen at a petrol station, as the rules require
+Price screen at a petrol station not switched on
+Not supplying all types of petrol, for class A and B stations
+Not supplying diesel, for class A stations
+Not repairing damaged roads, parking or pavements inside the station
+Not providing parking, toilets and ramps for people with disabilities
+Any other breach of the petrol station rules that has no fine of its own
+Not showing the fee collection certificate clearly to everyone
+Showing an out-of-date fee collection certificate
+Showing a fee collection certificate that was changed or is not clear
+Not declaring all revenue within five days of the end of each month
+Charging a different fee from the set one, or declaring less than is due
+Not paying the fee within fifteen days of the end of each month
+No accounting system that meets the fee collection requirements
+Not showing the fee rate clearly as a separate line on the customer's invoice
+Getting in the way of a fee inspection, or not giving the inspector the information and documents
+Putting up a sign or advert without a licence
+Putting a sign or advert on a vehicle without a licence
+A sign or advert larger than the licence allows
+Using generators without approval, or ones that leak, smell or disturb people
+Not removing a sign or advert after the licence ends and putting the place back as it was
+Any other breach of the sign and advert rules that has no fine of its own
+Refusing to sell
+Refusing to give an invoice
+Charging more than the price the Minister of Commerce set for essential goods
+Charging more than the price the responsible authority set
+No prices on goods on display
+Wasting more than 5% of the weekly allowance of flour, dough or bread
+Repacking subsidised flour, or using it for something it was not meant for
+An automatic or semi-automatic bakery that receives subsidised flour not offering flat bread and samoli rolls
+Refusing electronic payment, or not offering it
+Holding or displaying goods of unknown origin or with misleading information
+Breaches of the energy efficiency label
+Any other breach of the selling rules that has no fine of its own
+Not renewing the operating licence of the establishment
+Not renewing the licence of health practitioners who work there
+Poor general cleanliness
+Not following the rules for getting rid of medical waste
+Removing the closure notice from the entrance, or reopening without approval
+Getting in the way of health inspectors
+Staff running away during an inspection in any way
+Refusing to sell or serve without a legal reason
+Letting health practitioners work outside their specialism without acting against them
