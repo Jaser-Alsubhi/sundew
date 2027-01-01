@@ -16,13 +16,13 @@ from fastapi.responses import FileResponse, PlainTextResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, Field
-from pypdf import PdfReader
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from sundew import llm
 from sundew.ask import answer
 from sundew.audit import audit, requirements
 from sundew.corpus import DATA, load, sources
+from sundew.page import Unreadable, read_page, text_from
 from sundew.safety import LIMIT
 from sundew.search import Index, pack, saved_vectors
 from web import brand
@@ -57,6 +57,10 @@ templates = Jinja2Templates(directory=HERE / "templates", trim_blocks=True, lstr
 class Policy(BaseModel):
     text: str = Field(min_length=20, max_length=200_000)
     quick: bool = Field(False, description="Only the part that needs no AI, which answers at once")
+
+
+class Link(BaseModel):
+    url: str = Field(min_length=4, max_length=2000)
 
 
 class Question(BaseModel):
@@ -224,9 +228,20 @@ def score_file():
     return scores()
 
 
+@app.post("/api/page")
+def from_link(link: Link, request: Request):
+    """The text of a policy that is published on a website. Nothing is kept."""
+    limit(request)
+    url = link.url.strip()
+    try:
+        return {"text": read_page(url if "://" in url else f"https://{url}")[:LIMIT]}
+    except Unreadable as error:
+        raise HTTPException(400, str(error))
+
+
 @app.post("/api/extract")
 async def extract(request: Request):
-    """Turn an uploaded PDF or text file into text. Held in memory only."""
+    """Turn an uploaded PDF, Word or text file into text. Held in memory only."""
     limit(request)
     data = bytearray()
     async for piece in request.stream():
@@ -234,12 +249,9 @@ async def extract(request: Request):
         if len(data) > MAX_FILE:
             raise HTTPException(413, "The file is larger than 5 MB.")
     try:
-        if data.startswith(b"%PDF"):
-            text = "\n".join(p.extract_text() or "" for p in PdfReader(io.BytesIO(bytes(data))).pages[:60])
-        else:
-            text = data.decode("utf-8")
-    except Exception:  # pypdf raises many kinds of error on a damaged file
-        raise HTTPException(400, "That file could not be read. Use a PDF or a text file.")
+        text = text_from(bytes(data))
+    except Exception:  # damaged files fail in many ways
+        raise HTTPException(400, "That file could not be read. Use a PDF, Word or text file.")
     if not text.strip():
         raise HTTPException(400, "No text found. A scanned PDF will not work.")
     return {"text": text[:LIMIT]}

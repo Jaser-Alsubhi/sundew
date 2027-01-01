@@ -6,13 +6,14 @@
 <p class="lead">{{ w.lead }}</p>
 <form id="form" novalidate>
 <label for="text">{{ w.label }}</label>
-<textarea id="text" dir="auto" rows="9" placeholder="{{ w.holder }}" required></textarea>
+<textarea id="text" dir="auto" rows="6" placeholder="{{ w.holder }}" required></textarea>
 <div class="under">
-<label class="file"><input type="file" id="file" accept=".pdf,.txt,.md"><span>{{ w.file }}</span></label>
-<span class="tries">{{ w.try }} {% for s in samples %}<button type="button" class="link" data-sample="{{ s.id }}">{{ s.name }}</button>{% endfor %}</span>
-</div>
 <button id="go" class="main">{{ w.go }}</button>
+<button type="button" class="line" id="paste" hidden>{{ w.paste }}</button>
+<label class="file line"><input type="file" id="file" accept=".pdf,.docx,.txt,.md"><span>{{ w.file }}</span></label>
+</div>
 <p id="say" class="say" role="status"></p>
+<p class="tries">{{ w.try }} {% for s in samples %}<button type="button" class="link" data-sample="{{ s.id }}">{{ s.name }}</button> {% endfor %}</p>
 <p class="quiet">{{ w.short_privacy }}</p>
 </form>
 </div>
@@ -26,7 +27,7 @@
 
 <section id="result" class="result" hidden aria-live="polite" tabindex="-1">
 <div class="result-head"><h2 id="summary"></h2>
-<div class="acts"><button type="button" id="copyAll" class="line">{{ w.r_all }}</button><button type="button" id="save" class="line">{{ w.r_save }}</button><button type="button" id="again" class="line">{{ w.r_again }}</button></div></div>
+<div class="acts"><button type="button" id="fix" class="main">{{ w.r_fix }}</button><button type="button" id="copyAll" class="line">{{ w.r_all }}</button><button type="button" id="save" class="line">{{ w.r_save }}</button><button type="button" id="share" class="line" hidden>{{ w.r_share }}</button><button type="button" id="again" class="line">{{ w.r_again }}</button></div></div>
 <p id="note" class="note" hidden></p>
 <div id="groups"></div>
 <p class="quiet">{{ w.legal }} <a href="https://github.com/Jaser-Alsubhi/sundew/issues/new?template=wrong-result.md" rel="noopener">{{ w.r_wrong }}</a></p>

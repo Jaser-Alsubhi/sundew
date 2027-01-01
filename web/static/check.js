@@ -88,6 +88,11 @@ function clash(c) {
   const item = make("li", "", "item");
   const head = make("h4", ar ? c.title_ar : c.title);
   item.append(head, make("p", ar ? c.why_ar : c.why), quote(w.r_policy, c.quote, "bad"), quote(w.r_law, c.law_quote, "law", "ltr"));
+  if (c.instead) {
+    const add = quote(w.r_instead, c.instead, "add");
+    add.append(copier(c.instead));
+    item.append(add);
+  }
   const foot = make("p", "", "meta");
   foot.append(lawLink(c), make("span", w[`c_${c.confidence}`]));
   item.append(foot);
@@ -112,6 +117,33 @@ function finding(f) {
   return item;
 }
 
+function soon(change, draft) {
+  const item = make("li", "", "item");
+  const foot = make("p", "", "meta");
+  const link = make("a", w.r_draft, "place");
+  link.href = draft.url;
+  link.target = "_blank";
+  link.rel = "noopener";
+  foot.append(make("span", `${w.r_draft_art} ${change.article}`), link);
+  item.append(make("h4", ar ? change.title_ar : change.title), make("p", ar ? change.why_ar : change.why), foot);
+  return item;
+}
+
+// The visitor's own text, with unlawful sentences replaced and missing ones added at the end.
+function corrected(text, data) {
+  let left = 0;
+  for (const c of data.conflicts) {
+    if (c.instead && text.includes(c.quote)) text = text.replace(c.quote, () => c.instead);
+    else left += 1;
+  }
+  const add = [];
+  for (const f of data.findings) {
+    if (f.status === "weak" && f.fix && text.includes(f.evidence)) text = text.replace(f.evidence, () => f.fix);
+    else if (f.status === "missing" || f.status === "weak") add.push(clause(f));
+  }
+  return { text: [text.trim(), ...add].join("\n\n"), left };
+}
+
 function group(title, cls, items, open) {
   const box = make("details", "", `group ${cls}`);
   box.open = open;
@@ -130,8 +162,10 @@ function show(data) {
   const missing = by("missing").sort((a, b) => order[a.priority] - order[b.priority]);
   const groups = [["r_illegal", "illegal", data.conflicts.map(clash), true], ["r_missing", "missing", missing.map(finding), true],
     ["r_weak", "weak", by("weak").map(finding), true], ["r_unsure", "unsure", by("unsure").map(finding), true],
-    ["r_mentioned", "met", by("mentioned").map(finding), false], ["r_met", "met", by("met").map(finding), false]].filter((g) => g[2].length);
+    ["r_coming", "coming", ((data.upcoming || {}).items || []).map((i) => soon(i, data.upcoming)), false], ["r_mentioned", "met", by("mentioned").map(finding), false], ["r_met", "met", by("met").map(finding), false]].filter((g) => g[2].length);
   $("groups").replaceChildren(...groups.map(([key, cls, items, open]) => group(w[key], cls, items, open)));
+  const coming = document.querySelector("details.coming summary");
+  if (coming) coming.after(make("p", ar ? data.upcoming.status_ar : data.upcoming.status, "quiet"));
   const covered = by("met").length + by("mentioned").length;
   $("summary").textContent = ar
     ? `${missing.length} ناقص، و${data.conflicts.length} مخالف للنظام، و${covered} من ${data.findings.length} مذكور`
@@ -141,6 +175,7 @@ function show(data) {
   $("note").hidden = !notes.length;
   $("note").textContent = notes.join(" ");
   $("copyAll").hidden = !missing.length;
+  $("fix").hidden = !(missing.length || data.conflicts.length || by("weak").length);
   draw(Object.fromEntries(data.findings.map((f) => [f.id, f.status])));
   $("caption").textContent = $("summary").textContent;
   document.body.classList.add("has-result");
@@ -150,9 +185,33 @@ function show(data) {
   $("result").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 
+async function open(url) {
+  const reply = await fetch("/api/page", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ url }) });
+  const data = await reply.json().catch(() => ({}));
+  if (!reply.ok) throw new Error(reply.status === 429 ? w.too_many : typeof data.detail === "string" ? data.detail : w.error);
+  return data.text;
+}
+
+const isLink = (text) => /^(https?:\/\/\S+|[\w-]+(\.[\w-]+)*\.[a-z]{2,}(\/\S*)?)$/i.test(text.trim());
+let from = "";
+
 async function check() {
-  const text = $("text").value.trim();
-  if (text.length < 20) { $("say").textContent = w.too_short; $("text").focus(); return; }
+  if ($("go").disabled) return;
+  let text = $("text").value.trim();
+  from = "";
+  if (isLink(text)) {
+    from = text;
+    $("go").disabled = true;
+    $("say").textContent = w.opening;
+    try { text = $("text").value = await open(text); } catch (error) {
+      $("say").textContent = error instanceof TypeError ? w.error : error.message;
+      $("go").disabled = false;
+      return;
+    }
+  }
+  history.replaceState(null, "", from ? `?check=${encodeURIComponent(from)}` : location.pathname);
+  $("share").hidden = !from;
+  if (text.length < 20) { $("go").disabled = false; $("say").textContent = w.too_short; $("text").focus(); return; }
   $("go").disabled = true;
   $("go").textContent = w.busy;
   $("say").textContent = w.wait;
@@ -186,17 +245,44 @@ $("form").onsubmit = (event) => { event.preventDefault(); check(); };
 for (const button of document.querySelectorAll("[data-sample]")) {
   button.onclick = () => { $("text").value = samples.find((s) => s.id === button.dataset.sample).text; $("text").scrollTop = 0; check(); };
 }
-$("file").onchange = async () => {
-  const file = $("file").files[0];
-  if (!file) return;
-  $("say").textContent = w.busy;
+async function load(file) {
+  if (!file || $("go").disabled) return;
+  $("say").textContent = w.reading;
   try {
     const reply = await fetch("/api/extract", { method: "POST", body: file });
     const data = await reply.json();
-    $("say").textContent = reply.ok ? "" : data.detail;
-    if (reply.ok) $("text").value = data.text;
-  } catch { $("say").textContent = w.error; }
-  $("file").value = "";
+    if (!reply.ok) throw new Error(reply.status === 429 ? w.too_many : data.detail);
+    $("text").value = data.text;
+    check();
+  } catch (error) { $("say").textContent = error instanceof TypeError ? w.error : error.message; }
+}
+
+$("file").onchange = async () => { await load($("file").files[0]); $("file").value = ""; };
+
+// A file can be dropped anywhere on the page, or pasted.
+const carries = (event) => [...event.dataTransfer.types].includes("Files");
+addEventListener("dragover", (event) => { if (carries(event)) { event.preventDefault(); $("text").classList.add("drop"); } });
+addEventListener("dragleave", (event) => { if (!event.relatedTarget) $("text").classList.remove("drop"); });
+addEventListener("drop", (event) => {
+  $("text").classList.remove("drop");
+  if (carries(event)) { event.preventDefault(); load(event.dataTransfer.files[0]); }
+});
+$("text").addEventListener("paste", (event) => {
+  if (event.clipboardData.files.length) { event.preventDefault(); load(event.clipboardData.files[0]); return; }
+  setTimeout(() => { if (isLink($("text").value)) check(); });  // a link on its own needs no button
+});
+$("text").addEventListener("keydown", (event) => { if (event.key === "Enter" && (event.ctrlKey || event.metaKey || isLink($("text").value))) { event.preventDefault(); check(); } });
+if (navigator.clipboard && navigator.clipboard.readText) {
+  $("paste").hidden = false;
+  $("paste").onclick = async () => {
+    try { $("text").value = await navigator.clipboard.readText(); } catch { $("say").textContent = w.no_paste; $("text").focus(); return; }
+    check();
+  };
+}
+$("share").onclick = async () => {
+  await navigator.clipboard.writeText(location.href);
+  $("share").textContent = w.r_copied;
+  setTimeout(() => { $("share").textContent = w.r_share; }, 1600);
 };
 $("again").onclick = () => {
   $("result").hidden = true;
@@ -208,6 +294,15 @@ $("again").onclick = () => {
   $("tool").scrollIntoView();
   $("text").focus({ preventScroll: true });
 };
+$("fix").onclick = () => {
+  const draft = corrected($("text").value, last);
+  const blanks = draft.text.match(/\[[^\]\n]+\]/g) || [];
+  $("again").onclick();
+  $("text").value = draft.text;
+  const first = draft.text.indexOf("[");
+  if (first >= 0) $("text").setSelectionRange(first, draft.text.indexOf("]", first) + 1);
+  $("say").textContent = `${w.r_fixed} ${blanks.length}.${draft.left ? ` ${w.r_unfixed} ${draft.left}.` : ""}`;
+};
 $("copyAll").onclick = async () => {
   await navigator.clipboard.writeText(last.findings.filter((f) => f.status === "missing").map(clause).join("\n\n"));
   $("copyAll").textContent = w.r_copied;
@@ -218,3 +313,5 @@ $("save").onclick = () => {
   print();
 };
 draw(null);
+const given = new URLSearchParams(location.search).get("check");
+if (given && isLink(given)) { $("text").value = given; check(); }

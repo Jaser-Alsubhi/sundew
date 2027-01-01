@@ -12,7 +12,9 @@
    "(?:request|respond|reply|answer|response)[^.\\n]{0,80}?\\b(?P<n>\\d{1,3}|sixty|ninety)\\s*(?:working |business |calendar )?(?P<unit>days|months)",
    "(?:الرد|نرد|نستجيب|طلبك|طلبات)[^.\\n]{0,60}?(?P<n>\\d{1,3})\\s*(?P<unit>يوم|أشهر|شهر)"
   ],
-  "limit": 30
+  "limit": 30,
+  "instead": "We reply to every request about your data within 30 days. If a request needs longer, we tell you why before the 30 days end.",
+  "instead_ar": "نرد على كل طلب يخص بياناتك خلال 30 يوماً، وإن احتاج الطلب مدة أطول أبلغناك بالسبب قبل انتهائها."
  },
  {
   "id": "late-breach",
@@ -27,7 +29,9 @@
    "(?:breach|leak|incident)[^.\\n]{0,80}?\\b(?P<n>\\d{1,3})\\s*(?:working |business )?(?P<unit>days|weeks|months)",
    "(?:تسرب|اختراق|حادثة)[^.\\n]{0,60}?(?P<n>\\d{1,3})\\s*(?P<unit>يوم|أيام|أسبوع|شهر)"
   ],
-  "limit": 3
+  "limit": 3,
+  "instead": "If a breach may harm you or your data, we notify SDAIA within 72 hours of learning about it and tell you without undue delay.",
+  "instead_ar": "إذا وقع تسرب قد يضرك أو يضر بياناتك، أبلغنا سدايا خلال 72 ساعة من علمنا به وأبلغناك دون تأخير."
  },
  {
   "id": "silent-breach",
@@ -43,7 +47,9 @@
    "(?:breach|leak|incident)[^.\\n]{0,60}(?:at our (?:sole )?discretion|may choose not to|will not (?:notify|inform|tell))",
    "(?:لن نبلغك|لا نلتزم بإبلاغك)[^.\\n]{0,50}(?:تسرب|اختراق)"
   ],
-  "limit": null
+  "limit": null,
+  "instead": "If a breach may harm you or your data, we notify SDAIA within 72 hours of learning about it and tell you without undue delay.",
+  "instead_ar": "إذا وقع تسرب قد يضرك أو يضر بياناتك، أبلغنا سدايا خلال 72 ساعة من علمنا به وأبلغناك دون تأخير."
  },
  {
   "id": "no-withdrawal",
@@ -61,7 +67,9 @@
    "(?:لا يمكنك|لا يجوز لك|لا يحق لك) (?:سحب|الرجوع عن|العدول عن)[^.\\n]{0,20}(?:موافق)",
    "موافق[^.\\n]{0,50}(?:نهائية|غير قابلة|لا رجعة|لا يمكن سحبها)"
   ],
-  "limit": null
+  "limit": null,
+  "instead": "You can withdraw your consent at any time through [account settings or email]. It is as easy as giving it.",
+  "instead_ar": "يمكنك سحب موافقتك في أي وقت عبر [إعدادات الحساب أو البريد]، وبالسهولة نفسها التي منحتها بها."
  },
  {
   "id": "blanket-consent",
@@ -77,7 +85,9 @@
    "(?:using|visiting) (?:our|this|the) (?:site|website|app|service)[^.\\n]{0,30}(?:counts as|means|constitutes|is deemed)[^.\\n]{0,20}consent",
    "(?:باستخدامك|استخدامك)[^.\\n]{0,40}(?:موافقة على جميع|يعد موافقة|توافق على جميع)"
   ],
-  "limit": null
+  "limit": null,
+  "instead": "We ask for your consent separately for each purpose: [list the purposes]. Using this website is not consent.",
+  "instead_ar": "نطلب موافقتك على كل غرض على حدة: [اذكر الأغراض]. واستخدام الموقع لا يعد موافقة."
  },
  {
   "id": "forever",
@@ -93,7 +103,9 @@
    "(?:never|do not|will not) (?:delete|destroy|erase) (?:your|any|personal|customer)",
    "(?:نحتفظ|تُحفظ|نحفظ)[^.\\n]{0,40}(?:إلى الأبد|بشكل دائم|دون حد زمني|لأجل غير مسمى)"
   ],
-  "limit": null
+  "limit": null,
+  "instead": "We keep your data for [two years after your last order], then destroy it. Where a law sets a longer period, we follow that law.",
+  "instead_ar": "نحتفظ ببياناتك مدة [سنتين من آخر طلب] ثم نتلفها، وإن حدد نظام مدة أطول التزمنا بها."
  },
  {
   "id": "no-opt-out",
@@ -109,7 +121,9 @@
    "(?:marketing|promotional|advertising)[^.\\n]{0,60}without (?:asking|your (?:prior )?(?:consent|permission))",
    "(?:لا يمكنك|لا يمكن) (?:إيقاف|إلغاء)[^.\\n]{0,30}(?:الرسائل|الإعلانات|العروض|الاشتراك)"
   ],
-  "limit": null
+  "limit": null,
+  "instead": "We send you marketing only if you agreed to it, and you can stop it at any time with the link in every message.",
+  "instead_ar": "لا نرسل إليك رسائل تسويقية إلا بموافقتك، ويمكنك إيقافها في أي وقت من الرابط الموجود في كل رسالة."
  },
  {
   "id": "paid-opt-out",
@@ -124,7 +138,9 @@
    "(?:fee|charge|cost|SAR \\d+|\\d+ (?:riyals|SAR))[^.\\n]{0,50}(?:unsubscrib(?:e|ing)|opt(?:ing)? out|stop (?:the )?(?:messages|marketing|offers))",
    "(?:unsubscrib(?:e|ing)|opt(?:ing)? out|stop (?:the )?(?:messages|marketing|offers))[^.\\n]{0,40}(?:for a|costs|a) (?:small )?(?:fee|charge)"
   ],
-  "limit": null
+  "limit": null,
+  "instead": "You can stop our messages at any time, free of charge, with the link in every message.",
+  "instead_ar": "يمكنك إيقاف رسائلنا في أي وقت ومجاناً من الرابط الموجود في كل رسالة."
  },
  {
   "id": "purpose-change",
@@ -140,7 +156,9 @@
    "(?:change|use)[^.\\n]{0,50}purposes?[^.\\n]{0,40}without (?:notice|telling|asking|informing|your consent)",
    "(?:تغيير|نغير)[^.\\n]{0,20}(?:الغرض|أغراض)[^.\\n]{0,30}(?:دون|بدون) (?:إشعار|موافق|إبلاغ)"
   ],
-  "limit": null
+  "limit": null,
+  "instead": "We use your data only for the purposes listed here. If we want to use it for something else, we tell you first and ask for your consent where the law requires it.",
+  "instead_ar": "نستخدم بياناتك للأغراض المذكورة هنا فقط، وإن أردنا استخدامها لغرض آخر أبلغناك أولاً وطلبنا موافقتك حيث يوجب النظام ذلك."
  },
  {
   "id": "sale",
@@ -155,7 +173,9 @@
    "(?<!not )(?<!never )(?:we (?:may |can |will )?|right to )sell[^.\\n]{0,50}(?:data|information|details)",
    "(?<!لا )(?:نبيع|يجوز لنا بيع|قد نبيع)[^.\\n]{0,30}(?:بيانات|معلومات)"
   ],
-  "limit": null
+  "limit": null,
+  "instead": "We do not sell your data. We share it only with [name the recipients] for [state the purpose].",
+  "instead_ar": "لا نبيع بياناتك، ولا نشاركها إلا مع [اذكر الجهات] لغرض [اذكر الغرض]."
  },
  {
   "id": "no-deletion",
@@ -171,7 +191,9 @@
    "(?:refuse|reject|ignore)[^.\\n]{0,20}(?:requests? (?:to|for) (?:delet|eras|destr))",
    "(?:لا يحق لك|لا يمكنك) (?:طلب )?(?:حذف|إتلاف|مسح)[^.\\n]{0,20}"
   ],
-  "limit": null
+  "limit": null,
+  "instead": "You can ask us to destroy your data through [contact]. We do so within 30 days unless a law requires us to keep it.",
+  "instead_ar": "يمكنك طلب إتلاف بياناتك عبر [وسيلة التواصل]، وننفذ ذلك خلال 30 يوماً ما لم يلزمنا نظام بالاحتفاظ بها."
  },
  {
   "id": "over-collection",
@@ -187,7 +209,9 @@
    "(?:data|information)[^.\\n]{0,30}(?:may be useful|might be useful|could be useful)[^.\\n]{0,20}(?:later|future|one day)?",
    "نجمع[^.\\n]{0,30}(?:أكبر قدر|كل ما يمكن)"
   ],
-  "limit": null
+  "limit": null,
+  "instead": "We collect only what we need for the purposes listed here: [list the data].",
+  "instead_ar": "لا نجمع إلا ما نحتاجه للأغراض المذكورة هنا: [اذكر البيانات]."
  },
  {
   "id": "no-responsibility",
@@ -202,7 +226,9 @@
    "(?:not (?:be )?(?:responsible|liable)|no (?:responsibility|liability))[^.\\n]{0,70}(?:service providers?|suppliers?|processors?|partners?|contractors?|vendors?)",
    "(?:لسنا|غير) مسؤولي?ن?[^.\\n]{0,40}(?:مزود|شركائنا|المورد)"
   ],
-  "limit": null
+  "limit": null,
+  "instead": "We choose suppliers that protect your data properly, bind them by contract and stay responsible to you for what they do with it.",
+  "instead_ar": "نختار موردين يحمون بياناتك حماية كافية ونلزمهم بعقد، ونبقى مسؤولين أمامك عما يفعلونه بها."
  },
  {
   "id": "no-complaint",
@@ -218,7 +244,9 @@
    "(?:may not|cannot|can not|agree not to) (?:complain|file (?:a )?complaints?)",
    "(?:تتنازل|التنازل)[^.\\n]{0,30}(?:الشكوى|شكوى|المطالبة|التعويض)"
   ],
-  "limit": null
+  "limit": null,
+  "instead": "If you are not satisfied with our reply, you can complain to SDAIA.",
+  "instead_ar": "إذا لم يرضك ردنا فلك تقديم شكوى إلى سدايا."
  },
  {
   "id": "id-copy",
@@ -233,7 +261,9 @@
    "(?:copy|copies|photo|photograph|scan|picture)s? of (?:your|the|every|each)[^.\\n]{0,40}(?:national id|identity card|id card|iqama|passport)",
    "(?:صورة|نسخة) (?:من )?(?:هويتك|الهوية|بطاقة الهوية|الإقامة|جواز)"
   ],
-  "limit": null
+  "limit": null,
+  "instead": "We copy your ID only when a law requires it or a competent public authority asks for it.",
+  "instead_ar": "لا ننسخ هويتك إلا إذا ألزمنا نظام بذلك أو طلبته جهة عامة مختصة."
  },
  {
   "id": "sensitive-marketing",
@@ -248,6 +278,8 @@
    "(?<!not use )(?<!never use )(?:health|medical|genetic|biometric|religious)[^.\\n]{0,60}(?:to (?:market|advertise|promote)|for (?:marketing|advertising|promotion)|offers)",
    "(?:الصحية|الطبية|الوراثية|ملفك الطبي)[^.\\n]{0,50}(?:للتسويق|تسويق|عروض|العروض|إعلانات|دعاية)"
   ],
-  "limit": null
+  "limit": null,
+  "instead": "We never use health or other sensitive data for marketing.",
+  "instead_ar": "لا نستخدم البيانات الصحية أو غيرها من البيانات الحساسة للتسويق مطلقاً."
  }
 ]
