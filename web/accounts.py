@@ -22,6 +22,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
 
+from web import visitor
 from web.store import Database, Vault, now, ready
 
 DAY = 86_400
@@ -98,7 +99,7 @@ def own(request: Request) -> None:
 
 
 def address(request: Request) -> str:
-    return vault().key("ip:" + request.headers.get("x-forwarded-for", request.client.host).split(",")[0].strip())
+    return vault().key("ip:" + visitor.address(request))
 
 
 def device(request: Request) -> str:

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="{{ 'ar' if ar else 'en' }}" dir="{{ 'rtl' if ar else 'ltr' }}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Sundew</title>
+<link rel="stylesheet" href="/static/style.css"><script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script></head>
+<body class="p-word">
+<header class="word-top"><img src="/static/logo.svg" alt="" width="30" height="30"><b>Sundew</b><a href="{{ '/word' if ar else '/ar/word' }}" lang="{{ 'en' if ar else 'ar' }}">{{ "English" if ar else "عربي" }}</a></header>
+<main id="main">
+<p>{{ "افحص هذا المستند أمام الأنظمة السعودية. تُضاف التصحيحات تعديلاتٍ مؤشّرة، ولك قبولها أو رفضها." if ar else "Check this document against Saudi law. Fixes go in as tracked changes, for you to accept or reject." }}</p>
+<p class="under"><button class="main" id="go">{{ "افحص المستند" if ar else "Check the document" }}</button><button class="line" id="part" type="button">{{ "المحدد فقط" if ar else "Only what I selected" }}</button></p>
+<p class="say" id="say" role="status"></p>
+<section id="out" hidden tabindex="-1"><p class="risk" id="risk"><b id="riskNumber"></b><span id="riskSay"></span></p><p id="all"><button class="main" id="fixAll" type="button">{{ "ضع كل التصحيحات" if ar else "Put in every fix" }}</button></p><ol class="records" id="points"></ol></section>
+<p class="quiet">{{ w.short_privacy }} {{ w.legal }}</p>
+</main>
+<script src="/static/kit.js" defer></script><script src="/static/word.js" defer></script>
+</body></html>
