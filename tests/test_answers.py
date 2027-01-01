@@ -1,5 +1,6 @@
 import json
 import shutil
+from math import log
 
 import pytest
 from fastapi.testclient import TestClient
@@ -86,3 +87,45 @@ def test_domestic_work():
     assert (r["years"], r["award"], r["rest"], r["harm"], r["total"]) == (8, 4000, 2000, 4000, 10000)
     r = run("homeworker.calc.js", "c.owed({wage:2000,start:new Date(2023,0,1),end:new Date(2026,11,31),by:'worker'})")
     assert r["years"] == 3 and r["award"] == 0
+
+
+def test_a_second_company_answers_when_google_is_out(monkeypatch):
+    from sundew import llm
+
+    def google(*a, **k):
+        raise llm.Spent("out")
+
+    class Reply:
+        status_code, text = 200, ""
+        json = staticmethod(lambda: {"choices": [{"message": {"content": "from the second"}}], "usage": {"total_tokens": 3}})
+    sent = []
+    monkeypatch.setenv("LLM_API_KEY", "x")
+    monkeypatch.setenv("SECOND_AI_KEY", "y")
+    monkeypatch.setattr(llm, "_spent", {})
+    monkeypatch.setattr(llm, "_post", google)
+    monkeypatch.setattr(llm.httpx, "post", lambda url, **more: sent.append((url, more["json"]["model"])) or Reply)
+    assert llm.ask_any("hello", 0.01) == "from the second" and sent[0] == ("https://api.mistral.ai/v1/chat/completions", "mistral-large-latest") and not llm.resting()
+    with TestClient(site.app) as client:
+        assert "Mistral" in client.get("/privacy").text and "Mistral" in client.get("/ar/privacy").text
+        monkeypatch.delenv("SECOND_AI_KEY")
+        assert "Mistral" not in client.get("/privacy").text
+    Reply.status_code, Reply.text = 429, "Requests per day"
+    monkeypatch.setenv("SECOND_AI_KEY", "y")
+    with pytest.raises(llm.Spent):
+        llm.ask_any("hello", 0.01)
+    assert llm.resting()
+
+
+def test_saudization():
+    # The ministry's own example shape: a maker with 400 workers, 35 percent Saudi.
+    r = run("saudization.calc.js", "c.band({key:'industry',saudis:[140,0,0,0,0],others:260})")
+    assert r["at"] == 2 and [round(x["floor"], 2) for x in r["reach"]] == [25.15, 33.07, 36.43, 42.33] and r["reach"][0]["hire"] == 0
+    h = r["reach"][2]
+    spare = lambda n: (140 + n) / (400 + n) * 100 - (2.08 * log(400 + n) + 23.97)  # noqa: E731
+    assert spare(h["hire"]) >= 0 > spare(h["hire"] - 1) and h["swap"] == 6
+    # Wages of 4,000 count in full now, as half from April 2027, and not at all from April 2028.
+    counted = [run("saudization.calc.js", f"c.band({{key:'shop',saudis:[0,0,10,4,3],others:30,phase:{p}}})")["counted"] for p in (0, 1, 2)]
+    assert counted == [12, 5, 0]
+    assert run("saudization.calc.js", "c.band({key:'shop',saudis:[0,0,0,0,0],others:4})")["ok"] is False
+    table = run("saudization.calc.js", "c.ACTIVITIES")
+    assert len(table) == 41 and all(len(b) == 4 and all(len(x) == 4 for x in b) for *_, b in table)

@@ -272,6 +272,14 @@
   "words": "policy changed before after سياسة تغيرت"
  },
  {
+  "link": "/saudization",
+  "name": "Saudization (Nitaqat)",
+  "name_ar": "السعودة ونطاقات",
+  "say": "Your band, and how many Saudis reach the next one",
+  "say_ar": "نطاقك، وكم سعودياً تحتاج للنطاق الأعلى",
+  "words": "saudization saudisation nitaqat band quota platinum green red qiwa hire saudis توطين سعودة نطاقات نسبة قوى بلاتيني أخضر أحمر"
+ },
+ {
   "link": "/company-check",
   "name": "Company health check",
   "name_ar": "فحص المنشأة",
