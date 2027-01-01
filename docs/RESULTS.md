@@ -23,15 +23,15 @@ Forty questions, each with an article known to answer it.
 
 ## The live site, 2027-01-01
 
-Tested from outside like any visitor. Half the replies took under 1.7 seconds.
+Tested from outside like any visitor. Half the replies took under 3.3 seconds.
 
 | | Missing items caught | Trick sentences caught | Illegal promises caught | Good items wrongly flagged | Reported conflicts that were real |
 |---|---|---|---|---|---|
-| English | 97% (29/30, 83%–99%) | 83% (25/30, 66%–93%) | 80% (16/20, 58%–92%) | 18% (18/100, 12%–27%) | 100% (16/16, 81%–100%) |
-| Arabic | 87% (13/15, 62%–96%) | – | 80% (8/10, 49%–94%) | 8% (5/65, 3%–17%) | 100% (8/8, 68%–100%) |
+| English | 83% (25/30, 66%–93%) | 90% (27/30, 74%–96%) | 90% (18/20, 70%–97%) | 11% (11/100, 6%–19%) | 95% (18/19, 75%–99%) |
+| Arabic | 80% (12/15, 55%–93%) | – | 100% (10/10, 72%–100%) | 6% (4/65, 2%–15%) | 100% (10/10, 72%–100%) |
 
 | Questions | |
 |---|---|
-| Right, with the right article | 80% (32/40, 65%–90%) |
-| Answered at all | 82% (33/40, 68%–91%) |
+| Right, with the right article | 72% (29/40, 57%–84%) |
+| Answered at all | 75% (30/40, 60%–86%) |
 | Refused when the law has no answer | 100% (10/10, 72%–100%) |
