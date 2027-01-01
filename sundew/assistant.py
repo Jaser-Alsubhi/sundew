@@ -22,6 +22,7 @@ GUIDE = """Pages of the site, by address:
 /deadlines: legal deadlines counted from a date, saved to a calendar
 /contract: write a job contract in Arabic and English, checked against the Labour Law while typing
 /court: draft a court claim, a reply to a claim, or an objection to a judgment, in Arabic
+/agreement: write a freelance contract or an NDA (secrecy agreement), in Arabic and English
 /rent: whether a landlord may raise the rent or refuse to renew, and the last day for notice
 /flight: what an airline owes for a late or cancelled flight or a lost bag
 /inheritance: who inherits and each share, by the Personal Status Law
