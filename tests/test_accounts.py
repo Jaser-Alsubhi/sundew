@@ -19,6 +19,8 @@ def site(request, monkeypatch, tmp_path):
     big = os.environ.get("TEST_DATABASE")
     if request.param == "postgres" and not big:
         pytest.skip("no PostgreSQL here")
+    monkeypatch.setenv("MAIL_KEY", "k")
+    monkeypatch.setenv("MAIL_FROM", "us@example.com")
     monkeypatch.setenv("DATABASE_URL", big if request.param == "postgres" else f"sqlite:///{tmp_path}/a.db")
     monkeypatch.setenv("ACCOUNT_KEY", "k" * 40)
     accounts.db.cache_clear()
@@ -167,3 +169,17 @@ def test_without_a_database_the_site_says_nothing_about_accounts(monkeypatch):
     visitor = TestClient(web.app)
     assert visitor.get("/account").status_code == 404 and visitor.get("/api/account/me").status_code == 404
     assert "Sign in" not in visitor.get("/").text and "data-account" not in visitor.get("/").text
+
+
+def test_google_alone_is_enough(site, monkeypatch):
+    """With no email sender there is no password form, and nothing on the site says there is."""
+    client = site[0]()
+    for name in ("MAIL_KEY", "MAIL_FROM"):
+        monkeypatch.delenv(name)
+    assert "/account" not in client.get("/").text.split("<main")[0]  # no way in at all yet, so no door is shown
+    monkeypatch.setenv("GOOGLE_ID", "us")
+    monkeypatch.setenv("GOOGLE_SECRET", "s")
+    page, policy = client.get("/account").text, client.get("/privacy").text
+    assert 'data-letters="0"' in page and "Continue with Google" in page and '<div hidden><form id="doorForm"' in page
+    assert "Neon" in policy and "Brevo" not in policy and "a password we store" not in policy
+    assert "/account" in client.get("/").text.split("<main")[0]

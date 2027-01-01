@@ -9,6 +9,7 @@ async function call(path, body) {
 }
 
 // The door: sign in, open an account, or get back in.
+const LETTERS = $("account").dataset.letters === "1";
 const VIEWS = {
   login: [t("Sign in", "تسجيل الدخول"), t("Your saved papers and dates, on every device.", "أوراقك ومواعيدك المحفوظة على كل أجهزتك."), t("Sign in", "ادخل")],
   join: [t("Open an account", "افتح حساباً"), t("It is free, and it only keeps what you choose to save.", "مجاني، ولا يحفظ إلا ما تختار حفظه."), t("Open it", "افتحه")],
@@ -22,6 +23,7 @@ function open(name) {
   $("room").hidden = true;
   $("doorTitle").textContent = title;
   $("doorLead").textContent = lead;
+  if (!LETTERS) $("doorLead").textContent = t("Sign in with your Google account. We get your email address from Google, and never your password.", "ادخل بحسابك في Google. يصلنا منه بريدك فقط، ولا تصلنا كلمة مرورك أبداً.");
   $("enter").textContent = button;
   $("doorSay").textContent = "";
   $("mailBox").hidden = name === "reset";
@@ -99,7 +101,7 @@ function draw() {
   $("events").replaceChildren(...mine.events.map((e) => { const li = make("li"); li.append(make("span", DID[e.what] || e.what), make("small", `${e.device}، ${when(e.at)}`.replace("،", ar ? "،" : ","))); return li; }));
 }
 async function settle() {
-  try { mine = await call("me"); draw(); } catch (error) { mine = null; if (view !== "reset") open("login"); if (error.status !== 401) $("doorSay").textContent = error.message; }
+  try { mine = await call("me"); draw(); } catch (error) { mine = null; if (view !== "reset") open("login"); if (error.status !== 401) $(LETTERS ? "doorSay" : "googleSay").textContent = error.message; }
 }
 $("out").onclick = async () => { await call("logout", {}).catch(() => {}); location.href = base || "/"; };
 $("endAll").onclick = async () => { await call("sessions/end", {}); settle(); };
@@ -130,5 +132,5 @@ $("spareCopy").onclick = () => copyFrom($("spareCopy"), $("spareCodes").textCont
   if (kind === "reset") { token = given; open("reset"); return; }
   if (kind === "confirm") { try { await call("confirm", { token: given }); } catch (error) { open("login"); $("doorSay").textContent = error.message; return; } }
   await settle();
-  if (new URLSearchParams(location.search).get("google")) $("doorSay").textContent = t("Google sign-in did not finish. Try again.", "لم يكتمل الدخول بحساب Google. حاول مرة أخرى.");
+  if (new URLSearchParams(location.search).get("google")) $(LETTERS ? "doorSay" : "googleSay").textContent = t("Google sign-in did not finish. Try again.", "لم يكتمل الدخول بحساب Google. حاول مرة أخرى.");
 })();
