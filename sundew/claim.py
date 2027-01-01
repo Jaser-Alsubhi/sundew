@@ -52,7 +52,7 @@ def judge(claim: str, library: Library, ask) -> dict:
     p, mark = near[place - 1], squash(words)
     say = str(said.get("say") or "")
     # No verdict without the law's exact words, and no number that neither the law nor the claim contains.
-    if len(mark.split()) < 3 or not within(mark, squash(p.now)) or figures(say) - figures(f"{p.label} . {p.title} . {p.now} . {claim}"):
+    if len(mark.split()) < 3 or not within(mark, squash(p.now)) or figures(say) - figures(f"{p.label} . {p.title} . {p.now} . {claim}") - {"1", "2", "3"}:  # "one third" and "one side" are not figures
         return unknown
     return {"verdict": verdict, "say": say, "law": p.law, "law_title": p.title, "article": p.label, "quote": words, "why": str(said.get("why_believed") or "")}
 
