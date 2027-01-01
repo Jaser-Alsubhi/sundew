@@ -28,10 +28,10 @@
 <a class="brand" href="{{ base or '/' }}"><img src="/static/logo.svg" alt="" width="38" height="38">Sundew</a>
 <details class="menu" id="menu"><summary>{{ w.menu }}</summary></details>
 <nav>
-<a href="{{ base }}/check"{% if name in ("check", "home") %} aria-current="page"{% endif %}>{{ w.n_check }}</a>
-<a href="{{ base or '/' }}#rights">{{ w.g_rights }}</a>
-<a href="{{ base or '/' }}#business">{{ w.g_business }}</a>
-<a href="{{ base or '/' }}#laws">{{ w.g_laws }}</a>
+<a href="{{ base }}/check"{% if name in ("check", "home") %} aria-current="page"{% endif %}>{{ "افحص" if ar else "Check" }}</a>
+<a href="{{ base or '/' }}#rights">{{ "حقوقك" if ar else "Rights" }}</a>
+<a href="{{ base or '/' }}#business">{{ "الأعمال" if ar else "Business" }}</a>
+<a href="{{ base or '/' }}#laws">{{ "الأنظمة" if ar else "Laws" }}</a>
 {% if accounts %}<a href="{{ base }}/account" class="mine"{% if name == "account" %} aria-current="page"{% endif %}>{% if signed %}{{ "حسابي" if ar else "My account" }}{% else %}{{ "تسجيل الدخول" if ar else "Sign in" }}{% endif %}</a>
 {% endif %}</nav>
 {% set there = other if name != "missing" else ("/" if ar else "/ar") %}

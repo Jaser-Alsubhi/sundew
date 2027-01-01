@@ -163,8 +163,7 @@ def numbers() -> dict:
     laws = library.shown()
     tools = [p for p, n in PAGES.items() if n not in ("start", "how", "scores", "about", "privacy", "terms", "account", "anywhere", "law", "laws", "prove", "study") and (laws.laws or n not in ("business", "history"))]
     clauses = sum(len(law["articles"]) for law in laws.laws) if laws.laws else len(load())
-    test = json.loads((DATA / "duel.json").read_text(encoding="utf-8"))
-    return {"tools": len(tools), "laws": len(laws.laws) or 3, "clauses": clauses, "exact": round(100 * test["rows"]["Sundew"]["right with the article"] / test["questions"])}
+    return {"tools": len(tools), "laws": len(laws.laws) or 3, "clauses": clauses}
 
 
 def _data(name: str) -> dict:
