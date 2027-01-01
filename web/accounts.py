@@ -526,6 +526,11 @@ def destroy(what: Secret, reply: Response, user=Depends(who)):
 
 # Google
 
+def letters() -> bool:
+    """Without an email sender there are no passwords either, because nobody could confirm an address or get back in."""
+    return bool(ready() and os.environ.get("MAIL_KEY") and os.environ.get("MAIL_FROM"))
+
+
 def google() -> bool:
     return bool(ready() and os.environ.get("GOOGLE_ID") and os.environ.get("GOOGLE_SECRET"))
 
