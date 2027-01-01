@@ -20,11 +20,13 @@
 </dl>
 
 <section class="offers"><h2>{{ "ماذا ستأخذ معك؟" if ar else "What you walk away with" }}</h2>
-{% set shown = offers | rejectattr("library") | list if not library else offers %}{% for o in shown %}<details name="offer"{% if loop.first %} open{% endif %}><summary><h3>{{ o.name_ar if ar else o.name }}</h3><p>{{ o.say_ar if ar else o.say }}</p></summary>
-<div class="offer"><div><ul>{% for p in (o.points_ar if ar else o.points) %}<li>{{ p }}</li>{% endfor %}</ul><a class="main" href="{{ base }}{{ o.link }}">{{ o.go_ar if ar else o.go }}</a></div>
-<figure class="paper-sheet"><figcaption>{{ o.tag_ar if ar else o.tag }}</figcaption>{% for kind, line in (o.sample_ar if ar else o.sample) %}<p class="{{ kind }}" dir="auto">{{ line }}</p>{% endfor %}</figure></div></details>{% endfor %}</section>
+{% set shown = offers | rejectattr("library") | list if not library else offers %}<div class="show"><div class="names">{% for o in shown %}<button type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}"><b>{{ o.name_ar if ar else o.name }}</b><span>{{ o.say_ar if ar else o.say }}</span></button>{% endfor %}</div>
+<div class="reel" tabindex="0" aria-label="{{ 'أمثلة' if ar else 'Examples' }}">{% for o in shown %}<article{% if loop.first %} class="on"{% endif %}><h3>{{ o.name_ar if ar else o.name }}</h3><p class="what">{{ o.say_ar if ar else o.say }}</p>
+<figure class="paper-sheet"><figcaption>{{ o.tag_ar if ar else o.tag }}</figcaption>{% for kind, line in (o.sample_ar if ar else o.sample) %}<p class="{{ kind }}" dir="auto">{{ line }}</p>{% endfor %}</figure>
+<ul>{% for p in (o.points_ar if ar else o.points) %}<li>{{ p }}</li>{% endfor %}</ul><a class="main" href="{{ base }}{{ o.link }}">{{ o.go_ar if ar else o.go }}</a></article>{% endfor %}</div></div></section>
 
-<section class="groups">
+<div class="pickgroup">{% for id, label in (("rights", w.g_rights), ("business", w.g_business), ("laws", w.g_laws)) %}<button type="button" data-group="{{ id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ label }}</button>{% endfor %}</div>
+<section class="groups" data-show="rights">
 <section id="rights"><h2>{{ w.g_rights }}</h2><ul class="jobs">
 {% if library %}
 {{ job("/check?kind=job", "My job contract", "عقد عملي", "Hours, leave, notice and end of service", "الساعات والإجازات والإشعار ومكافأة نهاية الخدمة") }}
@@ -32,6 +34,9 @@
 {{ job("/check?kind=sale", "Something I bought", "شيء اشتريته", "Returns, refunds and warranties", "الاسترجاع والضمان") }}
 {% endif %}
 {{ job("/what-now", "Something happened", "حدث لي شيء", "Lost your job, scammed, fined or threatened: what to do, in order", "فقدت عملك أو احتيل عليك أو خولفت أو هُددت: ماذا تفعل بالترتيب") }}
+{{ job("/my-job", "My job, live", "عملي الآن", "What you have earned so far, and the best day to leave", "ما كسبته حتى اليوم، وأفضل يوم للمغادرة") }}
+{{ job("/two-offers", "Two job offers", "عرضا عمل", "Which one is really worth more over the years", "أيهما أعلى قيمة فعلاً على مدى السنوات") }}
+{{ job("/should-i-sue", "Should I sue?", "هل أرفع دعوى؟", "Is it too late, what it costs, and who pays", "هل فات الوقت، وكم تكلف، ومن يدفع") }}
 {{ job("/end-of-service", "End of service calculator", "حاسبة نهاية الخدمة", "What you are owed when you leave a job", "ما تستحقه عند ترك العمل") }}
 {{ job("/pay", "Salary and insurance", "الراتب والتأمينات", "What you really take home", "ما يصلك فعلاً") }}
 {{ job("/rent", "Can they raise my rent?", "هل يحق له رفع الإيجار؟", "The Riyadh freeze, renewals and notice", "تثبيت الرياض والتجديد والإشعار") }}

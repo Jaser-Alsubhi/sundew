@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}{{ "عملي الآن" if ar else "My job, live" }} | Sundew{% endblock %}
+{% block main %}<section class="page">
+<h1>{{ "ماذا كسبت من عملك حتى اليوم؟" if ar else "What has your job earned you so far?" }}</h1>
+<p class="lead">{{ "مكافأتك وإجازاتك تكبر كل يوم دون أن يخبرك أحد. شاهدها، واعرف اليوم الذي تصبح فيه المغادرة أربح." if ar else "Your reward and your leave grow every day, and nobody tells you. See them, and the exact day when leaving starts to pay more." }}</p>
+<div class="letter"><form id="f">
+<label for="from" style="margin-top:0">{{ "أول يوم في العمل" if ar else "Your first day there" }}</label><input id="from" type="date">
+<label for="wage">{{ "أجرك الشهري مع البدلات الثابتة" if ar else "Monthly pay, with fixed allowances" }}</label><input id="wage" inputmode="decimal" dir="ltr" autocomplete="off">
+<label for="kind">{{ "نوع العقد" if ar else "Kind of contract" }}</label><select id="kind"><option value="open">{{ "غير محدد المدة" if ar else "Open, no end date" }}</option><option value="fixed">{{ "محدد المدة" if ar else "Fixed, with an end date" }}</option></select>
+<label for="taken">{{ "أيام الإجازة التي أخذتها منذ ذكرى مباشرتك الأخيرة" if ar else "Leave days taken since your last work anniversary" }}</label><input id="taken" inputmode="decimal" dir="ltr" autocomplete="off">
+<details class="more"><summary>{{ "إجازة أطول أو ساعات إضافية لم تُدفع؟" if ar else "Longer leave, or unpaid overtime?" }}</summary>
+<label for="agreed">{{ "أيام الإجازة السنوية في عقدك" if ar else "Leave days a year in your contract" }}</label><input id="agreed" inputmode="decimal" dir="ltr" autocomplete="off">
+<label for="extra">{{ "ساعات إضافية لم تُدفع لك" if ar else "Overtime hours you were not paid for" }}</label><input id="extra" inputmode="decimal" dir="ltr" autocomplete="off">
+<label for="basic">{{ "الراتب الأساسي وحده" if ar else "Basic pay alone" }}</label><input id="basic" inputmode="decimal" dir="ltr" autocomplete="off"></details>
+<p class="quiet">{{ "يجري الحساب في متصفحك، ولا يصلنا شيء." if ar else "Worked out in your own browser. Nothing is sent to us." }}</p></form>
+<div class="stay"><p class="quiet" id="ask">{{ "اكتب أول يوم وأجرك لترى النتيجة." if ar else "Type your first day and your pay to see the result." }}</p>
+<div id="out" hidden><div class="twoways"><div><p class="tag">{{ "لو استقلت اليوم" if ar else "If you resigned today" }}</p><p class="clock money" id="quit"></p></div><div><p class="tag">{{ "لو أنهوا عقدك اليوم" if ar else "If they ended it today" }}</p><p class="clock money" id="fired"></p></div></div>
+<p class="bigsay" id="wait" aria-live="polite"></p><ol id="steps" class="records"></ol></div></div></div>
+<p class="quiet">{% if ar %}تقدير وفق نظام العمل. تُحسب السنوات هنا بالميلادي كما في أغلب العقود، فإن كان عقدك بالهجري حلّ كل موعد قبل ذلك بنحو 11 يوماً عن كل سنة. ليس استشارة قانونية.{% else %}An estimate under the Labour Law. Years are counted on the Western calendar, as most contracts do. If yours counts in Hijri, each date comes about 11 days earlier for every year. Not legal advice.{% endif %}</p>
+</section>{% endblock %}
+{% block script %}<script src="/static/kit.js" defer></script><script src="/static/reward.calc.js" defer></script><script src="/static/myjob.calc.js" defer></script><script src="/static/myjob.js" defer></script>{% endblock %}

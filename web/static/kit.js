@@ -40,6 +40,9 @@ function busy(button, yes, label) {
 const today = () => new Date().toLocaleDateString(ar ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
 // Arabic counts change shape: one, two, three to ten, then eleven and up.
 const counted = (n, one, two, few, many) => (n === 1 ? one : n === 2 ? two : n % 100 >= 3 && n % 100 <= 10 ? `${n} ${few}` : `${n} ${many}`);
+// One step of a worked answer: a heading, what it means, and the article behind it.
+const record = ([head, say, law]) => { const li = make("li"); li.append(make("h3", head), make("p", say)); if (law) li.append(make("p", law, "quiet")); return li; };
+const westernDay = (d) => d.toLocaleDateString(ar ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
 const arDays = (n) => counted(n, "يوم واحد", "يومان", "أيام", "يوماً");
 const sar = (n) => `${n.toLocaleString("en-GB", { maximumFractionDigits: 2 })} ${t("SAR", "ريال")}`;
 // A number as people type it: Arabic digits, commas and spaces are all fine.
