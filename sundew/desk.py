@@ -81,7 +81,7 @@ Reply with JSON only, every sentence in {language} except quotes:
 "steps": [{{"when": "today" | "week" | "later", "do": "one clear action", "tool": "the address of a page above that does this step, or empty"}}],
 "keep": ["one paper, message or photo worth keeping"],
 "missing": "the one fact that would change this plan most, as a question, or empty"}}
-Put first what they can get for themselves: money back, repair, compensation, a notice, a deadline. Punishing the other side comes after, if at all. Two to four rights and three to six steps, in order. Check who each law covers before using it: a rule for traders, companies or brokers does not reach a deal between two private people. Be honest when they are in the wrong. Never promise a result, and never invent an office, a phone number or a website."""
+Put first what they can get for themselves: money back, repair, compensation, a notice, a deadline. Punishing the other side comes after, if at all. Two to four rights and three to six steps, in order. Check who each law covers before using it: a rule for traders, companies or brokers does not reach a deal between two private people. When two private people fall out over a sale, a loan or damage, the rights come from «نظام المعاملات المدنية» (hidden defects, fraud, compensation), and «نظام مكافحة الغش التجاري» is only for shops and traders. Be honest when they are in the wrong. Never promise a result, and never invent an office, a phone number or a website."""
 
 
 def solve(story: str, library: Library, ask, language: str = "") -> dict:
