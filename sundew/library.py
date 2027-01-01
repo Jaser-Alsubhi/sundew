@@ -304,6 +304,7 @@ Judge every numbered sentence by itself, in order, and every rule inside it: a s
 Find the passage that rules on the same matter before you decide. Prefer the article on exactly that matter over a general one.
 "breaks": doing what it says is forbidden by a passage, or takes away something a passage guarantees. Only with a passage.
 "care": lawful as far as these passages show, but it can cost the reader money, rights or time, so they should know before signing.
+Before you choose "care", look at the passages again: when one of them forbids the term, voids it, or gives the reader what the term takes away, it is "breaks" and you quote that passage.
 "good": gives the reader more than a passage requires. Only with a passage.
 "fine": an ordinary sentence. Give only its number and kind.
 A term that gives up a right, has no limit in time or place, lets one side act alone, or takes money or papers from the weaker side is never "fine": it is "breaks" when a passage rules on it, and otherwise "care".
@@ -330,9 +331,9 @@ def _card(n: int, p: Passage) -> dict:
             "text": p.now, "changed": bool(p.changes)}
 
 
-def answer(question: str, library: Library, ask=None) -> dict:
+def answer(question: str, library: Library, ask=None, known: tuple | None = None) -> dict:
     question = redact(tidy(question))
-    searches, chosen = plan(question, "Someone asks:", library, ask) if ask else ([question], [])
+    searches, chosen = ([question, *known[0]], known[1]) if known else plan(question, "Someone asks:", library, ask) if ask else ([question], [])
     found = library.find(searches, chosen)
     passages = [_card(n, p) for n, p in enumerate(found, 1)]
     names = {law["id"]: law["title"] for law in library.laws}
@@ -355,27 +356,48 @@ def answer(question: str, library: Library, ask=None) -> dict:
     return result
 
 
-START = [("The legal form and how to register", "What legal forms can a {kind} take, and how is it registered in the commercial register?"),
-         ("The licence for this activity", "What licence or permit does the law require to open and run a {kind}?"),
-         ("If you are not Saudi", "What conditions apply to a non-Saudi investor who wants to open a {kind}?"),
-         ("Hiring people", "What must an employer do when hiring the first employees, and what must the contract contain?"),
-         ("Tax and zakat", "When must a {kind} register for VAT, and which taxes or zakat apply?"),
-         ("Dealing with customers", "What must a {kind} tell its customers, and what are the penalties for cheating them?")]
-START_AR = [("الشكل النظامي والتسجيل", "ما الأشكال النظامية المتاحة لمشروع {kind} وكيف يُقيد في السجل التجاري؟"), ("ترخيص النشاط", "ما الترخيص الذي يوجبه النظام لافتتاح وتشغيل {kind}؟"),
-            ("إن لم تكن سعودياً", "ما شروط المستثمر غير السعودي الذي يريد افتتاح {kind}؟"), ("توظيف العاملين", "ما الذي يجب على صاحب العمل عند توظيف أول عامل، وما الذي يجب أن يتضمنه العقد؟"),
-            ("الضريبة والزكاة", "متى يجب على {kind} التسجيل في ضريبة القيمة المضافة، وما الضرائب أو الزكاة المستحقة؟"), ("التعامل مع العملاء", "ما الذي يجب على {kind} بيانه للعملاء، وما عقوبات الغش؟")]
+# What every new business must settle. Only the licence depends on the activity. The others are the same for everyone, so they are answered once.
+# Each names the law to open and the law's own words to look for, which finds the article far more surely than a broad question.
+START = [
+    {"en": "The legal form", "ar": "الشكل النظامي", "ask": "What types of company can be founded, and can one person own a company alone?", "ask_ar": "ما أشكال الشركات التي يمكن تأسيسها، وهل يجوز أن يملك شخص واحد شركة بمفرده؟",
+     "laws": ["نظام الشركات"], "words": ["أشكال الشركة شركة التضامن شركة المساهمة ذات المسؤولية المحدودة", "تأسيس الشركة من شخص واحد", "شركة المساهمة المبسطة"]},
+    {"en": "The trade name", "ar": "الاسم التجاري", "ask": "Which trade names are refused?", "ask_ar": "ما الأسماء التجارية التي لا يجوز قيدها؟",
+     "laws": ["نظام الأسماء التجارية"], "words": ["لا يجوز قيد الاسم التجاري", "حجز الاسم التجاري"]},
+    {"en": "The commercial register", "ar": "السجل التجاري", "ask": "What does an application to the commercial register have to contain, and what must be done every year after it?", "ask_ar": "ما الذي يجب أن يتضمنه طلب القيد في السجل التجاري، وما الواجب السنوي بعده؟",
+     "laws": ["نظام السجل التجاري"], "words": ["البيانات الواجب تضمينها في طلب القيد", "التأكيد السنوي للبيانات"]},
+    {"en": "The licence for this activity", "ar": "ترخيص النشاط", "ask": "What licence or permit does the law require to open and run a {kind}?", "ask_ar": "ما الترخيص الذي يوجبه النظام لافتتاح وتشغيل {kind}؟", "laws": [], "words": []},
+    {"en": "If you are not Saudi", "ar": "إن لم تكن سعودياً", "ask": "What must a foreign investor do before starting to invest, and is a foreign investor treated like a local one?", "ask_ar": "ما الذي يجب على المستثمر الأجنبي قبل بدء استثماره، وهل يُعامل مثل المستثمر المحلي؟",
+     "laws": ["نظام الاستثمار"], "words": ["المستثمر الأجنبي التسجيل لدى الوزارة قبل ممارسة الاستثمار", "المساواة في المعاملة بين المستثمر المحلي والأجنبي", "الأنشطة المستثناة"]},
+    {"en": "Hiring people", "ar": "توظيف العاملين", "ask": "What must a written employment contract contain, and how many copies are needed?", "ask_ar": "ما الذي يجب أن يتضمنه عقد العمل المكتوب، وكم نسخة يلزم؟",
+     "laws": ["نظام العمل"], "words": ["يجب أن يكتب عقد العمل من نسختين", "يجب أن يتضمن عقد العمل اسم صاحب العمل ومكانه واسم العامل والأجر"]},
+    {"en": "VAT", "ar": "ضريبة القيمة المضافة", "ask": "Who has to register for VAT, and what is the fine for not applying in time?", "ask_ar": "من يلزمه التسجيل في ضريبة القيمة المضافة، وما غرامة عدم التقدم بالطلب؟",
+     "laws": ["نظام ضريبة القيمة المضافة"], "words": ["الخاضع للضريبة ملزم بالتسجيل", "يعاقب من لم يتقدم بطلب التسجيل بغرامة"]},
+    {"en": "Dealing with customers", "ar": "التعامل مع العملاء", "ask": "What counts as cheating customers over a product, and what is the penalty?", "ask_ar": "ما الذي يعد غشاً للعملاء في المنتجات، وما عقوبته؟",
+     "laws": ["نظام مكافحة الغش التجاري"], "words": ["يعد مخالفاً لأحكام النظام كل من خدع أو غش في المنتج", "يعاقب بغرامة من خالف المادة بيع منتج مغشوش"]}]
+_settled: dict = {}
 
 
 def start(kind: str, foreign: bool, library: Library, ask) -> list[dict]:
     """The questions every new business has to answer, each answered from the law or marked as not found."""
     kind = tidy(kind)[:80]
-    steps = START_AR if arabic(kind) else START
-    wanted = [(t, q.format(kind=kind)) for n, (t, q) in enumerate(steps) if foreign or n != 2]
+    end = "_ar" if arabic(kind) else ""
+    ids = {law["title"].strip(): law["id"] for law in library.laws}
+
+    def settle(step: dict) -> dict:
+        question = step["ask" + end].format(kind=kind)
+        if question in _settled:
+            return _settled[question]
+        known = (step["words"], [ids[t] for t in step["laws"] if t in ids]) if step["laws"] else None
+        found = answer(question, library, ask, known)
+        if known and found["found"]:
+            _settled[question] = found
+        return found
+    steps = [s for s in START if foreign or s["en"] != "If you are not Saudi"]
     with ThreadPoolExecutor(3) as pool:
-        return [{"title": title, **found} for (title, _), found in zip(wanted, pool.map(lambda w: answer(w[1], library, ask), wanted))]
+        return [{"title": step["ar" if end else "en"], **found} for step, found in zip(steps, pool.map(settle, steps))]
 
 
-def gather(part: list[str], searches: list[str], chosen: list, library: Library, ask, most: int = 48) -> list[Passage]:
+def gather(part: list[str], searches: list[str], chosen: list, library: Library, ask, most: int = 56) -> list[Passage]:
     """The articles each sentence is measured against. Every sentence gets its own search in the law's own words,
     because a contract in English shares no word with a law in Arabic, and one search cannot cover ten subjects."""
     numbered = "\n".join(f"{n}. {s}" for n, s in enumerate(part, 1))
@@ -384,7 +406,9 @@ def gather(part: list[str], searches: list[str], chosen: list, library: Library,
         phrases = [str(p) for found in said.values() if isinstance(found, list) for p in found[:3] if str(p).strip()][:60]
     except (AttributeError, ValueError):
         phrases = []
-    per_phrase = [merge(*(library.inside(law, [phrase], 3, 0) for law in chosen[:2]), library.rank(phrase, set(chosen), 3))[:4] for phrase in phrases]
+    civil = [law["id"] for law in library.laws if law["title"].strip() == "نظام المعاملات المدنية"]  # the general law of every contract
+    own = list(dict.fromkeys([*chosen[:2], *civil]))
+    per_phrase = [merge(*(library.inside(law, [phrase], 3, 0) for law in own), library.rank(phrase, set(chosen), 3))[:5] for phrase in phrases]
     wide = library.find(part + searches, chosen, limit=26, each=14, deep=14)
     first = [library.passages[i] for i in merge(*per_phrase)] if per_phrase else []
     return list({id(p): p for p in [*first, *wide]}.values())[:most]
