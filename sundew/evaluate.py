@@ -232,7 +232,7 @@ def with_ai(chunks, result: dict, policies: int, questions: int, save) -> None:
     save()
     asked["Sundew"] = answers(lambda q: answer(q, index, ask), questions)
     save()
-    found["With rewriting and re-ranking"] = retrieval(lambda q: [c for c, _ in retrieve(q, index, ask)])
+    found["With rewriting and re-ranking"] = retrieval(lambda q: [c for c, _ in retrieve(q, index, ask, 8, True, True)])
     save()
 
 

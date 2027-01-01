@@ -56,6 +56,7 @@ templates = Jinja2Templates(directory=HERE / "templates", trim_blocks=True, lstr
 
 class Policy(BaseModel):
     text: str = Field(min_length=20, max_length=200_000)
+    quick: bool = Field(False, description="Only the part that needs no AI, which answers at once")
 
 
 class Question(BaseModel):
@@ -247,6 +248,8 @@ async def extract(request: Request):
 @app.post("/api/audit")
 def check(policy: Policy, request: Request):
     """Check a privacy policy: what it leaves out, and what it promises that the law forbids."""
+    if policy.quick:
+        return {**audit(policy.text), "note": "quick", "seconds": 0}
     limit(request)
     built_in = policy.text.strip() in {s["text"] for s in samples()}
     if built_in and policy.text.strip() in _samples:
