@@ -80,7 +80,7 @@ class Page:
         return "" if self.data.startswith((b"%PDF", b"PK")) else self.data.decode(self.charset, "replace")
 
 
-def download(url: str, transport=None) -> Page:
+def download(url: str, transport=None, patience: float = 15) -> Page:
     """Open a public page, checking every address on the way."""
     cookies = 0
     for _ in range(5):
@@ -91,7 +91,7 @@ def download(url: str, transport=None) -> Page:
         address = safe_address(parts.hostname, port)
         pinned = parts._replace(netloc=f"[{address}]:{port}" if ":" in address else f"{address}:{port}", fragment="").geturl()
         try:
-            with httpx.Client(timeout=15, transport=transport, trust_env=False) as client, client.stream(
+            with httpx.Client(timeout=patience, transport=transport, trust_env=False) as client, client.stream(
                     "GET", pinned, headers={"host": parts.netloc, "accept": "text/html,application/pdf",
                                             "user-agent": "Mozilla/5.0 (compatible; Sundew; +https://sundew.onrender.com/about)"},
                     extensions={"sni_hostname": parts.hostname}) as reply:

@@ -42,7 +42,7 @@ def test_an_app_label(monkeypatch):
 
     def site(request):
         if request.headers["host"] == "play.google.com":
-            return httpx.Response(200, html="<title>Nakhla - Apps on Google Play</title><p>Approximate location</p><p>Email address</p><a href='https://nakhla.sa/privacy'>privacy policy</a>")
+            return httpx.Response(200, html="<title>Nakhla - Apps on Google Play</title><p>Health and fitness apps</p><h2>Data collected</h2><p>Approximate location</p><p>Email address</p><h2>Security practices</h2><p>Photos</p><a href='https://nakhla.sa/privacy'>privacy policy</a>")
         return httpx.Response(200, html="<p>" + "We use your e-mail to contact you about orders. " * 12 + "</p>")
     found = app("https://play.google.com/store/apps/details?id=sa.nakhla", httpx.MockTransport(site))
     assert found["app"] == "Nakhla" and {k["name"]: k["status"] for k in found["kinds"]} == {"Location": "silent", "Contact details": "named"}

@@ -45,6 +45,8 @@ def test_a_badly_cited_answer_gets_one_chance_to_be_fixed():
     def ask(prompt):
         if prompt.startswith("Check an answer"):
             return '{"ok": true}'
+        if prompt.startswith("Rewrite"):
+            return "notify breach"
         prompts.append(prompt)
         good = "It was rejected" in prompt
         return '{"found": true, "answer": "Within 72 hours%s."}' % (" [1]" if good else "")
@@ -75,3 +77,14 @@ def test_an_incomplete_answer_is_kept_and_a_wrong_one_is_not():
         return ask
     assert answer("leak?", INDEX, reader("false"))["answer"] == "Report it [1]."
     assert answer("leak?", INDEX, reader("true"))["answer"] == NOT_FOUND
+
+
+def test_everyday_arabic_is_put_into_legal_words_first():
+    prompts = []
+
+    def ask(prompt):
+        prompts.append(prompt[:7])
+        if prompt.startswith("Rewrite"):
+            return "notify breach"
+        return '{"ok": true}' if prompt.startswith("Check") else '{"found": true, "answer": "72 [1]."}'
+    assert answer("وش نسوي لو انسرقت", INDEX, ask)["passages"][0]["article"] == "24" and prompts[0] == "Rewrite"
