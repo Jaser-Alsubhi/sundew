@@ -1,69 +1,124 @@
 // A spoken conversation: listen, ask, answer out loud, then listen again until the person presses stop.
 const Ears = window.SpeechRecognition || window.webkitSpeechRecognition, voice = window.speechSynthesis;
-let on = false, ears = null, said = [], steps = 0, turn = 0;
-// Each petal moves on its own, so its turn around the centre goes to a parent and its beat stays with the petal.
-[...$("petals").children].forEach((petal, i) => {
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let on = false, ears = null, said = [], steps = 0, turn = 0, mic = null, beat = 0, loudAt = -1e9, reading = 0;
+// Each petal moves on its own, so its turn around the centre goes to a parent and its length stays with the petal.
+const petals = [...$("petals").children].map((petal, i) => {
   const arm = document.createElementNS("http://www.w3.org/2000/svg", "g");
   arm.setAttribute("transform", petal.getAttribute("transform"));
   petal.removeAttribute("transform");
   petal.style.setProperty("--i", i);
   petal.replaceWith(arm);
   arm.append(petal);
+  return petal;
 });
 const tell = (text) => { $("say").textContent = text; $("say").hidden = !text; };
+
+// The petals follow the real loudness of the voice, one band of sound each. Phones let only one thing hear the microphone, so there they sway by themselves.
+async function hear() {
+  if (mic || calm || !matchMedia("(pointer: fine)").matches || !navigator.mediaDevices) return;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true }), sound = new AudioContext(), ear = sound.createAnalyser();
+    if (!on) { stream.getTracks().forEach((track) => track.stop()); sound.close(); return; }
+    ear.fftSize = 256;
+    ear.smoothingTimeConstant = 0.72;
+    sound.createMediaStreamSource(stream).connect(ear);
+    mic = { stream, sound };
+    const bands = new Uint8Array(ear.frequencyBinCount);
+    const follow = () => {
+      if (!mic) return;
+      if ($("talk").dataset.state === "hearing") {
+        ear.getByteFrequencyData(bands);
+        let all = 0;
+        petals.forEach((petal, i) => { const at = 2 + ((i * 7) % 11) * 2, level = Math.max(0, (bands[at] + bands[at + 1]) / 510 - 0.18) / 0.82; all += level; petal.style.setProperty("--v", level.toFixed(3)); });
+        $("talk").style.setProperty("--loud", (all / petals.length).toFixed(3));
+        if (all > 0.4) loudAt = performance.now();
+      }
+      $("talk").classList.toggle("live", performance.now() - loudAt < 500);  // in silence the heartbeat comes back
+      beat = requestAnimationFrame(follow);
+    };
+    follow();
+  } catch { /* no second look at the microphone, so the petals sway by themselves */ }
+}
+function deaf() {
+  cancelAnimationFrame(beat);
+  $("talk").classList.remove("live");
+  if (!mic) return;
+  mic.stream.getTracks().forEach((track) => track.stop());
+  mic.sound.close();
+  mic = null;
+}
 function state(name, text) {
   clearInterval(steps);
   $("talk").dataset.state = name;
   $("orbSay").textContent = text;
   $("orb").setAttribute("aria-pressed", on);
-  $("hush").hidden = name !== "speaking";
 }
 function rest() {
   on = false;
   turn += 1;
+  deaf();
+  clearInterval(reading);
+  document.querySelectorAll(".t-word").forEach((word) => word.classList.add("read"));
   if (ears) ears.abort();
   if (voice) voice.cancel();
-  document.querySelector(".talklog .draft")?.remove();
+  if (!document.querySelector(".t-ask")?.textContent) $("now").replaceChildren();
   state("rest", said.length ? t("Press to ask again", "اضغط لتسأل مرة أخرى") : t("Press and ask", "اضغط واسأل"));
 }
-function line(cls, text) {
-  const li = make("li", text, cls);
-  li.dir = "auto";
-  $("said").append(li);
-  $("talk").classList.add("has");
-  li.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  return li;
+// The turn on screen makes room for the next one and joins the list underneath.
+function shelve() {
+  const ask = document.querySelector(".t-ask"), answer = document.querySelector(".t-answer");
+  if (ask && answer) {
+    const old = make("details"), top = make("summary", ask.textContent);
+    top.dir = "auto";
+    old.append(top, make("p", answer.textContent), ...document.querySelectorAll("#now .lawcard"));
+    $("past").prepend(old);
+    $("before").hidden = false;
+  }
+  $("now").replaceChildren();
 }
-function aloud(text, then) {
-  // Two sentences are enough for the ear. The whole answer stays on the screen.
-  const words = text.replace(/\s*\[[\d,،\s]+\]/g, "").split(/(?<=[.!?؟])\s+/).slice(0, 2).join(" ");
+function question(text) {
+  $("talk").classList.add("has");
+  let ask = document.querySelector(".t-ask.new");
+  if (!ask) {
+    shelve();
+    ask = make("p", "", "t-ask new");
+    ask.dir = "auto";
+    $("now").append(ask);
+  }
+  ask.textContent = text;
+  return ask;
+}
+const spoken = (text) => text.split(/(?<=[.!?؟])\s+/).slice(0, 2).join(" ");  // two sentences are enough for the ear
+function aloud(words, spans, then) {
   if (!voice) return then();
   const arabic = /[\u0600-\u06ff]/.test(words), speech = new SpeechSynthesisUtterance(words), own = voice.getVoices().find((v) => v.lang.startsWith(arabic ? "ar" : "en"));
   speech.lang = arabic ? "ar-SA" : "en-US";
   if (own) speech.voice = own;
-  speech.onend = speech.onerror = then;
+  let heard = false, n = 0;
+  const upTo = (count) => { for (; n < count && n < spans.length; n++) spans[n].classList.add("read"); };
+  const done = () => { clearInterval(reading); upTo(spans.length); then(); };
+  // The words light up as they are said. Some voices do not say where they are, so then the pace is a good guess.
+  speech.onboundary = (event) => { heard = true; upTo(words.slice(0, event.charIndex + 1).split(/\s+/).length); };
+  speech.onstart = () => { const began = Date.now(); reading = setInterval(() => { if (!heard) upTo(Math.floor((Date.now() - began) / (arabic ? 430 : 340)) + 1); }, 90); };
+  speech.onend = speech.onerror = done;
   voice.cancel();
   voice.speak(speech);
 }
 function listen() {
   if (!on) return;
-  let heard = "", draft = null;
+  let heard = "";
   ears = new Ears();
   ears.lang = ar ? "ar-SA" : "en-US";
   ears.interimResults = true;
-  ears.onresult = (event) => {
-    heard = [...event.results].map((r) => r[0].transcript).join("");
-    draft ||= line("t-asked draft", "");
-    draft.textContent = heard;
-    $("orb").animate?.([{ scale: 1 }, { scale: 1.05 }, { scale: 1 }], { duration: 260, easing: "ease-out" });  // each word it catches gives the flower a small push
-  };
+  ears.onresult = (event) => { heard = [...event.results].map((r) => r[0].transcript).join(""); question(heard); };
   ears.onerror = (event) => { if (event.error === "not-allowed") { rest(); tell(t("Your browser is blocking the microphone. Allow it in the address bar, then try again.", "المتصفح يمنع الميكروفون. اسمح به من شريط العنوان ثم حاول مرة أخرى.")); } };
-  ears.onend = () => { ears = null; if (!on) return; if (heard.trim().length > 2) { draft.classList.remove("draft"); reply(heard.trim()); } else rest(); };
+  ears.onend = () => { ears = null; if (!on) return; if (heard.trim().length > 2) reply(heard.trim()); else rest(); };
   tell("");
   state("hearing", t("Listening", "أستمع إليك"));
-  try { ears.start(); } catch { rest(); }
+  try { ears.start(); hear(); } catch { rest(); }
 }
-// The law as it is written, whole when it is short and up to the last full line when it is long.
+// The law as it is written, whole when it is short and up to the last full word when it is long.
 function article(s) {
   const box = make("details", "", "lawcard"), text = s.text.length > 890 ? `${s.text.slice(0, s.text.lastIndexOf(" ", 890))} …` : s.text, words = make("blockquote", text);
   words.dir = "auto";
@@ -72,22 +127,24 @@ function article(s) {
 }
 async function reply(text) {
   const mine = ++turn, parts = [t("Finding the law", "أبحث عن النظام"), t("Reading the articles", "أقرأ المواد"), t("Checking every word", "أراجع كل كلمة")];
-  said.push({ role: "user", text });
+  question(text).classList.remove("new");
+  said.push({ role: "user", text });  // it stays in the talk even when the person moves on, so "you did not answer me" makes sense
   state("thinking", parts[0]);
   let n = 0;
   steps = setInterval(() => { n = Math.min(n + 1, 2); $("orbSay").textContent = parts[n]; }, 4200);
   try {
     const r = await post("/api/chat", { messages: said.slice(-12), page: "/talk", language: LANG });
-    if (mine !== turn) { said.pop(); return; }
+    if (mine !== turn) return;
     said.push({ role: "sundew", text: r.text });
-    const card = line("t-answered", "");
-    card.append(make("p", r.text.replace(/\s*\[[\d,،\s]+\]/g, "")), ...(r.sources || []).slice(0, 3).map(article));
+    const plain = r.text.replace(/\s*\[[\d,،\s]+\]/g, "").trim(), first = spoken(plain).split(/\s+/).length, answer = make("p", "", "t-answer");
+    answer.dir = "auto";
+    const spans = plain.split(/\s+/).map((word) => { const span = make("span", word, "t-word"); answer.append(span, " "); return span; });
+    $("now").append(answer, ...(r.sources || []).slice(0, 3).map(article));
     state("speaking", t("Answering", "أجيبك"));
-    aloud(r.text, () => { if (mine !== turn) return; if (on) listen(); else rest(); });
-  } catch (error) { said.pop(); if (mine !== turn) return; rest(); tell(sorry(error)); }
+    aloud(spoken(plain), spans.slice(0, first), () => { spans.forEach((span) => span.classList.add("read")); if (mine !== turn) return; if (on) listen(); else rest(); });
+  } catch (error) { if (mine !== turn) return; rest(); tell(sorry(error)); }
 }
 if (!Ears) { $("orb").disabled = true; state("rest", t("Pick a question", "اختر سؤالاً")); tell(t("This browser cannot listen. Use Chrome or Safari to speak, or press a question here.", "هذا المتصفح لا يستطيع الاستماع. استخدم Chrome أو Safari للتحدث، أو اضغط سؤالاً هنا.")); }
-$("orb").onclick = () => { if (on || $("talk").dataset.state !== "rest") { rest(); return; } on = true; if (voice) voice.cancel(); listen(); };
-for (const b of document.querySelectorAll("[data-try]")) b.onclick = () => { rest(); tell(""); line("t-asked", b.dataset.try); reply(b.dataset.try); };
-$("hush").onclick = () => { if (voice) voice.cancel(); };
+$("orb").onclick = () => { if ($("talk").dataset.state !== "rest") { rest(); return; } on = true; listen(); };
+for (const b of document.querySelectorAll("[data-try]")) b.onclick = () => { rest(); tell(""); reply(b.dataset.try); };
 addEventListener("pagehide", rest);

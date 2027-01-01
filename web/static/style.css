@@ -701,40 +701,41 @@ textarea.drop { border-color: var(--leaf); outline: 2px dashed var(--leaf); outl
 .moodline { display: flex; align-items: center; gap: 1rem; color: var(--soft); }
 .moodline i { flex: 1; height: 8px; border-radius: 9px; background: var(--edge); overflow: hidden; }
 .moodline b { display: block; width: 0; height: 100%; background: var(--leaf); transition: width .5s; }
-/* Talk to it */
-.t-page { display: grid; gap: 1.4rem; margin-top: 1.4rem; }
-.t-stage { background: #4b1230; border-radius: 28px; padding: clamp(1.6rem, 4vw, 3rem) 1.4rem 2.4rem; display: grid; justify-items: center; align-content: center; text-align: center; min-height: min(41rem, 78vh); overflow: hidden; position: relative; }
-.t-stage h1 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); margin: .6rem 0 .5rem; min-height: 1.2em; } .t-stage .lead { max-width: 27em; margin: 0 0 1.5rem; color: #e6d3da; }
-.t-stage .t-note { background: #210a14; color: var(--text); border-radius: 12px; padding: .8rem 1.1rem; max-width: 34em; margin: 1rem 0 0; } .t-stage #hush { margin-top: .4rem; }
-#orb { position: relative; width: clamp(13rem, 30vw, 19rem); aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; }
-#orb svg { position: relative; width: 100%; height: 100%; overflow: visible; display: block; } #orb:focus-visible { outline-offset: 10px; }
-#orb i { position: absolute; inset: 9%; border-radius: 50%; border: 2px solid var(--dew); opacity: 0; }
+/* Talk to it. The whole page is the room, and the flower is the only thing in it. */
+.p-talk { background: #4b1230; } .p-talk .bubble { display: none; } .p-talk main { position: relative; } .p-talk footer { position: relative; margin-top: 3rem; }
+.t-back { position: fixed; inset: 50% auto auto 50%; width: 88rem; height: 88rem; margin: -44rem 0 0 -44rem; opacity: .085; pointer-events: none; overflow: visible; }
+.t-room { position: relative; display: grid; justify-items: center; align-content: center; text-align: center; min-height: max(36rem, calc(100svh - 11rem)); padding: .5rem 0 1.5rem; --size: clamp(15rem, 36vh, 23rem); }
+#orb { width: var(--size); height: var(--size); padding: 0; border: 0; border-radius: 50%; background: none; outline: none; -webkit-tap-highlight-color: transparent; }
+#orb svg { width: 100%; height: 100%; overflow: visible; display: block; } #orb:focus-visible + h1 { text-decoration: underline; text-decoration-color: var(--leaf); text-decoration-thickness: 3px; text-underline-offset: .25em; }
 #petals path { transform-origin: 50px 50px; }
-.t-tries { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; } .t-tries button { background: #210a14; color: var(--text); border: 0; border-radius: 999px; padding: .65rem 1.15rem; font-weight: 400; font-size: 1rem; } .t-tries button:hover { background: var(--leaf); color: var(--ground); }
-.t-page:not([data-state="rest"]) .t-tries, .t-page:not([data-state="rest"]) .lead, .t-page.has .lead { display: none; }
-.talklog { list-style: none; margin: 0; padding: 0; display: none; gap: .9rem; align-content: start; } .has .talklog { display: grid; }
-.talklog li { border-radius: 22px; padding: 1.05rem 1.35rem; max-width: 92%; overflow-wrap: anywhere; } .t-asked { background: var(--text); color: var(--ground); justify-self: end; border-end-end-radius: 6px; font-weight: 600; font-size: 1.1rem; } .t-asked.draft { opacity: .8; }
-.t-answered { background: #4b1230; justify-self: start; border-end-start-radius: 6px; font-size: 1.16rem; } .t-answered p { margin: 0; }
-.lawcard { background: var(--ground); border-radius: 14px; margin-top: .9rem; } .lawcard summary { cursor: pointer; list-style: none; padding: .75rem 1.1rem; font-weight: 600; font-size: 1rem; color: var(--leaf); display: flex; justify-content: space-between; gap: 1rem; } .lawcard summary::-webkit-details-marker { display: none; } .lawcard summary::after { content: "+"; font-size: 1.3rem; line-height: 1; } .lawcard[open] summary::after { content: "–"; }
-.lawcard blockquote { margin: 0; padding: 0 1.1rem 1rem; font-size: 1rem; line-height: 1.8; white-space: pre-line; border: 0; }
-.talkfoot { margin-top: 1.4rem; }
-@media (min-width: 60rem) { .t-page.has { grid-template-columns: minmax(20rem, 5fr) 7fr; align-items: start; } .has .t-stage { position: sticky; top: 1.4rem; min-height: min(36rem, 80vh); } .has #orb { width: 15rem; } }
-@media (max-width: 60rem) { .has .t-stage { min-height: 0; padding-block: 1.3rem; } .has #orb { width: 9.5rem; } .has .t-stage h1 { font-size: 1.5rem; } .has .t-tries { display: none; } }
+.t-room h1 { font-size: clamp(2.3rem, 5vw, 3.9rem); margin: .5rem 0 .7rem; } .t-room .lead { margin: 0 0 2rem; color: #e6d3da; font-size: 1.25rem; }
+.t-tries { display: flex; flex-wrap: wrap; justify-content: center; gap: .65rem; } .t-tries button { background: #210a14; color: var(--text); border: 0; border-radius: 999px; padding: .75rem 1.3rem; font-weight: 400; font-size: 1.02rem; } .t-tries button:hover { background: #33101f; }
+.t-note { background: #210a14; color: var(--text); border-radius: 14px; padding: .9rem 1.3rem; max-width: 34em; margin: 1.6rem 0 0; }
+.t-room.has { align-content: start; --size: clamp(9.5rem, 21vh, 12.5rem); min-height: max(30rem, calc(100svh - 13rem)); } .t-room.has h1 { font: 600 1.05rem var(--body); letter-spacing: 0; color: #e0c3ce; margin: 0 0 1.5rem; }
+.t-room:not([data-state="rest"]) :is(.t-tries, .lead), .t-room.has :is(.t-tries, .lead) { display: none; }
+.t-now { width: 100%; max-width: 54rem; display: grid; justify-items: center; }
+.t-ask { font: 800 clamp(1.5rem, 3.3vw, 2.5rem)/1.25 var(--display); letter-spacing: -.015em; margin: 0; max-width: 24em; text-wrap: balance; overflow-wrap: anywhere; } .t-ask.new { color: #f0cfda; }
+.t-answer { font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.65; margin: 1.3rem 0 .6rem; max-width: 35em; text-wrap: pretty; } .t-word { opacity: .36; } .t-word.read { opacity: 1; }
+.lawcard { width: 100%; max-width: 46rem; background: #210a14; border-radius: 18px; margin-top: .8rem; text-align: start; } .lawcard summary { cursor: pointer; list-style: none; padding: .95rem 1.4rem; font-weight: 600; color: var(--leaf); display: flex; justify-content: space-between; align-items: center; gap: 1rem; } .lawcard summary::-webkit-details-marker { display: none; } .lawcard summary::after { content: "+"; font-size: 1.4rem; line-height: 1; } .lawcard[open] summary::after { content: "–"; }
+.lawcard blockquote { margin: 0; padding: .1rem 1.4rem 1.3rem; font-size: 1.05rem; line-height: 1.85; white-space: pre-line; border: 0; }
+.t-before { position: relative; max-width: 46rem; margin: 2rem auto 0; } .t-before h2 { font: 600 1rem var(--body); letter-spacing: 0; color: #d9b9c5; margin: 0 0 .5rem; } #past > details { border-top: 1px solid #7a3655; } #past > details > summary { cursor: pointer; list-style: none; padding: .95rem 0; font-weight: 600; } #past > details > summary::-webkit-details-marker { display: none; } #past > details > p { margin: 0 0 .4rem; color: #ecdbe1; } #past .lawcard { margin-bottom: 1rem; }
+.t-foot { position: relative; max-width: 46rem; margin: 3rem auto 0; text-align: center; font-size: .9rem; color: #cfa9b7; }
+@media (max-width: 40rem) { .t-tries { display: grid; width: 100%; } .t-foot { padding-bottom: 1rem; } }
 @media (prefers-reduced-motion: no-preference) {
-  .t-stage, #orb { transition: width .5s var(--ease), min-height .5s var(--ease); }
-  #orb svg { animation: heart 2.6s ease-in-out infinite; } #orb:hover svg { animation-duration: 1.5s; }
-  [data-state="hearing"] #orb svg { animation: heart 1.05s ease-in-out infinite; } [data-state="thinking"] #orb svg { animation: heart 1.7s ease-in-out infinite; } [data-state="speaking"] #orb svg { animation: none; }
-  [data-state="hearing"] #orb i { animation: ring 2.1s ease-out infinite; } [data-state="hearing"] #orb i:nth-child(2) { animation-delay: .7s; } [data-state="hearing"] #orb i:nth-child(3) { animation-delay: 1.4s; }
-  [data-state="hearing"] #petals path { animation: sway 1.05s ease-in-out infinite; animation-delay: calc(var(--i) * -.21s); }
-  [data-state="thinking"] #petals path { animation: light 1.65s ease-in-out infinite; animation-delay: calc(var(--i) * .15s); }
-  [data-state="speaking"] #petals path { animation: speak .62s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.37s); }
+  #orb { transition: width .6s var(--ease), height .6s var(--ease); } #orb svg { animation: heart 2.6s ease-in-out infinite; }
+  .t-back { animation: drift 46s ease-in-out infinite alternate; }
+  .t-word { transition: opacity .28s; } .t-ask, .t-answer, .t-now .lawcard { animation: arrive .5s var(--ease) both; } .t-now .lawcard { animation-delay: .15s; }
+  [data-state="hearing"] #orb svg { animation: heart 1.15s ease-in-out infinite; } [data-state="hearing"] #petals path { animation: sway 1.15s ease-in-out infinite; animation-delay: calc(var(--i) * -.21s); }
+  .t-room.live #orb svg { animation: none; transform: scale(calc(1 + var(--loud, 0) * .16)); transition: transform .09s linear; } .t-room.live #petals path { animation: none; transform: scale(calc(1 + var(--v, 0) * .1), calc(1 + var(--v, 0) * .55)); transition: transform .07s linear; }
+  [data-state="thinking"] #orb svg { animation: heart 1.7s ease-in-out infinite; } [data-state="thinking"] #petals path { animation: light 1.65s ease-in-out infinite; animation-delay: calc(var(--i) * .15s); }
+  [data-state="speaking"] #orb svg { animation: none; } [data-state="speaking"] #petals path { animation: speak .62s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.37s); }
 }
 /* Two beats and a rest, like a heart. */
 @keyframes heart { 0%, 52%, 100% { transform: none; } 14% { transform: scale(1.1); } 26% { transform: scale(1.015); } 38% { transform: scale(1.065); } }
-@keyframes ring { from { opacity: .7; transform: scale(.8); } to { opacity: 0; transform: scale(1.75); } }
+@keyframes drift { from { transform: rotate(-14deg) scale(.96); } to { transform: rotate(16deg) scale(1.08); } }
 @keyframes sway { 50% { transform: scale(1.03, 1.13); } }
 @keyframes light { 0%, 60%, 100% { opacity: .32; } 25% { opacity: 1; } }
-@keyframes speak { from { transform: scaleY(.8); } to { transform: scaleY(1.14); } }
+@keyframes speak { from { transform: scaleY(.84); } to { transform: scaleY(1.12); } }
 @keyframes turn { to { transform: rotate(360deg); } }
 .dropzone { display: grid; place-content: center; text-align: center; min-height: 13rem; border: 2px dashed var(--edge); border-radius: 16px; cursor: pointer; margin: 0; position: relative; }
 .dropzone b { font: 800 1.5rem var(--display); } .dropzone span { color: var(--soft); font-weight: 400; }
@@ -799,4 +800,3 @@ textarea.drop { border-color: var(--leaf); outline: 2px dashed var(--leaf); outl
 .pickgroup { position: relative; } .pickgroup button { position: relative; } .pickgroup .pill { position: absolute; top: .35rem; bottom: .35rem; left: 0; width: 0; border-radius: 999px; background: var(--leaf); }
 .pickgroup.slides [aria-pressed="true"], .pickgroup.slides [aria-pressed="true"]:hover { background: none; }
 @media (prefers-reduced-motion: no-preference) { .pickgroup .pill.go { transition: transform .42s var(--ease), width .42s var(--ease); } }
-.p-talk .bubble { display: none; }
