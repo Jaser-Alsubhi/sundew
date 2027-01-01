@@ -1,6 +1,6 @@
 {% extends "base.html" %}{% block title %}{{ "شاهد Sundew" if ar else "Watch Sundew" }} | Sundew{% endblock %}
 {% block main %}<section class="page film">
-<h1>{{ "Sundew في 80 ثانية" if ar else "Sundew in 80 seconds" }}</h1>
+<h1>{{ "Sundew باختصار" if ar else "Sundew in a nutshell" }}</h1>
 <video controls playsinline preload="metadata" poster="/static/demo.jpg" width="1600" height="900" src="/static/demo.mp4">{{ "متصفحك لا يعرض الفيديو." if ar else "Your browser cannot play this video." }}</video>
 <p class="under"><a class="main" href="{{ base }}/check">{{ "افحص مستنداً" if ar else "Check a document" }}</a><a class="line" href="{{ base }}/talk">{{ "تحدث معه" if ar else "Talk to it" }}</a></p>
 </section>{% endblock %}
