@@ -21,6 +21,10 @@ class Busy(Exception):
     """The model is out of quota or not answering."""
 
 
+class Spent(Busy):
+    """The free calls for the day are used up, so trying again in a minute would not help."""
+
+
 def available() -> bool:
     return bool(os.environ.get("LLM_API_KEY"))
 
@@ -33,6 +37,8 @@ def _post(path: str, body: dict, timeout: float, tries: int = 3) -> dict:
                                json=body, timeout=timeout)
         except httpx.HTTPError as error:
             raise Busy(type(error).__name__) from None
+        if reply.status_code == 429 and "PerDay" in reply.text:
+            raise Spent("the day's calls are used up")
         if reply.status_code not in (429, 500, 503) or attempt == tries - 1:
             break
         time.sleep(2 * (attempt + 1))
@@ -86,7 +92,8 @@ def read(data: bytes, kind: str) -> str:
 def ask_any(prompt: str, patience: float = 15) -> str:
     """For visitors. When a model fails or is slow the next one starts too, and the first answer wins."""
     waiting = [model()] + os.environ.get("LLM_FALLBACK", "gemini-3.6-flash,gemini-3.8-flash").split(",")
-    running, problem, rounds = {}, None, 2
+    running, problem, rounds, spent = {}, None, 2, 0
+    models = len(waiting)
     while waiting or running or rounds:
         if not waiting and not running:  # all refused at once, which usually passes in seconds
             rounds -= 1
@@ -102,6 +109,9 @@ def ask_any(prompt: str, patience: float = 15) -> str:
             name, problem = running.pop(call), call.exception()
             if problem is None:
                 return call.result()
+            spent += isinstance(problem, Spent)
+            if spent == models:
+                raise problem
             log.warning("%s: %s", name, problem)
     raise problem if isinstance(problem, Busy) else Busy("no model answered")
 
