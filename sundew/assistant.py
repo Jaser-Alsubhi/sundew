@@ -41,6 +41,7 @@ GUIDE = """Pages of the site, by address:
 /watchlist: check several websites together
 /law: read the data protection law
 /laws: read any Saudi law in force, with its amendments
+/time-machine: read any law as it stood on a past date, and see word by word what each amendment changed
 /scores: test results, including the mistakes
 /how-it-works: how Sundew works
 /anywhere: Chrome extension, phone app, AI assistants, command line and API
