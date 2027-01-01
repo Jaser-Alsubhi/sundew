@@ -80,12 +80,18 @@ def _original(text: str, changes: list[str]) -> str:
     return text.strip()
 
 
+# The official site still lists the rules of these bodies, but Royal Order A/69 of 1436 (2015) abolished the bodies themselves.
+GONE = {"نظام مجلس الخدمة المدنية", "تنظيم المجلس الاقتصادي الأعلى", "تنظيم المجلس الأعلى لشؤون البترول والمعادن"}
+
+
 def build(raw: list[dict]) -> list[dict]:
     """Turn the collected pages into laws. Repealed laws and repealed articles are left out."""
     out = []
     for page in raw:
         status = re.search(r"الحالة\s*\n?\s*(\S+)", page["info"])
         if status and re.search("لاغ|ملغ", status[1]):  # «ساري» and «جاري العمل» are both in force
+            continue
+        if page["title"].strip() in GONE:
             continue
         issued = re.search(r"تاريخ الإصدار\s*\n?\s*([^\n]+)", page["info"])
         articles, chapter, changes = [], "", {}
