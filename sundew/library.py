@@ -320,6 +320,18 @@ Before you answer, hold every "instead" against the passages once more: it must 
 Write title, why and instead in {language}."""
 
 
+SECOND = """
+
+A first reader gave the list below. You are the second reader, and yours is the list people will see. Go through the document again, sentence by sentence:
+- Drop or change an item when its passage does not really forbid the term. What the law allows with limits, such as an agreed penalty that a judge may lower, is "care" at most.
+- Add what the first reader passed over, above all a term that frees one side from fraud, gross fault or harm, or takes away a right.
+- Repair every "instead" in which some part is still unlawful, and change nothing in it that was already lawful.
+Reply with the full corrected array in the same form.
+<first>
+{first}
+</first>"""
+
+
 def plan(text: str, what: str, library: Library, ask) -> tuple[list[str], list]:
     titles = "\n".join(f"{n}. {law['title']}" for n, law in enumerate(library.laws, 1))
     try:
@@ -430,11 +442,9 @@ def review(document: str, library: Library, ask, batch: int = 20) -> dict:
         near = gather(part, searches[1:], chosen, library, ask)
         listing = "\n".join(f"[{n}] {p.title}، {p.label}. {p.now[:1500]}" for n, p in enumerate(near, 1))
         numbered = "\n".join(f"{n}. {s}" for n, s in enumerate(part, 1))
-        reply = ask(REVIEW.format(passages=listing, document=numbered, language="Arabic" if arabic(safe[:400]) else "English"))
-        try:
-            items = json.loads(re.search(r"\[.*\]", reply, re.DOTALL).group(0))
-        except (AttributeError, ValueError):
-            return []
+        prompt = REVIEW.format(passages=listing, document=numbered, language="Arabic" if arabic(safe[:400]) else "English")
+        items = _list(ask(prompt))
+        items = _list(ask(prompt + SECOND.format(first=json.dumps(items, ensure_ascii=False)))) or items
         kept, mended = [c for item in items if isinstance(item, dict) and (c := _claim(item, part, near))], set()
         for c in kept:  # one rewrite for one sentence, or the second would be looked for in words that are already gone
             if c["instead"] and c["quote"] in mended:
@@ -446,6 +456,13 @@ def review(document: str, library: Library, ask, batch: int = 20) -> dict:
         found = [c for part in pool.map(read, parts) for c in part]
     names = {law["id"]: law["title"] for law in library.laws}
     return {"mode": "ai", "risk": risk(found), "points": found, "laws": [names[c] for c in chosen], "sentences": len(lines)}
+
+
+def _list(reply: str) -> list:
+    try:
+        return json.loads(re.search(r"\[.*\]", reply, re.DOTALL).group(0))
+    except (AttributeError, ValueError):
+        return []
 
 
 def risk(points: list[dict]) -> dict:

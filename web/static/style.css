@@ -678,3 +678,20 @@ textarea.drop { border-color: var(--leaf); outline: 2px dashed var(--leaf); outl
 .sofar { display: none; }
 @media (max-width: 70rem) { .sofar:not(:empty) { display: block; position: sticky; top: 0; z-index: 3; margin: 0 calc(var(--side) * -1) 1rem; padding: .7rem var(--side); background: var(--ground); border-bottom: 1px solid var(--edge); color: var(--leaf); font-weight: 600; } }
 #keep { margin-bottom: 1.4rem; }
+/* Signing room */
+.signform { max-width: 46rem; }
+.signform .main { margin-top: 1.4rem; }
+.padlabel { font-weight: 600; margin: 1.4rem 0 .5rem; }
+.pad { position: relative; max-width: 30rem; }
+.pad canvas { display: block; width: 100%; aspect-ratio: 3; background: #fbf3ec; border-radius: 10px; touch-action: none; cursor: crosshair; }
+.pad button { position: absolute; right: .6rem; top: .6rem; color: #571532; border-color: #b08c98; }
+#room .paper-sheet { white-space: pre-wrap; max-width: 52rem; padding: 2rem; line-height: 1.8; margin-top: 1.4rem; }
+.signed { display: flex; flex-wrap: wrap; gap: 1.2rem; margin: 1.4rem 0; }
+.signed div { background: #fbf3ec; color: #210a14; border-radius: 10px; padding: .8rem 1.1rem; width: 17rem; }
+.signed svg { display: block; width: 100%; }
+.signed path { fill: none; stroke: #210a14; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.signed b, .signed span { display: block; }
+.signed span { color: #7a5a60; font-size: .9rem; }
+.bigsay.bad { color: var(--dew); }
+.signform .pairs { margin-top: 1.4rem; }
+#room #keep { margin: 1rem 0 0; }
