@@ -74,7 +74,7 @@ WORDS = {
     "w_words": ("AI is off, so this is the simple word check. It sees whether a topic is mentioned, not whether it is explained.",
                 "الذكاء الاصطناعي متوقف، لذلك هذه نتيجة فحص الكلمات البسيط. فهو يبيّن هل ذُكر الموضوع، لا هل شُرح."),
     "legal": ("Sundew helps you read. It is not a lawyer, and a clean result does not mean a document is lawful.",
-              "يساعدك Sundew على القراءة وليس محامياً، والنتيجة السليمة لا تعني أن السياسة نظامية."),
+              "يساعدك Sundew على القراءة وليس محامياً، والنتيجة السليمة لا تعني أن المستند نظامي."),
     "error": ("Something went wrong. Try again.", "حدث خطأ ما. حاول مرة أخرى."),
     "too_short": ("Paste at least a few sentences first.", "الصق بضع جمل على الأقل أولاً."),
     "too_many": ("That was a lot of checks at once. Wait a minute and try again.", "عدد كبير من الطلبات دفعة واحدة. انتظر دقيقة ثم حاول مرة أخرى."),
