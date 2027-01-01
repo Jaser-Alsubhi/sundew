@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}{{ "لوحة الشركة" if ar else "Company dashboard" }} | Sundew{% endblock %}
+{% block main %}<section class="page">
+<h1>{% if ar %}كل مواقعك في مكان واحد{% else %}All your websites in one place{% endif %}</h1>
+<p class="lead">{% if ar %}أضف مواقع شركتك أو عملائك، وافحصها كلها بضغطة، وشاهد ما تغيّر منذ آخر مرة.{% else %}Add the websites of your company or your clients, check them all with one click, and see what moved since last time.{% endif %}</p>
+<form id="f" class="narrow"><label for="url">{{ "أضف موقعاً" if ar else "Add a website" }}</label><div class="row"><input id="url" dir="ltr" autocomplete="off" placeholder="shop.sa"><button class="main">{{ "أضف" if ar else "Add" }}</button></div></form>
+<div class="acts" style="margin-top:2rem"><button type="button" class="main" id="all">{{ "افحص الكل" if ar else "Check them all" }}</button><button type="button" class="line" id="sheet">{{ "تنزيل لبرنامج Excel" if ar else "Download for Excel" }}</button></div><p id="say" class="say" role="status"></p>
+<div class="scroll"><table class="watch"><thead><tr><th>{{ "الموقع" if ar else "Website" }}</th><th>{{ "يخالف النظام" if ar else "Breaks the law" }}</th><th>{{ "ناقص" if ar else "Missing" }}</th><th>{{ "خدمات لا تذكرها السياسة" if ar else "Trackers not admitted" }}</th><th>{{ "آخر فحص" if ar else "Last check" }}</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="quiet">{{ "تُحفظ القائمة في هذا المتصفح فقط. لا توجد رسائل تنبيه، فعد إلى هنا لإعادة الفحص." if ar else "The list is saved in this browser only. There are no email alerts, so come back here to check again." }}</p>
+</section>{% endblock %}
+{% block script %}<script src="/static/kit.js" defer></script><script src="/static/watchlist.js" defer></script>{% endblock %}

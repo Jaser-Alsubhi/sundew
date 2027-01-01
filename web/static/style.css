@@ -233,6 +233,7 @@ td small, th small { display: block; color: var(--soft); font-weight: 400; font-
 .deeds > .quiet { max-width: 60em; margin: 0 0 1rem; }
 .letter { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: start; }
 .letter label { margin-top: 1.1rem; }
+.letter textarea { min-height: 5rem; }
 .letter select { width: 100%; background: var(--field); color: var(--text); border: 1px solid var(--edge); border-radius: 10px; padding: .95rem 1.05rem; font: inherit; }
 .letter pre { white-space: pre-wrap; font: inherit; background: #fbf3ec; color: #210a14; border-radius: 6px; padding: clamp(1.3rem, 3vw, 2.4rem); margin: 0 0 1rem; }
 .letter .acts { display: flex; flex-wrap: wrap; gap: .6rem; }
@@ -278,6 +279,39 @@ legend { font-weight: 600; padding: 0; margin-bottom: .5rem; }
 .api { color: var(--soft); margin: 4rem 0 0; }
 .api a { font-weight: 600; color: var(--text); margin-inline-end: .5rem; }
 #docForm { max-width: 52rem; }
+
+.narrow { max-width: 46rem; }
+.more { margin-top: 1rem; }
+.more summary { cursor: pointer; color: var(--soft); }
+.more label { margin-top: 1rem; }
+.more textarea { min-height: 7rem; }
+.records { list-style: none; margin: 0; padding: 0; }
+.records li { background: var(--panel); border-radius: 12px; padding: 1.1rem 1.3rem; margin-bottom: .8rem; }
+.records h3 { margin: 0 0 .6rem; font-size: 1.2rem; }
+.records dl { display: grid; grid-template-columns: minmax(7rem, .7fr) 1fr; gap: .3rem 1.2rem; margin: 0 0 .9rem; }
+.records dt { color: var(--soft); }
+.records dd { margin: 0; }
+.records .gap { color: var(--dew-text); }
+.tick { display: flex; gap: .7rem; align-items: baseline; font-weight: 400; margin: 0; padding: .55rem 0; cursor: pointer; }
+.tick input { width: auto !important; accent-color: var(--leaf); }
+.bigsay { font: 800 1.5rem/1.3 var(--display); color: var(--soft); margin: 1.6rem 0 2.4rem; max-width: 30em; }
+.bigsay.yes { color: var(--amber); }
+.pair { display: flex; gap: .8rem; margin-bottom: .6rem; }
+.letter .pair label { flex: 1; margin: 0; font-weight: 400; color: var(--soft); }
+.scroll { overflow-x: auto; }
+.watch { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+.watch th, .watch td { text-align: start; padding: .85rem 1rem .85rem 0; border-bottom: 1px solid var(--edge); }
+[dir="rtl"] .watch th, [dir="rtl"] .watch td { padding: .85rem 0 .85rem 1rem; }
+.watch th { color: var(--soft); font-weight: 600; }
+.watch .num { font-variant-numeric: tabular-nums; }
+.watch .hot { color: var(--dew-text); font-weight: 600; }
+.watch .up { color: var(--dew-text); }
+.watch .down { color: var(--leaf); }
+.brief { background: var(--panel); border-radius: 14px; padding: 1.3rem 1.5rem; margin: 0 0 1.6rem; max-width: 56rem; }
+.brief ul { list-style: none; margin: 0 0 1rem; padding: 0; font-size: 1.15rem; }
+.brief li { padding: .45rem 0 .45rem 1.2rem; border-inline-start: 4px solid var(--edge); padding-inline: 1.1rem 0; margin-bottom: .5rem; }
+.brief .bad { border-color: var(--dew); }
+.brief .good { border-color: var(--leaf); }
 
 /* Ask Sundew */
 .bubble { position: fixed; inset-inline-end: 1.5rem; bottom: 1.5rem; z-index: 8; display: flex; align-items: center; gap: .6rem; background: var(--text); color: var(--ground); border: 0; border-radius: 999px; padding: .5rem 1.3rem .5rem .55rem; box-shadow: 0 6px 24px rgba(0, 0, 0, .5); }

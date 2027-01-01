@@ -140,7 +140,7 @@ def answer(question: str, index, ask=None) -> dict:
         return result
     listing = "\n".join(f"[{p['n']}] {NAMES.get(p['source'], p['source'])}, Article {p['article']}. {p['lead']} {p['text']}"
                         for p in passages)
-    language = f"Arabic, with the Saudi law's own words: {TERMS}" if arabic(question) else "English"
+    language = f"natural, simple Arabic, the way a helpful person explains it, with correct grammar. Say الشركة rather than جهة التحكم when it is clear. Legal words when needed: {TERMS}" if arabic(question) else "English"
     prompt = ANSWER.format(passages=listing, question=question, language=language)
     text = _read(ask(prompt))
     fault, wrong = check(text, question, passages, ask) if text else ("", False)

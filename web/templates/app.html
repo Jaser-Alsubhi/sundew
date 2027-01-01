@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}{{ "فحص تطبيق" if ar else "Check an app" }} | Sundew{% endblock %}
+{% block main %}<section class="page">
+<h1>{% if ar %}هل يقول التطبيق الحقيقة؟{% else %}Is that app telling the truth?{% endif %}</h1>
+<p class="lead">{% if ar %}تخبر الشركة المتجر بما يجمعه تطبيقها، وتخبرك سياستها بما يجمعه. يقارن Sundew بين القولين.{% else %}The company told the store what its app collects. Its policy tells you. Sundew compares the two.{% endif %}</p>
+<form id="f" class="narrow"><label for="url">{{ "رابط التطبيق من App Store أو Google Play" if ar else "The app's link from the App Store or Google Play" }}</label><div class="row"><input id="url" dir="ltr" autocomplete="off"><button class="main" id="go">{{ "قارن" if ar else "Compare" }}</button></div><p id="say" class="say" role="status"></p></form>
+<section id="out" class="result" hidden aria-live="polite"><h2 id="sum"></h2><p class="quiet" id="where"></p><div class="group"><ol id="list"></ol></div><p><button type="button" class="main" id="full" hidden>{{ "افحص سياسته وفق النظام" if ar else "Check its policy against the law" }}</button></p></section>
+</section>{% endblock %}
+{% block script %}<script src="/static/kit.js" defer></script><script src="/static/app.js" defer></script>{% endblock %}

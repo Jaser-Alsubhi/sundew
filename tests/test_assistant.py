@@ -28,7 +28,7 @@ def test_legal_answers_come_from_the_law_or_not_at_all():
     assert good["kind"] == "law" and good["sources"][0]["link"].startswith("/law#")
     bad = say({"kind": "law", "question": "When must a breach be reported?", "reply": "Trust me, 5 days"}, "when?", "")
     assert bad["kind"] == "none" and "guess" in bad["text"] and "5" not in bad["text"]
-    assert say("nonsense", "hi")["kind"] == "none"
+    assert say({"kind": "tool", "tool": "/breach"}, "our data leaked, when do we report the breach?")["kind"] == "law"  # an unclear plan
 
 
 def test_the_guide_lists_only_real_pages():

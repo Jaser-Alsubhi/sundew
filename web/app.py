@@ -19,13 +19,16 @@ from pydantic import BaseModel, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from sundew import assistant, library, llm
+from sundew.appstore import app as app_label
 from sundew.ask import answer
 from sundew.audit import audit, requirements
+from sundew.brief import brief
 from sundew.corpus import DATA, load, sources
-from sundew.page import Unreadable, picture, text_from
+from sundew.history import archived, changes, explain
+from sundew.page import Unreadable, picture, text_from, text_of
 from sundew.safety import LIMIT
 from sundew.search import Index, pack, saved_vectors
-from sundew.site import visit
+from sundew.site import compare, visit
 from web import brand, mcp
 from web.words import WORDS
 
@@ -33,7 +36,7 @@ HERE = Path(__file__).parent
 SITE = os.environ.get("RENDER_EXTERNAL_URL", "http://localhost:8000")
 MAX_FILE = 5_000_000
 PER_MINUTE = 10
-PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "how-it-works": "how", "scores": "scores",
+PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "changes": "changes", "app": "app", "data-map": "datamap", "risk": "risk", "watchlist": "watchlist", "how-it-works": "how", "scores": "scores",
          "about": "about", "privacy": "privacy", "terms": "terms"}
 log = logging.getLogger("uvicorn.error")
 _recent = defaultdict(list)
@@ -327,6 +330,82 @@ def question(asked: Question, request: Request):
     result["seconds"] = round(time.time() - began, 1)
     log.info("ask mode=%s seconds=%s", result["mode"], result["seconds"])
     return result
+
+
+class Seen(BaseModel):
+    """What the Chrome extension saw in the visitor's own browser."""
+    page: str = Field(max_length=600_000, description="Addresses of everything the page loaded, and its form fields")
+    policy: str = Field("", max_length=300_000)
+
+
+class Brief(BaseModel):
+    text: str = Field(min_length=100, max_length=200_000)
+    language: str = Field("", pattern="^(en|ar|)$")
+
+
+class Versions(BaseModel):
+    url: str = Field("", max_length=2000)
+    old: str = Field("", max_length=200_000)
+    new: str = Field("", max_length=200_000)
+
+
+def busy_ask():
+    if not llm.available():
+        raise HTTPException(503, "This needs the AI, which is off right now.")
+    return llm.ask_any
+
+
+@app.post("/api/compare")
+def seen(what: Seen, request: Request):
+    """Compare what a page loaded and asked for with its policy. Used by the extension, which reads the page itself."""
+    limit(request)
+    return {"does": compare(what.page, text_of(what.policy) if "<" in what.policy[:2000] else what.policy)}
+
+
+@app.post("/api/brief")
+def thirty_seconds(what: Brief, request: Request):
+    """A long document in a few plain sentences, each resting on a real quote."""
+    limit(request)
+    try:
+        return {"points": brief(what.text, busy_ask(), what.language)}
+    except llm.Busy:
+        raise HTTPException(503, "The AI is overloaded right now. Try again in a minute.")
+
+
+@app.post("/api/changes")
+def versions(what: Versions, request: Request):
+    """What changed between two versions of a policy. With only an address, the old one comes from the Internet Archive."""
+    limit(request)
+    old, new, when = what.old.strip(), what.new.strip(), ""
+    try:
+        if what.url.strip():
+            found = visit(what.url.strip() if "://" in what.url else f"https://{what.url.strip()}")
+            if not found["text"]:
+                raise Unreadable("No privacy policy could be read on that site. Paste both versions instead.")
+            new = found["text"]
+            if not old:
+                old, when = archived(found["policy"])
+    except Unreadable as error:
+        raise HTTPException(400, str(error))
+    if len(old) < 50 or len(new) < 50:
+        raise HTTPException(400, "Two versions are needed.")
+    listed = changes(old, new)
+    try:
+        listed = explain(listed, busy_ask())
+    except llm.Busy:
+        raise HTTPException(503, "The AI is overloaded right now. Try again in a minute.")
+    return {"changes": listed, "since": when}
+
+
+@app.post("/api/app")
+def store(link: Link, request: Request):
+    """Compare an app's privacy label in the store with its policy."""
+    limit(request)
+    try:
+        found = app_label(link.url.strip())
+    except Unreadable as error:
+        raise HTTPException(400, str(error))
+    return {**found, "text": found["text"][:LIMIT]}
 
 
 class Message(BaseModel):
