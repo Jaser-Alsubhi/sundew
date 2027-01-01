@@ -1,0 +1,17 @@
+{
+ "date": "2027-01-01",
+ "questions": 34,
+ "traps": 14,
+ "rows": {
+  "Sundew": {
+   "right": 33,
+   "right with the article": 32,
+   "traps with the article": 12
+  },
+  "The same AI on its own": {
+   "right": 31,
+   "right with the article": 12,
+   "traps with the article": 8
+  }
+ }
+}
