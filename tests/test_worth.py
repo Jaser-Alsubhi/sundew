@@ -34,7 +34,7 @@ def test_insurance_and_raises_can_beat_a_bigger_salary():
     assert small[0] < big[0] and small[1] > big[1]
 
 
-@pytest.mark.parametrize("path", ["/my-job", "/should-i-sue", "/two-offers", "/company-check", "/map"])
+@pytest.mark.parametrize("path", ["/my-job", "/should-i-sue", "/two-offers", "/company-check", "/map", "/sign"])
 def test_the_pages_open_in_both_languages(path):
     visitor = TestClient(app)
     assert visitor.get(path).status_code == visitor.get("/ar" + path).status_code == 200
@@ -45,3 +45,12 @@ def test_the_company_check_asks_only_what_applies_and_puts_the_heavy_things_firs
     got = run(f'const C=require("./checkup.calc.js"),items={json.dumps(items)}; const r=C.result(items,{{data:true}},{{vat:"yes",policy:"no",record:"unsure",contract:"no"}}); return [r.asked,r.told,r.score,r.fix.map(f=>f.id)]')
     assert got == [sum(i["need"] in ("", "data") for i in items), 3, 38, ["policy", "record"]]
     assert all(i[k] for i in items for k in ("en", "ar", "fix", "fix_ar", "law", "law_ar"))
+
+
+def test_a_signed_agreement_cannot_be_changed_without_showing():
+    js = """const S=require("./sign.calc.js");(async()=>{let r={text:"We agree. نتفق.",names:["A","B"],signed:[]};
+    for(const name of ["A","B"]) r=await S.sign(r,{name,ink:"M1 1L2 2",at:"2027-01-01T08:00:00Z"});
+    const out=[await S.check(await S.unpack(await S.pack(r)))];
+    for(const spoil of [x=>{x.text+="."},x=>{x.signed[0].at="2026"},x=>{x.signed[1].name="C"},x=>{x.names[1]="D"},x=>{x.signed.reverse()}]){const x=structuredClone(r);spoil(x);out.push(await S.check(x))}
+    process.stdout.write(JSON.stringify(out))})()"""
+    assert json.loads(subprocess.run(["node", "-e", js], cwd=ROOT / "web" / "static", capture_output=True, text=True, check=True).stdout) == [True] + [False] * 5

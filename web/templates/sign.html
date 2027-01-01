@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block title %}{{ "غرفة التوقيع" if ar else "Signing room" }} | Sundew{% endblock %}
+{% macro pad(id) %}<p class="padlabel">{{ "وقّع بإصبعك أو بالفأرة" if ar else "Sign with your finger or mouse" }}</p><div class="pad" dir="ltr"><canvas id="{{ id }}" aria-label="{{ 'مساحة التوقيع' if ar else 'Signature area' }}"></canvas><button type="button" class="line small" data-clear="{{ id }}">{{ "مسح" if ar else "Clear" }}</button></div>{% endmacro %}
+{% block main %}<section class="page">
+<h1>{{ "وقّعا اتفاقكما من أي مكان" if ar else "Sign it together, from anywhere" }}</h1>
+<p class="lead" id="lead">{{ "وقّع، وأرسل رابطاً، فيقرأ الطرف الآخر النص نفسه ويوقّعه. وإن تغيّر حرف بعد التوقيع ظهر ذلك." if ar else "You sign, you send one link, and the other side reads the same words and signs them. If a single letter changes afterwards, it shows." }}</p>
+<form id="start" class="signform" hidden>
+<label for="text">{{ "نص الاتفاق" if ar else "The agreement" }}</label><textarea id="text" rows="10" dir="auto" maxlength="40000" placeholder="{{ 'الصق النص هنا' if ar else 'Paste the text here' }}"></textarea>
+<p class="under"><label class="line file"><input type="file" id="file" accept=".pdf,.docx,.odt,.rtf,.txt,.md">{{ "أو افتح ملفاً" if ar else "Or open a file" }}</label><a class="link" href="{{ base }}/agreement">{{ "ليس لديك اتفاق؟ اكتبه هنا" if ar else "No agreement yet? Write one" }}</a></p>
+<div class="pairs"><div><label for="me">{{ "اسمك الكامل" if ar else "Your full name" }}</label><input id="me" autocomplete="name" dir="auto" maxlength="120"></div><div><label for="other">{{ "اسم الطرف الآخر" if ar else "The other side's name" }}</label><input id="other" autocomplete="off" dir="auto" maxlength="120"></div></div>
+{{ pad("padA") }}
+<button class="main big">{{ "وقّع وأنشئ الرابط" if ar else "Sign and make the link" }}</button><p class="say" id="sayA" role="status"></p></form>
+<div id="room" hidden><p class="bigsay" id="state" role="status"></p>
+<div id="send" hidden><p class="under"><button type="button" class="main" id="share">{{ "أرسل الرابط" if ar else "Send the link" }}</button><button type="button" class="line" id="copy">{{ "انسخ الرابط" if ar else "Copy the link" }}</button></p></div>
+<div id="keep" hidden><div id="get"></div></div>
+<article class="paper-sheet" id="sheet" dir="auto"></article>
+<div class="signed" id="signed"></div>
+<p class="quiet">{{ "بصمة النص" if ar else "Fingerprint of the text" }} <code id="print" dir="ltr"></code></p>
+<form id="reply" class="signform" hidden><h2 id="turn"></h2><label for="name">{{ "اسمك الكامل" if ar else "Your full name" }}</label><input id="name" autocomplete="name" dir="auto" maxlength="120">{{ pad("padB") }}
+<label class="tick"><input type="checkbox" id="read">{{ "قرأت الاتفاق كاملاً وأوافق عليه" if ar else "I have read all of it and I agree to it" }}</label>
+<button class="main big">{{ "وقّع" if ar else "Sign" }}</button><p class="say" id="sayB" role="status"></p></form></div>
+<h2>{{ "هل يُعتد بهذا التوقيع؟" if ar else "Does this count?" }}</h2>
+<p>{% if ar %}يقبل النظام العقد والتوقيع الإلكترونيين، ولا يجوز رد الدليل لمجرد أنه إلكتروني. لكن قوته تعتمد على إثبات هوية الموقّع، وهنا لا يتحقق أحد من الهوية. فهو مناسب للاتفاقات اليومية، لا للمبالغ الكبيرة. ولا يصلح لصكوك العقار ولا لمسائل الأحوال الشخصية.{% else %}Saudi law accepts contracts and signatures made electronically, and nobody can refuse them only for being electronic. How strong one is depends on showing who signed, and nobody checks identity here. So it suits everyday agreements, not large sums. It does not work for property deeds or family matters.{% endif %}</p>
+<p class="quiet">{{ "نظام التعاملات الإلكترونية، المواد 3 و5 و9 و10 و14" if ar else "Electronic Transactions Law, Articles 3, 5, 9, 10 and 14" }}</p>
+<p class="quiet">{{ "الاتفاق والتوقيعان داخل الرابط نفسه، ولا نحتفظ بأي نسخة. فمن لديه الرابط يستطيع قراءته، ومن يفقده يفقد الاتفاق، فاحفظ نسخة." if ar else "The agreement and both signatures live inside the link itself. We keep no copy. Anyone with the link can read it, and if you lose it, it is gone, so download yours." }}</p>
+</section>{% endblock %}
+{% block script %}{% for f in ("kit.js", "paper.js", "sign.calc.js", "sign.js") %}<script src="/static/{{ f }}" defer></script>{% endfor %}{% endblock %}
