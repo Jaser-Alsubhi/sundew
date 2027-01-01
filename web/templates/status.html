@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% block title %}{{ "هل يعمل الموقع؟" if ar else "Is it working?" }} | Sundew{% endblock %}
 {% block main %}<section class="page">
 <h1 id="sum" aria-live="polite">{{ "نتحقق الآن" if ar else "Looking" }}</h1>
-<p class="lead">{{ "حالة كل جزء من Sundew في هذه اللحظة. يراقبه نظام آلي كل ربع ساعة أيضاً." if ar else "How each part of Sundew is doing at this moment. An automatic watch looks at it every quarter of an hour too." }}</p>
+<p class="lead">{{ "حالة كل جزء من Sundew في هذه اللحظة. ويراقبه نظام آلي على مدار اليوم أيضاً." if ar else "How each part of Sundew is doing at this moment. An automatic watch looks at it through the day too." }}</p>
 <ul class="states" id="parts"></ul>
 <p class="quiet">{{ "إن توقف الذكاء الاصطناعي فالحاسبات والخطابات والبحث في الأنظمة تبقى تعمل. رأيت عطلاً لا يظهر هنا؟" if ar else "If the AI is resting, the calculators, the letters and the search in the laws still work. Seen a fault that is not here?" }} <a href="mailto:sundew.sa@outlook.com">sundew.sa@outlook.com</a></p>
 </section>{% endblock %}
