@@ -61,3 +61,10 @@ def test_requirements_point_to_real_articles():
 def test_the_saved_embeddings_belong_to_this_text():
     from sundew.search import saved_vectors
     assert saved_vectors([c.context for c in load()]).shape == (len(load()), 768)
+
+
+def test_our_own_suggestions_do_not_break_the_rules():
+    from sundew.audit import requirements
+    from sundew.conflicts import by_rule, rules
+    ours = [t for r in rules() for t in (r["instead"], r["instead_ar"])] + [t for n in requirements() for t in (n["clause"], n["clause_ar"])]
+    assert [(t, c["id"]) for t in ours for c in by_rule(t)] == []

@@ -10,12 +10,12 @@ POLICY = "We collect your name to deliver orders.\nWe answer requests within 90 
 INDEX = Index(load())
 
 
-def model(first="[]", clashes="[]", second="{}", calls=None):
+def model(first="[]", clashes="{}", second="{}", calls=None, third="{}"):
     def ask(prompt):
-        kind = "find" if prompt.startswith("Find sentences") else "second" if prompt.startswith("A first reader") else "judge"
+        kind = "find" if prompt.startswith("Find sentences") else "second" if prompt.startswith("A first reader") else "third" if prompt.startswith("Two readers") else "judge"
         if calls is not None:
             calls.append(kind)
-        return {"find": clashes, "second": second, "judge": first}[kind]
+        return {"find": clashes, "second": second, "third": third, "judge": first}[kind]
     return ask
 
 
@@ -45,22 +45,31 @@ def test_the_second_reader_works_in_both_directions():
     second = json.dumps({"not_covered": ["data"], "found": [{"id": "retention", "quote": "We keep files with no end date"},
                                                             {"id": "transfer", "quote": "made up"}]})
     calls = []
-    result = audit(POLICY, model(first, "[]", second, calls), INDEX)
+    result = audit(POLICY, model(first, "{}", second, calls), INDEX)
     assert (status(result, "purpose")["status"], status(result, "purpose")["confidence"]) == ("met", "high")
     assert status(result, "data")["status"] == "weak"
     assert status(result, "retention")["status"] == "weak"
     assert (status(result, "transfer")["status"], status(result, "transfer")["confidence"]) == ("missing", "high")
-    assert sorted(calls) == ["find", "judge", "second"]
+    assert sorted(calls) == ["find", "judge", "second", "third"]
+    upheld = audit(POLICY, model(first, "{}", second, third='{"yes": [1]}'), INDEX)
+    assert (status(upheld, "data")["status"], status(upheld, "data")["confidence"]) == ("met", "medium")
 
 
-def test_a_conflict_needs_a_real_quote_from_both_sides():
-    from sundew.conflicts import passages
-    near = passages(redact(POLICY), INDEX)
+def test_a_conflict_needs_the_real_words_of_the_law():
+    from sundew.conflicts import passages, sentences
+    near = passages(sentences(redact(POLICY)), INDEX)
     n, words = next((i, c.text) for i, c in enumerate(near, 1) if len(c.text.split()) > 8)
-    good = {"quote": "We keep files with no end date", "passage": n, "law_quote": " ".join(words.split()[:8]), "title": "t", "why": "w"}
-    bad_policy, bad_law = {**good, "quote": "We sell all your files"}, {**good, "law_quote": "the law never says this at all"}
-    result = audit(POLICY, model(clashes=json.dumps([good, bad_policy, bad_law, {"passage": "x"}])), INDEX)
-    assert [c["found_by"] for c in result["conflicts"]] == [["rule"], ["model"]]
+    good = {"sentence": 3, "passage": n, "law_quote": " ".join(words.split()[:8]), "title": "t", "why": "w", "instead": "i"}
+    wrong = [{**good, "sentence": 9}, {**good, "law_quote": "the law never says this at all"}, {"passage": "x"}]
+    result = audit(POLICY, model(clashes=json.dumps({"conflicts": [good, *wrong]})), INDEX)
+    assert [(c["found_by"], c["quote"]) for c in result["conflicts"]] == [
+        (["rule"], "We answer requests within 90 days."), (["model"], "We keep files with no end date.")]
+
+
+def test_a_long_policy_is_read_in_parts():
+    calls = []
+    audit("We deliver orders quickly.\n" * 70, model(calls=calls), INDEX)
+    assert calls.count("find") == 3
 
 
 def test_written_rules_know_limits_and_refusals():

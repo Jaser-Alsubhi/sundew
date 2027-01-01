@@ -1,0 +1,19 @@
+{
+ "status": "Draft. Consultation closed on 5 November 2026. No final text found on 1 January 2027.",
+ "status_ar": "مسودة. انتهى استطلاع الآراء في 5 نوفمبر 2026، ولم نجد نصاً نهائياً حتى 1 يناير 2027.",
+ "url": "https://www.clydeco.com/en/insights/2026/10/sdaia-publishes-draft-amendments-to-the-pdpl",
+ "items": [
+  {"id": "language", "when": "no-arabic", "article": "18 (Repeated)",
+   "title": "The policy may have to be in Arabic", "title_ar": "قد يلزم أن تكون السياسة بالعربية",
+   "why": "The draft wants a policy in the language normally used with your customers, in simple words. This one has no Arabic.",
+   "why_ar": "تطلب المسودة أن تكون السياسة بلغة مبسطة وباللغة المعتادة مع عملائك، ولا يوجد في هذه السياسة نص عربي."},
+  {"id": "storage", "when": "abroad", "article": "23",
+   "title": "The data may have to be stored in the Kingdom", "title_ar": "قد يلزم حفظ البيانات داخل المملكة",
+   "why": "The draft makes storage inside the Kingdom the rule. Lawful transfers abroad stay possible. This policy mentions another country.",
+   "why_ar": "تجعل المسودة الحفظ داخل المملكة هو الأصل مع بقاء النقل النظامي ممكناً، وهذه السياسة تذكر دولة أخرى."},
+  {"id": "complaint", "when": "no-complaint", "article": "3",
+   "title": "Silence would count as a refusal", "title_ar": "عدم الرد سيُعد رفضاً",
+   "why": "Under the draft, a request left unanswered for 30 days counts as refused and the customer can complain to SDAIA. This policy does not mention complaints.",
+   "why_ar": "وفق المسودة يُعد الطلب مرفوضاً إذا لم يُرد عليه خلال 30 يوماً ويحق للعميل الشكوى إلى سدايا، وهذه السياسة لا تذكر الشكاوى."}
+ ]
+}

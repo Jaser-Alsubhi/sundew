@@ -10,6 +10,8 @@ Sundew checks a privacy policy against Saudi Arabia's Personal Data Protection L
 1. **What did the policy leave out?** Sixteen things the law requires a policy to say.
 2. **What does it promise that the law forbids?** For example, "we reply within 90 days" when the limit is 30.
 
+Give it a link, a PDF, a Word file or the text. It can also write a corrected draft for you to finish.
+
 Every result comes with the exact sentence from the policy and the article behind it. You can also ask the law a question and get an answer with sources.
 
 **[Try it](https://sundew.onrender.com)** · [How it works](docs/HOW_IT_WORKS.md) · [Test results](docs/RESULTS.md)
@@ -22,7 +24,7 @@ The easy version of this pastes a policy into a chatbot. It sounds right and is 
 
 - **Quotes are checked by code, not by the model.** For every finding the model must copy the words it relies on. If those words are not in the policy, or not in the law, the finding is dropped.
 - **Every sentence of the policy is a search query.** That is how a promise in one paragraph meets the one clause, out of 495, that forbids it.
-- **A second reading argues against the first, in both directions.** It attacks what was marked as covered and looks for what was marked as missing. Only what survives is shown as confirmed.
+- **A second reading argues against the first, in both directions.** It attacks what was marked as covered and looks for what was marked as missing. Only what survives is shown as confirmed, and a third reading settles the disputes.
 
 The name comes from a plant that ignores rain and curls around real food.
 
@@ -49,7 +51,8 @@ flowchart LR
 | Search | BM25 with an Arabic and English glossary, embeddings, reciprocal rank fusion, links between articles, optional re-ranking | [`search.py`](sundew/search.py) |
 | Missing items | One call judges all sixteen. Quotes are checked, then challenged | [`audit.py`](sundew/audit.py) |
 | Forbidden promises | Written rules plus a model that must quote both sides | [`conflicts.py`](sundew/conflicts.py) |
-| Questions | Every sentence needs a source, and every figure must appear in it | [`ask.py`](sundew/ask.py) |
+| Questions | Finds clauses, reads whole articles. Every sentence needs a source, and a second call checks the meaning | [`ask.py`](sundew/ask.py) |
+| Links | Opens a public page safely, with every redirect checked | [`page.py`](sundew/page.py) |
 | Safety | Hides emails, phones, IDs, cards and IBANs. Removes invisible characters | [`safety.py`](sundew/safety.py) |
 | Testing | Planted faults, trick sentences, look-alikes, baselines | [`evaluate.py`](sundew/evaluate.py) |
 

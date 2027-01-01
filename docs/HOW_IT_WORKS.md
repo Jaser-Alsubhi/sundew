@@ -26,7 +26,7 @@ One call judges all sixteen and must quote the policy. Ordinary code then looks 
 Here search is essential, because a bad promise can touch any of 90 articles.
 
 1. **Written rules.** Sixteen patterns for well known problems, in both languages, each tied to a sentence of the law. A test checks that every one of those sentences is really in the law. They know the limits (30 days, 72 hours) and are not fooled by "we never sell your data".
-2. **The model.** Every sentence of the policy is a query. The best passages go to the model, together with the clauses behind the written rules, because those forbid the commonest mistakes. An early version without them missed an Arabic clinic that used medical data for offers: Article 26 says "sensitive data" and never "medical". It must quote the policy and the law, and both quotes are checked.
+2. **The model.** Every sentence of the policy is a query, and the model must give a verdict on each one by number, so none is skipped. Long policies are read thirty sentences at a time, each part with its own search. The best passages go to the model, together with the clauses behind the written rules, because those forbid the commonest mistakes. An early version without them missed an Arabic clinic that used medical data for offers: Article 26 says "sensitive data" and never "medical". It must copy the words of the law, and they are checked.
 
 ## The second reading
 
@@ -36,11 +36,18 @@ A separate call gets the first result and tries to break it:
 - items marked as missing that are somewhere in the policy
 - conflicts that are not conflicts
 
-What both readings agree on is shown as confirmed. When they disagree the item is shown as vague, or as something to check yourself.
+What both readings agree on is shown as confirmed. When they disagree, a third call settles only the disputed points. It was added after the first live test, where the second reader was too strict and 18% of good English items were flagged.
+
+## Getting a policy in and out
+
+- **Links.** A visitor may give a web address, which means the server opens pages that strangers choose. Every address, including every redirect, is looked up first and refused if it is private. The request then goes to the exact address that was checked, so it cannot change in between.
+- **Files.** PDF, Word and text, by button, by dropping or by pasting.
+- **The corrected draft.** Unlawful sentences are replaced, missing ones are added, and what only the company knows stays in [brackets]. A test checks that none of these suggestions breaks the written rules.
+- **What may change.** The October 2026 draft amendments are shown apart from the results, and only where they touch this policy. They are not law.
 
 ## Questions
 
-A question is searched both ways, the ten best passages and the articles they point to go to the model, and the model answers. Rewriting the question in legal wording and re-ranking the passages are also built, but each adds a slow model call, so they stay off unless the tests show they earn it. The answer is shown only if every sentence cites a passage it was given, and every figure in a sentence appears in the passage it cites. Otherwise Sundew says the law loaded here does not answer it.
+A question is searched both ways, then the whole articles behind the best passages go to the model. A single clause is easy to find but too small to answer from: a rule in one clause often has its exceptions in the next. Rewriting the question in legal wording and re-ranking the passages are also built, but each adds a slow model call, so they stay off unless the tests show they earn it. The answer is shown only if every sentence cites a passage it was given, and every figure in a sentence appears in the passage it cites. A second call then looks for twisted meaning and for conditions that were left out. An answer that fails gets one chance to be corrected. Otherwise Sundew says the law loaded here does not answer it.
 
 ## Safety
 

@@ -1,4 +1,4 @@
-from sundew.ask import NOT_FOUND, NOT_FOUND_AR, answer, supported
+from sundew.ask import NOT_FOUND, NOT_FOUND_AR, answer, supported, whole
 from sundew.corpus import Chunk
 from sundew.search import Index
 
@@ -10,6 +10,8 @@ def model(reply):
     def ask(prompt):
         if prompt.startswith("Rewrite"):
             return "notify breach\npersonal data breach"
+        if prompt.startswith("Check an answer"):
+            return '{"ok": true}'
         return "0, 1" if prompt.startswith("Order") else reply
     return ask
 
@@ -41,7 +43,24 @@ def test_a_badly_cited_answer_gets_one_chance_to_be_fixed():
     prompts = []
 
     def ask(prompt):
+        if prompt.startswith("Check an answer"):
+            return '{"ok": true}'
         prompts.append(prompt)
         good = "It was rejected" in prompt
         return '{"found": true, "answer": "Within 72 hours%s."}' % (" [1]" if good else "")
     assert answer("leak?", INDEX, ask)["answer"] == "Within 72 hours [1]." and len(prompts) == 2
+
+
+def test_an_answer_that_twists_the_law_is_sent_back():
+    def ask(prompt):
+        if prompt.startswith("Check an answer"):
+            return '{"ok": false, "fault": "It is the other way round."}'
+        return '{"found": true, "answer": "%s [1]."}' % ("Report it" if "the other way round" in prompt else "Hide it")
+    assert answer("leak?", INDEX, ask)["answer"] == "Report it [1]."
+
+
+def test_a_found_clause_brings_its_article():
+    from sundew.corpus import load
+    index = Index(load())
+    found = [(next(c for c in index.chunks if (c.source, c.article) == ("law", "29")), ["keywords"])]
+    assert len(whole(found, index)) == sum((c.source, c.article) == ("law", "29") for c in index.chunks) > 1
