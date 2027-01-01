@@ -330,5 +330,394 @@
     "tool_ar": ""
    }
   ]
+ },
+ {
+  "id": "rent",
+  "en": "My landlord raised the rent",
+  "ar": "رفع المؤجر إيجاري",
+  "steps": [
+   {
+    "when": "now",
+    "en": "Check if they are allowed to. In Riyadh the rent is frozen until September 2030.",
+    "ar": "تحقق هل يحق له ذلك. الإيجار في الرياض ثابت حتى سبتمبر 2030.",
+    "law": "Provisions on landlords and tenants, clause 2",
+    "law_ar": "الأحكام النظامية للعلاقة بين المؤجر والمستأجر، البند ثانياً",
+    "tool": "/rent",
+    "tool_en": "Check it",
+    "tool_ar": "تحقق الآن"
+   },
+   {
+    "when": "now",
+    "en": "Keep paying the old rent on time, through Ejar, so that they have no reason against you.",
+    "ar": "استمر في دفع الإيجار القديم في موعده عبر إيجار، حتى لا يكون له سبب ضدك.",
+    "law": "",
+    "law_ar": "",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "week",
+    "en": "Answer in writing, with the clause.",
+    "ar": "رد كتابةً مع ذكر البند.",
+    "law": "",
+    "law_ar": "",
+    "tool": "/rent",
+    "tool_en": "Get the message",
+    "tool_ar": "خذ الرسالة"
+   },
+   {
+    "when": "then",
+    "en": "Still insisting? Report it to the Real Estate General Authority. The fine can reach twelve months of rent.",
+    "ar": "ما زال مصراً؟ أبلغ الهيئة العامة للعقار. قد تصل الغرامة إلى إيجار 12 شهراً.",
+    "law": "Clause 9",
+    "law_ar": "البند تاسعاً",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "good",
+    "en": "Contracts renew by themselves unless someone gives notice at least 60 days before the end.",
+    "ar": "يتجدد العقد تلقائياً ما لم يُشعر أحد الطرفين قبل 60 يوماً على الأقل من نهايته.",
+    "law": "Clause 8",
+    "law_ar": "البند ثامناً",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   }
+  ]
+ },
+ {
+  "id": "flight",
+  "en": "My flight was late or cancelled",
+  "ar": "تأخرت رحلتي أو أُلغيت",
+  "steps": [
+   {
+    "when": "now",
+    "en": "Ask at the counter for what you are owed while you wait: drinks from the first hour, a meal after three, a hotel after six.",
+    "ar": "اطلب من المكتب حقك أثناء الانتظار: مرطبات من الساعة الأولى، ووجبة بعد ثلاث، وفندق بعد ست.",
+    "law": "Passenger Rights Protection Regulations, Article 17",
+    "law_ar": "لائحة حماية حقوق المسافرين، المادة 17",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "now",
+    "en": "Keep the boarding pass, the messages and every receipt. Ask them to write down the reason.",
+    "ar": "احتفظ ببطاقة الصعود والرسائل وكل الإيصالات، واطلب كتابة السبب.",
+    "law": "",
+    "law_ar": "",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "week",
+    "en": "See how much the airline owes you, and send them the message.",
+    "ar": "اعرف كم تدين لك الشركة وأرسل إليها الرسالة.",
+    "law": "Articles 10 and 12",
+    "law_ar": "المادتان 10 و12",
+    "tool": "/flight",
+    "tool_en": "Work it out",
+    "tool_ar": "احسبه"
+   },
+   {
+    "when": "then",
+    "en": "No proper answer in seven days? Complain to GACA, the civil aviation authority.",
+    "ar": "لا رد كافياً خلال سبعة أيام؟ اشتكِ إلى الهيئة العامة للطيران المدني.",
+    "law": "",
+    "law_ar": "",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   }
+  ]
+ },
+ {
+  "id": "fine",
+  "en": "I got a traffic fine",
+  "ar": "سُجلت عليّ مخالفة مرورية",
+  "steps": [
+   {
+    "when": "now",
+    "en": "Open it in Absher and look at the photo and the details.",
+    "ar": "افتحها في أبشر وانظر إلى الصورة والتفاصيل.",
+    "law": "",
+    "law_ar": "",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "now",
+    "en": "If it is wrong, object through Absher within 30 days of being told about it.",
+    "ar": "إن كانت خاطئة فاعترض عبر أبشر خلال 30 يوماً من إبلاغك بها.",
+    "law": "Traffic Law, Article 75",
+    "law_ar": "نظام المرور، المادة 75",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "week",
+    "en": "If it is right, pay early. The traffic department gives 25% off on most fines paid in time.",
+    "ar": "إن كانت صحيحة فسددها مبكراً. يمنح المرور تخفيض 25% على معظم المخالفات المسددة في وقتها.",
+    "law": "",
+    "law_ar": "",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "then",
+    "en": "Short of money? Ask in Absher for 90 more days before the time to pay runs out.",
+    "ar": "لا تستطيع الدفع الآن؟ اطلب في أبشر مهلة 90 يوماً قبل انتهاء مدة السداد.",
+    "law": "",
+    "law_ar": "",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "good",
+    "en": "A court can still hear a late objection if you had a good excuse.",
+    "ar": "للمحكمة أن تنظر في اعتراض متأخر إن كان لك عذر مقبول.",
+    "law": "Traffic Law, Article 75",
+    "law_ar": "نظام المرور، المادة 75",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   }
+  ]
+ },
+ {
+  "id": "scam",
+  "en": "Someone stole my money online",
+  "ar": "سرق أحدهم مالي عبر الإنترنت",
+  "steps": [
+   {
+    "when": "now",
+    "en": "Call your bank this minute and ask them to stop the transfer and the card. Every minute matters.",
+    "ar": "اتصل ببنكك الآن واطلب إيقاف التحويل والبطاقة. كل دقيقة مهمة.",
+    "law": "",
+    "law_ar": "",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "now",
+    "en": "Report it once, in Absher, in the Kollona Amn app or at a police station.",
+    "ar": "قدّم بلاغاً واحداً عبر أبشر أو تطبيق كلنا أمن أو مركز الشرطة.",
+    "law": "",
+    "law_ar": "",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "now",
+    "en": "Forward the message you got, with the number, to 330330.",
+    "ar": "أعد إرسال الرسالة مع الرقم إلى 330330.",
+    "law": "",
+    "law_ar": "",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "week",
+    "en": "Save the chats, numbers, account details and transfer receipts. Delete nothing.",
+    "ar": "احفظ المحادثات والأرقام وبيانات الحساب وإيصالات التحويل، ولا تحذف شيئاً.",
+    "law": "",
+    "law_ar": "",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "good",
+    "en": "Taking money by trickery means up to seven years in prison, a fine of up to five million riyals, or both.",
+    "ar": "الاستيلاء على المال بالاحتيال عقوبته السجن حتى سبع سنوات أو غرامة حتى خمسة ملايين ريال أو كلاهما.",
+    "law": "Financial Fraud Law, Article 1",
+    "law_ar": "نظام مكافحة الاحتيال المالي وخيانة الأمانة، المادة 1",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   }
+  ]
+ },
+ {
+  "id": "blackmail",
+  "en": "Someone is blackmailing me",
+  "ar": "يبتزني أحدهم",
+  "steps": [
+   {
+    "when": "now",
+    "en": "Do not pay, and do not send anything more. Paying usually brings another demand.",
+    "ar": "لا تدفع ولا ترسل شيئاً آخر. الدفع يجلب غالباً طلباً جديداً.",
+    "law": "",
+    "law_ar": "",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "now",
+    "en": "Take screenshots of the messages, the account name and its link before you block anyone.",
+    "ar": "صوّر الرسائل واسم الحساب ورابطه قبل أن تحظره.",
+    "law": "",
+    "law_ar": "",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "now",
+    "en": "Call 1909, the line for blackmail, or report it in the Kollona Amn app.",
+    "ar": "اتصل بـ 1909 المخصص لقضايا الابتزاز، أو أبلغ عبر تطبيق كلنا أمن.",
+    "law": "",
+    "law_ar": "",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "now",
+    "en": "Tell one person you trust. You did nothing wrong by being threatened.",
+    "ar": "أخبر شخصاً تثق به. لا ذنب لك في أن يهددك أحد.",
+    "law": "",
+    "law_ar": "",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "good",
+    "en": "Hacking in to threaten or blackmail someone means up to one year in prison, a fine of up to 500,000 riyals, or both.",
+    "ar": "الدخول غير المشروع لتهديد شخص أو ابتزازه عقوبته السجن حتى سنة أو غرامة حتى 500,000 ريال أو كلاهما.",
+    "law": "Anti-Cyber Crime Law, Article 3",
+    "law_ar": "نظام مكافحة جرائم المعلوماتية، المادة 3",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   }
+  ]
+ },
+ {
+  "id": "harassed",
+  "en": "I was harassed",
+  "ar": "تعرضت للتحرش",
+  "steps": [
+   {
+    "when": "now",
+    "en": "If you are in danger, call 911.",
+    "ar": "إن كنت في خطر فاتصل بـ 911.",
+    "law": "",
+    "law_ar": "",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "now",
+    "en": "Write down what happened, where, when and who saw it, and keep any messages.",
+    "ar": "اكتب ما حدث وأين ومتى ومن رآه، واحتفظ بأي رسائل.",
+    "law": "",
+    "law_ar": "",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "week",
+    "en": "Report it to the police or in the Kollona Amn app.",
+    "ar": "أبلغ الشرطة أو عبر تطبيق كلنا أمن.",
+    "law": "",
+    "law_ar": "",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "week",
+    "en": "At work, you can also use the complaints channel. Every employer must have one, and must keep it confidential.",
+    "ar": "في العمل يمكنك أيضاً استخدام قناة الشكاوى. وجودها واجب على كل جهة مع حفظ السرية.",
+    "law": "Anti-Harassment Law, Article 5",
+    "law_ar": "نظام مكافحة جريمة التحرش، المادة 5",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "good",
+    "en": "Nobody may reveal who you are, except where the investigation or trial needs it.",
+    "ar": "لا يجوز لأحد الإفصاح عن هويتك إلا بما يستلزمه التحقيق أو المحاكمة.",
+    "law": "Article 4",
+    "law_ar": "المادة 4",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   }
+  ]
+ },
+ {
+  "id": "medical",
+  "en": "A medical mistake harmed me",
+  "ar": "تضررت من خطأ طبي",
+  "steps": [
+   {
+    "when": "now",
+    "en": "Get the care you need first, from someone else if you no longer trust them.",
+    "ar": "احصل على العلاج أولاً، ولو لدى جهة أخرى إن فقدت الثقة.",
+    "law": "",
+    "law_ar": "",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "now",
+    "en": "Ask the hospital for a copy of your medical file. It is your right.",
+    "ar": "اطلب من المستشفى نسخة من ملفك الطبي، فهي من حقك.",
+    "law": "Personal Data Protection Law, Article 4",
+    "law_ar": "نظام حماية البيانات الشخصية، المادة 4",
+    "tool": "/rights?want=copy",
+    "tool_en": "Write the request",
+    "tool_ar": "اكتب الطلب"
+   },
+   {
+    "when": "week",
+    "en": "Complain to the hospital, then to the Ministry of Health on 937.",
+    "ar": "اشتكِ إلى المستشفى ثم إلى وزارة الصحة على 937.",
+    "law": "",
+    "law_ar": "",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "then",
+    "en": "Claims for compensation go to the Health Sharia Panel, which also sets the amount.",
+    "ar": "تُرفع المطالبة بالتعويض إلى الهيئة الصحية الشرعية، وهي التي تقدر المبلغ.",
+    "law": "Health Professions Law, Articles 27 and 34",
+    "law_ar": "نظام مزاولة المهن الصحية، المادتان 27 و34",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   },
+   {
+    "when": "good",
+    "en": "Do not wait. The public case can no longer be heard one year after the mistake becomes known.",
+    "ar": "لا تتأخر، فالدعوى في الحق العام لا تُسمع بعد سنة من العلم بالخطأ.",
+    "law": "Article 37",
+    "law_ar": "المادة 37",
+    "tool": "",
+    "tool_en": "",
+    "tool_ar": ""
+   }
+  ]
  }
 ]
