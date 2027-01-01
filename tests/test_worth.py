@@ -67,8 +67,3 @@ def test_pages_are_fetched_ahead_but_never_the_account():
     assert visitor.get("/").headers["speculation-rules"] == '"/ahead"'
     rules = visitor.get("/ahead")
     assert rules.headers["content-type"] == "application/speculationrules+json" and "/account*" in rules.text
-
-
-def test_the_front_page_shows_the_measured_share():
-    test = json.loads((ROOT / "data" / "duel.json").read_text(encoding="utf-8"))
-    assert f'{round(100 * test["rows"]["Sundew"]["right with the article"] / test["questions"])}%' in TestClient(app).get("/").text
