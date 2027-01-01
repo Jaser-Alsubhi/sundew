@@ -20,7 +20,7 @@ function rows() {
     `${mine[1]}: ${field("me", "[full name]")}, ID ${field("myId", "[number]")}, living in ${field("myHome", "[address]")}\n${theirs[1]}: ${field("other", "[full name]")}, of ${field("otherHome", "[address]")}`]);
   if (last.subject) out.push(["p", `الموضوع: ${last.subject.ar}`, `Subject: ${last.subject.en}`]);
   out.push(["h2", ...facts], ["p", ...list(last.facts)]);
-  if (last.grounds.length) out.push(["h2", ...law], ...last.grounds.map((g, n) => ["p", `${n + 1}. ${g.title}، ${g.article.replace(/^(?!المادة)/, "")}: «${g.quote}»\n${g.ar}`, `${n + 1}. ${g.en}`]));
+  if (last.grounds.length) out.push(["h2", ...law], ...last.grounds.map((g, n) => ["p", `${n + 1}. ${g.title}، ${g.article}: «${g.quote}»\n${g.ar}`, `${n + 1}. ${g.en}`]));
   out.push(["h2", ...asks], ["p", ...list(last.requests)], ["p", `الاسم: ${field("me", "[الاسم]")}\nالتوقيع: ____________`, `Name: ${field("me", "[name]")}\nSignature: ____________`]);
   return out;
 }
