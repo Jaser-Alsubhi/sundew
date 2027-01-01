@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}{{ "عقود كثيرة معاً" if ar else "Many contracts at once" }} | Sundew{% endblock %}
+{% block main %}<section class="page">
+<h1>{{ "حتى 50 عقداً في جدول واحد" if ar else "Up to 50 contracts, one table" }}</h1>
+<p class="lead" id="lead">{{ "أفلتها كلها. تُفحص واحداً بعد الآخر، ويصعد الأخطر إلى الأعلى." if ar else "Drop them all in. They are checked one after another, and the riskiest rises to the top." }}</p>
+<form id="f"><label class="dropzone" id="zone"><input type="file" id="files" multiple accept=".pdf,.docx,.odt,.rtf,.html,.htm,.txt,.md,image/*"><b>{{ "أفلت العقود هنا" if ar else "Drop the contracts here" }}</b><span>{{ "أو اضغط لاختيارها" if ar else "or press to choose them" }}</span></label><p class="say" id="say" role="status"></p><p class="quiet">{{ "نحو عشر ثوانٍ لكل عقد. أبقِ الصفحة مفتوحة. لا يُحفظ شيء." if ar else "About ten seconds each. Keep this page open. Nothing is stored." }}</p></form>
+<section id="out" hidden><div class="under"><p class="bigsay yes" id="verdict" role="status"></p></div><p class="under"><button type="button" class="line" id="stop">{{ "توقف" if ar else "Stop" }}</button><button type="button" class="main" id="sheet" hidden>{{ "نزّل الجدول" if ar else "Download the table" }}</button></p><ol class="many" id="list"></ol></section><p class="quiet">{{ w.legal }}</p>
+</section>{% endblock %}
+{% block script %}{% for f in ("kit.js", "reader.js", "desk.js", "many.js", ) %}<script src="/static/{{ f }}" defer></script>{% endfor %}{% endblock %}

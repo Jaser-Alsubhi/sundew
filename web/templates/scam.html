@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}{{ "هل هو احتيال؟" if ar else "Is it a scam?" }} | Sundew{% endblock %}
+{% block main %}<section class="page">
+<h1>{{ "رسالة غريبة؟ تحقق أولاً" if ar else "Strange message? Check it first." }}</h1>
+<p class="lead" id="lead">{{ "الصق الرسالة أو العرض أو الرابط دون أن تفتحه، ونريك ما يكشفه." if ar else "Paste the message, the offer or the link. Do not open it. We show you what gives it away." }}</p>
+<form id="f" class="narrow"><label for="text">{{ "الرسالة" if ar else "The message" }}</label><textarea id="text" rows="6" dir="auto" maxlength="6000"></textarea><p class="under"><button class="main" id="go">{{ "افحصها" if ar else "Check it" }}</button><label class="file line"><input type="file" id="file" accept="image/*,.pdf,.txt"><span>{{ "استخدم لقطة شاشة" if ar else "Use a screenshot" }}</span></label></p><p class="say" id="say" role="status"></p><p class="quiet">{{ w.short_privacy }}</p></form>
+<section class="result" id="out" hidden tabindex="-1" aria-live="polite"><p class="stamp" id="stamp"></p><p class="answer" id="answer"></p><ol class="records narrow" id="list"></ol><div class="narrow"><h2>{{ "ماذا تفعل" if ar else "What to do" }}</h2><ul class="text" id="todo"></ul></div><p class="quiet">{{ w.legal }}</p></section>
+<p class="quiet">{{ "هل خرج المال من حسابك؟" if ar else "Did money already leave your account?" }} <a href="{{ base }}/what-now">{{ "افعل هذا الآن" if ar else "Do this now" }}</a></p>
+</section>{% endblock %}
+{% block script %}{% for f in ("kit.js", "reader.js", "desk.js", "scam.js", ) %}<script src="/static/{{ f }}" defer></script>{% endfor %}{% endblock %}
