@@ -131,7 +131,7 @@ def scores() -> dict:
 
 @lru_cache
 def fields() -> list[dict]:
-    return library.industries(library.load())
+    return library.industries(library.shown())
 
 
 def samples() -> list[dict]:
@@ -141,7 +141,7 @@ def samples() -> list[dict]:
 @lru_cache
 def numbers() -> dict:
     """What the front page boasts about. Counted here, never typed in, so it cannot drift from the truth."""
-    laws = library.load()
+    laws = library.shown()
     tools = [p for p, n in PAGES.items() if n not in ("start", "how", "scores", "about", "privacy", "terms", "anywhere", "law") and (laws.laws or n not in ("business",))]
     clauses = sum(len(law["articles"]) for law in laws.laws) if laws.laws else len(load())
     return {"tools": len(tools), "laws": len(laws.laws) or 3, "clauses": clauses}
@@ -162,7 +162,7 @@ def page(request: Request, name: str, language: str, status: int = 200, path: st
             "mark": brand.mark(), "laws": articles() if name in ("law", "how", "home") else [],
             "needs": requirements(), "scores": scores() if name in ("scores", "home", "how") else {},
             "samples": [{"id": s["id"], "name": s["name_ar" if language == "ar" else "name"], "text": s["text"]} for s in samples()],
-            "ai": llm.available(), "library": bool(library.load().laws), "industries": fields(), "numbers": numbers() if name == "start" else {}, **_data(name), **more}
+            "ai": llm.available(), "library": bool(library.shown().laws), "industries": fields(), "numbers": numbers() if name == "start" else {}, **_data(name), **more}
     return templates.TemplateResponse(request, f"{name}.html", data, status_code=status)
 
 
@@ -194,7 +194,7 @@ def industry(field: str, request: Request):
 @app.get("/laws/{law}", include_in_schema=False)
 @app.get("/ar/laws/{law}", include_in_schema=False)
 def one_law(law: str, request: Request):
-    found = next((one for one in library.load().laws if one["id"] == law), None)
+    found = next((one for one in library.shown().laws if one["id"] == law), None)
     if not found:
         raise HTTPException(404)
     return page(request, "onelaw", "ar" if request.url.path.startswith("/ar/") else "en", path=f"laws/{law}", law=found)
@@ -552,7 +552,7 @@ def chat(said: Chat, request: Request):
     if not llm.available():
         raise HTTPException(503, "The assistant is off right now.")
     try:
-        reply = assistant.talk([m.model_dump() for m in said.messages], said.page, said.language, index, library.load(), llm.ask_any)
+        reply = assistant.talk([m.model_dump() for m in said.messages], said.page, said.language, index, library.shown(), llm.ask_any)
     except llm.Busy:
         raise HTTPException(503, "The assistant is overloaded right now. Try again in a minute.")
     log.info("chat kind=%s seconds=%.1f", reply["kind"], time.time() - began)
@@ -564,6 +564,19 @@ def sort(policy: Policy, request: Request):
     """Which tool suits this text. Plain rules, so it answers at once."""
     limit(request)
     return {"tool": assistant.sort(policy.text)}
+
+
+@app.post("/api/library/ask")
+def wide(question: Question, request: Request):
+    """Ask any Saudi law in the library. Every sentence of the answer names its article, or there is no answer."""
+    limit(request)
+    laws = library.load()
+    if not laws.laws:
+        raise HTTPException(503, "The wider laws are not loaded yet.")
+    try:
+        return library.answer(question.text, laws, busy_ask())
+    except llm.Busy:
+        raise HTTPException(503, "The AI is overloaded right now. Try again in a minute.")
 
 
 @app.post("/api/library/review")

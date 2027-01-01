@@ -24,6 +24,7 @@ from sundew.search import merge
 from sundew.text import _bare, normalise, squash, tokens, within
 
 FILE = DATA / "library" / "laws.json.gz"
+OPEN = DATA / "library" / "open"  # the site offers the wider laws only once this file exists, after the tests
 LONGEST = 2600  # characters of one article given to the model
 _COMMON = set("من في علي الي عن ان او ما لا كل هذا هذه ذلك تلك التي الذي الذين بعد قبل عند مع اي غير كان يكون تكون وفق وفقا بموجب يجب يجوز وذلك "
               "المنصوص عليها عليه فيها فيه منها منه بها به لها له هو هي ثم قد اذا الا".split())
@@ -56,7 +57,8 @@ def words(text: str) -> list[str]:
 def _year(change: str) -> int:
     """The Hijri year of an amendment, written 1446/2/8 or 5 / 6 / 1436."""
     found = re.search(r"\b(1[34]\d\d)\s*/\s*\d{1,2}\s*/\s*\d{1,2}|\d{1,2}\s*/\s*\d{1,2}\s*/\s*(1[34]\d\d)\b", normalise(change))
-    return int(found[1] or found[2]) if found else 0
+    found = (found[1] or found[2]) if found else max(re.findall(r"(?<!\d)1[34]\d\d(?=\s*ه)", normalise(change)), default="0")
+    return int(found)
 
 
 def _original(text: str, changes: list[str]) -> str:
@@ -71,7 +73,7 @@ def build(raw: list[dict]) -> list[dict]:
     out = []
     for page in raw:
         status = re.search(r"الحالة\s*\n?\s*(\S+)", page["info"])
-        if status and "ساري" not in status[1]:
+        if status and re.search("لاغ|ملغ", status[1]):  # «ساري» and «جاري العمل» are both in force
             continue
         issued = re.search(r"تاريخ الإصدار\s*\n?\s*([^\n]+)", page["info"])
         articles, chapter, changes = [], "", {}
@@ -90,19 +92,36 @@ def build(raw: list[dict]) -> list[dict]:
         for article in articles:
             made = list(dict.fromkeys(changes.get(squash(article["label"]), [])))
             article["text"] = _original(article["text"], made) or article["text"]
-            article["changes"] = sorted(made, key=_year)
+            article["changes"] = sorted(made, key=_year) if all(map(_year, made)) else made  # the site lists them oldest first
         kept = [{k: v for k, v in a.items() if k != "repealed"} for a in articles if not a["repealed"]]
         if kept:
             out.append({"id": page["id"], "title": page["title"], "issued": issued[1].strip() if issued else "", "articles": kept})
     return out
 
 
+def _parts(article: dict) -> list[str]:
+    """A schedule of fines can run to many pages. It is searched and read a page at a time."""
+    if article["changes"] or len(article["text"]) <= LONGEST:
+        return [article["text"]]
+    parts = [""]
+    for line in re.split(r"(?<=\n)|(?<=[.؛]) ", article["text"]):
+        if parts[-1] and len(parts[-1]) + len(line) > LONGEST - 200:
+            parts.append("")
+        parts[-1] += line if line.endswith("\n") else f"{line} "
+    return [p.strip() for p in parts if p.strip()]
+
+
 class Library:
-    def __init__(self, laws: list[dict]):
+    def __init__(self, laws: list[dict], ready=None):
         self.laws = laws
-        self.passages = [Passage(law["id"], law["title"], a["label"], a["chapter"], a["text"], a["changes"])
-                         for law in laws for a in law["articles"]]
-        self._count()
+        self.passages = [Passage(law["id"], law["title"], a["label"], a["chapter"], part, a["changes"])
+                         for law in laws for a in law["articles"] for part in _parts(a)]
+        self.minor = np.array([0.8 if re.match(r"(?:ال)?(?:تنظيم|ترتيبات)", normalise(p.title)) else 1.0 for p in self.passages], dtype=np.float32)
+        if ready is not None and int(ready["passages"]) == len(self.passages):
+            ends = ready["ends"].tolist()
+            self.index = {w: (ready["where"][a:b], ready["weight"][a:b]) for w, a, b in zip(str(ready["words"]).split(" "), [0, *ends], ends)}
+        else:
+            self._count()
 
     def _count(self, k1: float = 1.2, b: float = 0.5) -> None:
         """BM25 weights, worked out once and kept in flat arrays so that hundreds of laws fit in a small server."""
@@ -126,12 +145,19 @@ class Library:
             rarity = math.log(1 + (total - len(where) + .5) / (len(where) + .5))
             self.index[w] = (where, (rarity * n * (k1 + 1) / (n + norm[where])).astype(np.float32))
 
+    def save(self, path: Path) -> None:
+        """The counted words, so that a small server does not have to count them again each time it wakes."""
+        ends = np.cumsum([len(where) for where, _ in self.index.values()])
+        np.savez_compressed(path, passages=len(self.passages), words=" ".join(self.index), ends=ends,
+                            where=np.concatenate([w for w, _ in self.index.values()]), weight=np.concatenate([n for _, n in self.index.values()]).astype(np.float16))
+
     def rank(self, query: str, laws: set = frozenset(), limit: int = 40) -> list[int]:
         scores = np.zeros(len(self.passages), dtype=np.float32)
         for w in set(words(query)):
             if w in self.index:
                 where, weight = self.index[w]
                 scores[where] += weight
+        scores *= self.minor  # the charter of an authority rarely answers a person's question
         if laws:  # a law the model named counts for more, but the others can still win
             scores *= np.array([1.6 if p.law in laws else 1.0 for p in self.passages], dtype=np.float32)
         best = np.argsort(-scores, kind="stable")[:limit]
@@ -151,7 +177,23 @@ class Library:
 def load(path: Path = FILE) -> Library:
     if not path.exists():
         return Library([])
-    return Library(json.loads(gzip.decompress(path.read_bytes())))
+    index = path.with_name("index.npz")
+    ready = dict(np.load(index)) if index.exists() else None
+    return Library(json.loads(gzip.decompress(path.read_bytes())), ready)
+
+
+def shown() -> Library:
+    """What visitors see: nothing until the wider laws have passed their tests."""
+    return load() if OPEN.exists() else Library([])
+
+
+def write(raw: Path, path: Path = FILE) -> int:
+    """Build the library from the collected pages: python -m sundew.library pages.json.gz"""
+    laws = build(json.loads(gzip.decompress(raw.read_bytes())))
+    path.parent.mkdir(exist_ok=True)
+    path.write_bytes(gzip.compress(json.dumps(laws, ensure_ascii=False).encode(), 9, mtime=0))
+    Library(laws).save(path.with_name("index.npz"))
+    return len(laws)
 
 
 def industries(library: Library) -> list[dict]:
@@ -311,3 +353,8 @@ def _claim(item: dict, part: list[str], near: list[Passage]) -> dict | None:
     law = near[place - 1]
     return {**out, "law": law.law, "law_title": law.title, "article": law.label, "law_quote": str(item["law_quote"]),
             "instead": str(item.get("instead") or "") if kind == "breaks" else ""}
+
+
+if __name__ == "__main__":
+    import sys
+    print(write(Path(sys.argv[1])), "laws")
