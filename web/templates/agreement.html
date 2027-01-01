@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block title %}{{ "عقد عمل حر أو اتفاقية سرية" if ar else "Freelance contract or NDA" }} | Sundew{% endblock %}
+{% macro field(id, en, arabic, extra="") %}<label for="{{ id }}">{{ arabic if ar else en }}</label><input id="{{ id }}" autocomplete="off" {{ extra | safe }}>{% endmacro %}
+{% block main %}<section class="page">
+<h1>{{ "اتفق كتابةً قبل أن تبدأ" if ar else "Put it in writing before you start" }}</h1>
+<p class="lead">{{ "عقد عمل حر أو اتفاقية سرية، بالعربية والإنجليزية، مع المادة وراء كل بند." if ar else "A freelance contract or a secrecy agreement (NDA), in Arabic and English, with the article behind each clause." }}</p>
+<div class="letter"><form id="f">
+<fieldset class="picks"><legend>{{ "ماذا تحتاج؟" if ar else "What do you need?" }}</legend><label><input type="radio" name="kind" value="work" checked>{{ "عقد عمل حر" if ar else "A freelance contract" }}</label><label><input type="radio" name="kind" value="secret">{{ "اتفاقية سرية" if ar else "An NDA" }}</label></fieldset>
+{{ field("one", "", "") }}{{ field("two", "", "") }}
+<div data-kind="work">
+<label for="job">{{ "ما العمل بالضبط؟" if ar else "What exactly is the work?" }}</label><textarea id="job" rows="3" dir="auto" placeholder="{{ "مثال: تصميم موقع من خمس صفحات" if ar else "For example: design a website with five pages" }}"></textarea>
+<div class="pair dates"><div>{{ field("start", "Starts", "يبدأ", 'type="date"') }}</div><div>{{ field("end", "Delivered by", "التسليم", 'type="date"') }}</div></div>
+{{ field("price", "Price, in riyals", "السعر بالريال", 'inputmode="decimal" dir="ltr"') }}{{ field("before", "Paid before starting, in percent", "يُدفع مقدماً بالنسبة المئوية", 'inputmode="numeric" dir="ltr" value="50"') }}<p class="warn" data-for="before"></p>
+{{ field("rounds", "Rounds of changes included", "جولات التعديل المشمولة", 'inputmode="numeric" dir="ltr" value="2"') }}
+<label for="owner">{{ "لمن يكون العمل بعد الدفع؟" if ar else "Who owns the work once it is paid for?" }}</label><select id="owner"><option value="client">{{ "العميل" if ar else "The client" }}</option><option value="maker">{{ "المستقل، وللعميل حق استخدامه" if ar else "The freelancer, and the client may use it" }}</option></select><p class="quiet">{{ "إن لم يذكر العقد ذلك بقيت الحقوق المالية للمستقل (نظام حقوق المؤلف، المادة 18)." if ar else "If a contract does not say, the freelancer keeps the rights (Copyright Law, Article 18)." }}</p>
+{{ field("fine", "For each late day, in riyals, if you want it", "عن كل يوم تأخير بالريال، إن أردت", 'inputmode="decimal" dir="ltr"') }}<p class="warn" data-for="fine"></p>
+<label class="tick"><input type="checkbox" id="quiet">{{ "الحفاظ على سرية معلومات العميل" if ar else "Keep the client's information secret" }}</label></div>
+<div data-kind="secret" hidden>
+<label for="way">{{ "من يكشف المعلومات؟" if ar else "Who is sharing information?" }}</label><select id="way"><option value="both">{{ "الطرفان" if ar else "Both sides" }}</option><option value="first">{{ "الطرف الأول فقط" if ar else "Only the first side" }}</option></select>
+<label for="why">{{ "لأي غرض؟" if ar else "What for?" }}</label><input id="why" dir="auto" autocomplete="off" placeholder="{{ "مثال: دراسة شراكة في مشروع" if ar else "For example: to explore a partnership" }}">
+{{ field("years", "For how many years?", "كم سنة؟", 'inputmode="numeric" dir="ltr" value="3"') }}<p class="warn" data-for="years"></p>
+{{ field("harm", "Agreed compensation for a leak, in riyals, if you want it", "تعويض متفق عليه عند الإفشاء بالريال، إن أردت", 'inputmode="decimal" dir="ltr"') }}<p class="warn" data-for="harm"></p></div>
+<label for="city">{{ "المدينة التي تُنظر فيها الخلافات" if ar else "City whose courts hear a dispute" }}</label><input id="city" dir="auto" autocomplete="off">
+<label for="more">{{ "بند آخر" if ar else "Another clause" }}</label><textarea id="more" rows="3" dir="auto"></textarea>
+<p class="quiet">{{ "يُكتب في متصفحك ولا يصلنا شيء." if ar else "Written in your own browser. Nothing is sent to us." }}</p></form>
+<div class="stay"><div class="acts"><span id="get"></span></div><article class="paper-sheet" id="sheet"></article></div></div>
+<p class="quiet">{% if ar %}مسودة وليست استشارة قانونية. ولعقد إيجار السكن استخدم النموذج الموحد في منصة إيجار، فالتوثيق فيها واجب على المؤجر. <a href="/ar/rent">حاسبة الإيجار</a>{% else %}A draft, not legal advice. For renting a home, use the standard form on the Ejar platform, because the landlord has to register the contract there. <a href="/rent">Rent checker</a>{% endif %}</p>
+</section>{% endblock %}
+{% block script %}<script src="/static/kit.js" defer></script><script src="/static/paper.js" defer></script><script src="/static/agreement.js" defer></script>{% endblock %}
