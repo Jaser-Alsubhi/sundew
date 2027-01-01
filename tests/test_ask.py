@@ -64,3 +64,14 @@ def test_a_found_clause_brings_its_article():
     index = Index(load())
     found = [(next(c for c in index.chunks if (c.source, c.article) == ("law", "29")), ["keywords"])]
     assert len(whole(found, index)) == sum((c.source, c.article) == ("law", "29") for c in index.chunks) > 1
+
+
+def test_an_incomplete_answer_is_kept_and_a_wrong_one_is_not():
+    def reader(wrong):
+        def ask(prompt):
+            if prompt.startswith("Check an answer"):
+                return '{"ok": false, "wrong": %s, "fault": "x"}' % wrong
+            return '{"found": false}' if "It was rejected" in prompt else '{"found": true, "answer": "Report it [1]."}'
+        return ask
+    assert answer("leak?", INDEX, reader("false"))["answer"] == "Report it [1]."
+    assert answer("leak?", INDEX, reader("true"))["answer"] == NOT_FOUND

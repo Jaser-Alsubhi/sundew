@@ -180,7 +180,7 @@ function noPolicy() {
   $("note").hidden = false;
   $("groups").replaceChildren(deeds());
   $("copyAll").hidden = $("fix").hidden = true;
-  draw(Object.fromEntries(needs.map((n) => [n.id, "missing"])));
+  draw(Object.fromEntries(needs.map((n) => [n.id, "unsure"])));
   $("caption").textContent = w.s_nopolicy;
   reveal();
 }

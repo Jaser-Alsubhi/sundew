@@ -39,7 +39,7 @@ def _run(name: str, given: dict, index, ask) -> str:
         return "\n".join([result["answer"] or "The closest passages:"] + [f"[{p['n']}] {NAMES[p['source']]}, Article {p['article']}: {p['text']}" for p in used])
     url = str(given["url"])
     found = visit(url if "://" in url else f"https://{url}")
-    said = {"silent": "the policy never mentions it", "hinted": "the policy only hints at it", "named": "the policy says so"}
+    said = {"seen": "no policy could be read to compare it with", "silent": "the policy never mentions it", "hinted": "the policy only hints at it", "named": "the policy says so"}
     return "\n".join([f"Policy: {found['policy'] or 'none found'}", f"Cookies set before any consent: {found['cookies']}"]
                      + [f"{'Uses' if d['kind'] == 'service' else 'Asks for'} {d['name']}: {said[d['status']]}" for d in found["does"]])
 

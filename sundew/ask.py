@@ -50,8 +50,8 @@ Passages:
 Question: {question}
 Answer: {answer}
 Look for two faults only. One: a sentence says something its passage does not say, or says it the wrong way round.
-Two: a condition or exception in the passages that would change the answer is left out.
-Reply with JSON only: {{"ok": true or false, "fault": "the fault in one sentence, or empty"}}"""
+Two: a condition or exception in the passages that would turn the answer round is left out. Smaller omissions are fine.
+Reply with JSON only: {{"ok": true or false, "wrong": true if fault one, "fault": "the fault in one sentence, or empty"}}"""
 
 
 def arabic(text: str) -> bool:
@@ -89,7 +89,7 @@ def _place(chunk) -> dict:
     return {"source": chunk.source, "article": chunk.article}
 
 
-def whole(found: list[tuple], index, articles: int = 5, limit: int = 40) -> list[tuple]:
+def whole(found: list[tuple], index, articles: int = 4, limit: int = 32) -> list[tuple]:
     """The same passages with the rest of their articles, so a rule arrives with its conditions and exceptions."""
     how, places = {id(c): h for c, h in found}, []
     for chunk, _ in found:
@@ -142,25 +142,29 @@ def answer(question: str, index, ask=None) -> dict:
     language = f"Arabic, with the Saudi law's own words: {TERMS}" if arabic(question) else "English"
     prompt = ANSWER.format(passages=listing, question=question, language=language)
     text = _read(ask(prompt))
-    fault = check(text, question, passages, ask) if text else ""
+    fault, wrong = check(text, question, passages, ask) if text else ("", False)
     steps.update(read=len(passages), articles=len({(p["source"], p["article"]) for p in passages}), check=bool(text), fault=fault)
-    if fault:  # one chance to put it right, then nothing is shown
-        text = _read(ask(prompt + REPAIR.format(answer=text, fault=fault)))
+    if fault:  # one chance to put it right
+        better = _read(ask(prompt + REPAIR.format(answer=text, fault=fault)))
+        # A wrong answer is never shown. One that only left something out is better than none.
+        text = better if supported(better, passages) else "" if wrong else text
     result["found"] = supported(text, passages)
     result["answer"] = text if result["found"] else NOT_FOUND_AR if arabic(question) else NOT_FOUND
     return result
 
 
-def check(text: str, question: str, passages: list[dict], ask) -> str:
-    """What is wrong with this answer, or nothing. Code checks the citations first, then a second reader checks the sense."""
+def check(text: str, question: str, passages: list[dict], ask) -> tuple[str, bool]:
+    """What is at fault in this answer, and whether that makes it wrong. Code checks the citations, then a second reader the sense."""
     if not supported(text, passages):
-        return "A sentence has no source, or a figure is not in the passage it cites."
-    listing = "\n".join(f"[{p['n']}] {p['lead']} {p['text']}" for p in passages)
+        return "A sentence has no source, or a figure is not in the passage it cites.", True
+    cited = set(re.findall(r"\d+", " ".join(re.findall(r"\[([\d,،\s]+)\]", text))))
+    places = {(p["source"], p["article"]) for p in passages if str(p["n"]) in cited}
+    listing = "\n".join(f"[{p['n']}] {p['lead']} {p['text']}" for p in passages if (p["source"], p["article"]) in places)
     try:
         said = json.loads(re.search(r"\{.*\}", ask(VERIFY.format(passages=listing, question=question, answer=text)), re.DOTALL).group(0))
-        return str(said.get("fault") or "It is not what the passages say.") if said["ok"] is False else ""
+        return (str(said.get("fault") or "It is not what the passages say."), bool(said.get("wrong"))) if said["ok"] is False else ("", False)
     except (AttributeError, ValueError, KeyError, TypeError):
-        return ""
+        return "", False
 
 
 def _read(reply: str) -> str:

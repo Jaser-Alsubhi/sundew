@@ -87,3 +87,5 @@ def test_a_site_without_a_policy(monkeypatch):
     monkeypatch.setattr(page, "safe_address", lambda host, port: "93.184.216.34")
     found = visit("https://shop.sa", httpx.MockTransport(lambda r: httpx.Response(200, html="<p>Hi</p>") if r.url.path == "/" else httpx.Response(404)))
     assert found["policy"] == found["text"] == "" and found["does"] == []
+    from sundew.site import compare
+    assert [d["status"] for d in compare(SHOP, "")] == ["seen"] * 3
