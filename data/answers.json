@@ -218,5 +218,38 @@
   "n": 187,
   "proof": "مدة الاعتراض بطلب الاستئناف أو التدقيق ثلاثون يومًا",
   "tool": "/deadlines"
+ },
+ {
+  "slug": "hidden-defect",
+  "q": "I bought a used car with a hidden fault. What can I do?",
+  "q_ar": "اشتريت سيارة مستعملة وفيها عيب مخفي، ماذا أفعل؟",
+  "a": "You can cancel the sale, or keep the car and get back the difference in price. Tell the seller as soon as you find the fault. This does not help if you knew about it, could have seen it by an ordinary look, or agreed to buy with no guarantee, unless he hid it on purpose.",
+  "a_ar": "لك فسخ البيع، أو الاحتفاظ بالسيارة واسترداد فرق الثمن. أبلغ البائع فور اكتشاف العيب. ولا ينفعك ذلك إن كنت تعلم به أو كان ظاهراً بالفحص المعتاد أو وافقت على عدم الضمان، ما لم يكن قد تعمد إخفاءه.",
+  "law": "نظام المعاملات المدنية",
+  "n": 338,
+  "proof": "ويضمن البائع هذا العيب ولو لم يكن عالماً بوجوده",
+  "tool": "/faulty"
+ },
+ {
+  "slug": "defect-deadline",
+  "q": "How long do I have to claim for a faulty purchase?",
+  "q_ar": "كم المدة المتاحة للمطالبة بعيب في شيء اشتريته؟",
+  "a": "180 days from the day you received it, unless the seller gave a longer guarantee. If he hid the fault by fraud, he cannot use the time limit.",
+  "a_ar": "180 يوماً من يوم استلامه، ما لم يلتزم البائع بضمان أطول. وإن أخفى العيب بغش فليس له التمسك بالمدة.",
+  "law": "نظام المعاملات المدنية",
+  "n": 344,
+  "proof": "(مائةٍ وثمانين) يومًا من تاريخ تسليم المبيع",
+  "tool": "/faulty"
+ },
+ {
+  "slug": "loan-extra",
+  "q": "Can someone lend me money and ask for more back?",
+  "q_ar": "هل يجوز أن يقرضني أحد ويطلب زيادة؟",
+  "a": "No. Any term that makes the borrower pay back more than was lent is void, both at the start and when the time is extended. Finance companies use sales and leases instead, which follow their own rules.",
+  "a_ar": "لا. يقع باطلاً كل شرط يتضمن زيادة في رد القرض، عند العقد أو عند تأجيل الوفاء. أما شركات التمويل فتستخدم عقود البيع والإيجار ولها أحكامها.",
+  "law": "نظام المعاملات المدنية",
+  "n": 385,
+  "proof": "يقع باطلًا كل شرط عند العقد أو عند تأجيل الوفاء يتضمن زيادة في رد القرض",
+  "tool": "/check?kind=loan"
  }
 ]

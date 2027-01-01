@@ -5,6 +5,8 @@ import os
 import threading
 import time
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 import httpx
 
@@ -27,6 +29,23 @@ class Spent(Busy):
 
 def available() -> bool:
     return bool(os.environ.get("LLM_API_KEY"))
+
+
+_spent: dict = {}  # which model ran out, and on which of Google's days
+
+
+def _names() -> list[str]:
+    return [model()] + os.environ.get("LLM_FALLBACK", "gemini-3.6-flash,gemini-3.8-flash").split(",")
+
+
+def _day() -> str:
+    """The free calls come back at midnight in California, which is 11 in the morning in Riyadh (10 in summer)."""
+    return f"{datetime.now(ZoneInfo('America/Los_Angeles')):%Y-%m-%d}"
+
+
+def resting() -> bool:
+    """Every model is out for today, so asking again would only keep a visitor waiting."""
+    return available() and all(_spent.get(name) == _day() for name in _names())
 
 
 def _post(path: str, body: dict, timeout: float, tries: int = 3) -> dict:
@@ -91,16 +110,17 @@ def read(data: bytes, kind: str) -> str:
 
 def ask_any(prompt: str, patience: float = 15) -> str:
     """For visitors. When a model fails or is slow the next one starts too, and the first answer wins."""
-    waiting = [model()] + os.environ.get("LLM_FALLBACK", "gemini-3.6-flash,gemini-3.8-flash").split(",")
-    running, problem, rounds, spent = {}, None, 2, 0
-    models = len(waiting)
+    waiting = [name for name in _names() if _spent.get(name) != _day()]
+    if not waiting:
+        raise Spent("the day's calls are used up")
+    running, problem, rounds = {}, None, 2
     while waiting or running or rounds:
         if not waiting and not running:  # all refused at once, which usually passes in seconds
             rounds -= 1
             if not rounds:
                 break
             time.sleep(PAUSE)
-            waiting = [model()]
+            waiting = [name for name in _names() if _spent.get(name) != _day()][:1]
         if waiting:
             name = waiting.pop(0)
             running[_pool.submit(ask, prompt, name, 1)] = name
@@ -109,9 +129,10 @@ def ask_any(prompt: str, patience: float = 15) -> str:
             name, problem = running.pop(call), call.exception()
             if problem is None:
                 return call.result()
-            spent += isinstance(problem, Spent)
-            if spent == models:
-                raise problem
+            if isinstance(problem, Spent):
+                _spent[name] = _day()
+                if resting():
+                    raise problem
             log.warning("%s: %s", name, problem)
     raise problem if isinstance(problem, Busy) else Busy("no model answered")
 

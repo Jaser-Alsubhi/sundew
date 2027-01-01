@@ -172,6 +172,13 @@
   let was = scrollY;
   addEventListener("scroll", () => { const now = scrollY; if (Math.abs(now - was) < 12) return; $("bubble").classList.toggle("away", now > was && now > 200 && innerWidth < 640); was = now; }, { passive: true });
   // Any button on the page can put a question to the assistant.
+  const brought = location.hash.match(/^#ask=(.{2,2000})$/);  // from the small box on another website. It waits for the visitor to press send.
+  if (brought) {
+    history.replaceState(null, "", location.pathname);
+    open(true);
+    const field = $("chatText");
+    try { field.value = decodeURIComponent(brought[1]).slice(0, 400); field.focus(); } catch { /* not a question */ }
+  }
   for (const button of document.querySelectorAll("[data-ask]")) button.onclick = () => { open(true); if (!busy) send({ role: "user", text: button.dataset.ask }); };
   $("chatClose").onclick = () => open(false);
   $("chatNew").onclick = () => { quiet(); said = []; keep(); draw(); $("chatText").focus(); };

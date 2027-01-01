@@ -10,7 +10,7 @@
 <meta property="og:site_name" content="Sundew">
 <meta property="og:title" content="{{ self.title() }}">
 <meta property="og:description" content="{{ self.description() }}">
-<meta property="og:image" content="{{ site }}/static/share.png">
+<meta property="og:image" content="{{ site }}/static/{{ picture }}">
 <meta name="twitter:card" content="summary_large_image">
 {% if name != "missing" %}
 <link rel="canonical" href="{{ site }}{{ base }}/{{ path }}">
@@ -52,7 +52,7 @@
 <div><h2>{{ "العمل" if ar else "Work" }}</h2><a href="{{ base }}/end-of-service">{{ "حاسبة نهاية الخدمة" if ar else "End of service" }}</a><a href="{{ base }}/contract">{{ "اكتب عقد عمل" if ar else "Write a job contract" }}</a><a href="{{ base }}/agreement">{{ "عقد حر أو سرية" if ar else "Freelance or NDA" }}</a><a href="{{ base }}/fines">{{ "غرامات البلدية" if ar else "City fines" }}</a><a href="{{ base }}/compare">{{ "قارن بين عقدين" if ar else "Compare two contracts" }}</a><a href="{{ base }}/pay">{{ "الراتب والتأمينات" if ar else "Salary and insurance" }}</a></div>
 <div><h2>{{ "الأسرة والخلافات" if ar else "Family and disputes" }}</h2><a href="{{ base }}/rent">{{ "رفع الإيجار" if ar else "Rent increases" }}</a><a href="{{ base }}/flight">{{ "تعويض الرحلات" if ar else "Flight compensation" }}</a><a href="{{ base }}/inheritance">{{ "حاسبة المواريث" if ar else "Inheritance" }}</a><a href="{{ base }}/maintenance">{{ "حساب النفقة" if ar else "Family maintenance" }}</a><a href="{{ base }}/zakat">{{ "حاسبة الزكاة" if ar else "Zakat" }}</a><a href="{{ base }}/case">{{ "لخص خلافاً" if ar else "Sum up a dispute" }}</a><a href="{{ base }}/deadlines">{{ "المواعيد" if ar else "Deadlines" }}</a><a href="{{ base }}/what-now">{{ "ماذا أفعل الآن؟" if ar else "What do I do now?" }}</a></div>
 <div><h2>{{ w.f_trust }}</h2><a href="{{ base }}/law">{{ w.n_law }}</a><a href="{{ base }}/anywhere">{{ w.n_anywhere }}</a><a href="{{ base }}/how-it-works">{{ w.n_how }}</a><a href="{{ base }}/scores">{{ w.n_scores }}</a><a href="{{ base }}/study">{{ "دراسة المواقع السعودية" if ar else "Saudi websites study" }}</a><a href="{{ base }}/prove-us-wrong">{{ "أثبت أننا أخطأنا" if ar else "Prove us wrong" }}</a><a href="/api/docs">{{ w.f_api }}</a><a href="https://github.com/Jaser-Alsubhi/sundew" rel="noopener">{{ w.f_code }}</a></div>
-<div><h2>{{ "المزيد" if ar else "More" }}</h2><a href="{{ base }}/answers">{{ "أسئلة شائعة" if ar else "Common questions" }}</a><a href="{{ base }}/about">{{ w.n_about }}</a><a href="{{ base }}/privacy">{{ w.n_privacy }}</a><a href="{{ base }}/terms">{{ w.n_terms }}</a><a href="mailto:sundew.sa@outlook.com">{{ w.f_contact }}</a></div>
+<div><h2>{{ "المزيد" if ar else "More" }}</h2><a href="{{ base }}/answers">{{ "أسئلة شائعة" if ar else "Common questions" }}</a><a href="{{ base }}/status">{{ "حالة الموقع" if ar else "Is it working?" }}</a><a href="{{ base }}/about">{{ w.n_about }}</a><a href="{{ base }}/privacy">{{ w.n_privacy }}</a><a href="{{ base }}/terms">{{ w.n_terms }}</a><a href="mailto:sundew.sa@outlook.com">{{ w.f_contact }}</a></div>
 <div class="choices" role="group" aria-label="{{ "طريقة العرض" if ar else "How it looks" }}"><button type="button" data-choose="size:large">{{ "خط أكبر" if ar else "Larger text" }}</button><button type="button" data-choose="look:light">{{ "خلفية فاتحة" if ar else "Light background" }}</button></div>
 </div>
 </footer>

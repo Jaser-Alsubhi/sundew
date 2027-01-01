@@ -15,6 +15,7 @@
 <div id="room" hidden>
 <div class="result-head"><h1>{{ "حسابي" if ar else "My account" }}</h1><div class="acts"><button type="button" class="line" id="out">{{ "تسجيل الخروج" if ar else "Sign out" }}</button></div></div><p class="lead" id="whoami" dir="ltr"></p>
 <h2>{{ "أوراقي المحفوظة" if ar else "My saved papers" }}</h2><p class="quiet" id="noItems">{{ "لا شيء بعد. اختر «احفظ في حسابي» من زر التنزيل في أي أداة." if ar else "Nothing yet. Pick “Save to my account” under the Download button of any tool." }}</p><ol class="records narrow" id="items"></ol>
+<section id="ours" hidden><h2>{{ "أرقامنا" if ar else "Our numbers" }}</h2><p class="quiet" id="oursSay"></p><div id="oursTable" class="scroll"></div><h3>{{ "أخطاء أبلغ عنها الزوار" if ar else "Mistakes visitors reported" }}</h3><ul class="plainlist" id="oursReports"></ul></section>
 <h2>{{ "الإعدادات" if ar else "Settings" }}</h2>
 <div class="settings">
 <details{% if not letters %} hidden{% endif %}><summary><b>{{ "اللغة" if ar else "Language" }}</b><span>{{ "لغة رسائلنا إليك" if ar else "The language of our emails to you" }}</span></summary><div class="picks"><label><input type="radio" name="tongue" value="en">English</label><label><input type="radio" name="tongue" value="ar">العربية</label></div><p class="say" id="tongueSay" role="status"></p></details>

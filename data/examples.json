@@ -203,5 +203,24 @@
   "day": "2026-12-29",
   "price": "349",
   "order": "100245"
+ },
+ "faulty": {
+  "what": "car",
+  "day": "2026-12-01",
+  "fault": [
+   "The gearbox slips when it is hot",
+   "ناقل الحركة ينزلق عند ارتفاع الحرارة"
+  ],
+  "price": "38000"
+ },
+ "versions": {
+  "first": [
+   "Rent is 42,000 riyals a year. It is paid in four instalments. Either side may end the contract with 60 days of notice. The owner repairs the air conditioning.",
+   "الإيجار 42,000 ريال في السنة. يُدفع على أربع دفعات. لأي من الطرفين إنهاء العقد بإشعار مدته 60 يوماً. يصلح المؤجر التكييف."
+  ],
+  "second": [
+   "Rent is 48,000 riyals a year. It is paid in four instalments. Only the owner may end the contract with 60 days of notice. The tenant pays a cleaning fee of 1,500 riyals on leaving.",
+   "الإيجار 48,000 ريال في السنة. يُدفع على أربع دفعات. للمؤجر وحده إنهاء العقد بإشعار مدته 60 يوماً. يدفع المستأجر رسوم تنظيف 1,500 ريال عند المغادرة."
+  ]
  }
 }
