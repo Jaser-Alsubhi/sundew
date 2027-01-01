@@ -33,7 +33,9 @@ def names(reply: str, number: int, words: str = "") -> bool:
 
 
 def rest_of(name: str):
-    return remembered(lambda prompt: llm.ask(prompt, name))
+    """One model whose replies are kept. The saved replies are looked up by their prompt, so the model's name goes in front of it."""
+    keep = remembered(lambda tagged: llm.ask(tagged.split("\n", 1)[1], name, 6))
+    return lambda prompt: keep(f"duel {name}\n{prompt}")
 
 
 def main() -> int:
