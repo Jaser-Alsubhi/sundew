@@ -148,6 +148,7 @@ async function ours() {
   const top = make("thead"); top.append(head); table.append(top, body);
   $("oursTable").replaceChildren(table);
   $("oursSay").textContent = t("Only you can see this. Pages opened and answers judged, never who or what they typed.", "لا يراها غيرك. الصفحات التي فُتحت والأحكام على الأجوبة، ولا شيء عمن كتب أو ماذا كتب.");
-  $("oursReports").replaceChildren(...(reports.length ? reports.map(([at, tool, words]) => { const li = make("li"); li.append(make("span", words), make("small", `${tool}, ${when(at)}`)); return li; }) : [make("li", t("None", "لا شيء"))]));
+  $("oursReports").replaceChildren(...(reports.length ? reports.map(([at, tool, words]) => { const li = make("li"); const copy = make("button", t("Copy as a test", "انسخه كاختبار"), "line small"); copy.type = "button";
+    copy.onclick = () => copyFrom(copy, JSON.stringify({ how: "reported", ask: words, law: "", n: 0, article: "", must: "" }, null, 1)); li.append(make("span", words), make("small", `${tool}, ${when(at)}`), copy); return li; }) : [make("li", t("None", "لا شيء"))]));
   $("ours").hidden = false;
 }
