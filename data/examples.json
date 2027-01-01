@@ -222,5 +222,15 @@
    "Rent is 48,000 riyals a year. It is paid in four instalments. Only the owner may end the contract with 60 days of notice. The tenant pays a cleaning fee of 1,500 riyals on leaving.",
    "الإيجار 48,000 ريال في السنة. يُدفع على أربع دفعات. للمؤجر وحده إنهاء العقد بإشعار مدته 60 يوماً. يدفع المستأجر رسوم تنظيف 1,500 ريال عند المغادرة."
   ]
+ },
+ "house": {
+  "rules": [
+   "We pay in 60 days or more => Invoices are paid within 60 days of receipt.\nWe never accept unlimited liability\nDisputes go to the courts in Riyadh\nNo automatic renewal",
+   "ندفع خلال 60 يوماً أو أكثر => تُدفع الفواتير خلال 60 يوماً من استلامها.\nلا نقبل مسؤولية بلا حد\nتختص محاكم الرياض بالنزاعات\nلا تجديد تلقائي"
+  ],
+  "first": [
+   "Service agreement. The customer pays each invoice within 15 days. The agreement lasts one year and renews by itself unless one side objects. Disputes go to the courts in Riyadh.",
+   "اتفاقية خدمات. يدفع العميل كل فاتورة خلال 15 يوماً. مدة الاتفاقية سنة وتتجدد تلقائياً ما لم يعترض أحد الطرفين. تختص محاكم الرياض بالنزاعات."
+  ]
  }
 }

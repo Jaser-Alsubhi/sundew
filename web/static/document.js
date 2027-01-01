@@ -54,6 +54,20 @@ function request() {
   return arabic ? `السلام عليكم،\n\nشكراً على إرسال العقد. قرأته بعناية، وأود تعديل ${counted(wanted.length, "بند واحد", "بندين", "بنود", "بنداً")} قبل التوقيع ليتوافق مع النظام:\n\n${lines.join("\n\n")}\n\nيسعدني التوقيع بعد التعديل. شكراً لكم.` : `Hello,\n\nThank you for sending the contract. I have read it carefully and would like ${wanted.length === 1 ? "one change" : `${wanted.length} changes`} before signing, so that it follows the law:\n\n${lines.join("\n\n")}\n\nI am happy to sign once these are in. Thank you.`;
 }
 
+// The list on «My contracts» lives in this browser. It holds the name, the dates and the score, never the text.
+$("keepIt").onclick = async () => {
+  const button = $("keepIt"), count = (k) => last.points.filter((p) => p.kind === k).length;
+  button.disabled = true;
+  try {
+    const stamps = await (await fetch("/api/stamps")).json(), list = JSON.parse(localStorage.getItem("contracts") || "[]"), now = Date.now();
+    list.unshift({ id: now, name: file ? file.name.replace(/\.\w+$/, "").slice(0, 90) : `${last.kind ? last.kind[ar ? "ar" : "en"] : t("Contract", "عقد")}, ${westernDay(new Date())}`, kind: last.kind, when: now, breaks: count("breaks"), care: count("care"), score: last.risk ? last.risk.score : 0, dates: last.dates || [], laws: Object.fromEntries(last.laws.map((l) => [l, stamps[l] || ""])) });
+    localStorage.setItem("contracts", JSON.stringify(list.slice(0, 200)));
+    const link = make("a", t("Kept. Open my contracts", "حُفظ. افتح عقودي"), "line button");
+    link.href = `${base}/my-contracts`;
+    button.replaceWith(link);
+  } catch { button.disabled = false; window.toast(t("Your browser did not let us keep it.", "لم يسمح المتصفح بحفظه.")); }
+};
+
 // The dates the document names, ready for a calendar, each with a reminder two weeks before.
 function diary(dates) {
   const clean = (s) => s.replace(/([\\,;])/g, "\\$1").replace(/\s+/g, " "), stamp = (d) => d.replace(/-/g, "");

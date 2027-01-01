@@ -1,0 +1,125 @@
+{
+ "note": "Lawful contracts. Anything called unlawful in them is a false alarm.",
+ "contracts": [
+  {
+   "name": "job 1",
+   "text": "Employment contract. The employee joins as a site engineer in Riyadh. The basic salary is 12,000 riyals a month, paid by bank transfer on the 27th. The trial period is 180 days and does not count leave. Work is 8 hours a day, 5 days a week. Overtime is paid at the hourly wage plus 50 percent of the basic wage. Annual leave is 30 days with full pay, and 30 days after five years of service. Sick leave, marriage leave and maternity leave follow the Labour Law. The end of service award is paid as the Labour Law sets it, including after resignation. The contract has no end date. To end it for a valid reason, the employee gives 30 days of written notice and the employer gives 60. For one year after leaving, the employee may not sell the same products to the clients he served in Riyadh. All dues are paid within one week when the employer ends the contract, and within two weeks when the employee does. Disputes go to the labour courts."
+  },
+  {
+   "name": "job 2",
+   "text": "Employment contract. The employee joins as a site engineer in Madinah. The contract has no end date. To end it for a valid reason, the employee gives 30 days of written notice and the employer gives 60. Work is 8 hours a day, 5 days a week. Sick leave, marriage leave and maternity leave follow the Labour Law. Disputes go to the labour courts. The basic salary is 4,500 riyals a month, paid by bank transfer on the 27th. The employee keeps the employer's trade secrets. Annual leave is 21 days with full pay, and 30 days after five years of service. All dues are paid within one week when the employer ends the contract, and within two weeks when the employee does. Overtime is paid at the hourly wage plus 50 percent of the basic wage. The trial period is 180 days and does not count leave. The end of service award is paid as the Labour Law sets it, including after resignation."
+  },
+  {
+   "name": "job 3",
+   "text": "Employment contract. The employee joins as a driver in Madinah. The basic salary is 12,000 riyals a month, paid by bank transfer on the 27th. The trial period is 60 days and does not count leave. Work is 8 hours a day, 5 days a week. Overtime is paid at the hourly wage plus 50 percent of the basic wage. Annual leave is 30 days with full pay, and 30 days after five years of service. Sick leave, marriage leave and maternity leave follow the Labour Law. The end of service award is paid as the Labour Law sets it, including after resignation. The contract has no end date. To end it for a valid reason, the employee gives 30 days of written notice and the employer gives 60. For one year after leaving, the employee may not sell the same products to the clients he served in Riyadh. All dues are paid within one week when the employer ends the contract, and within two weeks when the employee does. Disputes go to the labour courts."
+  },
+  {
+   "name": "job 4",
+   "text": "Employment contract. The employee joins as a site engineer in Jeddah. Disputes go to the labour courts. For one year after leaving, the employee may not sell the same products to the clients he served in Riyadh. Work is 8 hours a day, 6 days a week. The contract has no end date. To end it for a valid reason, the employee gives 30 days of written notice and the employer gives 60. The end of service award is paid as the Labour Law sets it, including after resignation. Annual leave is 30 days with full pay, and 30 days after five years of service. The basic salary is 7,000 riyals a month, paid by bank transfer on the 27th. Sick leave, marriage leave and maternity leave follow the Labour Law. Overtime is paid at the hourly wage plus 50 percent of the basic wage. All dues are paid within one week when the employer ends the contract, and within two weeks when the employee does. The trial period is 180 days and does not count leave."
+  },
+  {
+   "name": "job 5",
+   "text": "Employment contract. The employee joins as a sales manager in Madinah. The basic salary is 12,000 riyals a month, paid by bank transfer on the 27th. The trial period is 90 days and does not count leave. Work is 8 hours a day, 6 days a week. Overtime is paid at the hourly wage plus 50 percent of the basic wage. Annual leave is 25 days with full pay, and 30 days after five years of service. Sick leave, marriage leave and maternity leave follow the Labour Law. The end of service award is paid as the Labour Law sets it, including after resignation. The contract has no end date. To end it for a valid reason, the employee gives 30 days of written notice and the employer gives 60. The employee keeps the employer's trade secrets. All dues are paid within one week when the employer ends the contract, and within two weeks when the employee does. Disputes go to the labour courts."
+  },
+  {
+   "name": "job 6",
+   "text": "Employment contract. The employee joins as a nurse in Riyadh. Work is 7 hours a day, 6 days a week. The end of service award is paid as the Labour Law sets it, including after resignation. Disputes go to the labour courts. All dues are paid within one week when the employer ends the contract, and within two weeks when the employee does. Overtime is paid at the hourly wage plus 50 percent of the basic wage. The employee keeps the employer's trade secrets. The basic salary is 7,000 riyals a month, paid by bank transfer on the 27th. The trial period is 60 days and does not count leave. Annual leave is 30 days with full pay, and 30 days after five years of service. The contract has no end date. To end it for a valid reason, the employee gives 30 days of written notice and the employer gives 60. Sick leave, marriage leave and maternity leave follow the Labour Law."
+  },
+  {
+   "name": "job 7",
+   "text": "Employment contract. The employee joins as a sales manager in Jeddah. The basic salary is 4,500 riyals a month, paid by bank transfer on the 27th. The trial period is 180 days and does not count leave. Work is 8 hours a day, 6 days a week. Overtime is paid at the hourly wage plus 50 percent of the basic wage. Annual leave is 25 days with full pay, and 30 days after five years of service. Sick leave, marriage leave and maternity leave follow the Labour Law. The end of service award is paid as the Labour Law sets it, including after resignation. The contract has no end date. To end it for a valid reason, the employee gives 30 days of written notice and the employer gives 60. The employee keeps the employer's trade secrets. All dues are paid within one week when the employer ends the contract, and within two weeks when the employee does. Disputes go to the labour courts."
+  },
+  {
+   "name": "jobar 1",
+   "text": "عقد عمل. يعمل الموظف مدير مبيعات في المدينة المنورة. الراتب الأساسي 8,000 ريال شهرياً، يُحول إلى حسابه البنكي في آخر كل شهر. مدة التجربة 90 يوماً. ساعات العمل ثماني ساعات يومياً، خمسة أيام في الأسبوع. يُدفع عن الساعة الإضافية أجر الساعة مضافاً إليه 50% من الأجر الأساسي. الإجازة السنوية 24 يوماً بأجر كامل، وثلاثون يوماً بعد خمس سنوات من الخدمة. تُمنح إجازات المرض والزواج والوضع وفق نظام العمل. تُصرف مكافأة نهاية الخدمة وفق نظام العمل، بما في ذلك عند الاستقالة. العقد غير محدد المدة، ولإنهائه لسبب مشروع يشعر العامل الطرف الآخر كتابةً قبل 30 يوماً، ويشعره صاحب العمل قبل 60 يوماً. تختص المحاكم العمالية بأي نزاع."
+  },
+  {
+   "name": "jobar 2",
+   "text": "عقد عمل. يعمل الموظف مدير مبيعات في المدينة المنورة. تختص المحاكم العمالية بأي نزاع. مدة التجربة 90 يوماً. الراتب الأساسي 11,000 ريال شهرياً، يُحول إلى حسابه البنكي في آخر كل شهر. تُصرف مكافأة نهاية الخدمة وفق نظام العمل، بما في ذلك عند الاستقالة. يُدفع عن الساعة الإضافية أجر الساعة مضافاً إليه 50% من الأجر الأساسي. تُمنح إجازات المرض والزواج والوضع وفق نظام العمل. ساعات العمل ثماني ساعات يومياً، خمسة أيام في الأسبوع. العقد غير محدد المدة، ولإنهائه لسبب مشروع يشعر العامل الطرف الآخر كتابةً قبل 30 يوماً، ويشعره صاحب العمل قبل 60 يوماً. الإجازة السنوية 30 يوماً بأجر كامل، وثلاثون يوماً بعد خمس سنوات من الخدمة."
+  },
+  {
+   "name": "jobar 3",
+   "text": "عقد عمل. يعمل الموظف ممرضاً في الرياض. الراتب الأساسي 11,000 ريال شهرياً، يُحول إلى حسابه البنكي في آخر كل شهر. مدة التجربة 90 يوماً. ساعات العمل ثماني ساعات يومياً، ستة أيام في الأسبوع. يُدفع عن الساعة الإضافية أجر الساعة مضافاً إليه 50% من الأجر الأساسي. الإجازة السنوية 21 يوماً بأجر كامل، وثلاثون يوماً بعد خمس سنوات من الخدمة. تُمنح إجازات المرض والزواج والوضع وفق نظام العمل. تُصرف مكافأة نهاية الخدمة وفق نظام العمل، بما في ذلك عند الاستقالة. العقد غير محدد المدة، ولإنهائه لسبب مشروع يشعر العامل الطرف الآخر كتابةً قبل 30 يوماً، ويشعره صاحب العمل قبل 60 يوماً. تختص المحاكم العمالية بأي نزاع."
+  },
+  {
+   "name": "jobar 4",
+   "text": "عقد عمل. يعمل الموظف مهندس موقع في جدة. تختص المحاكم العمالية بأي نزاع. تُمنح إجازات المرض والزواج والوضع وفق نظام العمل. ساعات العمل ثماني ساعات يومياً، خمسة أيام في الأسبوع. الإجازة السنوية 24 يوماً بأجر كامل، وثلاثون يوماً بعد خمس سنوات من الخدمة. يُدفع عن الساعة الإضافية أجر الساعة مضافاً إليه 50% من الأجر الأساسي. مدة التجربة 180 يوماً. الراتب الأساسي 5,000 ريال شهرياً، يُحول إلى حسابه البنكي في آخر كل شهر. العقد غير محدد المدة، ولإنهائه لسبب مشروع يشعر العامل الطرف الآخر كتابةً قبل 30 يوماً، ويشعره صاحب العمل قبل 60 يوماً. تُصرف مكافأة نهاية الخدمة وفق نظام العمل، بما في ذلك عند الاستقالة."
+  },
+  {
+   "name": "jobar 5",
+   "text": "عقد عمل. يعمل الموظف مهندس موقع في جدة. الراتب الأساسي 11,000 ريال شهرياً، يُحول إلى حسابه البنكي في آخر كل شهر. مدة التجربة 120 يوماً. ساعات العمل ثماني ساعات يومياً، ستة أيام في الأسبوع. يُدفع عن الساعة الإضافية أجر الساعة مضافاً إليه 50% من الأجر الأساسي. الإجازة السنوية 24 يوماً بأجر كامل، وثلاثون يوماً بعد خمس سنوات من الخدمة. تُمنح إجازات المرض والزواج والوضع وفق نظام العمل. تُصرف مكافأة نهاية الخدمة وفق نظام العمل، بما في ذلك عند الاستقالة. العقد غير محدد المدة، ولإنهائه لسبب مشروع يشعر العامل الطرف الآخر كتابةً قبل 30 يوماً، ويشعره صاحب العمل قبل 60 يوماً. تختص المحاكم العمالية بأي نزاع."
+  },
+  {
+   "name": "jobar 6",
+   "text": "عقد عمل. يعمل الموظف مدير مبيعات في الرياض. تُصرف مكافأة نهاية الخدمة وفق نظام العمل، بما في ذلك عند الاستقالة. ساعات العمل ثماني ساعات يومياً، خمسة أيام في الأسبوع. تُمنح إجازات المرض والزواج والوضع وفق نظام العمل. مدة التجربة 90 يوماً. الإجازة السنوية 21 يوماً بأجر كامل، وثلاثون يوماً بعد خمس سنوات من الخدمة. العقد غير محدد المدة، ولإنهائه لسبب مشروع يشعر العامل الطرف الآخر كتابةً قبل 30 يوماً، ويشعره صاحب العمل قبل 60 يوماً. الراتب الأساسي 5,000 ريال شهرياً، يُحول إلى حسابه البنكي في آخر كل شهر. تختص المحاكم العمالية بأي نزاع. يُدفع عن الساعة الإضافية أجر الساعة مضافاً إليه 50% من الأجر الأساسي."
+  },
+  {
+   "name": "jobar 7",
+   "text": "عقد عمل. يعمل الموظف محاسباً في الرياض. الراتب الأساسي 8,000 ريال شهرياً، يُحول إلى حسابه البنكي في آخر كل شهر. مدة التجربة 180 يوماً. ساعات العمل ثماني ساعات يومياً، ستة أيام في الأسبوع. يُدفع عن الساعة الإضافية أجر الساعة مضافاً إليه 50% من الأجر الأساسي. الإجازة السنوية 30 يوماً بأجر كامل، وثلاثون يوماً بعد خمس سنوات من الخدمة. تُمنح إجازات المرض والزواج والوضع وفق نظام العمل. تُصرف مكافأة نهاية الخدمة وفق نظام العمل، بما في ذلك عند الاستقالة. العقد غير محدد المدة، ولإنهائه لسبب مشروع يشعر العامل الطرف الآخر كتابةً قبل 30 يوماً، ويشعره صاحب العمل قبل 60 يوماً. تختص المحاكم العمالية بأي نزاع."
+  },
+  {
+   "name": "rent 1",
+   "text": "Rental contract for a small shop in Madinah. The rent is 36,000 riyals a year, paid in two equal instalments. The contract lasts one year and is registered on Ejar. It renews for one year unless one side gives 60 days of notice before it ends. The owner hands over the property in good condition and keeps the main systems working. The tenant pays for electricity and water and looks after the property with ordinary care. The tenant pays a deposit of 2,000 riyals, which comes back at the end, less the cost of any damage that is shown. The tenant may not hand the property to someone else without the owner's written agreement. Disputes go to the competent court."
+  },
+  {
+   "name": "rent 2",
+   "text": "Rental contract for a villa in Abha. Disputes go to the competent court. It renews for one year unless one side gives 60 days of notice before it ends. The tenant pays for electricity and water and looks after the property with ordinary care. The rent is 60,000 riyals a year, paid in four equal instalments. The tenant may not hand the property to someone else without the owner's written agreement. The tenant pays a deposit of 2,000 riyals, which comes back at the end, less the cost of any damage that is shown. The owner hands over the property in good condition and keeps the main systems working. The contract lasts one year and is registered on Ejar."
+  },
+  {
+   "name": "rent 3",
+   "text": "Rental contract for a flat in Dammam. The rent is 60,000 riyals a year, paid in two equal instalments. The contract lasts one year and is registered on Ejar. It renews for one year unless one side gives 60 days of notice before it ends. The owner hands over the property in good condition and keeps the main systems working. The tenant pays for electricity and water and looks after the property with ordinary care. The tenant pays a deposit of 1,000 riyals, which comes back at the end, less the cost of any damage that is shown. The tenant may not hand the property to someone else without the owner's written agreement. Disputes go to the competent court."
+  },
+  {
+   "name": "rent 4",
+   "text": "Rental contract for a small shop in Madinah. The contract lasts one year and is registered on Ejar. The tenant may not hand the property to someone else without the owner's written agreement. The owner hands over the property in good condition and keeps the main systems working. The tenant pays a deposit of 1,000 riyals, which comes back at the end, less the cost of any damage that is shown. Disputes go to the competent court. The rent is 24,000 riyals a year, paid in two equal instalments. The tenant pays for electricity and water and looks after the property with ordinary care. It renews for one year unless one side gives 60 days of notice before it ends."
+  },
+  {
+   "name": "rent 5",
+   "text": "Rental contract for a villa in Abha. The rent is 36,000 riyals a year, paid in four equal instalments. The contract lasts one year and is registered on Ejar. It renews for one year unless one side gives 60 days of notice before it ends. The owner hands over the property in good condition and keeps the main systems working. The tenant pays for electricity and water and looks after the property with ordinary care. The tenant pays a deposit of 2,000 riyals, which comes back at the end, less the cost of any damage that is shown. The tenant may not hand the property to someone else without the owner's written agreement. Disputes go to the competent court."
+  },
+  {
+   "name": "rent 6",
+   "text": "Rental contract for a small shop in Madinah. The contract lasts one year and is registered on Ejar. The tenant pays for electricity and water and looks after the property with ordinary care. The rent is 60,000 riyals a year, paid in two equal instalments. It renews for one year unless one side gives 60 days of notice before it ends. The tenant pays a deposit of 1,000 riyals, which comes back at the end, less the cost of any damage that is shown. The tenant may not hand the property to someone else without the owner's written agreement. The owner hands over the property in good condition and keeps the main systems working. Disputes go to the competent court."
+  },
+  {
+   "name": "service 1",
+   "text": "Service agreement for designing a website. The price is 24,000 riyals. Half is paid at the start and half when the work is accepted. The work is delivered within 45 days. If a part does not follow the agreed description, the provider corrects it within 10 days at no extra cost. The client owns the finished work once it is paid in full. Both sides keep each other's private information secret for two years. Either side may end the agreement with 30 days of written notice, and the client pays for the work done until then. Each side answers for harm it causes by its own fault. The agreement follows the laws of the Kingdom of Saudi Arabia."
+  },
+  {
+   "name": "service 2",
+   "text": "Service agreement for running a social media account. The agreement follows the laws of the Kingdom of Saudi Arabia. Each side answers for harm it causes by its own fault. Either side may end the agreement with 15 days of written notice, and the client pays for the work done until then. The price is 24,000 riyals. Half is paid at the start and half when the work is accepted. The work is delivered within 30 days. If a part does not follow the agreed description, the provider corrects it within 10 days at no extra cost. Both sides keep each other's private information secret for two years. The client owns the finished work once it is paid in full."
+  },
+  {
+   "name": "service 3",
+   "text": "Service agreement for designing a website. The price is 24,000 riyals. Half is paid at the start and half when the work is accepted. The work is delivered within 45 days. If a part does not follow the agreed description, the provider corrects it within 10 days at no extra cost. The client owns the finished work once it is paid in full. Both sides keep each other's private information secret for two years. Either side may end the agreement with 30 days of written notice, and the client pays for the work done until then. Each side answers for harm it causes by its own fault. The agreement follows the laws of the Kingdom of Saudi Arabia."
+  },
+  {
+   "name": "service 4",
+   "text": "Service agreement for cleaning two offices. Each side answers for harm it causes by its own fault. The price is 15,000 riyals. Half is paid at the start and half when the work is accepted. If a part does not follow the agreed description, the provider corrects it within 10 days at no extra cost. The agreement follows the laws of the Kingdom of Saudi Arabia. Either side may end the agreement with 30 days of written notice, and the client pays for the work done until then. The work is delivered within 30 days. Both sides keep each other's private information secret for two years. The client owns the finished work once it is paid in full."
+  },
+  {
+   "name": "sale 1",
+   "text": "Sale contract for office furniture. The price is 42,000 riyals, paid on delivery. The seller says the item works and has told the buyer about every fault he knows of. The buyer may look at the item before he pays. The seller answers for hidden faults for 180 days from delivery. Ownership passes to the buyer when the price is paid and the item is handed over. If delivery is more than 10 days late, the buyer may cancel and get his money back. Disputes go to the competent court."
+  },
+  {
+   "name": "sale 2",
+   "text": "Sale contract for two laptops. Ownership passes to the buyer when the price is paid and the item is handed over. The seller says the item works and has told the buyer about every fault he knows of. Disputes go to the competent court. If delivery is more than 7 days late, the buyer may cancel and get his money back. The seller answers for hidden faults for 180 days from delivery. The buyer may look at the item before he pays. The price is 42,000 riyals, paid on delivery."
+  },
+  {
+   "name": "sale 3",
+   "text": "Sale contract for a coffee machine. The price is 42,000 riyals, paid on delivery. The seller says the item works and has told the buyer about every fault he knows of. The buyer may look at the item before he pays. The seller answers for hidden faults for 180 days from delivery. Ownership passes to the buyer when the price is paid and the item is handed over. If delivery is more than 10 days late, the buyer may cancel and get his money back. Disputes go to the competent court."
+  },
+  {
+   "name": "nda 1",
+   "text": "Secrecy agreement between two companies that are talking about working together. Each side uses the other's private information only to study the project. The duty lasts three years from the day the talks end. It does not cover what is already public, or what a court or an authority asks for. On request, each side returns or deletes what it received. A side that breaks this agreement pays for the harm it can be shown to have caused. Nothing here obliges either side to sign a later contract. The agreement follows the laws of the Kingdom of Saudi Arabia."
+  },
+  {
+   "name": "nda 2",
+   "text": "Secrecy agreement between two companies that are talking about working together. It does not cover what is already public, or what a court or an authority asks for. A side that breaks this agreement pays for the harm it can be shown to have caused. Nothing here obliges either side to sign a later contract. On request, each side returns or deletes what it received. The agreement follows the laws of the Kingdom of Saudi Arabia. Each side uses the other's private information only to study the project. The duty lasts two years from the day the talks end."
+  },
+  {
+   "name": "nda 3",
+   "text": "Secrecy agreement between two companies that are talking about working together. Each side uses the other's private information only to study the project. The duty lasts two years from the day the talks end. It does not cover what is already public, or what a court or an authority asks for. On request, each side returns or deletes what it received. A side that breaks this agreement pays for the harm it can be shown to have caused. Nothing here obliges either side to sign a later contract. The agreement follows the laws of the Kingdom of Saudi Arabia."
+  }
+ ]
+}

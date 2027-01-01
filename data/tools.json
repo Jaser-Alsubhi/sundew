@@ -462,5 +462,21 @@
   "say": "Extra charges, early payment and late fees",
   "say_ar": "الزيادات والسداد المبكر ورسوم التأخير",
   "words": "loan bank instalment interest finance borrow debt قرض بنك قسط تمويل فائدة دين"
+ },
+ {
+  "link": "/my-contracts",
+  "name": "My contracts",
+  "name_ar": "عقودي",
+  "say": "What ends soon, and which laws have changed",
+  "say_ar": "ما ينتهي قريباً وما تغيّر من أنظمة",
+  "words": "library expiry renewals portfolio dates report logo مكتبة انتهاء تجديد تقرير شعار"
+ },
+ {
+  "link": "/our-rules",
+  "name": "Our own rules",
+  "name_ar": "قواعد شركتنا",
+  "say": "Your company's rules against any contract",
+  "say_ar": "قواعد شركتك أمام أي عقد",
+  "words": "playbook policy company rules approved wording clause bank دليل سياسة بنود معتمدة"
  }
 ]
