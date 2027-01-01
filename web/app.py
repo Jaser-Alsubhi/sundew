@@ -58,7 +58,10 @@ _samples: dict = {}  # results for the built-in samples only, never for a visito
 
 @asynccontextmanager
 async def start(_):
-    # Loading the law takes a moment, so it happens before the first visitor needs it.
+    # A free server has a tenth of a processor. Whatever the first page needs is worked out before the door opens,
+    # so the host's health check is never kept waiting behind it.
+    fields()
+    numbers()
     threading.Thread(target=prepare, daemon=True).start()
     yield
 
