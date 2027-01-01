@@ -1,4 +1,7 @@
-"""Ask a question about the law: rewrite it, search both ways, re-rank, follow links, answer with citations."""
+"""Ask a question about the law: search both ways, follow links, answer with citations.
+
+Rewriting the question and re-ranking the results are here too. Each adds a model call, so they are off by default,
+and the evaluation measures what they would bring."""
 import json
 import re
 
@@ -35,7 +38,7 @@ def queries(question: str, ask=None) -> list[str]:
     return [question] + [line for line in extra if line][:2]
 
 
-def retrieve(question: str, index, ask=None, limit: int = 8, rewrite: bool = True, reorder: bool = True) -> list[tuple]:
+def retrieve(question: str, index, ask=None, limit: int = 10, rewrite: bool = False, reorder: bool = False) -> list[tuple]:
     """(chunk, how it was found) pairs, best first."""
     how, rankings = {}, []
     for ranks in index.rankings(queries(question, ask if rewrite else None)):

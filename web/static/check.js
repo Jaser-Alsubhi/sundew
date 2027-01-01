@@ -156,15 +156,27 @@ async function check() {
   $("go").disabled = true;
   $("go").textContent = w.busy;
   $("say").textContent = w.wait;
+  $("result").hidden = true;
   $("plant").classList.add("busy");
+  let finished = false;
+  const send = (quick) => fetch("/api/audit", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text, quick }) });
+  // The written rules answer at once, so their findings appear while the AI is still reading.
+  send(true).then((r) => r.json()).then((early) => {
+    if (finished || !early.conflicts || !early.conflicts.length) return;
+    $("early").replaceChildren(make("h2", w.early), make("ol"));
+    $("early").lastChild.append(...early.conflicts.map(clash));
+    $("early").hidden = false;
+  }).catch(() => {});
   try {
-    const reply = await fetch("/api/audit", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text }) });
+    const reply = await send(false);
     if (!reply.ok) throw new Error(reply.status === 429 ? w.too_many : w.error);
     show(await reply.json());
     $("say").textContent = "";
   } catch (error) {
     $("say").textContent = error instanceof TypeError ? w.error : error.message;
   }
+  finished = true;
+  $("early").hidden = true;
   $("plant").classList.remove("busy");
   $("go").disabled = false;
   $("go").textContent = w.go;

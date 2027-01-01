@@ -43,7 +43,7 @@ def test_check_without_ai(client):
 
 
 def test_a_tired_model_falls_back_to_the_word_check(client, monkeypatch):
-    def busy(*_):
+    def busy(*_, **__):
         raise llm.Busy("status 429")
     monkeypatch.setenv("LLM_API_KEY", "not-a-key")
     monkeypatch.setattr(llm, "ask", busy)
@@ -51,6 +51,30 @@ def test_a_tired_model_falls_back_to_the_word_check(client, monkeypatch):
     monkeypatch.setattr(site, "_ready", {})
     reply = client.post("/api/audit", json={"text": "We delete your data after one year."}).json()
     assert reply["mode"] == "word check" and reply["note"] == "busy"
+
+
+def test_the_quick_part_needs_no_ai_and_has_no_limit(client, monkeypatch):
+    monkeypatch.setenv("LLM_API_KEY", "not-a-key")
+    for _ in range(12):
+        reply = client.post("/api/audit", json={"text": "We reply to every request within 90 days.", "quick": True})
+    assert reply.json()["conflicts"][0]["id"] == "slow-reply"
+
+
+def test_a_slow_or_failing_model_is_overtaken(monkeypatch):
+    import time
+    monkeypatch.delenv("LLM_MODEL", raising=False)
+    speed = {"gemini-3.8-flash": .5, "gemini-3.6-flash": None, "gemini-3.5-flash-lite": 0}
+
+    def ask(prompt, name, tries):
+        if speed[name] is None:
+            raise llm.Busy("status 429")
+        time.sleep(speed[name])
+        return name
+    monkeypatch.setattr(llm, "ask", ask)
+    assert llm.ask_any("x", patience=.05) == "gemini-3.5-flash-lite" and llm.ask_any("x", patience=2) == "gemini-3.8-flash"
+    speed.update(dict.fromkeys(speed))
+    with pytest.raises(llm.Busy):
+        llm.ask_any("x", patience=.05)
 
 
 def test_uploads(client):

@@ -3,6 +3,7 @@ import logging
 import os
 import threading
 import time
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
 import httpx
 
@@ -11,6 +12,7 @@ SIZE = 768  # numbers per embedding
 log = logging.getLogger("uvicorn.error")
 usage = {"calls": 0, "tokens": 0, "seconds": 0.0}
 _lock = threading.Lock()
+_pool = ThreadPoolExecutor(12)
 
 
 class Busy(Exception):
@@ -63,14 +65,21 @@ def ask(prompt: str, name: str = "", tries: int = 4) -> str:
     return "".join(p.get("text", "") for p in candidate.get("content", {}).get("parts", []))
 
 
-def ask_any(prompt: str) -> str:
-    """For visitors: when the main model is overloaded, a second one answers."""
-    try:
-        return ask(prompt, tries=2)
-    except Busy as error:
-        spare = os.environ.get("LLM_FALLBACK", "gemini-3.6-flash")
-        log.warning("%s: %s, trying %s", model(), error, spare)
-        return ask(prompt, spare, tries=2)
+def ask_any(prompt: str, patience: float = 15) -> str:
+    """For visitors. When a model fails or is slow the next one starts too, and the first answer wins."""
+    waiting = [model()] + os.environ.get("LLM_FALLBACK", "gemini-3.6-flash,gemini-3.5-flash-lite").split(",")
+    running, problem = {}, None
+    while waiting or running:
+        if waiting:
+            name = waiting.pop(0)
+            running[_pool.submit(ask, prompt, name, 1)] = name
+        done, _ = wait(running, timeout=patience if waiting else None, return_when=FIRST_COMPLETED)
+        for call in done:
+            name, problem = running.pop(call), call.exception()
+            if problem is None:
+                return call.result()
+            log.warning("%s: %s", name, problem)
+    raise problem if isinstance(problem, Busy) else Busy("no model answered")
 
 
 def embed(texts: list[str], task: str = "RETRIEVAL_DOCUMENT", tries: int = 2) -> list[list[float]]:
@@ -84,7 +93,7 @@ def embed(texts: list[str], task: str = "RETRIEVAL_DOCUMENT", tries: int = 2) ->
     return vectors
 
 
-def embed_slowly(texts: list[str], batch: int = 90, wait: float = 62, make=None) -> list[list[float]]:
+def embed_slowly(texts: list[str], batch: int = 90, pause: float = 62, make=None) -> list[list[float]]:
     """The free tier allows about a hundred embeddings a minute, so a whole law takes several minutes."""
     vectors, failures = [], 0
     while len(vectors) < len(texts):
@@ -94,10 +103,10 @@ def embed_slowly(texts: list[str], batch: int = 90, wait: float = 62, make=None)
             failures += 1
             if failures > 5:
                 raise
-            time.sleep(wait)
+            time.sleep(pause)
         else:
             if len(vectors) < len(texts):
-                time.sleep(wait)
+                time.sleep(pause)
     return vectors
 
 

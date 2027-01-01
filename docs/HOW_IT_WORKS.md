@@ -40,7 +40,7 @@ What both readings agree on is shown as confirmed. When they disagree the item i
 
 ## Questions
 
-A question is rewritten twice in legal wording, searched both ways, re-ranked and answered. The answer is shown only if every sentence cites a passage it was given, and every figure in a sentence appears in the passage it cites. Otherwise Sundew says the law loaded here does not answer it.
+A question is searched both ways, the ten best passages and the articles they point to go to the model, and the model answers. Rewriting the question in legal wording and re-ranking the passages are also built, but each adds a slow model call, so they stay off unless the tests show they earn it. The answer is shown only if every sentence cites a passage it was given, and every figure in a sentence appears in the passage it cites. Otherwise Sundew says the law loaded here does not answer it.
 
 ## Safety
 
@@ -48,6 +48,15 @@ A question is rewritten twice in legal wording, searched both ways, re-ranked an
 - Invisible characters, which can hide instructions, are stripped. Wording that looks like instructions to an AI is shown to the user.
 - Emails, phone numbers, ID, card and bank account numbers are replaced before anything is sent to the model.
 - Texts are never logged or stored. The log has the mode and the seconds.
+
+## Speed and bad days
+
+The free model is sometimes overloaded, and one call can take over a minute.
+
+- The written rules answer at once, so the page shows their findings while the model is still reading.
+- If the main model fails or takes more than 15 seconds, a second and then a third start alongside it, and the first answer wins. The tests never do this, so a score always belongs to one model.
+- If none answers, the visitor gets the word check and is told so.
+- The embeddings of the law are kept in the repository. Making them takes six minutes on the free tier, and the host forgets everything when it sleeps.
 
 ## Testing
 

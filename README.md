@@ -12,7 +12,7 @@ Sundew checks a privacy policy against Saudi Arabia's Personal Data Protection L
 
 Every result comes with the exact sentence from the policy and the article behind it. You can also ask the law a question and get an answer with sources.
 
-**[Try it](https://loophole-ea43.onrender.com)** · [How it works](docs/HOW_IT_WORKS.md) · [Test results](docs/RESULTS.md)
+**[Try it](https://sundew.onrender.com)** · [How it works](docs/HOW_IT_WORKS.md) · [Test results](docs/RESULTS.md)
 
 ![A checked policy: the logo turns into the result](docs/result.png)
 
@@ -46,7 +46,7 @@ flowchart LR
 | Part | What it does | File |
 |---|---|---|
 | Reading the law | One passage per clause. Each carries its article title and the sentence it hangs from | [`corpus.py`](sundew/corpus.py) |
-| Search | BM25 with an Arabic and English glossary, embeddings, reciprocal rank fusion, re-ranking, links between articles | [`search.py`](sundew/search.py) |
+| Search | BM25 with an Arabic and English glossary, embeddings, reciprocal rank fusion, links between articles, optional re-ranking | [`search.py`](sundew/search.py) |
 | Missing items | One call judges all sixteen. Quotes are checked, then challenged | [`audit.py`](sundew/audit.py) |
 | Forbidden promises | Written rules plus a model that must quote both sides | [`conflicts.py`](sundew/conflicts.py) |
 | Questions | Every sentence needs a source, and every figure must appear in it | [`ask.py`](sundew/ask.py) |

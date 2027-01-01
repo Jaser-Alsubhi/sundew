@@ -107,6 +107,8 @@ blockquote.law, blockquote.add { border-color: var(--leaf); }
 .plain b { display: block; color: var(--leaf); }
 
 /* Results */
+.early { border: 0; }
+.early h2 { font-size: 1.45rem; }
 .result { padding-top: 2.5rem; }
 .result-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 2rem; margin-bottom: 1.4rem; }
 .result-head h2 { margin: 0; max-width: 20em; }

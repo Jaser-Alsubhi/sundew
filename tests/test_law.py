@@ -56,3 +56,8 @@ def test_requirements_point_to_real_articles():
         assert whole(need["source"], need["article"])
         assert need["clause"] and need["clause_ar"] and need["ask_ar"]
     assert any("Personal Data:" in c.text for c in definitions(requirements(), load()))
+
+
+def test_the_saved_embeddings_belong_to_this_text():
+    from sundew.search import saved_vectors
+    assert saved_vectors([c.context for c in load()]).shape == (len(load()), 768)
