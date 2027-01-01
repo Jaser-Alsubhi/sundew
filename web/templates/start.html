@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% macro job(link, en, arabic, en_say, arabic_say) %}<li><a href="{{ base }}{{ link }}"><b>{{ arabic if ar else en }}</b><span>{{ arabic_say if ar else en_say }}</span></a></li>{% endmacro %}
+{% block main %}
+<section class="start">
+<div>
+<h1>{% if ar %}اعرف موقفك.{% else %}Know where you stand.{% endif %}</h1>
+<p class="lead">{% if ar %}يقرأ Sundew {% if library %}عقودك وسياساتك{% else %}السياسات والمواقع{% endif %} ويقارن كل جملة بالأنظمة السعودية، ويريك النصين جنباً إلى جنب.{% else %}Sundew reads {% if library %}your contracts and policies{% else %}policies and websites{% endif %}, holds every sentence up against Saudi law, and shows you both.{% endif %}</p>
+<a class="main big" href="{{ base }}/check">{{ w.n_check }}</a>
+<p class="quiet">{% if library %}{% if ar %}عقد أو سياسة أو موقع. مجاناً ودون تسجيل.{% else %}A contract, a policy or a website. Free, no account.{% endif %}{% else %}{% if ar %}سياسة أو موقع اليوم، والعقود قريباً. مجاناً ودون تسجيل.{% else %}A policy or a website today, contracts soon. Free, no account.{% endif %}{% endif %}</p>
+</div>
+<img src="/static/logo.svg" alt="" width="300" height="300">
+</section>
+
+<section class="groups">
+<section id="rights"><h2>{{ w.g_rights }}</h2><ul class="jobs">
+{% if library %}
+{{ job("/check?kind=job", "My job contract", "عقد عملي", "Hours, leave, notice and end of service", "الساعات والإجازات والإشعار ومكافأة نهاية الخدمة") }}
+{{ job("/check?kind=rent", "My rental contract", "عقد إيجاري", "What the owner may and may not ask for", "ما يحق للمؤجر وما لا يحق له") }}
+{{ job("/check?kind=sale", "Something I bought", "شيء اشتريته", "Returns, refunds and warranties", "الاسترجاع والضمان") }}
+{% endif %}
+{{ job("/rights", "Write to a company", "خاطب شركة", "See, correct or delete what they have on you", "اطلب بياناتك أو تصحيحها أو إتلافها") }}
+{{ job("/policy", "What a website does with my data", "ما يفعله موقع ببياناتي", "Trackers and promises, side by side", "أدوات التتبع مقابل الوعود") }}
+</ul></section>
+<section id="business"><h2>{{ w.g_business }}</h2><ul class="jobs">
+{{ job("/policy", "Check our privacy policy", "فحص سياسة الخصوصية", "Paste your website and see what is missing", "ضع موقعك وشاهد ما ينقص") }}
+{{ job("/write", "Write a privacy policy", "كتابة سياسة خصوصية", "A few questions, in Arabic or English", "أسئلة قليلة، بالعربية أو الإنجليزية") }}
+{% if library %}{{ job("/check?kind=supplier", "Check a contract", "فحص عقد", "Suppliers, services and partners", "الموردون والخدمات والشركاء") }}{% endif %}
+{{ job("/breach", "Our data leaked", "تسربت بياناتنا", "A 72 hour clock and both notices", "مهلة 72 ساعة والإشعاران جاهزان") }}
+</ul></section>
+<section id="laws"><h2>{{ w.g_laws }}</h2><ul class="jobs">
+{% for field in industries %}{{ job("/industry/" ~ field.id, field.en, field.ar, field.say, field.say_ar) }}{% endfor %}
+{{ job("/law", "Data protection", "حماية البيانات", "The law and both regulations, article by article", "النظام واللائحتان، مادة مادة") }}
+</ul>{% if not library %}<p class="quiet">{% if ar %}نضيف بقية الأنظمة الآن، قطاعاً بعد قطاع.{% else %}The other laws are being added now, one field at a time.{% endif %}</p>{% endif %}</section>
+</section>
+
+<form class="unsure" id="unsure"><label for="anyFile">{% if ar %}لا تعرف أيها تختار؟ <b>أفلت ملفك هنا</b> وسنختار عنك.{% else %}Not sure which one? <b>Drop your file here</b> and we will pick for you.{% endif %}</label><input type="file" id="anyFile" accept=".pdf,.docx,.odt,.rtf,.html,.htm,.txt,.md,image/*"><p id="unsureSay" class="say" role="status"></p></form>
+
+<section class="wide two">
+<div>
+<h2>{% if ar %}جملة واحدة قد تكلفك الكثير{% else %}One sentence can cost you a lot{% endif %}</h2>
+<p>{% if ar %}تبدو هذه الجملة عادية، وهي مخالفة للنظام. لا يعرض Sundew مخالفة إلا ومعها نص النظام حرفياً.{% else %}This one looks normal, and it breaks the law. Sundew never calls something unlawful without the exact words of the law next to it.{% endif %}</p>
+<p><a href="{{ base }}/how-it-works">{% if ar %}كيف يعمل{% else %}How it works{% endif %}</a> &nbsp; <a href="{{ base }}/scores">{% if ar %}كم مرة يخطئ{% else %}How often it is wrong{% endif %}</a></p>
+</div>
+<div class="clash">
+<p class="tag">{{ w.r_policy }}</p>
+<blockquote>{% if ar %}نرد على طلبات الاطلاع على بياناتك خلال 90 يوماً.{% else %}If you ask to see your data, we will reply within 90 days.{% endif %}</blockquote>
+<p class="tag">{{ w.law_regulation }}{{ "،" if ar else "," }} {{ w.article }} 3</p>
+<blockquote class="law" dir="ltr">within a period not exceeding (30) days and without delay</blockquote>
+</div>
+</section>
+<p class="api"><a href="{{ base }}/anywhere">API</a> {% if ar %}استخدم Sundew في برنامجك أو متصفحك أو مساعدك الذكي.{% else %}Use Sundew in your own app, browser or AI assistant.{% endif %}</p>
+{% endblock %}
+{% block script %}<script src="/static/start.js" defer></script>{% endblock %}

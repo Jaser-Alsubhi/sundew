@@ -12,13 +12,13 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from sundew import llm
+from sundew import assistant, library, llm
 from sundew.ask import answer
 from sundew.audit import audit, requirements
 from sundew.corpus import DATA, load, sources
@@ -33,7 +33,7 @@ HERE = Path(__file__).parent
 SITE = os.environ.get("RENDER_EXTERNAL_URL", "http://localhost:8000")
 MAX_FILE = 5_000_000
 PER_MINUTE = 10
-PAGES = {"": "home", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "how-it-works": "how", "scores": "scores",
+PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "how-it-works": "how", "scores": "scores",
          "about": "about", "privacy": "privacy", "terms": "terms"}
 log = logging.getLogger("uvicorn.error")
 _recent = defaultdict(list)
@@ -134,7 +134,7 @@ def page(request: Request, name: str, language: str, status: int = 200):
             "mark": brand.mark(), "laws": articles() if name in ("law", "how", "home") else [],
             "needs": requirements(), "scores": scores() if name in ("scores", "home", "how") else {},
             "samples": [{"id": s["id"], "name": s["name_ar" if language == "ar" else "name"], "text": s["text"]} for s in samples()],
-            "ai": llm.available()}
+            "ai": llm.available(), "library": bool(library.load().laws), "industries": []}
     return templates.TemplateResponse(request, f"{name}.html", data, status_code=status)
 
 
@@ -144,6 +144,8 @@ def _route(path: str, name: str, language: str):
 
     @app.get(address, include_in_schema=False, name=f"{language}-{name}")
     def show(request: Request):
+        if not path and {"check", "shared"} & set(request.query_params):  # links made before the front page changed
+            return RedirectResponse(f"{prefix}/policy?{request.url.query}", 307)
         return page(request, name, language)
 
 
@@ -180,7 +182,7 @@ def manifest():
         "display": "standalone", "background_color": "#210a14", "theme_color": "#210a14",
         "icons": [{"src": f"/static/app-{size}.png", "sizes": f"{size}x{size}", "type": "image/png", "purpose": use}
                   for size in (192, 512) for use in ("any", "maskable")],
-        "share_target": {"action": "/", "method": "GET", "params": {"title": "title", "text": "shared", "url": "check"}},
+        "share_target": {"action": "/policy", "method": "GET", "params": {"title": "title", "text": "shared", "url": "check"}},
     }, media_type="application/manifest+json")
 
 
@@ -325,6 +327,54 @@ def question(asked: Question, request: Request):
     result["seconds"] = round(time.time() - began, 1)
     log.info("ask mode=%s seconds=%s", result["mode"], result["seconds"])
     return result
+
+
+class Message(BaseModel):
+    role: str = Field(pattern="^(user|sundew)$")
+    text: str = Field(min_length=1, max_length=20_000)
+
+
+class Chat(BaseModel):
+    messages: list[Message] = Field(min_length=1, max_length=40)
+    page: str = Field("/", max_length=200)
+    language: str = Field("en", pattern="^(en|ar)$")
+
+
+@app.post("/api/chat")
+def chat(said: Chat, request: Request):
+    """One turn of a conversation with Ask Sundew. The browser sends the whole chat each time, and nothing is kept here."""
+    limit(request)
+    began = time.time()
+    if not llm.available():
+        raise HTTPException(503, "The assistant is off right now.")
+    try:
+        reply = assistant.talk([m.model_dump() for m in said.messages], said.page, said.language, index, library.load(), llm.ask_any)
+    except llm.Busy:
+        raise HTTPException(503, "The assistant is overloaded right now. Try again in a minute.")
+    log.info("chat kind=%s seconds=%.1f", reply["kind"], time.time() - began)
+    return reply
+
+
+@app.post("/api/sort")
+def sort(policy: Policy, request: Request):
+    """Which tool suits this text. Plain rules, so it answers at once."""
+    limit(request)
+    return {"tool": assistant.sort(policy.text)}
+
+
+@app.post("/api/library/review")
+def contract(policy: Policy, request: Request):
+    """Check a contract or other document, sentence by sentence, against the laws that govern it."""
+    limit(request)
+    laws = library.load()
+    if not laws.laws:
+        raise HTTPException(503, "The wider laws are not loaded yet.")
+    if not llm.available():
+        raise HTTPException(503, "This check needs the AI, which is off right now.")
+    try:
+        return library.review(policy.text, laws, llm.ask_any)
+    except llm.Busy:
+        raise HTTPException(503, "The AI is overloaded right now. Try again in a minute.")
 
 
 @app.post("/mcp", include_in_schema=False)

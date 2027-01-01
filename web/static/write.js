@@ -67,7 +67,7 @@ $("copyLetter").onclick = async () => {
 $("checkIt").onclick = () => {
   sessionStorage.setItem("draft", $("letter").textContent);
   sessionStorage.setItem("go", "1");
-  location.href = ar ? "/ar" : "/";
+  location.href = ar ? "/ar/policy" : "/policy";
 };
 $("word").onclick = () => {
   // Word opens this kind of page as a normal document.

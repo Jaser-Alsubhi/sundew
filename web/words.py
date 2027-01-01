@@ -1,12 +1,12 @@
 """Every short text on the site, in English and Arabic. Long pages keep their text in their own template."""
 
 WORDS = {
-    "title": ("Sundew: check a privacy policy against Saudi law", "Sundew: افحص سياسة الخصوصية وفق النظام السعودي"),
+    "title": ("Sundew: check any document against Saudi law", "Sundew: افحص أي مستند وفق الأنظمة السعودية"),
     "description": ("Find what a privacy policy leaves out and which of its promises break Saudi data protection law. In Arabic and English, with the article behind every result.",
                     "اكتشف ما تغفله سياسة الخصوصية وما يخالف فيها نظام حماية البيانات الشخصية السعودي، بالعربية والإنجليزية ومع المادة التي تستند إليها كل نتيجة."),
     "skip": ("Skip to content", "انتقل إلى المحتوى"),
     "menu": ("Menu", "القائمة"),
-    "n_home": ("Check a policy", "افحص سياسة"),
+    "n_home": ("Privacy policy check", "فحص سياسة الخصوصية"),
     "n_ask": ("Ask the law", "اسأل النظام"),
     "n_law": ("Read the law", "اقرأ النظام"),
     "n_how": ("How it works", "كيف يعمل"),
@@ -98,6 +98,10 @@ WORDS = {
                       "الذكاء الاصطناعي مزدحم الآن، وهذه أقرب المقاطع بدلاً من الإجابة."),
 
     "n_anywhere": ("Use it anywhere", "استخدمه في أي مكان"),
+    "n_check": ("Check a document", "افحص مستنداً"),
+    "g_rights": ("Your rights", "حقوقك"),
+    "g_business": ("Business tools", "أدوات الأعمال"),
+    "g_laws": ("Laws by industry", "الأنظمة حسب القطاع"),
     "n_write": ("Write a policy", "اكتب سياسة"),
     "n_breach": ("Data leaked?", "تسربت بيانات؟"),
     "n_tools": ("Tools", "أدوات"),
