@@ -45,6 +45,7 @@ footer { background: var(--deep); margin-top: 6rem; }
 .foot div:not(.foot-brand) a { display: block; width: fit-content; padding: .22rem 0; text-decoration: none; }
 .foot div:not(.foot-brand) a:hover { text-decoration: underline; }
 .foot-brand p { color: var(--soft); max-width: 22em; }
+.foot-brand .social { display: flex; gap: .7rem; margin-top: 1.3rem; } .social a { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 10px; background: var(--burgundy); color: var(--text); transition: background .15s, color .15s; } .social a:hover { background: var(--leaf); color: var(--ground); } .social svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
 
 /* Buttons and fields */
 button, .main { font: 600 1.05rem var(--body); cursor: pointer; }
@@ -641,25 +642,6 @@ textarea.drop { border-color: var(--leaf); outline: 2px dashed var(--leaf); outl
 .versus td { font-variant-numeric: tabular-nums; }
 .versus .up { color: var(--leaf); font-weight: 600; }
 .versus .total th, .versus .total td { font-weight: 600; font-size: 1.15rem; }
-/* Map of Saudi law */
-.finder-map { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.2rem; max-width: 52rem; margin-bottom: 1.4rem; }
-.atlas { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: 1.6rem; align-items: start; }
-.sky { position: relative; background: var(--deep); border-radius: 16px; overflow: hidden; }
-.sky canvas { display: block; width: 100%; height: min(40rem, 76vh); touch-action: none; cursor: grab; }
-.zoom { position: absolute; inset-inline-start: .8rem; bottom: .8rem; display: flex; gap: .4rem; }
-.zoom button { background: var(--ground); color: var(--text); border: 1px solid var(--edge); border-radius: 8px; min-width: 2.7rem; height: 2.7rem; padding: 0 .8rem; }
-.zoom button:hover { border-color: var(--leaf); }
-#card { max-height: min(40rem, 76vh); overflow-y: auto; }
-#card h2 { font-size: 1.45rem; margin: 0 0 .4rem; }
-#card details { border-top: 1px solid var(--edge); padding: .7rem 0; }
-#card summary { cursor: pointer; font-weight: 600; }
-#card .by { color: var(--dew-text); } #card .to { color: var(--leaf); }
-#card ul { list-style: none; margin: .4rem 0 0; padding: 0; }
-#card li button { background: none; border: 0; color: var(--text); font-weight: 400; font-size: 1rem; text-align: right; width: 100%; direction: rtl; padding: .45rem 0; }
-#card li button:hover { color: var(--leaf); }
-#card .main { display: inline-block; margin-top: 1rem; }
-@media (max-width: 60rem) { .atlas { grid-template-columns: minmax(0, 1fr); } .sky canvas { height: 58vh; } #card { max-height: none; } }
-@media (max-width: 40rem) { .finder-map { grid-template-columns: minmax(0, 1fr); gap: .8rem; } }
 /* Company health check */
 .about { border: 0; padding: 0; margin: 0; }
 .ask-group h2 { font-size: 1.45rem; margin: 2.4rem 0 .4rem; }

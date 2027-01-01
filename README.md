@@ -52,7 +52,6 @@ flowchart LR
 |---|---|
 | The law library, search and contract check | [`library.py`](sundew/library.py) |
 | Old wordings and amendments | [`past.py`](sundew/past.py) |
-| Which law names which | [`atlas.py`](sundew/atlas.py) |
 | Plans, clauses, evidence, scams, practice | [`desk.py`](sundew/desk.py) |
 | Rumours, and Arabic against English | [`claim.py`](sundew/claim.py) |
 | Court papers | [`court.py`](sundew/court.py) |
