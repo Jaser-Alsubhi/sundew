@@ -219,9 +219,15 @@ def shown() -> Library:
     return load() if OPEN.exists() else Library([])
 
 
-def write(raw: Path, path: Path = FILE) -> int:
-    """Build the library from the collected pages: python -m sundew.library pages.json.gz"""
+def write(raw: Path, rules: Path | None = None, path: Path = FILE) -> int:
+    """Build the library from the collected pages: python -m sundew.library pages.json.gz [balady.json.gz]"""
+    from sundew import balady
+    from sundew.repair import Speller
     laws = build(json.loads(gzip.decompress(raw.read_bytes())))
+    if rules:
+        books, speller = balady.read(rules), Speller(" ".join(f"{law['title']} {a['text']}" for law in laws for a in law["articles"]))
+        laws += balady.build(books, speller)
+        (DATA / "fines.json").write_text(json.dumps(balady.fines(books, speller), ensure_ascii=False, indent=0), encoding="utf-8")
     path.parent.mkdir(exist_ok=True)
     path.write_bytes(gzip.compress(json.dumps(laws, ensure_ascii=False).encode(), 9, mtime=0))
     Library(laws).save(path.with_name("index.npz"))
@@ -398,4 +404,4 @@ def _claim(item: dict, part: list[str], near: list[Passage]) -> dict | None:
 
 if __name__ == "__main__":
     import sys
-    print(write(Path(sys.argv[1])), "laws")
+    print(write(*map(Path, sys.argv[1:3])), "laws")
