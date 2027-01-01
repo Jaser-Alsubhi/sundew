@@ -10,7 +10,7 @@ from sundew.audit import quoted
 from sundew.library import Library, Passage, plan
 from sundew.numbers import figures
 from sundew.safety import redact, tidy
-from sundew.text import squash, within
+from sundew.text import squash
 
 LONG = 40_000
 
@@ -27,8 +27,10 @@ def read(reply: str) -> dict:
         return {}
 
 
-def near(text: str, what: str, library: Library, ask, most: int = 22) -> list[Passage]:
+def near(text: str, what: str, library: Library, ask, most: int = 22, deal: bool = False) -> list[Passage]:
     searches, chosen = plan(redact(text)[:3500], what, library, ask)
+    if deal:  # the general law of sales, loans, leases and harm stands behind almost every private dispute
+        chosen = list(dict.fromkeys([*chosen[:1], *(law["id"] for law in library.laws if law["title"].strip() == "نظام المعاملات المدنية"), *chosen[1:]]))
     return library.find(searches, chosen)[:most]
 
 
@@ -37,16 +39,23 @@ def listing(passages: list[Passage], size: int = 1500) -> str:
 
 
 def cite(item: dict, passages: list[Passage]) -> dict | None:
-    """The article an item rests on, if the words it quotes are really there."""
+    """The article an item rests on, if the words it quotes are really there. Models copy words well and count badly,
+    so when the number is off, the passage that holds the words is the one that was meant."""
+    words = str(item.get("law_quote") or "")
+    if len(squash(words).split()) < 3:
+        return None
     try:
-        place = int(item.get("passage") or 0)
+        named = passages[int(item.get("passage") or 0) - 1:][:1]
     except (TypeError, ValueError):
+        named = []
+    p = next((p for p in [*named, *passages] if quoted(words, p.now)), None)
+    if not p:
         return None
-    words = squash(str(item.get("law_quote") or ""))
-    if not 0 < place <= len(passages) or len(words.split()) < 3 or not within(words, squash(passages[place - 1].now)):
-        return None
-    p = passages[place - 1]
-    return {"law": p.law, "title": p.title, "article": p.label, "quote": str(item["law_quote"])}
+    return {"now": p.now, "law": p.law, "title": p.title, "article": p.label, "quote": str(item["law_quote"])}
+
+
+def public(law: dict | None) -> dict | None:
+    return law and {k: v for k, v in law.items() if k != "now"}
 
 
 def rows(said: dict, key: str) -> list[dict]:
@@ -72,17 +81,17 @@ Reply with JSON only, every sentence in {language} except quotes:
 "steps": [{{"when": "today" | "week" | "later", "do": "one clear action", "tool": "the address of a page above that does this step, or empty"}}],
 "keep": ["one paper, message or photo worth keeping"],
 "missing": "the one fact that would change this plan most, as a question, or empty"}}
-Two to four rights and three to six steps, in order. Be honest when they are in the wrong. Never promise a result, and never invent an office, a phone number or a website."""
+Put first what they can get for themselves: money back, repair, compensation, a notice, a deadline. Punishing the other side comes after, if at all. Two to four rights and three to six steps, in order. Be honest when they are in the wrong. Never promise a result, and never invent an office, a phone number or a website."""
 
 
 def solve(story: str, library: Library, ask, language: str = "") -> dict:
     story = redact(tidy(story))[:8000]
-    found = near(story, "Someone describes their problem. Which laws decide it?", library, ask, 30)
+    found = near(story, "Someone describes their problem. Which laws decide it?", library, ask, 34, True)
     prompt = SOLVE.format(story=story, passages=listing(found), guide=GUIDE[:GUIDE.index("Facts:")], language=tongue(language, story))
     said = read(ask(prompt))
     if not any(r.get("say") and cite(r, found) for r in rows(said, "rights")):  # a plan that rests on nothing gets one more try
         said = read(ask(prompt + "\nYour last try had no usable law_quote. Copy each one letter by letter from the passage whose number you give, in Arabic, ten to thirty words.")) or said
-    rights = [{"say": str(r["say"]), **c} for r in rows(said, "rights") if r.get("say") and (c := cite(r, found)) and steady(str(r["say"]), found[int(r["passage"]) - 1].now, story)]
+    rights = [{"say": str(r["say"]), **public(c)} for r in rows(said, "rights") if r.get("say") and (c := cite(r, found)) and steady(str(r["say"]), c["now"], story)]
     steps = [{"when": s["when"] if s.get("when") in ("today", "week", "later") else "week", "do": str(s["do"]), "tool": s["tool"] if s.get("tool") in TOOLS else ""} for s in rows(said, "steps") if s.get("do")]
     return {"short": str(said.get("short") or ""), "rights": rights[:5], "steps": sorted(steps, key=lambda s: ("today", "week", "later").index(s["when"]))[:7],
             "keep": [str(k) for k in said.get("keep") or [] if k][:5], "missing": str(said.get("missing") or "")}
@@ -113,9 +122,9 @@ def paper(text: str, question: str, library: Library, ask, language: str = "", k
     said = read(ask(PAPER.format(kind=kind, paper=text, passages=listing(found), question=question, language=tongue(language, question))))
     words, law, reply = str(said.get("paper_quote") or ""), cite(said, found), str(said.get("answer") or "")
     words = words if words and quoted(words, text) else ""
-    if not reply or not (words or law) or not steady(reply, text, question, law and found[int(said["passage"]) - 1].now or ""):
+    if not reply or not (words or law) or not steady(reply, text, question, law["now"] if law else ""):
         return {"answer": "", "paper": "", "law": None, "clash": ""}
-    return {"answer": reply, "paper": words, "law": law, "clash": str(said.get("clash_say") or "") if law and said.get("clash") is True else ""}
+    return {"answer": reply, "paper": words, "law": public(law), "clash": str(said.get("clash_say") or "") if law and said.get("clash") is True else ""}
 
 
 GAPS = """Read this contract or agreement for someone in Saudi Arabia. Say what is NOT in it and should be.
@@ -143,7 +152,7 @@ def gaps(text: str, library: Library, ask, language: str = "") -> dict:
     for g in rows(said, "gaps"):
         if g.get("title") and g.get("clause"):
             law = cite(g, found)
-            out.append({"title": str(g["title"]), "why": str(g.get("why") or ""), "clause": str(g["clause"]), "law": law, "weight": "must" if law and g.get("weight") == "must" else "wise"})
+            out.append({"title": str(g["title"]), "why": str(g.get("why") or ""), "clause": str(g["clause"]), "law": public(law), "weight": "must" if law and g.get("weight") == "must" else "wise"})
     return {"kind": str(said.get("kind") or ""), "gaps": sorted(out, key=lambda g: g["weight"] != "must")[:8]}
 
 
@@ -169,7 +178,7 @@ def clause(wish: str, kind: str, library: Library, ask, language: str = "") -> d
         said = read(ask(prompt + again))
         out = {k: str(said.get(k) or "") for k in ("title_ar", "title_en", "ar", "en", "changed", "watch")}
         if out["ar"] and out["en"] and not (figures(out["ar"]) ^ figures(out["en"])) - {"1", "2", "3"}:
-            return {**out, "law": cite(said, found)}
+            return {**out, "law": public(cite(said, found))}
     return {"ar": "", "en": "", "law": None}
 
 
@@ -305,4 +314,4 @@ def practise(scene: str, said: list[dict], done: bool, library: Library, ask, la
     found = near(goal, "Someone is about to have this talk. Which laws are on their side?", library, ask, 14)
     reply, mine = read(ask(COACH.format(goal=goal, talk=talk, passages=listing(found, 900), language=tongue(language)))), "\n".join(m["text"] for m in lines if m["me"])
     keep = lambda key, want: [{"quote": str(r["quote"]), want: str(r[want])} for r in rows(reply, key) if r.get("quote") and r.get(want) and quoted(str(r["quote"]), mine)]  # noqa: E731
-    return {"verdict": str(reply.get("verdict") or ""), "good": keep("good", "why")[:2], "better": keep("better", "try")[:3], "law": cite(reply, found), "law_say": str(reply.get("law_say") or "")}
+    return {"verdict": str(reply.get("verdict") or ""), "good": keep("good", "why")[:2], "better": keep("better", "try")[:3], "law": public(cite(reply, found)), "law_say": str(reply.get("law_say") or "")}
