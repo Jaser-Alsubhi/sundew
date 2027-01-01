@@ -12,6 +12,10 @@ const Paper = (() => {
     const [head, ...rest] = part.split("\n");
     return [{ t: i ? "h2" : "h1", x: head }, ...rest.map((x) => ({ t: "p", x }))];
   }) });
+  // A company's own logo, if it chose one. It is kept in this browser as a small JPEG: { url, w, h }.
+  const logo = () => { try { const kept = JSON.parse(localStorage.getItem("logo")); return kept && /^data:image\/jpeg;base64,/.test(kept.url) ? kept : null; } catch { return null; } };
+  const bytes = (url) => Uint8Array.from(atob(url.split(",")[1]), (c) => c.charCodeAt(0));
+  const fit = (own, high, wide) => { const k = Math.min(high / own.h, wide / own.w); return [Math.round(own.w * k), Math.round(own.h * k)]; };
   const asText = (paper) => paper.blocks.map((b) => (b.pair ? b.pair.map((side) => side.map((s) => words(s.x)).join("\n")).join("\n\n") : words(b.x))).join("\n\n");
 
   // A zip with no compression, which is all a Word file needs.
@@ -20,7 +24,7 @@ const Paper = (() => {
     const crc = (bytes) => { let c = ~0; for (const b of bytes) { c ^= b; for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xedb88320 & -(c & 1)); } return ~c >>> 0; };
     let at = 0;
     for (const [name, text] of files) {
-      const title = coder.encode(name), body = coder.encode(text), sum = crc(body);
+      const title = coder.encode(name), body = typeof text === "string" ? coder.encode(text) : text, sum = crc(body);
       const head = (central) => {
         const v = new DataView(new ArrayBuffer(central ? 46 : 30)), o = central ? 2 : 0;
         v.setUint32(0, central ? 0x02014b50 : 0x04034b50, true);
@@ -60,10 +64,17 @@ const Paper = (() => {
     }
     if (rows.length) body += table(rows);
     const head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', types = "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml";
+    const own = logo();
+    let picture = "";
+    if (own) {
+      const [w, h] = fit(own, 55, 200).map((px) => px * 9525);
+      picture = `<w:p><w:pPr>${paper.dir === "rtl" ? "<w:bidi/>" : ""}<w:spacing w:after="200"/></w:pPr><w:r><w:drawing><wp:inline xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><wp:extent cx="${w}" cy="${h}"/><wp:docPr id="1" name="Logo"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="1" name="Logo"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:embed="rLogo"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${w}" cy="${h}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
+    }
     return new Blob(zip([
-      ["[Content_Types].xml", `${head}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="${types}"/></Types>`],
+      ["[Content_Types].xml", `${head}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>${own ? '<Default Extension="jpg" ContentType="image/jpeg"/>' : ""}<Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="${types}"/></Types>`],
       ["_rels/.rels", `${head}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`],
-      ["word/document.xml", `${head}<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>`],
+      ["word/document.xml", `${head}<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${picture}${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>`],
+      ...(own ? [["word/_rels/document.xml.rels", `${head}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rLogo" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/logo.jpg"/></Relationships>`], ["word/media/logo.jpg", bytes(own.url)]] : []),
     ]), { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
   }
 
@@ -108,6 +119,11 @@ const Paper = (() => {
     };
     const tall = (blocks, width) => blocks.reduce((n, b) => n + lines(b, width).length * style(b.t) + INK[b.t][2], 0);
     open();
+    const own = logo();
+    if (own) {
+      const image = Object.assign(new Image(), { src: own.url }), [w, h] = fit(own, 130, 480);
+      try { await image.decode(); pen.drawImage(image, paper.dir === "rtl" ? W - EDGE - w : EDGE, y, w, h); y += h + 50; } catch { /* the page is fine without it */ }
+    }
     for (const block of paper.blocks) {
       if (block.pair) {
         const width = (W - EDGE * 2 - 70) / 2, height = Math.max(...block.pair.map((s) => tall(s, width)));
@@ -156,6 +172,8 @@ const Paper = (() => {
   function sheet(paper) {
     const page = document.createElement("div");
     page.id = "printout";
+    const own = logo();
+    if (own) { const image = Object.assign(new Image(), { src: own.url, alt: "" }); [image.width, image.height] = fit(own, 55, 200); page.append(image); }
     const add = (box, blocks, dir) => { for (const b of blocks) { const n = document.createElement({ h1: "h1", h2: "h2", p: "p", small: "small" }[b.t]); n.textContent = words(b.x); n.dir = b.dir || dir; box.append(n); } };
     for (const b of paper.blocks) {
       if (!b.pair) { add(page, [b], paper.dir); continue; }

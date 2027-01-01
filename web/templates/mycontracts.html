@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}{{ "عقودي" if ar else "My contracts" }} | Sundew{% endblock %}
+{% block main %}<section class="page">
+<div class="result-head"><h1>{{ "عقودي" if ar else "My contracts" }}</h1><div class="acts" id="acts" hidden><span id="get"></span></div></div>
+<p class="lead">{{ "كل عقد فحصته: متى ينتهي، وما فيه من خطر، وهل تغيّر نظام يخصه منذ فحصته." if ar else "Every contract you checked: when it ends, how risky it is, and whether a law behind it has changed since." }}</p>
+<p id="news" class="note" hidden></p>
+<div id="none"><p>{{ "لا عقود بعد. افحص عقداً ثم اختر «أضفه إلى عقودي»." if ar else "Nothing here yet. Check a contract, then choose “Keep it in my contracts”." }}</p><p class="under"><a class="main" href="{{ base }}/check">{{ "افحص عقداً" if ar else "Check a contract" }}</a></p></div>
+<ol id="list" class="records" aria-live="polite"></ol>
+<details class="more"><summary>{{ "شعار شركتك على كل تقرير" if ar else "Your company's logo on every report" }}</summary><p>{{ "يظهر أعلى كل ملف Word وPDF تنزّله من Sundew. يبقى في متصفحك ولا يُرفع." if ar else "It goes on top of every Word and PDF file you download from Sundew. It stays in your browser and is never uploaded." }}</p><p class="under"><label class="file line"><input type="file" id="logo" accept="image/*"><span>{{ "اختر صورة" if ar else "Choose a picture" }}</span></label><button type="button" class="line" id="noLogo" hidden>{{ "أزل الشعار" if ar else "Remove the logo" }}</button></p><p id="logoShow"></p></details>
+<p class="quiet">{{ "تُحفظ هذه القائمة في هذا المتصفح فقط، دون نص العقود." if ar else "This list is kept in this browser only, without the text of the contracts." }}</p>
+</section>{% endblock %}
+{% block script %}<script src="/static/kit.js" defer></script><script src="/static/paper.js" defer></script><script src="/static/mycontracts.js" defer></script>{% endblock %}

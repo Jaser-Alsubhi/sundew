@@ -1,4 +1,5 @@
 """The website and its API. Policies are checked in memory and never stored."""
+import hashlib
 import base64
 import json
 import logging
@@ -11,6 +12,7 @@ from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 from functools import lru_cache
 from pathlib import Path
+from typing import Annotated
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
@@ -29,7 +31,7 @@ from sundew.audit import audit, requirements
 from sundew.brief import brief
 from sundew.case import case
 from sundew.claim import judge, twins
-from sundew import desk
+from sundew import desk, house
 from sundew.court import draft
 from sundew.corpus import DATA, load, sources
 from sundew import past as wordings
@@ -43,6 +45,7 @@ from sundew.translate import translate
 from sundew.versus import versus
 from web import accounts, brand, mcp, tally, visitor
 from web.recall import Recall
+from web.guard import Guard
 from web.squeeze import Squeeze
 from web.words import WORDS
 
@@ -50,7 +53,7 @@ HERE = Path(__file__).parent
 SITE = os.environ.get("RENDER_EXTERNAL_URL", "http://localhost:8000")
 MAX_FILE = 5_000_000
 PER_MINUTE, PER_DAY = 10, 200
-PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "changes": "changes", "app": "app", "data-map": "datamap", "risk": "risk", "watchlist": "watchlist", "end-of-service": "reward", "deadlines": "deadlines", "what-now": "whatnow", "contract": "contract", "compare": "compare", "start-a-business": "business", "laws": "laws", "time-machine": "history", "my-job": "myjob", "fired": "fired", "leaving": "leaving", "leave": "leave", "refund": "refund", "faulty": "faulty", "versions": "versions", "status": "status", "answers": "answers", "study": "study", "solve": "solve", "what-if": "whatif", "whats-missing": "gaps", "clause": "clause", "chat-proof": "proof", "scam": "scam", "practise": "practise", "talk": "talk", "handbook": "handbook", "many": "many", "affects-me": "affects", "is-it-true": "istrue", "two-languages": "twins", "prove-us-wrong": "prove", "sign": "sign", "company-check": "checkup", "should-i-sue": "sue", "two-offers": "twojobs", "translate": "translate", "case": "case", "pay": "pay", "inheritance": "inheritance", "zakat": "zakat", "court": "court", "rent": "rent", "fines": "fines", "agreement": "agreement", "flight": "flight", "account": "account", "maintenance": "maintenance", "how-it-works": "how", "scores": "scores",
+PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "changes": "changes", "app": "app", "data-map": "datamap", "risk": "risk", "watchlist": "watchlist", "end-of-service": "reward", "deadlines": "deadlines", "what-now": "whatnow", "contract": "contract", "compare": "compare", "start-a-business": "business", "laws": "laws", "time-machine": "history", "my-job": "myjob", "fired": "fired", "leaving": "leaving", "leave": "leave", "refund": "refund", "faulty": "faulty", "versions": "versions", "my-contracts": "mycontracts", "our-rules": "house", "status": "status", "answers": "answers", "study": "study", "solve": "solve", "what-if": "whatif", "whats-missing": "gaps", "clause": "clause", "chat-proof": "proof", "scam": "scam", "practise": "practise", "talk": "talk", "handbook": "handbook", "many": "many", "affects-me": "affects", "is-it-true": "istrue", "two-languages": "twins", "prove-us-wrong": "prove", "sign": "sign", "company-check": "checkup", "should-i-sue": "sue", "two-offers": "twojobs", "translate": "translate", "case": "case", "pay": "pay", "inheritance": "inheritance", "zakat": "zakat", "court": "court", "rent": "rent", "fines": "fines", "agreement": "agreement", "flight": "flight", "account": "account", "maintenance": "maintenance", "how-it-works": "how", "scores": "scores",
          "about": "about", "privacy": "privacy", "terms": "terms", "demo": "demo"}
 log = logging.getLogger("uvicorn.error")
 SPENT = "Sundew has reached today's AI limit. It is back by 11 in the morning, Riyadh time. The tools that need no AI still work."
@@ -278,6 +281,9 @@ CHECKED = ("1 January 2027", "1 يناير 2027")  # the day the library was las
 @app.get("/ar/answers/{slug}", include_in_schema=False)
 def one_answer(slug: str, request: Request):
     """One common question with its answer and the article itself, which is read from the library and never typed here."""
+    key = (request.url.path, accounts.HINT in request.cookies)
+    if os.environ.get("RENDER") and key in _pages:
+        return HTMLResponse(_pages[key])
     asked = json.loads((DATA / "answers.json").read_text(encoding="utf-8"))
     one = next((x for x in asked if x["slug"] == slug), None)
     law = next((law for law in library.shown().laws if one and law["title"].strip() == one["law"]), None)
@@ -286,8 +292,31 @@ def one_answer(slug: str, request: Request):
     place, article, words = library.holding(law, one["proof"])
     tools = {x["link"]: x for x in json.loads((DATA / "tools.json").read_text(encoding="utf-8"))}
     near = sorted((x for x in asked if x is not one), key=lambda x: (x["law"] != one["law"], abs(asked.index(x) - asked.index(one))))[:5]
-    return page(request, "oneanswer", "ar" if request.url.path.startswith("/ar/") else "en", path=f"answers/{slug}", one=one, law=law["id"], place=place, label=article["label"].strip(" :"), words=words,
+    reply = page(request, "oneanswer", "ar" if request.url.path.startswith("/ar/") else "en", path=f"answers/{slug}", one=one, law=law["id"], place=place, label=article["label"].strip(" :"), words=words,
                 tool=tools[one["tool"]], near=near, checked=CHECKED[0], checked_ar=CHECKED[1])
+    _pages[key] = reply.body
+    return reply
+
+
+@app.get("/api/stamps", include_in_schema=False)
+def stamps():
+    """A short mark for the present wording of each law. «My contracts» compares it with the one it kept, to see what has changed since."""
+    if "stamps" not in _ready:
+        _ready["stamps"] = {law["title"]: hashlib.sha256(json.dumps(law["articles"], ensure_ascii=False).encode()).hexdigest()[:8] for law in library.shown().laws}
+    return _ready["stamps"]
+
+
+class House(BaseModel):
+    text: str = Field(min_length=40, max_length=LIMIT)
+    rules: list[Annotated[str, Field(max_length=600)]] = Field(min_length=1, max_length=30)
+    language: str = Field("", pattern="^(en|ar|)$")
+
+
+@app.post("/api/house")
+def own_rules(what: House, request: Request):
+    """A contract held against a company's own rules, each verdict with the words that decide it."""
+    limit(request)
+    return {"rules": house.hold(what.text, [r for r in what.rules if r.strip()], busy_ask(), what.language)}
 
 
 @app.get("/find.json", include_in_schema=False)
@@ -362,6 +391,9 @@ async def headers(request: Request, call_next):
             "style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors https://*.officeapps.live.com "
             "https://*.office.com https://*.microsoft365.com https://*.cloud.microsoft https://*.sharepoint.com https://*.live.com")
     return reply
+
+
+app.add_middleware(Guard)  # added last, so it stands in front of everything else
 
 
 @app.get("/word", include_in_schema=False)
