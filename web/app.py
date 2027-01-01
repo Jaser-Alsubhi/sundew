@@ -13,10 +13,11 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from markupsafe import escape
 from pydantic import BaseModel, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
@@ -40,6 +41,7 @@ from sundew.site import compare, visit
 from sundew.translate import translate
 from sundew.versus import versus
 from web import accounts, brand, mcp, visitor
+from web.squeeze import Squeeze
 from web.words import WORDS
 
 HERE = Path(__file__).parent
@@ -54,6 +56,7 @@ _recent = defaultdict(list)
 _today: dict = {}
 faults: deque = deque(maxlen=100)  # what broke lately: when, where and the kind of error, never what a visitor wrote
 _building = threading.Lock()
+_pages: dict = {}
 _ready: dict = {}
 _samples: dict = {}  # results for the built-in samples only, never for a visitor's text
 
@@ -68,7 +71,7 @@ async def start(_):
     yield
 
 
-app = FastAPI(title="Sundew", description="Checks a privacy policy against Saudi data protection law.",
+app = FastAPI(title="Sundew", description="Checks contracts, policies and messages against Saudi law and answers questions, in Arabic and English, with the exact words of the law.",
               docs_url="/api/docs", redoc_url=None, openapi_url="/api/openapi.json", lifespan=start)
 app.include_router(accounts.router)
 app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
@@ -185,7 +188,15 @@ def page(request: Request, name: str, language: str, status: int = 200, path: st
             "needs": requirements(), "scores": scores() if name in ("scores", "home", "how") else {},
             "samples": [{"id": s["id"], "name": s["name_ar" if language == "ar" else "name"], "text": s["text"]} for s in samples()],
             "ai": llm.available(), "accounts": accounts.letters() or accounts.google(), "google": accounts.google(), "letters": accounts.letters(), "signed": accounts.HINT in request.cookies, "library": bool(library.shown().laws), "industries": fields(), "every": library.shown().laws if name == "laws" else [], "every_law": {law["title"].strip(): law["id"] for law in library.shown().laws} if name == "affects" else {}, "amended": wordings.shelf(library.shown().laws) if name == "history" else [], "numbers_all": len(library.shown().laws), "numbers": numbers() if name == "start" else {}, **_data(name), **more}
-    return templates.TemplateResponse(request, f"{name}.html", data, status_code=status)
+    html = templates.get_template(f"{name}.html").render(request=request, **data)
+    return HTMLResponse(described(html, word["description"]), status_code=status)
+
+
+def described(html: str, usual: str) -> str:
+    """Search engines and shared links show the page's own first sentence, not one sentence for the whole site."""
+    own = re.search(r'class="lead"[^>]*>(.*?)</p>', html, re.DOTALL)
+    words = " ".join(re.sub(r"<a\b.*?</a>|<[^>]+>", " ", own[1], flags=re.DOTALL).split()) if own else ""
+    return html.replace(f'content="{escape(usual)}"', f'content="{words}"') if len(words) > 24 else html
 
 
 def _route(path: str, name: str, language: str):
@@ -198,7 +209,12 @@ def _route(path: str, name: str, language: str):
             raise HTTPException(404)
         if not path and {"check", "shared"} & set(request.query_params):  # links made before the front page changed
             return RedirectResponse(f"{prefix}/policy?{request.url.query}", 307)
-        return page(request, name, language)
+        if not os.environ.get("RENDER") or name == "account":
+            return page(request, name, language)
+        key = (name, language, accounts.HINT in request.cookies)
+        if key not in _pages:  # the same for every visitor, so the slow server writes it once
+            _pages[key] = page(request, name, language).body
+        return HTMLResponse(_pages[key])
 
 
 for _path, _name in PAGES.items():
@@ -259,6 +275,9 @@ async def no_ai(request: Request, problem: llm.Busy):
     """Said the same way everywhere, and the page translates it."""
     spent = isinstance(problem, llm.Spent)
     return JSONResponse({"detail": SPENT if spent else "The AI is overloaded right now. Try again in a minute."}, 503)
+
+
+app.add_middleware(Squeeze)
 
 
 @app.middleware("http")
