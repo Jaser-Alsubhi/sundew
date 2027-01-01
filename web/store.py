@@ -44,7 +44,7 @@ class Database:
     def _open(self):
         if self.big:
             import psycopg
-            return psycopg.connect(self.url, connect_timeout=10)
+            return psycopg.connect(self.url, connect_timeout=10, prepare_threshold=None)  # a shared connection pool may sit in between
         return sqlite3.connect(self.url.removeprefix("sqlite:///"), check_same_thread=False, timeout=10)
 
     def _take(self):
