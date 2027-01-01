@@ -60,3 +60,15 @@ def test_a_new_page_never_meets_an_old_style_sheet():
     visitor = TestClient(app)
     assert visitor.get("/static/style.css").headers["cache-control"] == "no-cache"
     assert "immutable" in visitor.get("/static/fonts/text.woff2").headers["cache-control"]
+
+
+def test_pages_are_fetched_ahead_but_never_the_account():
+    visitor = TestClient(app)
+    assert visitor.get("/").headers["speculation-rules"] == '"/ahead"'
+    rules = visitor.get("/ahead")
+    assert rules.headers["content-type"] == "application/speculationrules+json" and "/account*" in rules.text
+
+
+def test_the_front_page_shows_the_measured_share():
+    test = json.loads((ROOT / "data" / "duel.json").read_text(encoding="utf-8"))
+    assert f'{round(100 * test["rows"]["Sundew"]["right with the article"] / test["questions"])}%' in TestClient(app).get("/").text

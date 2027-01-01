@@ -15,8 +15,8 @@
 <div><dt>{% if library %}{{ "نظاماً ولائحة" if ar else "laws and regulations" }}{% else %}{{ "بنداً من نظام حماية البيانات ولائحتيه" if ar else "clauses of data protection law" }}{% endif %}</dt><dd dir="ltr">{{ numbers.laws // 50 * 50 if library else numbers.clauses }}{{ "+" if library }}</dd></div>
 {% if library %}<div><dt>{{ "مادة تُقرأ قبل كل جواب" if ar else "articles to answer from" }}</dt><dd dir="ltr">{{ numbers.clauses // 1000 }}K+</dd></div>{% endif %}
 <div><dt>{{ "أداة في مكان واحد" if ar else "tools in one place" }}</dt><dd>{{ numbers.tools }}</dd></div>
-<div><dt>{{ "لغتان، العربية والإنجليزية" if ar else "languages, Arabic and English" }}</dt><dd>2</dd></div>
-<div><dt>{{ "من مستنداتك نحتفظ به" if ar else "of your documents kept" }}</dt><dd>0</dd></div>
+<div><dt><a href="{{ base }}/prove-us-wrong">{{ "من أجوبة اختبارنا ذكرت المادة الصحيحة" if ar else "of our test answers named the right article" }}</a></dt><dd dir="ltr">{{ numbers.exact }}%</dd></div>
+<div><dt>{{ "دقيقة لفحص عقد كامل" if ar else "minute to check a whole contract" }}</dt><dd dir="ltr">1</dd></div>
 </dl>
 
 <section class="offers"><h2>{{ "ماذا ستأخذ معك؟" if ar else "What you walk away with" }}</h2>
@@ -95,7 +95,7 @@
 {{ job("/watchlist", "All our websites", "كل مواقعنا", "Check them together and see what moved", "افحصها معاً وشاهد ما تغيّر") }}
 </ul></div></section>
 <section id="laws"><div><h3>{{ "استكشف" if ar else "Explore" }}</h3><ul class="jobs">
-{% if library %}{{ job("/laws", "All the laws", "كل الأنظمة", "The whole library, ready to read", "المكتبة كاملة، مجاناً") }}{% endif %}
+{% if library %}{{ job("/laws", "All the laws", "كل الأنظمة", "The whole library, ready to read", "المكتبة كاملة، جاهزة للقراءة") }}{% endif %}
 {% if library %}{{ job("/time-machine", "Law time machine", "آلة الزمن للأنظمة", "Any law on any past date, and what changed since", "أي نظام في أي يوم مضى وما تغيّر بعده") }}{% endif %}
 {% if library %}{{ job("/affects-me", "What changed for you", "ما الذي تغيّر لك", "New laws that touch your life", "الأنظمة الجديدة التي تعنيك") }}{% endif %}
 {{ job("/law", "Data protection", "حماية البيانات", "The law and both regulations, article by article", "النظام واللائحتان، مادة مادة") }}
