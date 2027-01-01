@@ -3,6 +3,7 @@ import base64
 import json
 import logging
 import os
+import queue
 import re
 import threading
 import time
@@ -13,7 +14,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -41,6 +42,7 @@ from sundew.site import compare, visit
 from sundew.translate import translate
 from sundew.versus import versus
 from web import accounts, brand, mcp, visitor
+from web.recall import Recall
 from web.squeeze import Squeeze
 from web.words import WORDS
 
@@ -58,6 +60,7 @@ faults: deque = deque(maxlen=100)  # what broke lately: when, where and the kind
 _building = threading.Lock()
 _pages: dict = {}
 _ready: dict = {}
+recall = Recall()
 _samples: dict = {}  # results for the built-in samples only, never for a visitor's text
 
 
@@ -806,7 +809,12 @@ def wide(question: Question, request: Request):
     laws = library.load()
     if not laws.laws:
         raise HTTPException(503, "The wider laws are not loaded yet.")
-    return library.answer(question.text, laws, busy_ask())
+    if kept := recall.get("ask", question.text):
+        return kept
+    result = library.answer(question.text, laws, busy_ask())
+    if result["found"]:
+        recall.put("ask", question.text, result)
+    return result
 
 
 @app.post("/api/library/review")
@@ -818,7 +826,54 @@ def contract(policy: Policy, request: Request):
         raise HTTPException(503, "The wider laws are not loaded yet.")
     if not llm.available():
         raise HTTPException(503, "This check needs the AI, which is off right now.")
-    return library.review(policy.text, laws, llm.ask_any)
+    if kept := recall.get("review", policy.text):
+        return kept
+    result = library.review(policy.text, laws, llm.ask_any)
+    recall.put("review", policy.text, result)
+    return result
+
+
+@app.post("/api/library/stream", include_in_schema=False)
+def contract_live(policy: Policy, request: Request):
+    """The same check, one line of JSON at a time, so the page can show each thing as soon as it is known."""
+    kept = recall.get("review", policy.text)
+    if kept:
+        return Response(json.dumps({"done": kept}, ensure_ascii=False) + "\n", media_type="application/x-ndjson")
+    limit(request)
+    laws = library.load()
+    if not laws.laws:
+        raise HTTPException(503, "The wider laws are not loaded yet.")
+    if not llm.available():
+        raise HTTPException(503, "This check needs the AI, which is off right now.")
+    news: queue.Queue = queue.Queue()
+
+    def work():
+        try:
+            result = library.review(policy.text, laws, llm.ask_any, tell=news.put)
+            recall.put("review", policy.text, result)
+            news.put({"done": result})
+        except llm.Spent:
+            news.put({"fault": SPENT})
+        except llm.Busy:
+            news.put({"fault": "The AI is overloaded right now. Try again in a minute."})
+        except Exception as error:
+            faults.append((int(time.time()), "/api/library/stream", type(error).__name__))
+            log.exception("fault in a live check")
+            news.put({"fault": "Something went wrong on our side."})
+        news.put(None)
+
+    def lines():
+        threading.Thread(target=work, daemon=True).start()
+        while True:
+            try:
+                step = news.get(timeout=12)
+            except queue.Empty:
+                yield "\n"  # keeps the line open while the AI thinks
+                continue
+            if step is None:
+                return
+            yield json.dumps(step, ensure_ascii=False) + "\n"
+    return StreamingResponse(lines(), media_type="application/x-ndjson", headers={"X-Accel-Buffering": "no"})
 
 
 @app.post("/mcp", include_in_schema=False)

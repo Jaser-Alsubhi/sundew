@@ -10,16 +10,65 @@ function card(point) {
   const item = make("li", "", "item");
   item.id = `point-${last.points.indexOf(point)}`;
   item.tabIndex = -1;
+  const sure = { both: t("Two readings agree", "اتفقت قراءتان"), second: t("Found on the second reading. Check it yourself", "ظهر في القراءة الثانية. راجعه بنفسك"), sum: t("Plain arithmetic, no AI", "حساب عادي دون ذكاء اصطناعي") }[point.sure];
   item.append(make("h4", point.title), make("p", point.why), quote(t("The document says", "يقول المستند"), point.quote, point.kind === "breaks" ? "bad" : ""));
   if (point.law_quote) item.append(quote(`${point.law_title}${ar ? "،" : ","} ${point.article}`, point.law_quote, "law"));
   if (point.instead) {
-    const better = quote(t("It could say", "يمكن أن يقول"), point.instead, "add"), button = make("button", t("Copy", "نسخ"), "line small");
+    const better = quote(t("It could say", "يمكن أن يقول"), "", "add"), button = make("button", t("Copy", "نسخ"), "line small");
+    better.querySelector("blockquote").append(...changed(point.quote, point.instead));
     button.type = "button";
     button.onclick = () => copyFrom(button, point.instead);
     better.append(button);
     item.append(better);
   }
+  const foot = make("p", "", "meta"), find = make("button", t("Show it in the document", "اعرضه في المستند"), "link");
+  find.type = "button";
+  find.onclick = () => { const spot = document.querySelector(`[data-point="${last.points.indexOf(point)}"]`); $("traps").open = true; spot.scrollIntoView({ block: "center", behavior: calm }); spot.classList.add("here"); setTimeout(() => spot.classList.remove("here"), 1800); };
+  if (sure) foot.append(make("span", sure));
+  if (last.text.includes(point.quote)) foot.append(find);
+  item.append(foot);
   return item;
+}
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+
+// The new sentence with only the words that changed standing out.
+function changed(before, after) {
+  const a = before.split(/\s+/), b = after.split(/\s+/);
+  if (a.length * b.length > 40000) return [after];
+  const best = Array.from({ length: a.length + 1 }, () => new Uint16Array(b.length + 1));
+  for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) best[i][j] = a[i] === b[j] ? best[i + 1][j + 1] + 1 : Math.max(best[i + 1][j], best[i][j + 1]);
+  const out = [];
+  let i = 0, j = 0;
+  while (j < b.length) {
+    if (i < a.length && a[i] === b[j]) { out.push(["same", b[j++]]); i++; } else if (i < a.length && best[i + 1][j] >= best[i][j + 1]) i++; else out.push(["new", b[j++]]);
+  }
+  const runs = [];
+  for (const [how, word] of out) { if (runs.length && runs[runs.length - 1][0] === how) runs[runs.length - 1][1] += ` ${word}`; else runs.push([how, word]); }
+  return runs.flatMap(([how, words], n) => [n ? " " : "", how === "new" ? make("ins", words) : words]);
+}
+
+// A message to the other side, one line for each change. Nothing is sent from here.
+function request() {
+  const wanted = last.points.filter((p) => p.instead), arabic = /[\u0600-\u06ff]/.test(last.text.slice(0, 300));
+  const lines = wanted.map((p, n) => (arabic ? `${n + 1}. البند: «${p.quote}»\nالمقترح: «${p.instead}»\nالسبب: ${p.law_title}، ${p.article}.` : `${n + 1}. It says: "${p.quote}"\nI suggest: "${p.instead}"\nReason: ${p.law_title}, ${p.article}.`));
+  return arabic ? `السلام عليكم،\n\nشكراً على إرسال العقد. قرأته بعناية، وأود تعديل ${counted(wanted.length, "بند واحد", "بندين", "بنود", "بنداً")} قبل التوقيع ليتوافق مع النظام:\n\n${lines.join("\n\n")}\n\nيسعدني التوقيع بعد التعديل. شكراً لكم.` : `Hello,\n\nThank you for sending the contract. I have read it carefully and would like ${wanted.length === 1 ? "one change" : `${wanted.length} changes`} before signing, so that it follows the law:\n\n${lines.join("\n\n")}\n\nI am happy to sign once these are in. Thank you.`;
+}
+
+// A picture of the result to share: the score and the counts, and not one word of the document.
+async function picture() {
+  const c = Object.assign(document.createElement("canvas"), { width: 1080, height: 1080 }), g = c.getContext("2d"), logo = new Image(), face = ar ? "SD Arabic" : "SD Display", plain = ar ? "SD Arabic" : "SD Text";
+  await Promise.all([document.fonts.load(`800 90px "${face}"`), document.fonts.load(`400 40px "${plain}"`), new Promise((go) => { logo.onload = logo.onerror = go; logo.src = "/static/logo.svg"; })]);
+  const n = (k) => last.points.filter((p) => p.kind === k).length, edge = ar ? 1080 - 90 : 90, write = (text, y, size, colour, bold) => { g.font = `${bold ? 800 : 400} ${size}px "${bold ? face : plain}"`; g.fillStyle = colour; g.fillText(text, edge, y); };
+  g.fillStyle = "#210a14"; g.fillRect(0, 0, 1080, 1080); g.direction = ar ? "rtl" : "ltr"; g.textAlign = "start";
+  g.globalAlpha = .13; g.drawImage(logo, ar ? -330 : 430, 320, 980, 980); g.globalAlpha = 1;
+  g.drawImage(logo, ar ? 900 : 90, 84, 90, 90);
+  write(last.kind ? last.kind[ar ? "ar" : "en"] : t("A document", "مستند"), 290, 52, "#d6c6bd");
+  write(`${last.risk.score}`, 540, 270, { high: "#ff4f74", medium: "#ffb872", low: "#c5dc5c" }[last.risk.level], true);
+  write(t("risk out of 100", "درجة الخطر من 100"), 615, 46, "#fbf3ec");
+  [[n("breaks"), t("break the law", "تخالف النظام"), "#ff7f9a"], [n("care"), t("to watch out for", "تستحق الانتباه"), "#ffb872"], [n("good"), t("in my favour", "في صالحي"), "#c5dc5c"]].forEach(([count, words, colour], i) => write(`${count}  ${words}`, 740 + i * 72, 50, colour, true));
+  write(t("Checked with Sundew", "فُحص في Sundew"), 1000, 40, "#d6c6bd");
+  const link = make("a");
+  link.href = c.toDataURL("image/png"); link.download = "sundew.png"; link.click();
 }
 
 // The whole document, with every sentence worth stopping at marked. Pressing one opens its card.
@@ -33,6 +82,7 @@ function trap(text) {
     const mark = make("button", text.slice(s.at, s.end), `mark ${s.kind}`);
     mark.type = "button";
     mark.title = last.points[s.i].title;
+    mark.dataset.point = s.i;
     mark.onclick = () => { const item = $(`point-${s.i}`); item.closest("details").open = true; item.scrollIntoView({ block: "center" }); item.focus({ preventScroll: true }); };
     page.append(text.slice(from, s.at), mark);
     from = s.end;
@@ -79,15 +129,17 @@ async function fix() {
   busy(button, false);
 }
 
-function show(data, text) {
+function show(data, text, still) {
   last = { ...data, text };
+  for (const id of ["nextBox", "fixBox"]) $(id).hidden = true;
   const groups = [["breaks", t("Breaks the law", "يخالف النظام"), "illegal"], ["care", t("Lawful, but know this before you sign", "نظامي، لكن انتبه قبل التوقيع"), "weak"], ["good", t("In your favour", "في صالحك"), "met"]];
   const count = (k) => data.points.filter((p) => p.kind === k).length;
   $("docSummary").textContent = data.points.length
     ? t(`${count("breaks")} breaking the law, ${count("care")} to watch, ${count("good")} in your favour`, `${count("breaks")} مخالف للنظام، و${count("care")} للانتباه، و${count("good")} في صالحك`)
-    : t("Nothing stood out", "لا شيء يستدعي الانتباه");
+    : still ? t("Reading", "نقرأ") : t("Nothing stood out", "لا شيء يستدعي الانتباه");
   const risk = data.risk, level = risk && { high: t("High risk. Do not sign it as it is.", "خطر مرتفع. لا توقعه كما هو."), medium: t("Some risk. Ask for changes first.", "خطر متوسط. اطلب التعديل أولاً."), low: t("Low risk.", "خطر منخفض.") }[risk.level];
   $("risk").hidden = !risk || !data.points.length;
+  $("docKind").textContent = data.kind ? data.kind[ar ? "ar" : "en"] : "";
   if (risk) { $("risk").className = `risk ${risk.level}`; $("riskSay").textContent = level; $("riskNumber").textContent = risk.score; }
   $("docLaws").textContent = data.laws.length ? `${t("Compared with", "قورن مع")}: ${data.laws.join(ar ? "، " : ", ")}` : "";
   $("docGroups").replaceChildren(...groups.filter(([k]) => count(k)).map(([k, title, cls]) => {
@@ -102,9 +154,29 @@ function show(data, text) {
   $("fixBox").hidden = !fixes;
   $("fixSay").textContent = "";
   trap(text);
+  const first = $("docResult").hidden;
   $("docResult").hidden = false;
-  $("docResult").focus({ preventScroll: true });
-  $("docResult").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  if (still) { $("fixBox").hidden = true; } else { $("nextBox").hidden = false; $("askChange").hidden = !fixes; $("share").hidden = !risk; }
+  if (first) { $("docResult").focus({ preventScroll: true }); $("docResult").scrollIntoView({ behavior: calm }); }
+}
+
+// What is known so far, drawn again each time a little more arrives.
+function live(text) {
+  const so = { points: [], laws: [], kind: null }, early = [];
+  let sentences = 0, read = 0;
+  return (step) => {
+    if (step.sentences) { sentences = step.sentences; so.kind = step.kind; }
+    if (step.laws) so.laws = step.laws;
+    if (step.early) early.push(...step.early);
+    if (step.points) so.points.push(...step.points);
+    if (step.read) read = step.read;
+    const waiting = early.filter((e) => !so.points.some((p) => p.quote === e.quote));
+    $("docTrack").hidden = false;
+    $("docBar").style.width = `${Math.max(6, step.early && !read ? 45 : (read / sentences) * 100)}%`;
+    $("docSay").textContent = read ? t(`Read ${read} of ${sentences} sentences`, `قرأنا ${read} من ${sentences} جملة`) : early.length ? t("First reading done. A second reader is checking it.", "انتهت القراءة الأولى، والثانية تراجعها الآن.") : so.laws.length ? t(`Reading ${sentences} sentences against ${so.laws.length} laws`, `نقارن ${sentences} جملة مع ${counted(so.laws.length, "نظام واحد", "نظامين", "أنظمة", "نظاماً")}`) : t("Finding the laws that apply", "نبحث عن الأنظمة المنطبقة");
+    const shown = [...so.points, ...(read < sentences ? waiting : [])];
+    if (shown.length) show({ ...so, points: shown }, text, true);
+  };
 }
 
 async function check() {
@@ -123,10 +195,11 @@ async function check() {
       return;
     }
     if (!library) throw new Error(t("This does not look like a privacy policy, and contracts are not open yet. Ask Sundew can still read it with you.", "لا يبدو هذا سياسة خصوصية، وفحص العقود لم يُفتح بعد. يمكن لـ Ask Sundew أن يقرأه معك."));
-    $("docSay").textContent = t("Comparing every sentence with the law. Usually under a minute.", "نقارن كل جملة بالنظام. أقل من دقيقة عادةً.");
-    show(await post("/api/library/review", { text }), text);
+    $("docSay").textContent = t("Finding the laws that apply", "نبحث عن الأنظمة المنطبقة");
+    show(await follow("/api/library/stream", { text }, live(text)), text);
     $("docSay").textContent = "";
   } catch (error) { $("docSay").textContent = error instanceof TypeError ? t("Something went wrong. Try again.", "حدث خطأ. حاول مرة أخرى.") : error.message; }
+  $("docTrack").hidden = true;
   $("docGo").disabled = false;
 }
 
@@ -144,6 +217,10 @@ async function load(chosen) {
 }
 
 $("fix").onclick = fix;
+$("askChange").onclick = () => { $("letter").textContent = request(); $("letterBox").hidden = false; $("letterBox").scrollIntoView({ block: "nearest", behavior: calm }); };
+$("letterCopy").onclick = () => copyFrom($("letterCopy"), $("letter").textContent);
+$("share").onclick = picture;
+$("askIt").onclick = () => { try { sessionStorage.setItem(`typed:${base}/what-if`, JSON.stringify({ text: last.text })); } catch { /* storage is off */ } location.href = `${base}/what-if`; };
 $("doc").addEventListener("input", () => { file = null; });
 $("docForm").onsubmit = (event) => { event.preventDefault(); check(); };
 $("docFile").onchange = () => { load($("docFile").files[0]); $("docFile").value = ""; };

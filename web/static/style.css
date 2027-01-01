@@ -826,3 +826,9 @@ textarea.drop { border-color: var(--leaf); outline: 2px dashed var(--leaf); outl
 #toast { position: fixed; inset-inline: 0; bottom: 1.4rem; margin: 0 auto; width: fit-content; max-width: min(90vw, 30rem); background: var(--text); color: var(--ground); border-radius: 12px; padding: .8rem 1.3rem; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .25s, transform .25s, visibility .25s; z-index: 30; }
 #toast.on { opacity: 1; visibility: visible; transform: none; }
 .kept { color: var(--soft); font-size: .93rem; margin: .5rem 0 0; }
+
+/* A check while it runs, and what to do with it afterwards */
+#docForm .track { max-width: 52rem; } #docKind { margin: 0 0 .5rem; } #docKind:empty { display: none; }
+#nextBox { margin: 1rem 0 1.6rem; } #nextBox .line { font-weight: 600; } .letter-box pre { white-space: pre-wrap; font: inherit; margin: 1rem 0 0; max-width: 46rem; }
+blockquote ins { background: #c5dc5c; color: #210a14; text-decoration: none; border-radius: 3px; padding: .05em .25em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.mark.here { outline: 3px solid #210a14; outline-offset: 2px; } .meta .link { font-size: .93rem; }

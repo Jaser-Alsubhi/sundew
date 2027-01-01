@@ -20,8 +20,10 @@ import numpy as np
 
 from sundew.ask import REPAIR, TERMS, _read, arabic, check, supported
 from sundew.corpus import DATA
+from sundew.kind import kind
 from sundew.safety import redact, tidy
 from sundew.search import merge
+from sundew.sums import slips
 from sundew.text import _bare, normalise, squash, tokens, within
 
 FILE = DATA / "library" / "laws.json.gz"
@@ -306,6 +308,7 @@ Before you choose "care", look at the passages again: when one of them forbids t
 Read each article to its last word. It often gives a general rule and then another for a longer service, a larger sum or a special case: apply, quote and write the one that fits the facts in the sentence. A contract that speaks of "after five years of service" is measured by the rule for five years.
 A legal minimum («لا تقل عن») is broken only by less than it, and a maximum («لا تزيد على») only by more than it. Going past a minimum is lawful.
 A passage about one kind of contract, such as a lease, a loan or work, says nothing about a contract of another kind.
+When two sentences of the document contradict each other, give the later one as "care" and say in "why" what the other one says.
 "good": gives the reader more than a passage requires. Only with a passage.
 "fine": an ordinary sentence. Give only its number and kind.
 A term that gives up a right, has no limit in time or place, lets one side act alone, or takes money or papers from the weaker side is never "fine": it is "breaks" when a passage rules on it, and otherwise "care".
@@ -412,15 +415,18 @@ def start(kind: str, foreign: bool, library: Library, ask) -> list[dict]:
         return [{"title": step["ar" if end else "en"], **found} for step, found in zip(steps, pool.map(settle, steps))]
 
 
-def gather(part: list[str], searches: list[str], chosen: list, library: Library, ask, most: int = 56) -> list[Passage]:
-    """The articles each sentence is measured against. Every sentence gets its own search in the law's own words,
-    because a contract in English shares no word with a law in Arabic, and one search cannot cover ten subjects."""
+def reword(part: list[str], ask) -> list[str]:
+    """Each sentence in the words an article would use, because a contract in English shares no word with a law in Arabic."""
     numbered = "\n".join(f"{n}. {s}" for n, s in enumerate(part, 1))
     try:
         said = json.loads(re.search(r"\{.*\}", ask(CLAUSES.format(document=numbered)), re.DOTALL).group(0))
-        phrases = [str(p) for found in said.values() if isinstance(found, list) for p in found[:3] if str(p).strip()][:60]
+        return [str(p) for found in said.values() if isinstance(found, list) for p in found[:3] if str(p).strip()][:60]
     except (AttributeError, ValueError):
-        phrases = []
+        return []
+
+
+def gather(part: list[str], phrases: list[str], searches: list[str], chosen: list, library: Library, most: int = 56) -> list[Passage]:
+    """The articles each sentence is measured against. Every sentence gets its own search, because one search cannot cover ten subjects."""
     civil = [law["id"] for law in library.laws if law["title"].strip() == "نظام المعاملات المدنية"]  # the general law of every contract
     own = list(dict.fromkeys([*chosen[:2], *civil]))
     per_phrase = [merge(*(library.inside(law, [phrase], 3, 0) for law in own), library.rank(phrase, set(chosen), 3))[:5] for phrase in phrases]
@@ -429,31 +435,46 @@ def gather(part: list[str], searches: list[str], chosen: list, library: Library,
     return list({id(p): p for p in [*first, *wide]}.values())[:most]
 
 
-def review(document: str, library: Library, ask, batch: int = 20) -> dict:
-    """Check a contract or any other document, sentence by sentence, against the laws that apply to it."""
+def review(document: str, library: Library, ask, batch: int = 20, tell=lambda step: None) -> dict:
+    """Check a contract or any other document, sentence by sentence, against the laws that apply to it.
+
+    tell() hears what is happening while the reader waits: the laws chosen, what the first reading found, and each part done."""
     safe = redact(tidy(document))
     lines = [s.strip() for s in re.split(r"(?<=[.!?؟؛])\s+|\n+", safe) if len(s.split()) > 2][:240]
-    searches, chosen = plan(safe[:3500], "Someone wants this document checked. Which laws govern it?", library, ask)
     parts = [lines[i:i + batch] for i in range(0, len(lines), batch)]
+    names, in_arabic, read_so_far = {law["id"]: law["title"] for law in library.laws}, arabic(safe[:400]), [0]
+    sums = slips("\n".join(lines), in_arabic)
+    tell({"kind": kind(safe), "sentences": len(lines), "points": sums})
 
-    def read(part: list[str]) -> list[dict]:
-        near = gather(part, searches[1:], chosen, library, ask)
+    def read(job: tuple) -> list[dict]:
+        part, words = job
+        searches, chosen = choice.result()
+        near = gather(part, words.result(), searches[1:], chosen, library)
         listing = "\n".join(f"[{n}] {p.title}، {p.label}. {p.now[:1500]}" for n, p in enumerate(near, 1))
         numbered = "\n".join(f"{n}. {s}" for n, s in enumerate(part, 1))
-        prompt = REVIEW.format(passages=listing, document=numbered, language="Arabic" if arabic(safe[:400]) else "English")
+        prompt = REVIEW.format(passages=listing, document=numbered, language="Arabic" if in_arabic else "English")
         items = _list(ask(prompt))
+        first = [c for item in items if isinstance(item, dict) and (c := _claim(item, part, near))]
+        tell({"early": first})
         items = _list(ask(prompt + SECOND.format(first=json.dumps(items, ensure_ascii=False)))) or items
-        kept, mended = [c for item in items if isinstance(item, dict) and (c := _claim(item, part, near))], set()
+        kept, mended, before = [c for item in items if isinstance(item, dict) and (c := _claim(item, part, near))], set(), {(c["quote"], c["kind"]) for c in first}
         for c in kept:  # one rewrite for one sentence, or the second would be looked for in words that are already gone
             if c["instead"] and c["quote"] in mended:
                 c["instead"] = ""
             elif c["instead"]:
                 mended.add(c["quote"])
+            c["sure"] = "both" if (c["quote"], c["kind"]) in before else "second"
+        read_so_far[0] += len(part)
+        tell({"read": read_so_far[0], "points": kept})
         return kept
-    with ThreadPoolExecutor(4) as pool:
-        found = [c for part in pool.map(read, parts) for c in part]
-    names = {law["id"]: law["title"] for law in library.laws}
-    return {"mode": "ai", "risk": risk(found), "points": found, "laws": [names[c] for c in chosen], "sentences": len(lines)}
+    # Choosing the laws and rewording the sentences do not need each other, so they start together.
+    with ThreadPoolExecutor(5) as helpers, ThreadPoolExecutor(4) as pool:
+        choice = helpers.submit(plan, safe[:3500], "Someone wants this document checked. Which laws govern it?", library, ask)
+        jobs = [(part, helpers.submit(reword, part, ask)) for part in parts]
+        chosen = choice.result()[1]
+        tell({"laws": [names[c] for c in chosen]})
+        found = [c for part in pool.map(read, jobs) for c in part] + sums
+    return {"mode": "ai", "risk": risk(found), "points": found, "laws": [names[c] for c in chosen], "sentences": len(lines), "kind": kind(safe)}
 
 
 def _list(reply: str) -> list:
