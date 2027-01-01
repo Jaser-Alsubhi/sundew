@@ -103,3 +103,9 @@ def test_the_article_is_found_inside_the_law_that_was_named():
     register = next(law["id"] for law in library.laws if law["title"] == "نظام السجل التجاري")
     found = library.find(["متى يعلق السجل التجاري إذا لم أقدم التأكيد السنوي؟", "تعليق السجل التجاري"], [register])
     assert any("الخامسة عشرة" in p.label and p.law == register for p in found)
+
+
+def test_rules_of_abolished_councils_are_left_out():
+    from sundew.library import GONE, load
+    titles = {law["title"].strip() for law in load().laws}
+    assert not titles & GONE and "نظام الخدمة المدنية" in titles
