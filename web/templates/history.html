@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}{{ "آلة الزمن للأنظمة" if ar else "Law time machine" }} | Sundew{% endblock %}
+{% block main %}<section class="page">
+<h1>{{ "ماذا كان النظام يقول وقتها؟" if ar else "What did the law say back then?" }}</h1>
+<p class="lead">{% if ar %}لكل تعديل نص قبله ونص بعده. اختر نظاماً واقرأه كما كان في أي يوم، أو شاهد ما تغيّر كلمة كلمة.{% else %}Laws change, and your case belongs to the day it happened. Read a law as it stood on any date, or watch it change word by word.{% endif %}</p>
+{% if amended %}<section class="moments"><h2>{{ "تعديلات غيّرت حياة الناس" if ar else "Changes people felt" }}</h2><ul>
+{% for m in moments %}{% set law = amended | selectattr("title", "equalto", m.law) | first %}{% if law %}<li><button type="button" data-law="{{ law.id }}" data-label="{{ m.label }}" data-from="{{ m["from"] }}"><b>{{ m.ar if ar else m.en }}</b><span>{{ m.say_ar if ar else m.say }}</span></button></li>{% endif %}{% endfor %}</ul></section>
+<h2 id="all">{{ "اختر أي نظام" if ar else "Or pick any law" }}</h2>
+<p class="quiet">{% if ar %}{{ amended | length }} نظاماً عُدلت، من أصل {{ "{:,}".format(numbers_all) }}.{% else %}{{ amended | length }} of our {{ "{:,}".format(numbers_all) }} laws have been amended. The texts are in Arabic, as they were issued.{% endif %}</p>
+<form id="f" class="whenform"><div><label for="law">{{ "النظام" if ar else "Law" }}</label><select id="law" class="pick" dir="rtl" lang="ar">{% for law in amended %}<option value="{{ law.id }}"{% if law.title == "نظام العمل" %} selected{% endif %}>{{ law.title }} ({{ law.n }})</option>{% endfor %}</select></div>
+<div><label for="day">{{ "كما كان في يوم" if ar else "As it stood on" }}</label><input id="day" type="date"></div></form>
+<div id="line" class="timeline" role="group" aria-label="{{ 'مواعيد التعديل' if ar else 'Dates it was amended' }}"></div>
+<p class="say" id="say" role="status"></p>
+<section id="out" tabindex="-1" hidden><div class="result-head"><h2 id="head"></h2><div class="acts" id="get"></div></div><p class="quiet" id="note"></p><div id="cards" class="past" dir="rtl" lang="ar"></div></section>
+<p class="quiet">{% if ar %}التاريخ هو يوم بدء العمل بالتعديل إن ذُكر، وإلا فتاريخ صدوره، وقد يبدأ العمل به بعده. المصدر: هيئة الخبراء بمجلس الوزراء.{% else %}Dates are the day a change took effect when the text says so, and otherwise the day it was issued, which can be a little earlier. Source: the Bureau of Experts at the Council of Ministers.{% endif %} {{ w.legal }}</p>
+{% else %}<p class="bigsay">{{ "تُفتح هذه الصفحة مع مكتبة الأنظمة بعد انتهاء اختبارها." if ar else "This opens together with the law library, once its tests are done." }}</p>{% endif %}
+</section>{% endblock %}
+{% block script %}{% if amended %}<script src="/static/kit.js" defer></script><script src="/static/hijri.js" defer></script><script src="/static/paper.js" defer></script><script src="/static/history.calc.js" defer></script><script src="/static/history.js" defer></script>{% endif %}{% endblock %}

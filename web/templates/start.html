@@ -65,7 +65,8 @@
 <section id="laws"><h2>{{ w.g_laws }}</h2><ul class="jobs">
 {% for field in industries %}{{ job("/industry/" ~ field.id, field.en, field.ar, field.say, field.say_ar) }}{% endfor %}
 {{ job("/law", "Data protection", "حماية البيانات", "The law and both regulations, article by article", "النظام واللائحتان، مادة مادة") }}
-{% if library %}{{ job("/laws", "All the laws", "كل الأنظمة", "The whole library, free to read", "المكتبة كاملة، مجاناً") }}{% endif %}</ul>{% if not library %}<p class="quiet">{% if ar %}نضيف بقية الأنظمة الآن، قطاعاً بعد قطاع.{% else %}The other laws are being added now, one field at a time.{% endif %}</p>{% endif %}</section>
+{% if library %}{{ job("/time-machine", "Law time machine", "آلة الزمن للأنظمة", "Any law on any past date, and what changed since", "أي نظام في أي يوم مضى وما تغيّر بعده") }}
+{{ job("/laws", "All the laws", "كل الأنظمة", "The whole library, free to read", "المكتبة كاملة، مجاناً") }}{% endif %}</ul>{% if not library %}<p class="quiet">{% if ar %}نضيف بقية الأنظمة الآن، قطاعاً بعد قطاع.{% else %}The other laws are being added now, one field at a time.{% endif %}</p>{% endif %}</section>
 </section>
 
 <form class="unsure" id="unsure"><label for="anyFile">{% if ar %}لا تعرف أيها تختار؟ <b>أفلت ملفك هنا</b> وسنختار عنك.{% else %}Not sure which one? <b>Drop your file here</b> and we will pick for you.{% endif %}</label><input type="file" id="anyFile" accept=".pdf,.docx,.odt,.rtf,.html,.htm,.txt,.md,image/*"><p id="unsureSay" class="say" role="status"></p></form>
