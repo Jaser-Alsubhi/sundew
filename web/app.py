@@ -49,7 +49,7 @@ PER_MINUTE, PER_DAY = 10, 200
 PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "changes": "changes", "app": "app", "data-map": "datamap", "risk": "risk", "watchlist": "watchlist", "end-of-service": "reward", "deadlines": "deadlines", "what-now": "whatnow", "contract": "contract", "compare": "compare", "start-a-business": "business", "laws": "laws", "time-machine": "history", "my-job": "myjob", "study": "study", "solve": "solve", "what-if": "whatif", "whats-missing": "gaps", "clause": "clause", "chat-proof": "proof", "scam": "scam", "practise": "practise", "talk": "talk", "handbook": "handbook", "many": "many", "affects-me": "affects", "is-it-true": "istrue", "two-languages": "twins", "prove-us-wrong": "prove", "sign": "sign", "company-check": "checkup", "should-i-sue": "sue", "two-offers": "twojobs", "translate": "translate", "case": "case", "pay": "pay", "inheritance": "inheritance", "zakat": "zakat", "court": "court", "rent": "rent", "fines": "fines", "agreement": "agreement", "flight": "flight", "account": "account", "maintenance": "maintenance", "how-it-works": "how", "scores": "scores",
          "about": "about", "privacy": "privacy", "terms": "terms"}
 log = logging.getLogger("uvicorn.error")
-SPENT = "Sundew has used up its free AI for today. It is back by 11 in the morning, Riyadh time. The tools that need no AI still work."
+SPENT = "Sundew has reached today's AI limit. It is back by 11 in the morning, Riyadh time. The tools that need no AI still work."
 _recent = defaultdict(list)
 _today: dict = {}
 faults: deque = deque(maxlen=100)  # what broke lately: when, where and the kind of error, never what a visitor wrote
@@ -276,6 +276,8 @@ async def headers(request: Request, call_next):
         reply.headers["Cache-Control"] = "no-store"
     if request.url.path.startswith("/static/fonts"):
         reply.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+    elif request.url.path.startswith("/static/"):  # kept, but checked each time, so a new page never meets an old style sheet
+        reply.headers["Cache-Control"] = "no-cache"
     if request.url.path in ("/word", "/ar/word"):  # Word on the web shows the panel in a frame, and Microsoft's own script runs in it
         del reply.headers["X-Frame-Options"], reply.headers["Cross-Origin-Opener-Policy"]
         reply.headers["Content-Security-Policy"] = (

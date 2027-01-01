@@ -66,7 +66,7 @@ GUIDE = """Pages of the site, by address:
 /how-it-works: how Sundew works
 /anywhere: Chrome extension, phone app, AI assistants, command line and API
 /privacy: what happens to the text people give
-Facts: free, in Arabic and English, made by Jaser Alsubhi in Riyadh, open source, not connected to any authority, not a lawyer.
+Facts: in Arabic and English, made in Riyadh, not connected to any authority, not a lawyer.
 Texts are not stored. They are read by Google's Gemini after emails, phones, IDs and card numbers are hidden. Photos go as they are."""
 
 DECIDE = """You are Sundew, the assistant of a website that checks documents against Saudi law. You talk like a sharp, kind friend
