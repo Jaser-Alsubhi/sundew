@@ -569,10 +569,10 @@ textarea.drop { border-color: var(--leaf); outline: 2px dashed var(--leaf); outl
 .tip h2 { font-size: 1.3rem; margin: 0 0 .3rem; }
 .tip p { margin: 0; }
 .fines { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--edge); }
-.fines li { display: grid; grid-template-columns: minmax(0, 1fr) 9.5rem; gap: 1.6rem; padding: 1rem 0; border-bottom: 1px solid var(--edge); }
+.fines li { display: grid; grid-template-columns: minmax(0, 1fr) 13rem; gap: 1.6rem; padding: 1rem 0; border-bottom: 1px solid var(--edge); }
 .fines p { margin: 0; }
 .fines small, .fines a { color: var(--soft); font-size: .88rem; }
 .fines .sum { text-align: end; }
 .fines b { display: block; font: 800 1.35rem/1.3 var(--display); color: var(--leaf); }
-.fines b.none { font: 400 1rem/1.5 var(--body); color: var(--soft); }
-@media (max-width: 760px) { .finder { grid-template-columns: minmax(0, 1fr); } .fines li { grid-template-columns: minmax(0, 1fr) 6.6rem; gap: 1rem; } .fines b { font-size: 1.1rem; } }
+.fines .sum span { display: block; font-size: .92rem; line-height: 1.45; margin-bottom: .2rem; }
+@media (max-width: 760px) { .finder { grid-template-columns: minmax(0, 1fr); } .fines li { grid-template-columns: minmax(0, 1fr) 7.6rem; gap: 1rem; } .fines b { font-size: 1.1rem; } }
