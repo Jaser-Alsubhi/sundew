@@ -24,7 +24,7 @@ from sundew.kind import kind
 from sundew.safety import redact, suspicious, tidy
 from sundew.search import merge
 from sundew.sums import diary, slips
-from sundew.text import _bare, normalise, squash, tokens, within
+from sundew.text import tongue, tongue_rule, _bare, normalise, squash, tokens, within
 
 FILE = DATA / "library" / "laws.json.gz"
 OPEN = DATA / "library" / "open"  # the site offers the wider laws only once this file exists, after the tests
@@ -344,6 +344,19 @@ def plan(text: str, what: str, library: Library, ask) -> tuple[list[str], list]:
     return [text, *searches], chosen
 
 
+@lru_cache
+def _everyday() -> list:
+    said = json.loads(FILE.with_name("everyday.json").read_text(encoding="utf-8"))
+    return [(re.compile(rf"(?:{x['said']})(?!\w)|\b(?:{x['said']})\b" if x["said"].isascii() else rf"(?<!\w)(?:[وفبلك]?(?:ال)?)(?:{x['said']})"), x["law"]) for x in said]
+
+
+def legal_words(question: str) -> list[str]:
+    """What people say, in the words the laws use: dialect and English reach the right law with no AI at all."""
+    low = normalise(question)
+    found = [law for pattern, law in _everyday() if pattern.search(low)][:5]
+    return [" ".join(found)] if found else []
+
+
 def _card(n: int, p: Passage) -> dict:
     return {"n": n, "law": p.law, "title": p.title, "article": p.label, "chapter": p.chapter, "lead": p.title, "source": p.law,
             "text": p.now, "changed": bool(p.changes)}
@@ -352,7 +365,9 @@ def _card(n: int, p: Passage) -> dict:
 def answer(question: str, library: Library, ask=None, known: tuple | None = None) -> dict:
     question = redact(tidy(question))
     searches, chosen = ([question, *known[0]], known[1]) if known else plan(question, "Someone asks:", library, ask) if ask else ([question], [])
-    found = library.find(searches, chosen)
+    legal = legal_words(question)
+    # With no AI to translate it, an English question shares no words with Arabic laws. Only its legal wording can find anything.
+    found = library.find(legal if legal and not ask and not arabic(question) else [*searches, *legal], chosen)
     passages = [_card(n, p) for n, p in enumerate(found, 1)]
     names = {law["id"]: law["title"] for law in library.laws}
     result = {"mode": "ai" if ask else "search only", "answer": "", "found": False, "passages": passages,
@@ -361,7 +376,7 @@ def answer(question: str, library: Library, ask=None, known: tuple | None = None
     if not ask or not passages:
         return result
     listing = "\n".join(f"[{p['n']}] {p['title']}، {p['article']}. {p['text']}" for p in passages)
-    language = f"natural, simple Arabic, the way a helpful person explains it, with correct grammar. Legal words for personal data: {TERMS}" if arabic(question) else "English"
+    language = f"natural, simple Arabic, the way a helpful person explains it, with correct grammar. Legal words for personal data: {TERMS}" if tongue(question) == "Arabic" else tongue_rule(question)
     prompt = ANSWER.format(passages=listing, question=question, language=language)
     text = _read(ask(prompt))
     fault, wrong = check(text, question, passages, ask) if text else ("", False)

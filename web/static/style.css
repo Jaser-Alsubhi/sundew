@@ -859,3 +859,6 @@ blockquote ins { background: #c5dc5c; color: #210a14; text-decoration: none; bor
 
 .answers a { padding-block: .9rem; } article .quote { margin: 1.6rem 0; }
 .text a.line, .text a.main { text-decoration: none; } .text .answers { padding: 0; }
+.moved { display: grid; gap: 1rem; } .states { list-style: none; padding: 0; max-width: 42rem; } .states li { display: flex; justify-content: space-between; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--edge); }
+.states span { text-align: end; } .states span::after { content: ""; display: inline-block; width: .6rem; height: .6rem; margin-inline-start: .7rem; border-radius: 50%; background: #c5dc5c; } .states .bad span::after { background: #ff4f74; } .states .rest span::after { background: #e8b04a; }
+.tiny { width: 100%; height: 170px; border: 0; border-radius: 12px; }

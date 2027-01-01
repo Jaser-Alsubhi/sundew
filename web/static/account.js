@@ -101,7 +101,7 @@ function draw() {
   $("events").replaceChildren(...mine.events.map((e) => { const li = make("li"); li.append(make("span", DID[e.what] || e.what), make("small", `${e.device}، ${when(e.at)}`.replace("،", ar ? "،" : ","))); return li; }));
 }
 async function settle() {
-  try { mine = await call("me"); draw(); } catch (error) { mine = null; if (view !== "reset") open("login"); if (error.status !== 401) $(LETTERS ? "doorSay" : "googleSay").textContent = error.message; }
+  try { mine = await call("me"); draw(); ours(); } catch (error) { mine = null; if (view !== "reset") open("login"); if (error.status !== 401) $(LETTERS ? "doorSay" : "googleSay").textContent = error.message; }
 }
 $("out").onclick = async () => { await call("logout", {}).catch(() => {}); location.href = base || "/"; };
 $("endAll").onclick = async () => { await call("sessions/end", {}); settle(); };
@@ -135,3 +135,19 @@ $("spareCopy").onclick = () => copyFrom($("spareCopy"), $("spareCodes").textCont
   await settle();
   if (failed) $(LETTERS ? "doorSay" : "googleSay").textContent = t("Google sign-in did not finish. Try again.", "لم يكتمل الدخول بحساب Google. حاول مرة أخرى.");
 })();
+
+// Only the owner's account gets an answer here. Everyone else gets "not found" and sees nothing.
+async function ours() {
+  const reply = await fetch("/api/numbers", { cache: "no-store" }).catch(() => null);
+  if (!reply || !reply.ok) return;
+  const { counts, reports } = await reply.json(), since = (n) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10), sums = new Map();
+  for (const [day, what, n] of counts) { const s = sums.get(what) || [0, 0, 0]; s[2] += n; if (day > since(7)) s[1] += n; if (day === since(0)) s[0] += n; sums.set(what, s); }
+  const table = make("table"), head = make("tr"), body = make("tbody");
+  for (const name of [t("What", "الحدث"), t("Today", "اليوم"), t("7 days", "7 أيام"), t("All", "الكل")]) head.append(make("th", name));
+  body.append(...[...sums].sort((a, b) => b[1][1] - a[1][1] || b[1][2] - a[1][2]).slice(0, 80).map(([what, s]) => { const row = make("tr"); row.append(make("td", what), ...s.map((n) => make("td", String(n)))); return row; }));
+  const top = make("thead"); top.append(head); table.append(top, body);
+  $("oursTable").replaceChildren(table);
+  $("oursSay").textContent = t("Only you can see this. Pages opened and answers judged, never who or what they typed.", "لا يراها غيرك. الصفحات التي فُتحت والأحكام على الأجوبة، ولا شيء عمن كتب أو ماذا كتب.");
+  $("oursReports").replaceChildren(...(reports.length ? reports.map(([at, tool, words]) => { const li = make("li"); li.append(make("span", words), make("small", `${tool}, ${when(at)}`)); return li; }) : [make("li", t("None", "لا شيء"))]));
+  $("ours").hidden = false;
+}

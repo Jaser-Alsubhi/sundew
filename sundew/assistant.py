@@ -10,7 +10,7 @@ from sundew import ask as data_law
 from sundew import library as wider
 from sundew.corpus import NAMES
 from sundew.safety import redact, tidy
-from sundew.text import normalise
+from sundew.text import normalise, tongue
 
 GUIDE = """Pages of the site, by address:
 /check: check a contract or any other document (upload, photo, link or pasted text)
@@ -49,6 +49,9 @@ GUIDE = """Pages of the site, by address:
 /fines: every municipal (Balady) fine for shops, buildings and streets, with the amount by city
 /rent: whether a landlord may raise the rent or refuse to renew, and the last day for notice
 /refund: whether something bought online can go back, until which day, and the message to send
+/faulty: a faulty car, machine or other purchase, or a repair done badly: what to ask for, the last day, and the message
+/versions: two versions of one contract and every word that moved
+/status: whether the site and the AI are working now
 /flight: what an airline owes for a late or cancelled flight or a lost bag
 /inheritance: who inherits and each share, by the Personal Status Law
 /maintenance: how much family maintenance (alimony, child support) to ask for, and how far back
@@ -129,7 +132,7 @@ Reply with the new answer only."""
 
 def simpler(answer: str, passages: list[dict], ask) -> str:
     """The same answer in easier words. It has to pass the same check against the articles, or the first one stays."""
-    plain = ask(SIMPLER.format(answer=answer, language="simple Arabic" if data_law.arabic(answer) else "simple English")).strip()
+    plain = ask(SIMPLER.format(answer=answer, language="simple Arabic" if tongue(answer) == "Arabic" else f"simple {tongue(answer)}, with every number in the digits 0-9")).strip()
     return plain if data_law.supported(plain, passages) else ""
 
 
@@ -156,6 +159,19 @@ def _law(question: str, index, laws, ask) -> dict:
         if found["found"]:
             break
     return found
+
+
+def shelf(messages: list[dict], language: str, laws) -> dict | None:
+    """When no AI is left: the articles closest to the question, unexplained. Nothing that sounds like an answer is made up."""
+    question = redact(tidy(messages[-1]["text"]))[:1500]
+    if not laws.laws or not wider.legal_words(question):
+        return None
+    found = sorted(wider.answer(question, laws)["passages"], key=lambda p: not p["article"].startswith("المادة"))[:4]  # laws before guides
+    arabic = data_law.arabic(question) or language == "ar"
+    say = ("لا أستطيع كتابة جواب الآن، لكن هذه أقرب المواد إلى سؤالك. يعود الجواب الكامل قبل الساعة 11 صباحاً بتوقيت الرياض." if arabic else
+           "I cannot write an answer right now, but these are the articles closest to your question. Full answers are back by 11 in the morning, Riyadh time.")
+    return {"kind": "shelf", "text": say, "tool": "", "facts": {}, "next": [], "sources": [
+        {"n": p["n"], "title": p["title"], "article": p["article"], "text": p["text"][:900], "link": f"/laws/{p['law']}"} for p in found]} if found else None
 
 
 def talk(messages: list[dict], page: str, language: str, index, laws, ask) -> dict:

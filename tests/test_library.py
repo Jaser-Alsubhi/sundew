@@ -1,5 +1,6 @@
 import json
 
+from sundew import library
 from sundew.library import Library, answer, build, review
 
 RAW = [{"id": "w", "title": "نظام العمل", "info": "تاريخ الإصدار\n1426/08/23 هـ\nالحالة\nساري", "items": [
@@ -111,3 +112,20 @@ def test_rules_of_abolished_councils_are_left_out():
     from sundew.library import GONE, load
     titles = {law["title"].strip() for law in load().laws}
     assert not titles & GONE and "نظام الخدمة المدنية" in titles
+
+
+def test_search_alone_finds_the_law_people_mean():
+    """No AI here, so it runs on every change: an update that finds fewer of the right articles does not go live."""
+    import json
+    laws, floors = library.load(), {"dialect": 29, "mixed": 31, "false": 26}
+    for how, floor in floors.items():
+        asked = [q for q in json.loads((library.DATA / "library" / "harder.json").read_text(encoding="utf-8")) if q["how"] == how]
+        found = sum(any(q["law"] in p.title and q["article"] in p.label for p in laws.find([q["ask"], *library.legal_words(q["ask"])])) for q in asked)
+        assert len(asked) == 34 and found >= floor, (how, found)
+
+
+def test_the_language_people_write_in():
+    from sundew.text import tongue
+    for text, name in (("मुझे नौकरी से निकाल दिया गया", "Hindi"), ("আমার বেতন দেরিতে আসে", "Bengali"), ("مجھے تنخواہ نہیں ملی", "Urdu"), ("لم أستلم راتبي", "Arabic"),
+                       ("Ilang araw ang sahod ko kung may sakit ako?", "Filipino"), ("Can they fire me?", "English"), ("What is an LLC, po box?", "English")):
+        assert tongue(text) == name, text

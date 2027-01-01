@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}{{ "سيارة معيبة أو إصلاح سيئ" if ar else "A faulty car or a bad repair" }} | Sundew{% endblock %}
+{% block main %}<section class="page">
+<h1>{{ "اشتريته وفيه عيب؟" if ar else "Bought it, and it is faulty?" }}</h1>
+<p class="lead">{{ "لسيارة أو جهاز أو إصلاح لم ينجح: ما يحق لك، وآخر يوم للمطالبة، والرسالة جاهزة." if ar else "For a car, a machine or a repair that went wrong: what you can ask for, the last day to claim, and the message to send." }}</p>
+<div class="letter"><form id="f">
+<fieldset class="picks"><legend>{{ "ما المشكلة؟" if ar else "What went wrong?" }}</legend><label><input type="radio" name="what" value="car" checked>{{ "سيارة اشتريتها" if ar else "A car I bought" }}</label><label><input type="radio" name="what" value="thing">{{ "شيء آخر اشتريته" if ar else "Something else I bought" }}</label><label><input type="radio" name="what" value="repair">{{ "إصلاح أو عمل لم يُنفذ جيداً" if ar else "A repair or a job done badly" }}</label></fieldset>
+<label for="day" id="dayLabel"></label><input id="day" type="date">
+<div id="boughtBox"><label class="tick"><input type="checkbox" id="known">{{ "كنت أعرف العيب، أو كان ظاهراً لمن يفحصه" if ar else "I knew about the fault, or anyone looking at it would have seen it" }}</label>
+<label class="tick"><input type="checkbox" id="asis">{{ "كُتب في العقد أنه يُباع على حاله دون ضمان" if ar else "The contract says it is sold as it is, with no guarantee" }}</label>
+<label class="tick"><input type="checkbox" id="hidden">{{ "أخفى البائع العيب عمداً، ولدي ما يثبت" if ar else "The seller hid the fault on purpose, and I can show it" }}</label>
+<label class="tick"><input type="checkbox" id="told">{{ "أبلغت البائع بالعيب" if ar else "I have told the seller about it" }}</label></div>
+<label for="fault">{{ "ما العيب؟" if ar else "What is the fault?" }}</label><input id="fault" dir="auto" maxlength="200" autocomplete="off">
+<label for="price">{{ "المبلغ بالريال" if ar else "What you paid, in riyals" }}</label><input id="price" inputmode="decimal" dir="ltr" autocomplete="off">
+<p class="quiet">{{ "يجري كل شيء في متصفحك، ولا يصلنا شيء." if ar else "It all happens in your own browser. Nothing is sent to us." }}</p></form>
+<div class="stay"><p class="quiet" id="ask">{{ "اختر التاريخ لترى الجواب." if ar else "Pick the date to see the answer." }}</p><div id="out" hidden aria-live="polite"><p class="clock money" id="answer"></p><p class="bigsay" id="until"></p><ol id="steps" class="records"></ol>
+<div class="letter-box" id="letterBox"><h2>{{ "الرسالة جاهزة" if ar else "The message, ready to send" }}</h2><pre class="paper-sheet" id="letter" dir="auto"></pre><p class="under"><button type="button" class="main" id="copyIt">{{ w.r_copy }}</button></p></div></div></div></div>
+<p class="quiet">{{ "إن كان معه ضمان من الوكيل فاستخدمه أولاً، فهو حق منفصل. وهذه أحكام نظام المعاملات المدنية." if ar else "If it still has a guarantee from the dealer, use that first. It is a separate right. These are the rules of the Civil Transactions Law." }} {{ w.legal }}</p>
+</section>{% endblock %}
+{% block script %}<script src="/static/kit.js" defer></script><script src="/static/faulty.calc.js" defer></script><script src="/static/faulty.js" defer></script>{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}{{ "ماذا غيّروا في العقد؟" if ar else "What moved in the contract?" }} | Sundew{% endblock %}
+{% block main %}<section class="page">
+<h1>{{ "ماذا غيّروا منذ آخر نسخة؟" if ar else "What moved since the last version?" }}</h1>
+<p class="lead">{{ "ضع النسخة التي وافقت عليها والنسخة التي وصلتك الآن. ترى كل كلمة تغيّرت، والأرقام أولاً." if ar else "Put in the version you agreed to and the one they just sent. You see every word that moved, numbers first." }}</p>
+<form id="f"><div class="sides">{% for n, en, arabic in (("first", "The earlier version", "النسخة السابقة"), ("second", "The new version", "النسخة الجديدة")) %}
+<div class="side" data-side="{{ n }}"><label for="{{ n }}">{{ arabic if ar else en }}</label><textarea id="{{ n }}" dir="auto" rows="9" placeholder="{{ 'الصق النص أو أفلت ملفاً هنا' if ar else 'Paste the text, or drop a file here' }}"></textarea><label class="file line"><input type="file" data-into="{{ n }}" accept=".pdf,.docx,.odt,.rtf,.html,.htm,.txt,.md,image/*"><span>{{ w.file }}</span></label></div>{% endfor %}</div>
+<p class="under"><button class="main" id="go">{{ "أرني ما تغيّر" if ar else "Show me what moved" }}</button></p><p class="say" id="say" role="status"></p><p class="quiet">{{ "تجري المقارنة في متصفحك. لا يمر بخادمنا إلا الملف الذي ترفقه، لقراءة نصه فقط." if ar else "The comparison happens in your own browser. Only a file you attach passes through our server, to read its text." }}</p></form>
+<section class="result" id="out" hidden tabindex="-1" aria-live="polite"><div class="result-head"><h2 id="verdict"></h2><div class="acts"><button type="button" class="main" id="check">{{ "افحص النسخة الجديدة" if ar else "Check the new version" }}</button></div></div><div id="points" class="moved"></div></section>
+</section>{% endblock %}
+{% block script %}{% for f in ("kit.js", "history.calc.js", "versions.calc.js", "sides.js", "versions.js") %}<script src="/static/{{ f }}" defer></script>{% endfor %}{% endblock %}

@@ -438,5 +438,29 @@
   "say": "Short answers with the article",
   "say_ar": "أجوبة قصيرة مع المادة",
   "words": "questions faq common أسئلة شائعة"
+ },
+ {
+  "link": "/faulty",
+  "name": "A faulty car or a bad repair",
+  "name_ar": "سيارة معيبة أو إصلاح سيئ",
+  "say": "What you can ask for, and until when",
+  "say_ar": "ما يحق لك وحتى متى",
+  "words": "car used broken defect workshop garage repair mechanic contractor machine appliance سيارة عيب خربانة ورشة تصليح مستعملة مقاول جهاز عطل"
+ },
+ {
+  "link": "/versions",
+  "name": "What moved in the contract?",
+  "name_ar": "ماذا تغيّر في العقد؟",
+  "say": "Two versions of one contract, every changed word",
+  "say_ar": "نسختان من عقد واحد وكل كلمة تغيّرت",
+  "words": "versions changes redline negotiate new draft diff نسخة مسودة تعديل تفاوض"
+ },
+ {
+  "link": "/check?kind=loan",
+  "name": "Loan or instalments",
+  "name_ar": "قرض أو تقسيط",
+  "say": "Extra charges, early payment and late fees",
+  "say_ar": "الزيادات والسداد المبكر ورسوم التأخير",
+  "words": "loan bank instalment interest finance borrow debt قرض بنك قسط تمويل فائدة دين"
  }
 ]
