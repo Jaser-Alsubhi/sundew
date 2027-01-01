@@ -21,7 +21,7 @@ from sundew.ask import REPAIR, TERMS, _read, arabic, check, supported
 from sundew.corpus import DATA
 from sundew.safety import redact, tidy
 from sundew.search import merge
-from sundew.text import _bare, normalise, squash, tokens
+from sundew.text import _bare, normalise, squash, tokens, within
 
 FILE = DATA / "library" / "laws.json.gz"
 LONGEST = 2600  # characters of one article given to the model
@@ -306,7 +306,7 @@ def _claim(item: dict, part: list[str], near: list[Passage]) -> dict | None:
     if kind == "care":
         return out
     quote = squash(str(item.get("law_quote") or ""))
-    if not (0 < place <= len(near) and len(quote.split()) > 2 and f" {quote} " in f" {squash(near[place - 1].now)} "):
+    if not (0 < place <= len(near) and len(quote.split()) > 2 and within(quote, squash(near[place - 1].now))):
         return None
     law = near[place - 1]
     return {**out, "law": law.law, "law_title": law.title, "article": law.label, "law_quote": str(item["law_quote"]),

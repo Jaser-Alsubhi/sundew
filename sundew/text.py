@@ -24,6 +24,13 @@ def squash(text: str) -> str:
     return " ".join(re.findall(r"\w+", normalise(text)))
 
 
+def within(piece: str, text: str) -> bool:
+    """Are these squashed words in this squashed text, as whole words? Arabic writes "and" and "so" onto the front of
+    the next word, so a quote of two words or more may begin just after one."""
+    joined = "[وف]?" if " " in piece and piece[0] >= "\u0600" else ""
+    return bool(piece) and bool(re.search(rf"(?<!\S){joined}{re.escape(piece)}(?!\S)", text))
+
+
 def stem(word: str) -> str:
     """A light English stemmer: enough for collect, collected and collection to meet."""
     if not word.isascii() or len(word) < 5:

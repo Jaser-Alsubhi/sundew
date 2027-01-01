@@ -5,6 +5,7 @@ from xml.dom.minidom import parseString
 
 import pytest
 
+from sundew.audit import quoted
 from sundew.page import Unreadable
 from sundew.redline import mark
 from sundew.versus import versus
@@ -42,3 +43,10 @@ def test_a_comparison_drops_points_with_invented_words():
     result = versus(a, b, lambda _: reply)
     assert [p["topic"] for p in result["points"]] == ["Salary"] and result["verdict"]
     assert versus(a, b, lambda _: "no") == {"points": [], "verdict": ""}
+
+
+def test_an_arabic_quote_may_begin_after_a_joined_and():
+    text = "الراتب 9000 ريال، والإجازة 21 يوماً، وفترة التجربة 180 يوماً"
+    assert quoted("الإجازة 21 يوماً", text) and quoted("فترة التجربة 180 يوماً", text)
+    assert not quoted("الإجازة 30 يوماً", text) and not quoted("لإجازة 21 يوماً", text) and not quoted("الإجازة 21 يو", text)
+    assert not quoted("age of 21", "the image of 21 people")
