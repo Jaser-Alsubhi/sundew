@@ -45,3 +45,11 @@ def test_contract_terms_below_the_law_are_named():
     assert fields(hours=60, leave=14, trial=200, notice=15) == ["hours", "leave", "trial", "notice"]
     assert fields(nation="other") == ["term"] and fields(nation="other", term="12") == []
     assert fields(compete=36, area="Riyadh", work="sales") == ["compete"] and fields(compete=12) == ["compete"]
+
+
+def test_hijri_dates_follow_umm_al_qura_both_ways():
+    code = (f"const H=require({json.dumps(str(FILE.parent / 'hijri.js'))});const n=(s)=>Date.parse(s+'T00:00Z')/864e5;let bad=0;"
+            "for(let i=n('1990-01-01');i<n('2040-01-01');i+=11){const [y,m,d]=H.of(i);if(H.back(y,m,d)!==i)bad++}"
+            "console.log(JSON.stringify([H.of(n('2026-12-25')),H.of(n('2027-01-01')),bad,H.back(1448,1,99)]))")
+    found = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+    assert found == [[1448, 7, 16], [1448, 7, 23], 0, None]  # the first two are printed in the official gazette

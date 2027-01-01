@@ -3,6 +3,19 @@ const GROUPS = { work: t("Work", "العمل"), buy: t("Shopping", "الشراء
 const say = (o, key) => o[ar ? `${key}_ar` : key] || "";
 const iso = (day) => new Date(day - day.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 const pretty = (day) => day.toLocaleDateString(ar ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+// Whichever calendar is typed in, the other follows.
+const number = (day) => Math.round((day - day.getTimezoneOffset() * 60000) / 86400000);
+const fromGregorian = () => { if (!$("day").value) return; const [y, m, d] = Hijri.of(number(new Date(`${$("day").value}T00:00`))); $("hy").value = y; $("hm").value = m; $("hd").value = d; $("hSay").textContent = ""; };
+const fromHijri = () => {
+  const plain = (id) => Number($(id).value.replace(/[٠-٩]/g, (c) => "٠١٢٣٤٥٦٧٨٩".indexOf(c))), y = plain("hy"), m = plain("hm"), d = plain("hd");
+  if (y < 1390 || y > 1500 || !d) { $("hSay").textContent = ""; return; }
+  const n = d <= 30 ? Hijri.back(y, m, d) : null;
+  $("hSay").textContent = n === null ? t("That month has no such day.", "لا يوجد هذا اليوم في ذلك الشهر.") : "";
+  if (n !== null) $("day").value = new Date(n * 86400000).toISOString().slice(0, 10);
+};
+$("hm").append(...Hijri.MONTHS[ar ? "ar" : "en"].map((name, i) => Object.assign(make("option", name), { value: i + 1 })));
+for (const id of ["hd", "hm", "hy"]) $(id).oninput = fromHijri;
+$("day").oninput = fromGregorian;
 let dates = [];
 try { dates = JSON.parse(localStorage.getItem("deadlines")) || []; } catch { /* storage is off */ }
 const keep = () => { try { localStorage.setItem("deadlines", JSON.stringify(dates)); } catch { /* storage is off */ } };
@@ -16,6 +29,7 @@ const chosen = () => EVENTS.find((e) => e.id === $("what").value);
 const label = () => { const ask = say(chosen(), "ask"); $("dayLabel").textContent = ask.charAt(0).toUpperCase() + ask.slice(1); };
 $("what").onchange = label;
 $("day").value = iso(new Date());
+fromGregorian();
 
 // A calendar file, with a reminder two days before.
 function calendar(title, note, day) {
@@ -30,7 +44,7 @@ function draw() {
   $("list").replaceChildren(...rows.map(({ event, end, day, i }) => {
     const left = Math.round((day - today) / 86400000), li = make("li"), acts = make("div", "", "acts");
     const count = left < 0 ? t(`Passed ${-left} ${left === -1 ? "day" : "days"} ago`, `انتهت قبل ${left === -2 ? "يومين" : arDays(-left)}`) : left === 0 ? t("Today", "اليوم") : t(`${left} ${left === 1 ? "day" : "days"} left`, `بقي ${arDays(left)}`);
-    li.append(make("p", count, `verdict ${left < 0 ? "over" : left < 4 ? "soon" : ""}`), make("h3", pretty(day)), make("p", ar ? end.ar : end.en), make("p", [ar ? event.ar : event.en, say(end, "law"), say(end, "note")].filter(Boolean).join(". ").replace(/\.\./g, "."), "quiet"));
+    li.append(make("p", count, `verdict ${left < 0 ? "over" : left < 4 ? "soon" : ""}`), make("h3", pretty(day)), make("p", Hijri.say(number(day), ar), "quiet"), make("p", ar ? end.ar : end.en), make("p", [ar ? event.ar : event.en, say(end, "law"), say(end, "note")].filter(Boolean).join(". ").replace(/\.\./g, "."), "quiet"));
     const remind = make("button", t("Add to my calendar", "أضف إلى تقويمي"), "line small"), drop = make("button", t("Remove", "حذف"), "line small");
     remind.type = drop.type = "button";
     remind.onclick = () => calendar(ar ? end.ar : end.en, `${ar ? event.ar : event.en}. ${say(end, "law")}`, day);
