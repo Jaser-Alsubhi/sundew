@@ -19,7 +19,7 @@ def say(plan, text, answer="Within 72 hours [1]."):
 
 
 def test_small_talk_and_a_question_back():
-    assert say({"kind": "talk", "reply": "Hello.", "tool": "/check"}, "hi") == {"kind": "talk", "text": "Hello.", "sources": [], "tool": "/check"}
+    assert say({"kind": "talk", "reply": "Hello.", "tool": "/check"}, "hi") == {"kind": "talk", "text": "Hello.", "sources": [], "tool": "/check", "facts": {}, "next": []}
     assert say({"kind": "back", "reply": "Does it have an end date?", "tool": "/evil"}, "i want to quit")["tool"] == ""
 
 
@@ -45,3 +45,16 @@ def test_the_guide_lists_only_real_pages():
 def test_sorting():
     assert sort("Our privacy policy explains how we use personal data.") == "/policy"
     assert sort("The employee shall work eight hours a day.") == "/check"
+
+
+def test_facts_go_to_the_page_only_when_they_fit():
+    good = say({"kind": "talk", "reply": "Use this.", "tool": "/fired", "facts": {"wage": 8000, "from": "2020-03-01", "to": "last week", "evil": "x"}, "next": ["And my leave?", "", "Who pays?", "More?"]}, "i was fired")
+    assert good["facts"] == {"wage": "8000", "from": "2020-03-01"} and good["next"] == ["And my leave?", "Who pays?"]
+    assert say({"kind": "talk", "reply": "r", "tool": "/rent", "facts": {"wage": 8000}}, "x")["facts"] == {}
+
+
+def test_simpler_words_may_not_add_a_number():
+    from sundew.assistant import simpler
+    passages = [{"n": 1, "article": 20, "lead": "x", "text": "The Controller shall notify within 72 hours."}]
+    assert simpler("Notify within 72 hours [1].", passages, lambda p: "Tell them within 72 hours [1].") == "Tell them within 72 hours [1]."
+    assert simpler("Notify within 72 hours [1].", passages, lambda p: "Tell them within 90 hours [1].") == ""

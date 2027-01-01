@@ -41,7 +41,7 @@ from sundew.search import Index, pack, saved_vectors
 from sundew.site import compare, visit
 from sundew.translate import translate
 from sundew.versus import versus
-from web import accounts, brand, mcp, visitor
+from web import accounts, brand, mcp, tally, visitor
 from web.recall import Recall
 from web.squeeze import Squeeze
 from web.words import WORDS
@@ -50,7 +50,7 @@ HERE = Path(__file__).parent
 SITE = os.environ.get("RENDER_EXTERNAL_URL", "http://localhost:8000")
 MAX_FILE = 5_000_000
 PER_MINUTE, PER_DAY = 10, 200
-PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "changes": "changes", "app": "app", "data-map": "datamap", "risk": "risk", "watchlist": "watchlist", "end-of-service": "reward", "deadlines": "deadlines", "what-now": "whatnow", "contract": "contract", "compare": "compare", "start-a-business": "business", "laws": "laws", "time-machine": "history", "my-job": "myjob", "study": "study", "solve": "solve", "what-if": "whatif", "whats-missing": "gaps", "clause": "clause", "chat-proof": "proof", "scam": "scam", "practise": "practise", "talk": "talk", "handbook": "handbook", "many": "many", "affects-me": "affects", "is-it-true": "istrue", "two-languages": "twins", "prove-us-wrong": "prove", "sign": "sign", "company-check": "checkup", "should-i-sue": "sue", "two-offers": "twojobs", "translate": "translate", "case": "case", "pay": "pay", "inheritance": "inheritance", "zakat": "zakat", "court": "court", "rent": "rent", "fines": "fines", "agreement": "agreement", "flight": "flight", "account": "account", "maintenance": "maintenance", "how-it-works": "how", "scores": "scores",
+PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "changes": "changes", "app": "app", "data-map": "datamap", "risk": "risk", "watchlist": "watchlist", "end-of-service": "reward", "deadlines": "deadlines", "what-now": "whatnow", "contract": "contract", "compare": "compare", "start-a-business": "business", "laws": "laws", "time-machine": "history", "my-job": "myjob", "fired": "fired", "leaving": "leaving", "leave": "leave", "study": "study", "solve": "solve", "what-if": "whatif", "whats-missing": "gaps", "clause": "clause", "chat-proof": "proof", "scam": "scam", "practise": "practise", "talk": "talk", "handbook": "handbook", "many": "many", "affects-me": "affects", "is-it-true": "istrue", "two-languages": "twins", "prove-us-wrong": "prove", "sign": "sign", "company-check": "checkup", "should-i-sue": "sue", "two-offers": "twojobs", "translate": "translate", "case": "case", "pay": "pay", "inheritance": "inheritance", "zakat": "zakat", "court": "court", "rent": "rent", "fines": "fines", "agreement": "agreement", "flight": "flight", "account": "account", "maintenance": "maintenance", "how-it-works": "how", "scores": "scores",
          "about": "about", "privacy": "privacy", "terms": "terms", "demo": "demo"}
 log = logging.getLogger("uvicorn.error")
 SPENT = "Sundew has reached today's AI limit. It is back by 11 in the morning, Riyadh time. The tools that need no AI still work."
@@ -71,12 +71,15 @@ async def start(_):
     fields()
     numbers()
     threading.Thread(target=prepare, daemon=True).start()
+    threading.Thread(target=tally.keep_writing, daemon=True).start()
     yield
+    tally.write()
 
 
 app = FastAPI(title="Sundew", description="Checks contracts, policies and messages against Saudi law and answers questions, in Arabic and English, with the exact words of the law.",
               docs_url="/api/docs", redoc_url=None, openapi_url="/api/openapi.json", lifespan=start)
 app.include_router(accounts.router)
+app.include_router(tally.router)
 app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
 templates = Jinja2Templates(env=Environment(loader=FileSystemLoader(HERE / "templates"), autoescape=select_autoescape(), trim_blocks=True, lstrip_blocks=True))
 
@@ -178,7 +181,7 @@ def _data(name: str) -> dict:
     if name == "prove":
         asked = json.loads((DATA / "library" / "questions.json").read_text(encoding="utf-8"))
         return {"caught": json.loads((DATA / "caught.json").read_text(encoding="utf-8")), "questions": asked, "exam": {**json.loads((DATA / "library" / "exam.json").read_text(encoding="utf-8")), "of": len(asked), "law": sum(bool(q["law"]) for q in asked)}, "duel": json.loads((DATA / "duel.json").read_text(encoding="utf-8")) if (DATA / "duel.json").exists() else {}}
-    return {name: json.loads(path.read_text(encoding="utf-8"))} if name in ("deadlines", "whatnow", "fines", "checkup", "affects", "study") else {"offers": json.loads((DATA / "offers.json").read_text(encoding="utf-8"))} if name == "start" else {"moments": json.loads((DATA / "moments.json").read_text(encoding="utf-8"))} if name == "history" else {}
+    return {name: json.loads(path.read_text(encoding="utf-8"))} if name in ("deadlines", "whatnow", "fines", "checkup", "affects", "study", "leave") else {"offers": json.loads((DATA / "offers.json").read_text(encoding="utf-8"))} if name == "start" else {"moments": json.loads((DATA / "moments.json").read_text(encoding="utf-8"))} if name == "history" else {}
 
 
 def page(request: Request, name: str, language: str, status: int = 200, path: str | None = None, **more):
@@ -212,6 +215,8 @@ def _route(path: str, name: str, language: str):
             raise HTTPException(404)
         if not path and {"check", "shared"} & set(request.query_params):  # links made before the front page changed
             return RedirectResponse(f"{prefix}/policy?{request.url.query}", 307)
+        if not re.search(r"bot|crawl|spider|preview|monitor|curl|python", request.headers.get("user-agent", "bot"), re.IGNORECASE) and "prefetch" not in request.headers.get("sec-purpose", ""):
+            tally.count(f"open {name}")
         if not os.environ.get("RENDER") or name == "account":
             return page(request, name, language)
         key = (name, language, accounts.HINT in request.cookies)
@@ -255,6 +260,16 @@ def one_law(law: str, request: Request):
     if not found:
         raise HTTPException(404)
     return page(request, "onelaw", "ar" if request.url.path.startswith("/ar/") else "en", path=f"laws/{law}", law=found)
+
+
+@app.get("/find.json", include_in_schema=False)
+def find_list():
+    """Every tool and law, for the search box."""
+    laws = library.shown().laws
+    english = json.loads((DATA / "library" / "english.json").read_text(encoding="utf-8"))
+    tools = json.loads((DATA / "tools.json").read_text(encoding="utf-8"))
+    return JSONResponse({"tools": [x for x in tools if x["link"].split("?")[0].strip("/") in PAGES], "laws": [[law["id"], law["title"].strip(), english.get(law["title"].strip(), "")] for law in laws]},
+                        headers={"Cache-Control": "public, max-age=3600"})
 
 
 @app.get("/api/history/{law}")
@@ -793,6 +808,21 @@ def chat(said: Chat, request: Request):
     reply = assistant.talk([m.model_dump() for m in said.messages], said.page, said.language, index, library.shown(), llm.ask_any)
     log.info("chat kind=%s seconds=%.1f", reply["kind"], time.time() - began)
     return reply
+
+
+class Plain(BaseModel):
+    answer: str = Field(min_length=10, max_length=4000)
+    sources: list[dict] = Field(max_length=12)
+
+
+@app.post("/api/simpler", include_in_schema=False)
+def simpler(what: Plain, request: Request):
+    """An answer again in easier words, held against the same articles."""
+    limit(request)
+    if not llm.available():
+        raise HTTPException(503, "The assistant is off right now.")
+    passages = [{"n": int(s.get("n") or 0), "article": str(s.get("article") or ""), "lead": str(s.get("title") or ""), "text": str(s.get("text") or "")[:1000]} for s in what.sources]
+    return {"text": assistant.simpler(what.answer, passages, llm.ask_any)}
 
 
 @app.post("/api/sort")

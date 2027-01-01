@@ -140,11 +140,11 @@ async function reply(text) {
     answer.dir = "auto";
     const spans = plain.split(/\s+/).map((word) => { const span = make("span", word, "t-word"); answer.append(span, " "); return span; });
     $("now").append(answer, ...(r.sources || []).slice(0, 3).map(article));
-    state("speaking", t("Answering", "أجيبك"));
+    state("speaking", on ? t("Press to cut in", "اضغط لتقاطعني") : t("Answering", "أجيبك"));
     aloud(spoken(plain), spans.slice(0, first), () => { spans.forEach((span) => span.classList.add("read")); if (mine !== turn) return; if (on) listen(); else rest(); });
   } catch (error) { if (mine !== turn) return; rest(); tell(sorry(error)); }
 }
 if (!Ears) { $("orb").disabled = true; state("rest", t("Pick a question", "اختر سؤالاً")); tell(t("This browser cannot listen. Use Chrome or Safari to speak, or press a question here.", "هذا المتصفح لا يستطيع الاستماع. استخدم Chrome أو Safari للتحدث، أو اضغط سؤالاً هنا.")); }
-$("orb").onclick = () => { if ($("talk").dataset.state !== "rest") { rest(); return; } on = true; listen(); };
+$("orb").onclick = () => { if (on && $("talk").dataset.state === "speaking") { turn += 1; clearInterval(reading); voice.cancel(); document.querySelectorAll(".t-word").forEach((word) => word.classList.add("read")); listen(); return; } if ($("talk").dataset.state !== "rest") { rest(); return; } on = true; listen(); };
 for (const b of document.querySelectorAll("[data-try]")) b.onclick = () => { rest(); tell(""); reply(b.dataset.try); };
 addEventListener("pagehide", rest);

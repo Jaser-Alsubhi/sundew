@@ -8,7 +8,7 @@
 
 - A library of 550+ laws and regulations in force, 18K+ articles, each with its amendments and the day they took effect.
 - A contract checker that returns the document with fixes as tracked changes, on the site and inside Microsoft Word.
-- 47 tools on top. Roughly half use no AI.
+- 50 tools on top. Roughly half use no AI.
 
 ## Decisions that mattered
 

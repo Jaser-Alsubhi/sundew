@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}{{ "أريد ترك عملي" if ar else "I want to resign" }} | Sundew{% endblock %}
+{% block main %}<section class="page">
+<h1>{{ "تريد ترك عملك؟" if ar else "Leaving your job?" }}</h1>
+<p class="lead">{{ "اختر يوم تقديم الطلب، وترى كل موعد بعده: آخر يوم للتراجع، وآخر يوم عمل، ومتى يصلك حقك." if ar else "Pick the day you hand in the letter and see every date after it: the last day to change your mind, your last day at work, and when they must pay you." }}</p>
+<div class="letter"><form id="f">
+<fieldset class="picks"><legend>{{ "هل للعقد تاريخ انتهاء؟" if ar else "Does your contract have an end date?" }}</legend><label><input type="radio" name="kind" value="fixed" checked>{{ "نعم" if ar else "Yes" }}</label><label><input type="radio" name="kind" value="open">{{ "لا" if ar else "No" }}</label></fieldset>
+<label for="day">{{ "يوم تقديم الطلب" if ar else "The day you hand it in" }}</label><input id="day" type="date">
+<p class="quiet">{{ "يجري الحساب في متصفحك، ولا يصلنا شيء." if ar else "Worked out in your own browser. Nothing is sent to us." }}</p></form>
+<div class="stay"><div id="out" aria-live="polite"><p class="clock money" id="answer"></p><p class="bigsay" id="until"></p><div class="acts"><button type="button" class="main" id="cal">{{ "أضفها إلى تقويمي" if ar else "Add to my calendar" }}</button><a class="line" href="{{ base }}/end-of-service">{{ "كم سأستحق؟" if ar else "What will I be owed?" }}</a></div><ol id="steps" class="records"></ol></div></div></div>
+<div class="letter-box"><h2>{{ "الخطاب جاهز" if ar else "The letter, ready to send" }}</h2><pre class="paper-sheet" id="letter" dir="auto"></pre><p class="under"><button type="button" class="main" id="copyIt">{{ w.r_copy }}</button></p></div>
+<h2>{{ "قبل أن تقدمه" if ar else "Before you hand it in" }}</h2><ol id="before" class="records"></ol>
+</section>{% endblock %}
+{% block script %}<script src="/static/kit.js" defer></script><script src="/static/leaving.calc.js" defer></script><script src="/static/leaving.js" defer></script>{% endblock %}
