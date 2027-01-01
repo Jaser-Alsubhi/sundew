@@ -47,18 +47,30 @@ def model() -> str:
     return os.environ.get("LLM_MODEL", "gemini-3.8-flash")
 
 
-def ask(prompt: str) -> str:
+def ask(prompt: str, name: str = "", tries: int = 4) -> str:
+    """One prompt, one model. The tests use this, so a score always belongs to the model it names."""
+    name = name or model()
     body = {"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": 0, "thinkingConfig": {"thinkingLevel": "low"}}}
     try:
-        data = _post(f"{model()}:generateContent", body, 100)
+        data = _post(f"{name}:generateContent", body, 100, tries)
     except Busy as error:
         if "400" not in str(error):
             raise
         del body["generationConfig"]["thinkingConfig"]  # a model without that setting
-        data = _post(f"{model()}:generateContent", body, 100)
+        data = _post(f"{name}:generateContent", body, 100, tries)
     candidate = (data.get("candidates") or [{}])[0]
     return "".join(p.get("text", "") for p in candidate.get("content", {}).get("parts", []))
+
+
+def ask_any(prompt: str) -> str:
+    """For visitors: when the main model is overloaded, a second one answers."""
+    try:
+        return ask(prompt, tries=2)
+    except Busy as error:
+        spare = os.environ.get("LLM_FALLBACK", "gemini-3.6-flash")
+        log.warning("%s: %s, trying %s", model(), error, spare)
+        return ask(prompt, spare, tries=2)
 
 
 def embed(texts: list[str], task: str = "RETRIEVAL_DOCUMENT", tries: int = 2) -> list[list[float]]:

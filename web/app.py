@@ -253,7 +253,7 @@ def check(policy: Policy, request: Request):
         return _samples[policy.text.strip()]
     began, note = time.time(), None
     try:
-        result = audit(policy.text, llm.ask if llm.available() else None, index())
+        result = audit(policy.text, llm.ask_any if llm.available() else None, index())
     except llm.Busy as error:
         log.warning("model unavailable: %s", error)
         result, note = audit(policy.text), "busy"
@@ -271,7 +271,7 @@ def question(asked: Question, request: Request):
     limit(request)
     began, note = time.time(), None
     try:
-        result = answer(asked.text, index(), llm.ask if llm.available() else None)
+        result = answer(asked.text, index(), llm.ask_any if llm.available() else None)
     except llm.Busy as error:
         log.warning("model unavailable: %s", error)
         result, note = answer(asked.text, index()), "busy"
