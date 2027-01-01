@@ -172,6 +172,13 @@ def shelf(messages: list[dict], language: str, laws) -> dict | None:
     arabic = data_law.arabic(question) or language == "ar"
     say = ("لا أستطيع كتابة جواب الآن، لكن هذه أقرب المواد إلى سؤالك. يعود الجواب الكامل قبل الساعة 11 صباحاً بتوقيت الرياض." if arabic else
            "I cannot write an answer right now, but these are the articles closest to your question. Full answers are back by 11 in the morning, Riyadh time.")
+    ready = json.loads((wider.FILE.parent.parent / "answers.json").read_text(encoding="utf-8"))
+    for one in ready if found else []:  # an answer written and checked beforehand, when the first article is the one it stands on
+        law = next((x for x in laws.laws if x["title"].strip() == one["law"]), None)
+        if law and law["id"] == found[0]["law"] and wider.holding(law, one["proof"])[1]["label"].strip(" :") == found[0]["article"].strip(" :"):
+            end = "_ar" if arabic else ""
+            say += ("\nوهذا جواب راجعناه من قبل عن سؤال قريب. " if arabic else "\nHere is an answer we checked earlier to a close question. ") + one["q" + end] + " " + one["a" + end]
+            break
     return {"kind": "shelf", "text": say, "tool": "", "facts": {}, "next": [], "sources": [
         {"n": p["n"], "title": p["title"], "article": p["article"], "text": p["text"][:900], "link": f"/laws/{p['law']}"} for p in found]} if found else None
 

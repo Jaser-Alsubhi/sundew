@@ -63,5 +63,5 @@ def test_simpler_words_may_not_add_a_number():
 def test_without_ai_the_right_articles_are_still_shown():
     from sundew import assistant, library
     reply = assistant.shelf([{"role": "user", "text": "How long can a probation period be?"}], "en", library.load())
-    assert reply["kind"] == "shelf" and any("الثالثة والخمسون" in s["article"] for s in reply["sources"])
+    assert reply["kind"] == "shelf" and any("الثالثة والخمسون" in s["article"] for s in reply["sources"]) and "180 days" in reply["text"]
     assert assistant.shelf([{"role": "user", "text": "hello there"}], "en", library.load()) is None
