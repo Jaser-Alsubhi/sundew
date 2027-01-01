@@ -112,6 +112,9 @@
   }
 
   $("bubble").onclick = () => open(true);
+  // On a phone the button steps aside while you read down, and returns as soon as you scroll back.
+  let was = scrollY;
+  addEventListener("scroll", () => { const now = scrollY; if (Math.abs(now - was) < 12) return; $("bubble").classList.toggle("away", now > was && now > 200 && innerWidth < 640); was = now; }, { passive: true });
   // Any button on the page can put a question to the assistant.
   for (const button of document.querySelectorAll("[data-ask]")) button.onclick = () => { open(true); if (!busy) send({ role: "user", text: button.dataset.ask }); };
   $("chatClose").onclick = () => open(false);

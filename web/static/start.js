@@ -24,3 +24,21 @@ const carries = (event) => [...event.dataTransfer.types].includes("Files");
 addEventListener("dragover", (event) => { if (carries(event)) { event.preventDefault(); box.classList.add("drop"); } });
 addEventListener("dragleave", (event) => { if (!event.relatedTarget) box.classList.remove("drop"); });
 addEventListener("drop", (event) => { box.classList.remove("drop"); if (carries(event)) { event.preventDefault(); pick(event.dataTransfer.files[0]); } });
+
+// On a laptop a name on the left shows its example on the right. On a phone the examples are swiped.
+const names = [...document.querySelectorAll(".names button")], cards = [...document.querySelectorAll(".reel article")];
+names.forEach((name, i) => { name.onclick = () => names.forEach((other, n) => { other.setAttribute("aria-pressed", n === i); cards[n].classList.toggle("on", n === i); }); });
+
+// On a phone one group of tools shows at a time.
+const groups = document.querySelector(".groups"), picks = [...document.querySelectorAll(".pickgroup button")];
+const showGroup = (id) => { groups.dataset.show = id; picks.forEach((b) => b.setAttribute("aria-pressed", b.dataset.group === id)); };
+picks.forEach((b) => { b.onclick = () => showGroup(b.dataset.group); });
+function follow() {
+  const button = picks.find((b) => b.dataset.group === location.hash.slice(1));
+  if (!button) return;
+  showGroup(button.dataset.group);
+  document.getElementById("menu").open = false;
+  if (button.offsetParent) button.parentElement.scrollIntoView();
+}
+addEventListener("hashchange", follow);
+follow();
