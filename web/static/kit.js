@@ -14,13 +14,35 @@ function quote(label, text, cls) {
   box.append(make("span", label, "tag"), block);
   return box;
 }
+const upset = (status, detail) => status === 429 && /today/.test(detail) ? t("You have reached today's limit. Come back tomorrow.", "بلغت حد اليوم. عد غداً.") : status === 429 ? t("That was a lot at once. Wait a minute.", "طلبات كثيرة دفعة واحدة. انتظر دقيقة.") : /today's AI limit/.test(detail) ? t(detail, "بلغ Sundew حد اليوم من الذكاء الاصطناعي. يعود قبل الساعة 11 صباحاً بتوقيت الرياض، والأدوات التي لا تحتاج إليه تعمل الآن.") : /overloaded/.test(detail) ? t(detail, "الذكاء الاصطناعي مزدحم الآن. حاول بعد دقيقة.") : typeof detail === "string" ? detail : t("Something went wrong. Try again.", "حدث خطأ. حاول مرة أخرى.");
+// Reads an answer line by line while it is being made. step() gets each line, and the finished result is returned.
+async function follow(path, body, step) {
+  const reply = await fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  if (!reply.ok || !reply.body) throw new Error(upset(reply.status, (await reply.json().catch(() => ({}))).detail));
+  const reader = reply.body.getReader(), words = new TextDecoder();
+  let rest = "", result = null;
+  for (;;) {
+    const { done, value } = await reader.read();
+    rest += words.decode(value || new Uint8Array(), { stream: !done });
+    const lines = rest.split("\n");
+    rest = done ? "" : lines.pop();
+    for (const line of lines.filter((l) => l.trim())) {
+      const said = JSON.parse(line);
+      if (said.fault) throw new Error(upset(503, said.fault));
+      if (said.done) result = said.done; else step(said);
+    }
+    if (done) break;
+  }
+  if (!result) throw new Error(t("The connection dropped. Try again.", "انقطع الاتصال. حاول مرة أخرى."));
+  return result;
+}
 async function post(path, body) {
   const send = () => fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
   let reply = await send();
   // While the site is being updated the host answers for it with a page of its own. Wait a moment and ask again.
   for (let n = 0; n < 3 && reply.status >= 502 && !/json/.test(reply.headers.get("content-type") || ""); n++) { await new Promise((go) => setTimeout(go, 4000)); reply = await send(); }
   const data = await reply.json().catch(() => ({}));
-  if (!reply.ok) throw new Error(reply.status === 429 && /today/.test(data.detail) ? t("You have reached today's limit. Come back tomorrow.", "بلغت حد اليوم. عد غداً.") : reply.status === 429 ? t("That was a lot at once. Wait a minute.", "طلبات كثيرة دفعة واحدة. انتظر دقيقة.") : /today's AI limit/.test(data.detail) ? t(data.detail, "بلغ Sundew حد اليوم من الذكاء الاصطناعي. يعود قبل الساعة 11 صباحاً بتوقيت الرياض، والأدوات التي لا تحتاج إليه تعمل الآن.") : /overloaded/.test(data.detail) ? t(data.detail, "الذكاء الاصطناعي مزدحم الآن. حاول بعد دقيقة.") : typeof data.detail === "string" ? data.detail : t("Something went wrong. Try again.", "حدث خطأ. حاول مرة أخرى."));
+  if (!reply.ok) throw new Error(upset(reply.status, data.detail));
   return data;
 }
 async function copyFrom(button, text) {
