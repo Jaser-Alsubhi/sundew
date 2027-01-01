@@ -2,8 +2,8 @@
 
 WORDS = {
     "title": ("Sundew: check any document against Saudi law", "Sundew: افحص أي مستند وفق الأنظمة السعودية"),
-    "description": ("Find what a privacy policy leaves out and which of its promises break Saudi data protection law. In Arabic and English, with the article behind every result.",
-                    "اكتشف ما تغفله سياسة الخصوصية وما يخالف فيها نظام حماية البيانات الشخصية السعودي، بالعربية والإنجليزية ومع المادة التي تستند إليها كل نتيجة."),
+    "description": ("Hold a contract, a policy, a message or a question up against Saudi law and see the exact words that decide it. In Arabic and English.",
+                    "اعرض عقداً أو سياسة أو رسالة أو سؤالاً على الأنظمة السعودية، وشاهد النص الذي يحسم الأمر، بالعربية والإنجليزية."),
     "skip": ("Skip to content", "انتقل إلى المحتوى"),
     "menu": ("Menu", "القائمة"),
     "n_home": ("Privacy policy check", "فحص سياسة الخصوصية"),
