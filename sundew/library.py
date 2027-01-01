@@ -21,7 +21,7 @@ from sundew.ask import REPAIR, TERMS, _read, arabic, check, supported
 from sundew.corpus import DATA
 from sundew.safety import redact, tidy
 from sundew.search import merge
-from sundew.text import _bare, squash, tokens
+from sundew.text import _bare, normalise, squash, tokens
 
 FILE = DATA / "library" / "laws.json.gz"
 LONGEST = 2600  # characters of one article given to the model
@@ -134,6 +134,19 @@ def load(path: Path = FILE) -> Library:
     if not path.exists():
         return Library([])
     return Library(json.loads(gzip.decompress(path.read_bytes())))
+
+
+def industries(library: Library) -> list[dict]:
+    """Every field with its laws. A law may belong to several. Charters of authorities come last."""
+    fields = json.loads((DATA / "industries.json").read_text(encoding="utf-8"))
+    out = []
+    for field in fields:
+        patterns = [normalise(w) for w in field["words"]]
+        laws = [law for law in library.laws if any(w in normalise(law["title"]) for w in patterns)]
+        laws.sort(key=lambda law: (not normalise(law["title"]).startswith("نظام"), law["title"]))
+        if laws:
+            out.append({**{k: v for k, v in field.items() if k != "words"}, "laws": laws})
+    return out
 
 
 PLAN = """You help search the laws of Saudi Arabia, which are written in Arabic.

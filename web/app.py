@@ -124,20 +124,25 @@ def scores() -> dict:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
+@lru_cache
+def fields() -> list[dict]:
+    return library.industries(library.load())
+
+
 def samples() -> list[dict]:
     return json.loads((DATA / "samples.json").read_text(encoding="utf-8"))
 
 
-def page(request: Request, name: str, language: str, status: int = 200):
+def page(request: Request, name: str, language: str, status: int = 200, path: str | None = None, **more):
     word = {key: text[language == "ar"] for key, text in WORDS.items()}
-    path = next((p for p, n in PAGES.items() if n == name), "")
+    path = next((p for p, n in PAGES.items() if n == name), "") if path is None else path
     base = "/ar" if language == "ar" else ""
     other = ("/" if language == "ar" else "/ar/") + path if path else ("/" if language == "ar" else "/ar")
     data = {"w": word, "ar": language == "ar", "base": base, "name": name, "path": path, "other": other, "site": SITE,
             "mark": brand.mark(), "laws": articles() if name in ("law", "how", "home") else [],
             "needs": requirements(), "scores": scores() if name in ("scores", "home", "how") else {},
             "samples": [{"id": s["id"], "name": s["name_ar" if language == "ar" else "name"], "text": s["text"]} for s in samples()],
-            "ai": llm.available(), "library": bool(library.load().laws), "industries": []}
+            "ai": llm.available(), "library": bool(library.load().laws), "industries": fields(), **more}
     return templates.TemplateResponse(request, f"{name}.html", data, status_code=status)
 
 
@@ -155,6 +160,24 @@ def _route(path: str, name: str, language: str):
 for _path, _name in PAGES.items():
     for _language in ("en", "ar"):
         _route(_path, _name, _language)
+
+
+@app.get("/industry/{field}", include_in_schema=False)
+@app.get("/ar/industry/{field}", include_in_schema=False)
+def industry(field: str, request: Request):
+    found = next((f for f in fields() if f["id"] == field), None)
+    if not found:
+        raise HTTPException(404)
+    return page(request, "industry", "ar" if request.url.path.startswith("/ar/") else "en", path=f"industry/{field}", field=found)
+
+
+@app.get("/laws/{law}", include_in_schema=False)
+@app.get("/ar/laws/{law}", include_in_schema=False)
+def one_law(law: str, request: Request):
+    found = next((one for one in library.load().laws if one["id"] == law), None)
+    if not found:
+        raise HTTPException(404)
+    return page(request, "onelaw", "ar" if request.url.path.startswith("/ar/") else "en", path=f"laws/{law}", law=found)
 
 
 @app.exception_handler(StarletteHTTPException)

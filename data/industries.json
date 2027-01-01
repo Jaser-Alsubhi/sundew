@@ -1,0 +1,529 @@
+[
+ {
+  "id": "work",
+  "en": "Work and employment",
+  "ar": "العمل والتوظيف",
+  "say": "Contracts, hours, leave, insurance",
+  "say_ar": "العقود والساعات والإجازات والتأمينات",
+  "words": [
+   "نظام العمل",
+   "التأمينات الاجتماعيه",
+   "التعطل عن العمل",
+   "تفتيش العمل",
+   "تاشيرات العمل",
+   "البحث عن عمل",
+   "الخدمه المدنيه",
+   "الانضباط الوظيفي",
+   "الموارد البشريه",
+   "الاسر المنتجه",
+   "العمل التطوعي"
+  ],
+  "ask": [
+   "How long can a trial period be?",
+   "Can my employer keep my passport?"
+  ],
+  "ask_ar": [
+   "كم أقصى مدة للتجربة؟",
+   "هل يحق لصاحب العمل الاحتفاظ بجوازي؟"
+  ]
+ },
+ {
+  "id": "companies",
+  "en": "Starting and running a company",
+  "ar": "تأسيس الشركات وإدارتها",
+  "say": "Company types, registers, names, insolvency",
+  "say_ar": "أنواع الشركات والسجل والأسماء والإفلاس",
+  "words": [
+   "نظام الشركات",
+   "السجل التجاري",
+   "الاسماء التجاريه",
+   "الافلاس",
+   "المنافسه",
+   "الامتياز التجاري",
+   "الغرف التجاريه",
+   "الاستثمار",
+   "التستر",
+   "الوكالات التجاريه",
+   "الدفاتر التجاريه",
+   "العلامات التجاريه",
+   "المحاسبه والمراجعه"
+  ],
+  "ask": [
+   "What types of company can I open?",
+   "What happens if a company cannot pay its debts?"
+  ],
+  "ask_ar": [
+   "ما أنواع الشركات التي يمكنني تأسيسها؟",
+   "ماذا يحدث إذا عجزت الشركة عن سداد ديونها؟"
+  ]
+ },
+ {
+  "id": "shops",
+  "en": "Shops and online selling",
+  "ar": "المتاجر والبيع الإلكتروني",
+  "say": "Returns, adverts, fraud, product safety",
+  "say_ar": "الاسترجاع والإعلانات والغش وسلامة المنتجات",
+  "words": [
+   "التجاره الالكترونيه",
+   "الغش التجاري",
+   "سلامه المنتجات",
+   "البيانات التجاريه",
+   "حمايه المستهلك",
+   "القياس والمعايره",
+   "المواصفات"
+  ],
+  "ask": [
+   "How long do I have to return something I bought online?",
+   "What must an online shop show its customers?"
+  ],
+  "ask_ar": [
+   "كم المدة المتاحة لإرجاع ما اشتريته من الإنترنت؟",
+   "ماذا يجب أن يعرض المتجر الإلكتروني لعملائه؟"
+  ]
+ },
+ {
+  "id": "building",
+  "en": "Construction and engineering",
+  "ar": "البناء والهندسة",
+  "say": "Contractors, engineers, building code",
+  "say_ar": "المقاولون والمهندسون وكود البناء",
+  "words": [
+   "كود البناء",
+   "المقاولين",
+   "المهن الهندسيه",
+   "للمهندسين",
+   "الطرق والمباني",
+   "التراخيص البلديه",
+   "المخالفات البلديه"
+  ],
+  "ask": [
+   "Who can work as an engineer?",
+   "What are the penalties for breaking the building code?"
+  ],
+  "ask_ar": [
+   "من يحق له مزاولة الهندسة؟",
+   "ما عقوبات مخالفة كود البناء؟"
+  ]
+ },
+ {
+  "id": "property",
+  "en": "Real estate",
+  "ar": "العقار",
+  "say": "Owning, renting, brokers, off-plan sales",
+  "say_ar": "التملك والإيجار والوساطة والبيع على الخارطة",
+  "words": [
+   "عقار",
+   "الاراضي البيضاء",
+   "الاسكان",
+   "السكني",
+   "بالوقت",
+   "نزع ملكيه"
+  ],
+  "ask": [
+   "Can a non-Saudi own property?",
+   "What must a broker put in writing?"
+  ],
+  "ask_ar": [
+   "هل يحق لغير السعودي تملك العقار؟",
+   "ما الذي يجب على الوسيط كتابته؟"
+  ]
+ },
+ {
+  "id": "transport",
+  "en": "Traffic and road transport",
+  "ar": "المرور والنقل البري",
+  "say": "Driving, vehicles, railways, public transport",
+  "say_ar": "القيادة والمركبات والسكك والنقل العام",
+  "words": [
+   "المرور",
+   "النقل العام",
+   "نقابه السيارات",
+   "السكك",
+   "الحديديه",
+   "المركبات",
+   "للطرق",
+   "سلامه النقل",
+   "وسائل النقل"
+  ],
+  "ask": [
+   "What counts as a serious traffic violation?",
+   "What must I do after an accident?"
+  ],
+  "ask_ar": [
+   "ما المخالفات المرورية الجسيمة؟",
+   "ماذا أفعل بعد الحادث؟"
+  ]
+ },
+ {
+  "id": "travel",
+  "en": "Aviation, ports and travel",
+  "ar": "الطيران والموانئ والسفر",
+  "say": "Flights, ships, passports, residency",
+  "say_ar": "الرحلات والسفن والجوازات والإقامة",
+  "words": [
+   "الطيران",
+   "الموانئ",
+   "البحري",
+   "السفن",
+   "وثائق السفر",
+   "جوازات",
+   "الاقامه",
+   "تاشيرات",
+   "امن الحدود",
+   "الجمارك"
+  ],
+  "ask": [
+   "When can a passport be refused?",
+   "Who is responsible for cargo damaged at sea?"
+  ],
+  "ask_ar": [
+   "متى يمكن رفض إصدار جواز السفر؟",
+   "من المسؤول عن تلف البضاعة في البحر؟"
+  ]
+ },
+ {
+  "id": "energy",
+  "en": "Energy, electricity and mining",
+  "ar": "الطاقة والكهرباء والتعدين",
+  "say": "Power, fuel, minerals, water",
+  "say_ar": "الكهرباء والوقود والمعادن والمياه",
+  "words": [
+   "الكهرباء",
+   "الطاقه",
+   "الهيدروكربونيه",
+   "البتروليه",
+   "البترول",
+   "التعدين",
+   "الغاز",
+   "النوويه",
+   "المياه",
+   "المعادن"
+  ],
+  "ask": [
+   "What licence does an electricity company need?",
+   "What happens if someone steals electricity?"
+  ],
+  "ask_ar": [
+   "ما الترخيص الذي تحتاجه شركة الكهرباء؟",
+   "ما عقوبة الاستيلاء على الكهرباء؟"
+  ]
+ },
+ {
+  "id": "health",
+  "en": "Health and medicine",
+  "ar": "الصحة والطب",
+  "say": "Doctors, clinics, medicines, patients",
+  "say_ar": "الأطباء والمنشآت والأدوية والمرضى",
+  "words": [
+   "الصحي",
+   "الصحه",
+   "الطبي",
+   "الصيدلانيه",
+   "المختبرات",
+   "الاخصاب",
+   "المرضي",
+   "المستشفي",
+   "باعضاء",
+   "الاعضاء",
+   "التدخين",
+   "الضمان الصحي",
+   "الهلال الاحمر"
+  ],
+  "ask": [
+   "What should I do about a medical mistake?",
+   "Can a clinic share my medical file?"
+  ],
+  "ask_ar": [
+   "ماذا أفعل عند وقوع خطأ طبي؟",
+   "هل يحق للعيادة مشاركة ملفي الطبي؟"
+  ]
+ },
+ {
+  "id": "food",
+  "en": "Food, farming and environment",
+  "ar": "الغذاء والزراعة والبيئة",
+  "say": "Food safety, farms, animals, waste",
+  "say_ar": "سلامة الغذاء والمزارع والحيوان والنفايات",
+  "words": [
+   "الغذاء",
+   "الزراع",
+   "البيئه",
+   "النفايات",
+   "الاعلاف",
+   "الحيوان",
+   "الاسمده",
+   "المبيدات",
+   "النحل",
+   "النخيل",
+   "الارصاد"
+  ],
+  "ask": [
+   "What are the penalties for selling spoiled food?",
+   "What does cutting down trees cost?"
+  ],
+  "ask_ar": [
+   "ما عقوبة بيع غذاء فاسد؟",
+   "ما غرامة قطع الأشجار؟"
+  ]
+ },
+ {
+  "id": "finance",
+  "en": "Banks, tax and insurance",
+  "ar": "البنوك والضرائب والتأمين",
+  "say": "VAT, zakat, loans, payments, insurance",
+  "say_ar": "ضريبة القيمة المضافة والزكاة والتمويل والتأمين",
+  "words": [
+   "ضريبه",
+   "الزكاه",
+   "البنوك",
+   "البنك المركزي",
+   "السوق الماليه",
+   "التامين",
+   "التمويل",
+   "المدفوعات",
+   "الرهن",
+   "الاوراق التجاريه",
+   "الائتمانيه",
+   "الايجار التمويلي"
+  ],
+  "ask": [
+   "Who has to register for VAT?",
+   "Is a bounced cheque a crime?"
+  ],
+  "ask_ar": [
+   "من يجب عليه التسجيل في ضريبة القيمة المضافة؟",
+   "هل الشيك بدون رصيد جريمة؟"
+  ]
+ },
+ {
+  "id": "technology",
+  "en": "Technology and telecoms",
+  "ar": "التقنية والاتصالات",
+  "say": "Cyber crime, telecoms, e-signatures, data",
+  "say_ar": "الجرائم المعلوماتية والاتصالات والتوقيع الإلكتروني",
+  "words": [
+   "المعلوماتيه",
+   "الاتصالات",
+   "التعاملات الالكترونيه",
+   "البيانات الشخصيه",
+   "الحكومه الرقميه",
+   "كاميرات المراقبه",
+   "الفضاء",
+   "البريد"
+  ],
+  "ask": [
+   "What is the penalty for hacking an account?",
+   "Is an electronic signature valid?"
+  ],
+  "ask_ar": [
+   "ما عقوبة اختراق حساب؟",
+   "هل التوقيع الإلكتروني معتبر نظاماً؟"
+  ]
+ },
+ {
+  "id": "media",
+  "en": "Media, sport and entertainment",
+  "ar": "الإعلام والرياضة والترفيه",
+  "say": "Publishing, copyright, clubs, events",
+  "say_ar": "النشر وحقوق المؤلف والأندية والفعاليات",
+  "words": [
+   "الاعلام",
+   "المطبوعات",
+   "الصحفيه",
+   "المؤلف",
+   "الرياض",
+   "الترفيه",
+   "الانديه",
+   "اللوحات",
+   "الفروسيه",
+   "الثقافي"
+  ],
+  "ask": [
+   "Can someone repost my photos without asking?",
+   "What licence does an event need?"
+  ],
+  "ask_ar": [
+   "هل يحق لأحد إعادة نشر صوري دون إذني؟",
+   "ما الترخيص المطلوب لإقامة فعالية؟"
+  ]
+ },
+ {
+  "id": "tourism",
+  "en": "Tourism and Hajj",
+  "ar": "السياحة والحج",
+  "say": "Hotels, guides, pilgrims, heritage",
+  "say_ar": "الفنادق والمرشدون والحجاج والتراث",
+  "words": [
+   "السياح",
+   "الحج",
+   "المعتمرين",
+   "الاثار",
+   "التراث",
+   "الايواء"
+  ],
+  "ask": [
+   "What must a hotel have to open?",
+   "What are the rights of a domestic pilgrim?"
+  ],
+  "ask_ar": [
+   "ما شروط افتتاح فندق؟",
+   "ما حقوق حاج الداخل؟"
+  ]
+ },
+ {
+  "id": "education",
+  "en": "Education and research",
+  "ar": "التعليم والبحث",
+  "say": "Schools, universities, training",
+  "say_ar": "المدارس والجامعات والتدريب",
+  "words": [
+   "التعليم",
+   "الجامعات",
+   "المدارس",
+   "التدريب",
+   "البحث العلمي",
+   "اخلاقيات البحث"
+  ],
+  "ask": [
+   "What rules do foreign schools follow?",
+   "How are universities run?"
+  ],
+  "ask_ar": [
+   "ما ضوابط المدارس الأجنبية؟",
+   "كيف تُدار الجامعات؟"
+  ]
+ },
+ {
+  "id": "family",
+  "en": "Family, people and charity",
+  "ar": "الأسرة والأفراد والعمل الخيري",
+  "say": "Marriage, children, older people, associations",
+  "say_ar": "الزواج والأطفال وكبار السن والجمعيات",
+  "words": [
+   "الاحوال الشخصيه",
+   "الاحوال المدنيه",
+   "الطفل",
+   "الاحداث",
+   "كبير السن",
+   "الاعاقه",
+   "المعوقين",
+   "الايذاء",
+   "الجمعيات",
+   "الاوقاف",
+   "التبرعات",
+   "الضمان الاجتماعي",
+   "الجنسيه"
+  ],
+  "ask": [
+   "Who gets custody of the children?",
+   "How do I register a charity?"
+  ],
+  "ask_ar": [
+   "لمن تكون حضانة الأطفال؟",
+   "كيف أسجل جمعية خيرية؟"
+  ]
+ },
+ {
+  "id": "courts",
+  "en": "Contracts, courts and disputes",
+  "ar": "العقود والمحاكم والنزاعات",
+  "say": "Contracts, evidence, enforcement, lawyers",
+  "say_ar": "العقود والإثبات والتنفيذ والمحاماة",
+  "words": [
+   "المعاملات المدنيه",
+   "الاثبات",
+   "التنفيذ",
+   "المرافعات",
+   "المحاكم",
+   "التحكيم",
+   "المحاماه",
+   "التكاليف القضائيه",
+   "التوثيق",
+   "القضاء",
+   "المظالم"
+  ],
+  "ask": [
+   "When can a contract be cancelled?",
+   "Are WhatsApp messages evidence?"
+  ],
+  "ask_ar": [
+   "متى يمكن فسخ العقد؟",
+   "هل رسائل واتساب دليل إثبات؟"
+  ]
+ },
+ {
+  "id": "crime",
+  "en": "Crime and public safety",
+  "ar": "الجرائم والسلامة العامة",
+  "say": "Fraud, bribery, harassment, police powers",
+  "say_ar": "الاحتيال والرشوة والتحرش والإجراءات الجزائية",
+  "words": [
+   "الجزائيه",
+   "الجزائي",
+   "مكافحه",
+   "الرشوه",
+   "الاحتيال",
+   "السجن",
+   "الدفاع المدني",
+   "الذوق العام",
+   "المبلغين",
+   "الطوارئ",
+   "الحراسه"
+  ],
+  "ask": [
+   "What are my rights if I am arrested?",
+   "How do I report harassment?"
+  ],
+  "ask_ar": [
+   "ما حقوقي إذا أُوقفت؟",
+   "كيف أبلغ عن التحرش؟"
+  ]
+ },
+ {
+  "id": "government",
+  "en": "Government contracts",
+  "ar": "المنافسات والعقود الحكومية",
+  "say": "Tenders, local content, privatisation",
+  "say_ar": "المنافسات والمحتوى المحلي والتخصيص",
+  "words": [
+   "المنافسات والمشتريات",
+   "المنافسات و المشتريات",
+   "التخصيص",
+   "المحتوي المحلي",
+   "الرقابه الماليه",
+   "ايرادات الدوله",
+   "كفاءه الانفاق"
+  ],
+  "ask": [
+   "How do I challenge a tender decision?",
+   "When can the government cancel a contract?"
+  ],
+  "ask_ar": [
+   "كيف أتظلم من نتيجة منافسة؟",
+   "متى يحق للجهة إنهاء العقد؟"
+  ]
+ },
+ {
+  "id": "military",
+  "en": "Military and security",
+  "ar": "العسكرية والأمن",
+  "say": "Service, weapons, military industry",
+  "say_ar": "الخدمة العسكرية والأسلحة والصناعات العسكرية",
+  "words": [
+   "العسكري",
+   "الاسلحه",
+   "الضباط",
+   "خدمه الافراد",
+   "المتفجرات",
+   "الشهداء"
+  ],
+  "ask": [
+   "Who can own a weapon?",
+   "What are the conditions for joining as an officer?"
+  ],
+  "ask_ar": [
+   "من يحق له امتلاك سلاح؟",
+   "ما شروط الالتحاق ضابطاً؟"
+  ]
+ }
+]
