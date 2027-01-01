@@ -46,7 +46,19 @@ function show(data) {
   $("passages").replaceChildren(...(used.length ? used : data.passages.slice(0, 4)).map(row));
   $("rest").replaceChildren(...(used.length ? rest : data.passages.slice(4)).map(row));
   $("restBox").hidden = !$("rest").children.length;
+  trace(data.steps || {});
   $("answerBox").hidden = false;
+}
+
+// The searches behind an answer, so anyone can see why these articles were read.
+function trace(steps) {
+  const name = (p) => `${w[`law_${p.source}`]} ${p.article}`;
+  const unique = (list) => [...new Set(list.map(name))].slice(0, 4).join(ar ? "، " : ", ");
+  const rows = [["t_keywords", steps.keywords && unique(steps.keywords)], ["t_meaning", steps.meaning && unique(steps.meaning)],
+    ["t_merged", steps.merged && unique(steps.merged)], ["t_read", steps.read && `${steps.read} / ${steps.searched}`],
+    ["t_check", steps.check && (steps.fault ? `${w.t_fixed} ${steps.fault}` : w.t_ok)]];
+  $("steps").replaceChildren(...rows.filter((r) => r[1]).flatMap(([key, value]) => [make("dt", w[key]), make("dd", value)]));
+  $("stepsBox").hidden = !$("steps").children.length;
 }
 
 async function ask() {

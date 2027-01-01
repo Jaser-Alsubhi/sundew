@@ -10,7 +10,7 @@
 <div class="under">
 <button id="go" class="main">{{ w.go }}</button>
 <button type="button" class="line" id="paste" hidden>{{ w.paste }}</button>
-<label class="file line"><input type="file" id="file" accept=".pdf,.docx,.txt,.md"><span>{{ w.file }}</span></label>
+<label class="file line"><input type="file" id="file" accept=".pdf,.docx,.odt,.rtf,.html,.htm,.txt,.md,image/*"><span>{{ w.file }}</span></label>
 </div>
 <p id="say" class="say" role="status"></p>
 <p class="tries">{{ w.try }} {% for s in samples %}<button type="button" class="link" data-sample="{{ s.id }}">{{ s.name }}</button> {% endfor %}</p>

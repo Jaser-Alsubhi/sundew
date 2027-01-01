@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ w.n_breach }} | Sundew{% endblock %}
+{% block main %}
+<section class="page">
+<h1>{% if ar %}تسربت بيانات؟ أمامك 72 ساعة.{% else %}Data leaked? You have 72 hours.{% endif %}</h1>
+<p class="lead">{% if ar %}إذا كان التسرب قد يضر الناس، فعلى الشركة إبلاغ سدايا خلال 72 ساعة من علمها به، وإبلاغ المتأثرين دون تأخير.{% else %}If a breach may harm people, the company has to tell SDAIA within 72 hours of finding out, and tell the people affected without delay.{% endif %} <a href="{{ base }}/law#regulation-24">{% if ar %}اللائحة، المادة 24{% else %}Implementing Regulation, Article 24{% endif %}</a></p>
+<p class="clock" id="clock" role="timer" aria-live="off"></p>
+<p class="quiet" id="until"></p>
+<div class="letter">
+<form id="letterForm">
+<label for="knew" style="margin-top:0">{% if ar %}متى علمتم به؟{% else %}When did you find out?{% endif %}</label><input id="knew" type="datetime-local">
+{% for id, en, arabic in (("company", "Company name", "اسم الشركة"), ("happened", "What happened, and when", "ماذا حدث ومتى"), ("kinds", "What kind of data", "ما نوع البيانات"), ("people", "How many people, roughly", "كم شخصاً تقريباً"), ("risks", "What harm could follow", "ما الضرر المحتمل"), ("done", "What you have done so far", "ماذا فعلتم حتى الآن"), ("next", "What you will change so it does not happen again", "ماذا ستغيرون حتى لا يتكرر"), ("advice", "What people should do now", "ماذا ينبغي أن يفعل المتأثرون"), ("contact", "Who to contact", "جهة التواصل")) %}
+<label for="{{ id }}">{{ arabic if ar else en }}</label><input id="{{ id }}" autocomplete="off" dir="auto">
+{% endfor %}
+<label for="tongue">{% if ar %}لغة الإشعار{% else %}Language of the notices{% endif %}</label>
+<select id="tongue"><option value="ar"{% if ar %} selected{% endif %}>العربية</option><option value="en"{% if not ar %} selected{% endif %}>English</option></select>
+<p class="quiet">{% if ar %}يُكتب كل شيء في متصفحك، ولا يُرسل شيء إلينا.{% else %}Everything is written in your own browser. Nothing is sent to us.{% endif %}</p>
+</form>
+<div class="stay">
+<h2>{% if ar %}إلى سدايا{% else %}To SDAIA{% endif %}</h2>
+<pre id="authority"></pre><button type="button" class="line small" data-copy="authority">{{ w.r_copy }}</button>
+<h2 style="margin-top:2rem">{% if ar %}إلى المتأثرين{% else %}To the people affected{% endif %}</h2>
+<pre id="affected"></pre><button type="button" class="line small" data-copy="affected">{{ w.r_copy }}</button>
+</div>
+</div>
+<p class="quiet">{% if ar %}إن لم تكتمل المعلومات خلال 72 ساعة فأبلغ بما لديك وأكمل الباقي لاحقاً مع بيان سبب التأخير. واحتفظ بنسخة من كل شيء. وقد تلزمك جهات أخرى مثل الهيئة الوطنية للأمن السيبراني بإبلاغها أيضاً. هذا ليس استشارة قانونية.{% else %}If you do not know everything within 72 hours, report what you know and send the rest later with the reason for the delay. Keep a copy of everything. Other bodies, such as the National Cybersecurity Authority, may need their own report. This is not legal advice.{% endif %}</p>
+</section>
+{% endblock %}
+{% block script %}<script src="/static/breach.js" defer></script>{% endblock %}

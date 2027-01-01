@@ -65,12 +65,14 @@ def queries(question: str, ask=None) -> list[str]:
     return [question] + [line for line in extra if line][:2]
 
 
-def retrieve(question: str, index, ask=None, limit: int = 10, rewrite: bool = False, reorder: bool = False) -> list[tuple]:
-    """(chunk, how it was found) pairs, best first."""
+def retrieve(question: str, index, ask=None, limit: int = 10, rewrite: bool = False, reorder: bool = False, steps: dict | None = None) -> list[tuple]:
+    """(chunk, how it was found) pairs, best first. steps, if given, is filled with what each search put on top."""
     how, rankings = {}, []
     for ranks in index.rankings(queries(question, ask if rewrite else None)):
         for name, ranking in ranks:
             rankings.append(ranking)
+            if steps is not None:
+                steps.setdefault(name, [_place(index.chunks[i]) for i in ranking[:5]])
             for i in ranking:
                 how.setdefault(i, set()).add(name)
     order = merge(*rankings)[:40]
@@ -78,7 +80,13 @@ def retrieve(question: str, index, ask=None, limit: int = 10, rewrite: bool = Fa
         order = rerank(question, index.texts, order[:24], ask)
     found = [(index.chunks[i], sorted(how[i])) for i in index.spread(order, limit)]
     linked = index.linked([c for c, _ in found[:3]])
+    if steps is not None:
+        steps.update(searched=len(index.chunks), merged=[_place(c) for c, _ in found[:5]])
     return found + [(c, ["linked article"]) for c in linked if c.part == 1][:2]
+
+
+def _place(chunk) -> dict:
+    return {"source": chunk.source, "article": chunk.article}
 
 
 def whole(found: list[tuple], index, articles: int = 5, limit: int = 40) -> list[tuple]:
@@ -120,12 +128,13 @@ def supported(text: str, passages: list[dict]) -> bool:
 
 def answer(question: str, index, ask=None) -> dict:
     question = redact(tidy(question))
-    found = retrieve(question, index, ask)
+    steps = {}
+    found = retrieve(question, index, ask, steps=steps)
     if ask:
         found = whole(found, index)
     passages = [{"n": n, "source": c.source, "article": c.article, "title": c.title, "lead": c.lead, "text": c.text,
                  "found_by": how} for n, (c, how) in enumerate(found, 1)]
-    result = {"mode": "ai" if ask else "search only", "answer": "", "found": False, "passages": passages}
+    result = {"mode": "ai" if ask else "search only", "answer": "", "found": False, "passages": passages, "steps": steps}
     if not ask:
         return result
     listing = "\n".join(f"[{p['n']}] {NAMES.get(p['source'], p['source'])}, Article {p['article']}. {p['lead']} {p['text']}"
@@ -134,6 +143,7 @@ def answer(question: str, index, ask=None) -> dict:
     prompt = ANSWER.format(passages=listing, question=question, language=language)
     text = _read(ask(prompt))
     fault = check(text, question, passages, ask) if text else ""
+    steps.update(read=len(passages), articles=len({(p["source"], p["article"]) for p in passages}), check=bool(text), fault=fault)
     if fault:  # one chance to put it right, then nothing is shown
         text = _read(ask(prompt + REPAIR.format(answer=text, fault=fault)))
     result["found"] = supported(text, passages)

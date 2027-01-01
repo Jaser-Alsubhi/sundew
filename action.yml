@@ -1,0 +1,26 @@
+# Lets a company check its privacy policy on every change:
+#   - uses: Jaser-Alsubhi/sundew@main
+#     with: { policy: docs/privacy.md }
+name: Sundew
+description: Checks a privacy policy against Saudi data protection law and fails when a promise breaks it
+branding: { icon: shield, color: red }
+inputs:
+  policy:
+    description: The policy file (PDF, Word, Markdown or text) or the address of the website
+    required: true
+  key:
+    description: A Gemini API key for the full check. Without one the written rules run
+    default: ""
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with: { python-version: "3.12" }
+    - shell: bash
+      run: pip install -q -r "$GITHUB_ACTION_PATH/requirements.txt"
+    - shell: bash
+      env:
+        LLM_API_KEY: ${{ inputs.key }}
+        POLICY: ${{ inputs.policy }}
+        PYTHONPATH: ${{ github.action_path }}
+      run: python -m sundew check "$POLICY" --strict

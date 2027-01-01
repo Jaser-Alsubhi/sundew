@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ w.n_write }} | Sundew{% endblock %}
+{% block main %}
+<section class="page">
+<h1>{% if ar %}اكتب سياسة خصوصية تغطي ما يطلبه النظام{% else %}Write a policy that covers what the law asks{% endif %}</h1>
+<p class="lead">{% if ar %}أجب عما تعرفه، وسيظهر ما بقي بين [أقواس]. اكتب الحقيقة فقط: السياسة وعد، والوعد الخاطئ أسوأ من الناقص.{% else %}Answer what you know. Anything left shows up in [brackets]. Only write what is true: a policy is a promise, and a false one is worse than a missing one.{% endif %}</p>
+<div class="letter">
+<form id="letterForm">
+{% macro text(id, en, arabic) %}<label for="{{ id }}">{{ arabic if ar else en }}</label><input id="{{ id }}" autocomplete="off" dir="auto">{% endmacro %}
+{% macro picks(id, en, arabic) %}<fieldset><legend>{{ arabic if ar else en }}</legend><div id="{{ id }}" class="picks"></div><input id="{{ id }}More" autocomplete="off" dir="auto" aria-label="{{ 'أخرى' if ar else 'Anything else' }}" placeholder="{{ 'أخرى' if ar else 'Anything else' }}"></fieldset>{% endmacro %}
+<label for="tongue" style="margin-top:0">{% if ar %}لغة السياسة{% else %}Language of the policy{% endif %}</label>
+<select id="tongue"><option value="ar"{% if ar %} selected{% endif %}>العربية</option><option value="en"{% if not ar %} selected{% endif %}>English</option></select>
+{{ text("company", "Company name", "اسم الشركة") }}
+{{ text("address", "Address", "العنوان") }}
+{{ text("contact", "Email or phone for privacy questions", "بريد أو هاتف لأسئلة الخصوصية") }}
+{{ picks("data", "What do you collect?", "ماذا تجمع؟") }}
+{{ text("optional", "Which of it is optional, if any", "ما الاختياري منها، إن وُجد") }}
+{{ picks("how", "How do you collect it?", "كيف تجمعها؟") }}
+{{ picks("why", "What is it for?", "لماذا؟") }}
+{{ picks("who", "Who else receives it?", "من يستلمها غيركم؟") }}
+{{ text("abroad", "Countries it leaves the Kingdom for, if any", "الدول التي تُنقل إليها خارج المملكة، إن وُجدت") }}
+{{ text("keep", "How long do you keep it?", "كم تحتفظ بها؟") }}
+{{ text("officer", "Data protection officer, if you have one", "مسؤول حماية البيانات، إن وُجد") }}
+<p class="quiet">{% if ar %}تُكتب السياسة في متصفحك، ولا يصلنا ما تكتبه إلا إذا ضغطت زر الفحص.{% else %}The policy is written in your own browser. Nothing reaches us unless you press the check button.{% endif %}</p>
+</form>
+<div class="stay">
+<div class="acts">
+<button type="button" class="main" id="checkIt">{% if ar %}افحصها الآن{% else %}Check it now{% endif %}</button>
+<button type="button" class="line" id="copyLetter">{% if ar %}نسخ{% else %}Copy{% endif %}</button>
+<button type="button" class="line" id="word">{% if ar %}تنزيل لبرنامج Word{% else %}Download for Word{% endif %}</button>
+</div>
+<pre id="letter"></pre>
+</div>
+</div>
+<p class="quiet">{{ w.legal }}</p>
+</section>
+{% endblock %}
+{% block script %}<script src="/static/write.js" defer></script>{% endblock %}
