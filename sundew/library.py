@@ -25,7 +25,7 @@ from sundew.text import _bare, normalise, squash, tokens, within
 
 FILE = DATA / "library" / "laws.json.gz"
 OPEN = DATA / "library" / "open"  # the site offers the wider laws only once this file exists, after the tests
-WHOLE = 14_000  # a law shorter than this is read from the first article to the last
+WHOLE = 32_000  # a law shorter than this is read from the first article to the last
 LONGEST = 2600  # characters of one article given to the model
 _COMMON = set("من في علي الي عن ان او ما لا كل هذا هذه ذلك تلك التي الذي الذين بعد قبل عند مع اي غير كان يكون تكون وفق وفقا بموجب يجب يجوز وذلك "
               "المنصوص عليها عليه فيها فيه منها منه بها به لها له هو هي ثم قد اذا الا".split())
@@ -201,7 +201,7 @@ class Library:
                 out.append(i)
         out = out[:limit]
         for place, law in enumerate(laws[:4]):  # the laws named first are read more closely
-            out += [i for i in self.inside(law, queries, *((deep // 2, WHOLE // 3) if place else (deep, WHOLE))) if i not in out]
+            out += [i for i in self.inside(law, queries, *((deep // 2, WHOLE // 6) if place else (deep, WHOLE))) if i not in out]
         return [self.passages[i] for i in out]
 
 

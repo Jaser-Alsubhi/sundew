@@ -18,7 +18,19 @@ for (const id of ["hd", "hm", "hy"]) $(id).oninput = fromHijri;
 $("day").oninput = fromGregorian;
 let dates = [];
 try { dates = JSON.parse(localStorage.getItem("deadlines")) || []; } catch { /* storage is off */ }
-const keep = () => { try { localStorage.setItem("deadlines", JSON.stringify(dates)); } catch { /* storage is off */ } };
+const keep = () => {
+  try { localStorage.setItem("deadlines", JSON.stringify(dates)); } catch { /* storage is off */ }
+  if (document.body.dataset.signed) fetch("/api/account/items", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind: "dates", body: JSON.stringify(dates) }) }).catch(() => {});
+};
+// Signed in, the dates follow the person. What is on this device is added to what the account already holds.
+async function join() {
+  const reply = await fetch("/api/account/items/dates", { cache: "no-store" }).catch(() => null);
+  if (!reply || (!reply.ok && reply.status !== 404)) return;
+  const theirs = reply.ok ? JSON.parse((await reply.json()).body) : [], same = (a) => `${a.id} ${a.day}`, known = new Set(theirs.map(same)), new_ = dates.filter((d) => !known.has(same(d)));
+  dates = [...theirs, ...new_];
+  draw();
+  if (new_.length) keep();
+}
 for (const [id, name] of Object.entries(GROUPS)) {
   const group = make("optgroup");
   group.label = name;
@@ -59,3 +71,4 @@ const wanted = new URLSearchParams(location.search).get("what");
 if (EVENTS.some((e) => e.id === wanted)) $("what").value = wanted;
 label();
 draw();
+if (document.body.dataset.signed) join();

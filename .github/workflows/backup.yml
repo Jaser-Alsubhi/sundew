@@ -1,0 +1,27 @@
+# A copy of the accounts database every night, encrypted before it leaves the machine, kept for thirty days.
+# Restore: openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in accounts.sql.enc -pass env:BACKUP_KEY | psql "$DATABASE_URL"
+name: backup
+on:
+  schedule: [{ cron: "40 0 * * *" }]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      BACKUP_KEY: ${{ secrets.BACKUP_KEY }}
+    steps:
+      - id: on
+        run: '[ -n "$DATABASE_URL" ] && [ -n "$BACKUP_KEY" ] && echo "yes=1" >> "$GITHUB_OUTPUT" || echo "Accounts are not switched on yet."'
+      - if: steps.on.outputs.yes
+        run: |
+          set -o pipefail
+          docker run --rm -e DATABASE_URL postgres:17-alpine sh -c 'pg_dump --no-owner --clean --if-exists "$DATABASE_URL"' \
+            | openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -pass env:BACKUP_KEY -out accounts.sql.enc
+          # A backup nobody has opened is only a hope, so it is opened here.
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:BACKUP_KEY -in accounts.sql.enc | grep -q "CREATE TABLE public.users"
+      - if: steps.on.outputs.yes
+        uses: actions/upload-artifact@v4
+        with: { name: accounts, path: accounts.sql.enc, retention-days: 30 }

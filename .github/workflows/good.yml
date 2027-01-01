@@ -1,0 +1,22 @@
+# After a push passes its tests and is live, the version is marked as good. «Go back» returns to the last such mark.
+name: mark good version
+on:
+  workflow_run: { workflows: [ci], types: [completed], branches: [main] }
+permissions:
+  contents: write
+jobs:
+  mark:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.event.workflow_run.head_sha }}" }
+      - name: Wait for it to be live and well
+        run: |
+          for i in $(seq 40); do
+            state=$(curl -s --max-time 60 https://sundew.onrender.com/health)
+            [ "$(echo "$state" | jq -r '.version // empty' 2>/dev/null)" = "$(git rev-parse HEAD)" ] && [ "$(echo "$state" | jq .faults)" = 0 ] && exit 0
+            sleep 15
+          done
+          echo "This version never went live, or it had errors." && exit 1
+      - run: git tag -f good && git push -f origin good

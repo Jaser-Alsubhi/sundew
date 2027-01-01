@@ -22,7 +22,7 @@
 <link rel="preload" href="/static/fonts/{{ 'arabic-bold' if ar else 'display' }}.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/static/style.css">
 </head>
-<body class="p-{{ name }}">
+<body class="p-{{ name }}"{% if accounts %} data-account="1"{% if signed %} data-signed="1"{% endif %}{% endif %}>
 <a class="skip" href="#main">{{ w.skip }}</a>
 <header class="top">
 <a class="brand" href="{{ base or '/' }}"><img src="/static/logo.svg" alt="" width="38" height="38">Sundew</a>
@@ -32,7 +32,8 @@
 <a href="{{ base or '/' }}#rights">{{ w.g_rights }}</a>
 <a href="{{ base or '/' }}#business">{{ w.g_business }}</a>
 <a href="{{ base or '/' }}#laws">{{ w.g_laws }}</a>
-</nav>
+{% if accounts %}<a href="{{ base }}/account" class="mine"{% if name == "account" %} aria-current="page"{% endif %}>{% if signed %}{{ "حسابي" if ar else "My account" }}{% else %}{{ "تسجيل الدخول" if ar else "Sign in" }}{% endif %}</a>
+{% endif %}</nav>
 {% set there = other if name != "missing" else ("/" if ar else "/ar") %}
 <div class="switch" dir="ltr">
 <a {% if ar %}href="{{ there }}"{% else %}aria-current="true"{% endif %} lang="en">EN</a>

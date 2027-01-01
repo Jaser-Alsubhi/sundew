@@ -1,7 +1,11 @@
-fastapi==0.115.6
-uvicorn==0.34.0
-jinja2==3.1.5
+fastapi==0.170.9
+starlette==1.11.2
+uvicorn==0.58.0
+jinja2==3.1.6
 numpy==2.2.1
-httpx==0.28.1
-pypdf==6.21.4
-pytest==8.3.4
+httpx==0.29.0
+pypdf==7.4.2
+pytest==9.2.0
+psycopg[binary]==3.2.13
+cryptography==51.0.1
+segno==1.6.6
