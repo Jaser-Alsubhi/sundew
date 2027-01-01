@@ -16,6 +16,8 @@ from sundew.page import Unreadable, text_from
 from sundew.search import Index, saved_vectors
 from sundew.site import visit
 
+SAID = {"seen": "no policy to compare it with", "hinted": "only hinted at", "silent": "the policy never mentions it"}
+
 
 def _index() -> Index:
     chunks = load()
@@ -38,9 +40,9 @@ def check(target: str, strict: bool) -> int:
         text = site["text"]
         for d in site["does"]:
             if d["status"] != "named":
-                print(f"NOT ADMITTED  {d['name']}: {'only hinted at' if d['status'] == 'hinted' else 'the policy never mentions it'}")
+                print(f"ON THE SITE  {d['name']}: {SAID[d['status']]}")
         if not text:
-            print("No privacy policy was found there.")
+            print("No privacy policy could be read there.")
             return 1
     result = audit(text, llm.ask_any if llm.available() else None, _index() if llm.available() else None)
     for c in result["conflicts"]:
