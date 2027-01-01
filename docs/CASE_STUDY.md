@@ -8,7 +8,7 @@
 
 - A library of 568 laws and regulations in force, 18,284 articles, each with its amendments and the day they took effect.
 - A contract checker that returns the document with fixes as tracked changes, on the site and inside Microsoft Word.
-- About fifty tools on top. Roughly half use no AI.
+- 48 tools on top. Roughly half use no AI.
 
 ## Decisions that mattered
 
@@ -25,6 +25,14 @@
 ## Results
 
 <!-- duel -->
+The same questions and the same three bad contracts, given to Sundew and to the same AI with no law in front of it. Both were asked to name the article ([`duel.py`](../sundew/duel.py)).
+
+| | Right answer | And the right article | Unlawful terms caught, with the article |
+|---|---|---|---|
+| **Sundew** | 33 of 34 | **32 of 34** | **12 of 14** |
+| The same AI on its own | 31 of 34 | 12 of 34 | 8 of 14 |
+
+The plain AI often knows the answer. In 19 of its 31 right answers, though, the article it gives is wrong or missing. We wrote the questions and contracts ourselves, and this was a separate run from the 34 of 34 exam: the model does not answer identically twice.
 <!-- /duel -->
 
 - 34 of 34 exam questions answered with the right article, and 6 of 6 that the law does not answer were refused.

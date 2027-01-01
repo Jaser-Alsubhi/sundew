@@ -750,3 +750,4 @@ textarea.drop { border-color: var(--leaf); outline: 2px dashed var(--leaf); outl
 .bars { list-style: none; margin: 0; padding: 0; } .bars li { display: grid; grid-template-columns: 11rem 1fr 2rem; gap: 1rem; align-items: center; padding: .55rem 0; }
 .bars i { height: 12px; background: var(--deep); border-radius: 9px; overflow: hidden; } .bars b { display: block; height: 100%; background: var(--dew); } .bars em { font-style: normal; font-weight: 600; }
 @media (max-width: 40rem) { .bars li { grid-template-columns: 9rem 1fr 1.6rem; gap: .6rem; } }
+.count { display: flex; align-items: center; gap: 1rem; } .count b { margin: 0; min-width: 1.15em; line-height: 1; }

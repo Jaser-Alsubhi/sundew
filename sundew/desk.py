@@ -81,7 +81,7 @@ Reply with JSON only, every sentence in {language} except quotes:
 "steps": [{{"when": "today" | "week" | "later", "do": "one clear action", "tool": "the address of a page above that does this step, or empty"}}],
 "keep": ["one paper, message or photo worth keeping"],
 "missing": "the one fact that would change this plan most, as a question, or empty"}}
-Put first what they can get for themselves: money back, repair, compensation, a notice, a deadline. Punishing the other side comes after, if at all. Two to four rights and three to six steps, in order. Be honest when they are in the wrong. Never promise a result, and never invent an office, a phone number or a website."""
+Put first what they can get for themselves: money back, repair, compensation, a notice, a deadline. Punishing the other side comes after, if at all. Two to four rights and three to six steps, in order. Check who each law covers before using it: a rule for traders, companies or brokers does not reach a deal between two private people. Be honest when they are in the wrong. Never promise a result, and never invent an office, a phone number or a website."""
 
 
 def solve(story: str, library: Library, ask, language: str = "") -> dict:
@@ -92,7 +92,7 @@ def solve(story: str, library: Library, ask, language: str = "") -> dict:
     if not any(r.get("say") and cite(r, found) for r in rows(said, "rights")):  # a plan that rests on nothing gets one more try
         said = read(ask(prompt + "\nYour last try had no usable law_quote. Copy each one letter by letter from the passage whose number you give, in Arabic, ten to thirty words.")) or said
     rights = [{"say": str(r["say"]), **public(c)} for r in rows(said, "rights") if r.get("say") and (c := cite(r, found)) and steady(str(r["say"]), c["now"], story)]
-    steps = [{"when": s["when"] if s.get("when") in ("today", "week", "later") else "week", "do": str(s["do"]), "tool": s["tool"] if s.get("tool") in TOOLS else ""} for s in rows(said, "steps") if s.get("do")]
+    steps = [{"when": s["when"] if s.get("when") in ("today", "week", "later") else "week", "do": str(s["do"]), "tool": s["tool"] if s.get("tool") in TOOLS and s["tool"] != "/solve" else ""} for s in rows(said, "steps") if s.get("do")]
     return {"short": str(said.get("short") or ""), "rights": rights[:5], "steps": sorted(steps, key=lambda s: ("today", "week", "later").index(s["when"]))[:7],
             "keep": [str(k) for k in said.get("keep") or [] if k][:5], "missing": str(said.get("missing") or "")}
 
