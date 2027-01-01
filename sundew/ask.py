@@ -15,6 +15,9 @@ from sundew.text import normalise
 NOT_FOUND = "The law loaded here does not answer this."
 NOT_FOUND_AR = "نصوص النظام المتاحة هنا لا تجيب عن هذا السؤال."
 
+TERMS = ("إتلاف (destruction), الإفصاح (disclosure), المعالجة (processing), جهة التحكم (controller), جهة المعالجة (processor), "
+         "صاحب البيانات الشخصية (data subject), البيانات الحساسة (sensitive data), الجهة المختصة (competent authority)")
+
 REWRITE = """Rewrite this question twice as short English search queries, using the wording a data protection law
 would use. One per line, nothing else.
 Question: {question}"""
@@ -127,7 +130,7 @@ def answer(question: str, index, ask=None) -> dict:
         return result
     listing = "\n".join(f"[{p['n']}] {NAMES.get(p['source'], p['source'])}, Article {p['article']}. {p['lead']} {p['text']}"
                         for p in passages)
-    language = "Arabic" if arabic(question) else "English"
+    language = f"Arabic, with the Saudi law's own words: {TERMS}" if arabic(question) else "English"
     prompt = ANSWER.format(passages=listing, question=question, language=language)
     text = _read(ask(prompt))
     fault = check(text, question, passages, ask) if text else ""
