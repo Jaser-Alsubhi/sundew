@@ -800,3 +800,6 @@ textarea.drop { border-color: var(--leaf); outline: 2px dashed var(--leaf); outl
 .pickgroup { position: relative; } .pickgroup button { position: relative; } .pickgroup .pill { position: absolute; top: .35rem; bottom: .35rem; left: 0; width: 0; border-radius: 999px; background: var(--leaf); }
 .pickgroup.slides [aria-pressed="true"], .pickgroup.slides [aria-pressed="true"]:hover { background: none; }
 @media (prefers-reduced-motion: no-preference) { .pickgroup .pill.go { transition: transform .42s var(--ease), width .42s var(--ease); } }
+
+/* The demo */
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 18px; background: #4b1230; margin: 1.4rem 0 1.6rem; }

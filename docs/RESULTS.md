@@ -2,6 +2,17 @@
 
 Written by `python -m sundew.report` from [`data/scores.json`](../data/scores.json). How the tests work is explained in [HOW_IT_WORKS.md](HOW_IT_WORKS.md#testing).
 
+## The library of laws
+
+The same questions and the same three bad contracts, given to Sundew and to the same AI with no law in front of it. Both were asked to name the article ([`duel.py`](../sundew/duel.py)).
+
+| | Right answer | And the right article | Unlawful terms caught, with the article |
+|---|---|---|---|
+| **Sundew** | 33 of 34 | **32 of 34** | **12 of 14** |
+| The same AI on its own | 31 of 34 | 12 of 34 | 8 of 14 |
+
+The plain AI often knows the answer. In 19 of its 31 right answers, though, the article it gives is wrong or missing. We wrote the questions and contracts ourselves, and this was a separate run from the 34 of 34 exam: the model does not answer identically twice.
+
 ## Checking policies
 
 Each cell shows the share, the count and the 95% range. For *good items wrongly flagged*, lower is better.
