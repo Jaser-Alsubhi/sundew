@@ -71,6 +71,7 @@ def test_a_slow_or_failing_model_is_overtaken(monkeypatch):
         time.sleep(speed[name])
         return name
     monkeypatch.setattr(llm, "ask", ask)
+    monkeypatch.setattr(llm, "PAUSE", 0)
     assert llm.ask_any("x", patience=.05) == "gemini-3.8-flash" and llm.ask_any("x", patience=2) == "gemini-3.5-flash-lite"
     speed.update(dict.fromkeys(speed))
     with pytest.raises(llm.Busy):
