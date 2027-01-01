@@ -5,46 +5,33 @@
 <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-c5dc5c" alt="MIT licence"></a>
 </p>
 
-Sundew checks a privacy policy against Saudi Arabia's Personal Data Protection Law, in Arabic and English. It answers two questions:
+**Know where you stand.** Sundew holds a contract, a policy, a message or a question up against Saudi law, in Arabic and English, and shows the exact line it relies on.
 
-1. **What did the policy leave out?** Sixteen things the law requires a policy to say.
-2. **What does it promise that the law forbids?** For example, "we reply within 90 days" when the limit is 30.
-
-Give it a website, a file, a photo or the text. It can also write a corrected draft for you to finish.
-
-Around that sits a small kit:
-
-| | |
-|---|---|
-| **Says vs does** | Opens a website, finds its policy, and lists the trackers, forms and cookies the policy never mentions |
-| **Policy writer** | Turns a few answers into a full policy, in Arabic or English, and checks it |
-| **Letters** | Resignation, late salary, end of service pay, refunds and data requests, each with the article behind it |
-| **End of service calculator** | What a worker is owed on leaving, step by step. Runs in the browser and is tested against cases worked out by hand |
-| **Job contract builder** | Writes the contract in Arabic and English, and warns at once when a term breaks the Labour Law |
-| **Compare two contracts** | Point by point, quoting both. A point with an invented quote is dropped |
-| **What now, and deadlines** | The steps to take when something goes wrong, and the legal dates, saved to a calendar |
-| **Data leaked?** | A 72 hour clock, the notice to SDAIA and the message to the people affected |
-| **Does reject mean reject?** | A Chrome extension that watches which trackers a site calls before you answer its cookie banner, and after you say no |
-| **What did they change?** | A policy today against the copy the Internet Archive kept a year ago |
-| **Check an app** | The privacy label in the store against the policy |
-| **Data map, risk assessment** | The two records the law asks companies to write |
-| **Ask Sundew** | An assistant on every page that answers from the law or says it cannot. You can talk to it, and it can read its answer aloud |
-| **Anywhere** | Chrome extension, phone app with Share, AI assistants through MCP, command line, API and a [GitHub Action](action.yml) |
-| **Law watch** | Looks at the official documents every week and opens an issue when one changes. SDAIA's site often refuses GitHub's servers, and then it only says so |
-
-Every result comes with the exact sentence from the policy and the article behind it. You can also ask the law a question and get an answer with sources.
-
-**[Try it](https://sundew.onrender.com)** · [How it works](docs/HOW_IT_WORKS.md) · [Test results](docs/RESULTS.md)
+**[Try it](https://sundew.onrender.com)** · [Case study](docs/CASE_STUDY.md) · [How it works](docs/HOW_IT_WORKS.md) · [Test results](docs/RESULTS.md) · [Its mistakes](https://sundew.onrender.com/prove-us-wrong)
 
 ![A checked policy: the logo turns into the result](docs/result.png)
 
+It reads 568 laws and regulations in force, 18,284 articles, with every amendment. Nobody needs an account and no document is kept.
+
+| | |
+|---|---|
+| **Before you sign** | Contract check with a corrected copy back, Arabic against English, what if, what is missing, a clause writer, a signing room |
+| **When something happens** | A plan from your own words, is this true, scam check, chat to evidence, court papers, should I sue, deadlines, letters, practice for a hard talk |
+| **Your job** | What you have earned so far, two job offers compared, end of service, take-home pay |
+| **Running a company** | Health check, business guide, 50 contracts at once, a handbook people can ask, city fines, privacy policy tools |
+| **The laws** | A map of which laws lean on which, any law on any past date, what changed for you, the whole library |
+| **Anywhere** | Word add-in, Chrome extension, phone app, AI assistants through MCP, API, command line and a [GitHub Action](action.yml) |
+
+About half of it uses no AI at all. Dates, money and deadlines are worked out by ordinary code, in the browser, and tested against cases done by hand.
+
 ## Why it is hard
 
-The easy version of this pastes a policy into a chatbot. It sounds right and is often wrong, and nobody can tell which parts. Three ideas do most of the work here:
+Paste a contract into a chatbot and it sounds right. It is often wrong, and nobody can tell where. Four ideas do most of the work:
 
-- **Quotes are checked by code, not by the model.** For every finding the model must copy the words it relies on. If those words are not in the policy, or not in the law, the finding is dropped.
-- **Every sentence of the policy is a search query.** That is how a promise in one paragraph meets the one clause, out of 495, that forbids it.
-- **A second reading argues against the first, in both directions.** It attacks what was marked as covered and looks for what was marked as missing. Only what survives is shown as confirmed, and a third reading settles the disputes.
+- **Quotes are checked by code, not by the model.** For every finding the model copies the words it relies on. If they are not in the contract, or not in the law, the finding is dropped.
+- **Every sentence gets its own search.** A contract in English shares no word with a law in Arabic, so each clause is first put into the words an article would use.
+- **A second reader argues with the first.** It removes what the law allows, adds what was passed over, and repairs a suggested fix that is still unlawful.
+- **It refuses.** When no article settles a question, it says so.
 
 The name comes from a plant that ignores rain and curls around real food.
 
@@ -52,32 +39,35 @@ The name comes from a plant that ignores rain and curls around real food.
 
 ```mermaid
 flowchart LR
-  P[Policy] --> H[Hide personal details,<br>flag planted instructions]
-  H --> J[Judge 16 requirements]
-  H --> C[Look for forbidden promises]
-  R[16 written rules] --> C
-  L[(Law and 2 regulations<br>495 clauses)] --> S[Keyword + meaning search,<br>merged]
-  S --> C
-  L --> J
-  J --> Q[Check every quote<br>against the source]
-  C --> Q
-  Q --> A[Second reading<br>argues back]
-  A --> F[Findings with<br>confidence]
+  D[Contract or question] --> H[Hide personal details]
+  H --> P[Pick the laws,<br>write Arabic searches]
+  P --> S[(568 laws<br>18,284 articles)]
+  S --> J[Judge every sentence]
+  J --> A[Second reader<br>argues back]
+  A --> Q[Check every quote<br>and number by code]
+  Q --> F[Findings, each with<br>its article]
 ```
 
-| Part | What it does | File |
-|---|---|---|
-| Reading the law | One passage per clause. Each carries its article title and the sentence it hangs from | [`corpus.py`](sundew/corpus.py) |
-| Search | BM25 with an Arabic and English glossary, embeddings, reciprocal rank fusion, links between articles, optional re-ranking | [`search.py`](sundew/search.py) |
-| Missing items | One call judges all sixteen. Quotes are checked, then challenged | [`audit.py`](sundew/audit.py) |
-| Forbidden promises | Written rules plus a model that must quote both sides | [`conflicts.py`](sundew/conflicts.py) |
-| Questions | Finds clauses, reads whole articles. Every sentence needs a source, and a second call checks the meaning | [`ask.py`](sundew/ask.py) |
-| Websites | Opens public pages safely, finds the policy, compares it with the page's own code | [`page.py`](sundew/page.py) [`site.py`](sundew/site.py) |
-| For AI assistants | The same three tools over the Model Context Protocol | [`mcp.py`](web/mcp.py) |
-| Safety | Hides emails, phones, IDs, cards and IBANs. Removes invisible characters | [`safety.py`](sundew/safety.py) |
-| Testing | Planted faults, trick sentences, look-alikes, baselines | [`evaluate.py`](sundew/evaluate.py) |
+| Part | File |
+|---|---|
+| The law library, search and contract check | [`library.py`](sundew/library.py) |
+| Old wordings and amendments | [`past.py`](sundew/past.py) |
+| Which law names which | [`atlas.py`](sundew/atlas.py) |
+| Plans, clauses, evidence, scams, practice | [`desk.py`](sundew/desk.py) |
+| Rumours, and Arabic against English | [`claim.py`](sundew/claim.py) |
+| Court papers | [`court.py`](sundew/court.py) |
+| Privacy policies, article by article | [`audit.py`](sundew/audit.py) [`conflicts.py`](sundew/conflicts.py) |
+| Money, dates and signatures, in the browser | [`web/static/*.calc.js`](web/static) |
+| Hiding personal details | [`safety.py`](sundew/safety.py) |
 
 ## Results
+
+Exam on the whole library, 1 January 2027: **34 of 34** questions answered with the right article, and **6 of 6** that the law does not answer were refused. The questions are in [`questions.json`](data/library/questions.json).
+
+<!-- duel -->
+<!-- /duel -->
+
+The privacy check has its own, harder test:
 
 <!-- scores -->
 | | Missing items caught | Trick sentences caught | Illegal promises caught | Good items wrongly flagged |
@@ -93,29 +83,18 @@ Only the word check, which uses no AI, has been measured on this test so far. Th
 git clone https://github.com/Jaser-Alsubhi/sundew && cd sundew
 make setup
 make run        # http://localhost:8000
+make test       # no key needed
 ```
 
-It works without a key, using the word check and the written rules. For the full check, get a free [Gemini key](https://aistudio.google.com/apikey) and put it in the environment as `LLM_API_KEY`.
-
-```sh
-make test       # the tests, no key needed
-make score      # what can be measured without AI
-make score-ai   # everything, needs a key
-python -m sundew check shop.sa        # from the command line
-```
-
-With Docker: `docker build -t sundew . && docker run -p 8000:8000 -e LLM_API_KEY sundew`
-
-The API is described at `/api/docs` on the running site.
+Everything without AI works at once. For the rest, get a free [Gemini key](https://aistudio.google.com/apikey) and set it as `LLM_API_KEY`. With Docker: `docker build -t sundew . && docker run -p 8000:8000 -e LLM_API_KEY sundew`. The API is described at `/api/docs`.
 
 ## Limits
 
-- It reads what a policy says. It cannot know what a company does.
-- It uses SDAIA's official English text. The Arabic original is the binding one.
-- It does not cover sector rules (central bank, health, telecoms).
-- The test sentences are written by hand and shorter than real policies.
-- It is not legal advice, and it has no connection to SDAIA.
+- The library holds laws and some regulations. Most ministry rules and all court rulings are missing.
+- The exam has 40 questions. That is enough to catch a bad change, not enough to promise a rate.
+- The free AI has a daily limit. When it is used up, the tools without AI keep working.
+- It is not legal advice, and it has no connection to any authority.
 
 ## Licence
 
-Code: [MIT](LICENSE). The legal texts in `data/raw` are published by SDAIA.
+Code: [MIT](LICENSE). The laws are public texts from the Bureau of Experts, Balady and SDAIA.

@@ -20,6 +20,7 @@ GUIDE = """Pages of the site, by address:
 /map: a map of every Saudi law in force and which laws name which
 /company-check: a two minute yes or no check of a company's main legal duties, with what to fix first
 /sign: two people sign the same agreement from different places with one link, and any later change shows
+/study: what 24 well known Saudi websites load against what their privacy policies say
 /prove-us-wrong: the mistakes Sundew was caught making, how each was fixed, and how to report a new one
 /is-it-true: paste a rumour or something you were told about the law and see whether it is true
 /two-languages: a contract in Arabic and English, and every place where the two do not say the same
