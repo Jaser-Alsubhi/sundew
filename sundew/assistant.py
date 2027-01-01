@@ -19,6 +19,7 @@ GUIDE = """Pages of the site, by address:
 /rights: write a letter: resign, ask for late salary or end of service pay, get a refund, or see, correct or delete personal data
 /map: a map of every Saudi law in force and which laws name which
 /company-check: a two minute yes or no check of a company's main legal duties, with what to fix first
+/sign: two people sign the same agreement from different places with one link, and any later change shows
 /my-job: for someone still in a job: what they would be owed if they left today, and the next date when leaving pays more
 /two-offers: two job offers compared in money over the years, after insurance and end of service
 /should-i-sue: whether a claim is still in time, the court fee, who pays it, and what proof counts
