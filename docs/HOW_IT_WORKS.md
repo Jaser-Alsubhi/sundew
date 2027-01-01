@@ -1,6 +1,33 @@
 # How Sundew works
 
-This page explains the choices, including the ones that did not work at first.
+This page explains the choices, including the ones that did not work at first. Sundew has two engines: one for the whole library of Saudi laws, and an older one that knows the data protection law in depth.
+
+# The library: 550+ laws
+
+## Checking a contract
+
+1. **Hide.** Emails, phone numbers, ID, card and bank numbers are replaced before anything leaves the server.
+2. **Choose the laws.** The model sees the titles of every law and picks the ones that govern this document.
+3. **Search for each sentence.** Every sentence is first put into the words an Arabic article would use, then searched in the chosen laws, in the Civil Transactions Law and across the library.
+4. **Judge.** Sentences are read twenty at a time. Each one gets a verdict: breaks the law, watch out, in your favour, or ordinary.
+5. **Argue back.** A second reader gets the first list and the same articles. It drops what the law allows, adds what was passed over, and repairs a fix that is still unlawful.
+6. **Check by code.** Anything said to break the law has to carry the law's own words, and code looks for them in the article, word for word. If they are not there, the finding never reaches the screen.
+
+The risk number is a plain rule: 18 for each broken rule and 6 for each thing to watch, up to 100.
+
+## Answering a question
+
+The same search, then an answer that has to cite the articles it was given. Code checks the citations and every figure, including numbers written as Arabic words. An answer that fails gets one chance to be corrected. Otherwise Sundew says the law does not settle it.
+
+## Amendments
+
+Many articles were changed after the law was issued. An article always travels with its change, so an old number is never given as the current one. Where the new wording is not public, the reader is told. Old wordings are kept, which is how a law can be read as it stood on a past date.
+
+## No AI where a rule will do
+
+End of service pay, court fees, rent, inheritance, zakat and deadlines are ordinary functions in [`web/static/*.calc.js`](../web/static). They run in the browser, so those numbers never leave the phone.
+
+# The data protection engine
 
 ## Reading the law
 
@@ -64,12 +91,12 @@ A question is searched both ways, then the whole articles behind the best passag
 
 ## Speed and bad days
 
-The free model is sometimes overloaded, and one call can take over a minute.
+The model is sometimes overloaded, and one call can take over a minute.
 
 - The written rules answer at once, so the page shows their findings while the model is still reading.
 - If the main model fails or takes more than 15 seconds, a second and then a third start alongside it, and the first answer wins. The tests never do this, so a score always belongs to one model.
 - If none answers, the visitor gets the word check and is told so.
-- The embeddings of the law are kept in the repository. Making them takes six minutes on the free tier, and the host forgets everything when it sleeps.
+- The embeddings of the law are kept in the repository. Making them takes six minutes, and the host forgets everything when it sleeps.
 
 ## Testing
 

@@ -6,7 +6,7 @@
 <h1>{% if ar %}اعرف موقفك.{% else %}Know where you stand.{% endif %}</h1>
 <p class="lead">{% if ar %}يقرأ Sundew {% if library %}عقودك وسياساتك{% else %}السياسات والمواقع{% endif %} ويقارن كل جملة بالأنظمة السعودية، ويريك النصين جنباً إلى جنب.{% else %}Sundew reads {% if library %}your contracts and policies{% else %}policies and websites{% endif %}, holds every sentence up against Saudi law, and shows you both.{% endif %}</p>
 <a class="main big" href="{{ base }}/check">{{ w.n_check }}</a>
-<p class="quiet">{% if library %}{% if ar %}عقد أو سياسة أو موقع. دون تسجيل.{% else %}A contract, a policy or a website. No account needed.{% endif %}{% else %}{% if ar %}سياسة أو موقع اليوم، والعقود قريباً. دون تسجيل.{% else %}A policy or a website today, contracts soon. Free, no account.{% endif %}{% endif %}</p>
+<p class="quiet">{% if library %}{% if ar %}عقد أو سياسة أو موقع. دون تسجيل.{% else %}A contract, a policy or a website. No account needed.{% endif %}{% else %}{% if ar %}سياسة أو موقع اليوم، والعقود قريباً. دون تسجيل.{% else %}A policy or a website today, contracts soon. Free, no account.{% endif %}{% endif %} <a href="{{ base }}/demo">{{ "شاهده في 80 ثانية" if ar else "Watch it in 80 seconds" }}</a></p>
 </div>
 <img src="/static/logo.svg" alt="" width="300" height="300">
 </section>

@@ -47,7 +47,7 @@ SITE = os.environ.get("RENDER_EXTERNAL_URL", "http://localhost:8000")
 MAX_FILE = 5_000_000
 PER_MINUTE, PER_DAY = 10, 200
 PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "changes": "changes", "app": "app", "data-map": "datamap", "risk": "risk", "watchlist": "watchlist", "end-of-service": "reward", "deadlines": "deadlines", "what-now": "whatnow", "contract": "contract", "compare": "compare", "start-a-business": "business", "laws": "laws", "time-machine": "history", "my-job": "myjob", "study": "study", "solve": "solve", "what-if": "whatif", "whats-missing": "gaps", "clause": "clause", "chat-proof": "proof", "scam": "scam", "practise": "practise", "talk": "talk", "handbook": "handbook", "many": "many", "affects-me": "affects", "is-it-true": "istrue", "two-languages": "twins", "prove-us-wrong": "prove", "sign": "sign", "company-check": "checkup", "should-i-sue": "sue", "two-offers": "twojobs", "translate": "translate", "case": "case", "pay": "pay", "inheritance": "inheritance", "zakat": "zakat", "court": "court", "rent": "rent", "fines": "fines", "agreement": "agreement", "flight": "flight", "account": "account", "maintenance": "maintenance", "how-it-works": "how", "scores": "scores",
-         "about": "about", "privacy": "privacy", "terms": "terms"}
+         "about": "about", "privacy": "privacy", "terms": "terms", "demo": "demo"}
 log = logging.getLogger("uvicorn.error")
 SPENT = "Sundew has reached today's AI limit. It is back by 11 in the morning, Riyadh time. The tools that need no AI still work."
 _recent = defaultdict(list)
@@ -161,7 +161,7 @@ def samples() -> list[dict]:
 def numbers() -> dict:
     """What the front page boasts about. Counted here, never typed in, so it cannot drift from the truth."""
     laws = library.shown()
-    tools = [p for p, n in PAGES.items() if n not in ("start", "how", "scores", "about", "privacy", "terms", "account", "anywhere", "law", "laws", "prove", "study") and (laws.laws or n not in ("business", "history"))]
+    tools = [p for p, n in PAGES.items() if n not in ("start", "how", "scores", "about", "privacy", "terms", "account", "anywhere", "law", "laws", "prove", "study", "demo") and (laws.laws or n not in ("business", "history"))]
     clauses = sum(len(law["articles"]) for law in laws.laws) if laws.laws else len(load())
     return {"tools": len(tools), "laws": len(laws.laws) or 3, "clauses": clauses}
 

@@ -46,6 +46,9 @@ def full(scores: dict) -> str:
            "How the tests work is explained in [HOW_IT_WORKS.md](HOW_IT_WORKS.md#testing).", ""]
     if scores.get("about"):
         out += [f"Model: {scores['about']['model']}, {scores['about']['date']}.", ""]
+    duel = re.search(r"<!-- duel -->\n(.*?)<!-- /duel -->", (ROOT / "README.md").read_text(encoding="utf-8"), re.DOTALL)
+    if duel:
+        out += ["## The library of laws", "", duel.group(1).replace("](sundew/", "](../sundew/").strip(), ""]
     out += ["## Checking policies", "", "Each cell shows the share, the count and the 95% range. "
             "For *good items wrongly flagged*, lower is better.", "", table(scores["Checking a policy"], CHECKS), "",
             "## Finding the right article", "", "Forty questions, each with an article known to answer it.", "",
