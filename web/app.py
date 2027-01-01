@@ -26,6 +26,7 @@ from sundew.ask import answer
 from sundew.audit import audit, requirements
 from sundew.brief import brief
 from sundew.case import case
+from sundew.claim import judge, twins
 from sundew.court import draft
 from sundew.corpus import DATA, load, sources
 from sundew import past as wordings
@@ -44,7 +45,7 @@ HERE = Path(__file__).parent
 SITE = os.environ.get("RENDER_EXTERNAL_URL", "http://localhost:8000")
 MAX_FILE = 5_000_000
 PER_MINUTE, PER_DAY = 10, 200
-PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "changes": "changes", "app": "app", "data-map": "datamap", "risk": "risk", "watchlist": "watchlist", "end-of-service": "reward", "deadlines": "deadlines", "what-now": "whatnow", "contract": "contract", "compare": "compare", "start-a-business": "business", "laws": "laws", "time-machine": "history", "map": "map", "my-job": "myjob", "prove-us-wrong": "prove", "sign": "sign", "company-check": "checkup", "should-i-sue": "sue", "two-offers": "twojobs", "translate": "translate", "case": "case", "pay": "pay", "inheritance": "inheritance", "zakat": "zakat", "court": "court", "rent": "rent", "fines": "fines", "agreement": "agreement", "flight": "flight", "account": "account", "maintenance": "maintenance", "how-it-works": "how", "scores": "scores",
+PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "changes": "changes", "app": "app", "data-map": "datamap", "risk": "risk", "watchlist": "watchlist", "end-of-service": "reward", "deadlines": "deadlines", "what-now": "whatnow", "contract": "contract", "compare": "compare", "start-a-business": "business", "laws": "laws", "time-machine": "history", "map": "map", "my-job": "myjob", "is-it-true": "istrue", "two-languages": "twins", "prove-us-wrong": "prove", "sign": "sign", "company-check": "checkup", "should-i-sue": "sue", "two-offers": "twojobs", "translate": "translate", "case": "case", "pay": "pay", "inheritance": "inheritance", "zakat": "zakat", "court": "court", "rent": "rent", "fines": "fines", "agreement": "agreement", "flight": "flight", "account": "account", "maintenance": "maintenance", "how-it-works": "how", "scores": "scores",
          "about": "about", "privacy": "privacy", "terms": "terms"}
 log = logging.getLogger("uvicorn.error")
 SPENT = "Sundew has used up its free AI for today. It is back by 11 in the morning, Riyadh time. The tools that need no AI still work."
@@ -608,6 +609,29 @@ def court_paper(what: Paper, request: Request):
     if not laws.laws:
         raise HTTPException(503, "The wider laws are not loaded yet.")
     return draft(what.kind, what.story, what.wants, laws, busy_ask(), what.language)
+
+
+@app.post("/api/claim")
+def heard(question: Question, request: Request):
+    """Is a claim about Saudi law true? The answer comes with the article that settles it, or there is none."""
+    limit(request)
+    laws = library.load()
+    if not laws.laws:
+        raise HTTPException(503, "The wider laws are not loaded yet.")
+    return judge(question.text, laws, busy_ask())
+
+
+class Twins(BaseModel):
+    first: str = Field(min_length=40, max_length=60_000)
+    second: str = Field("", max_length=60_000)
+    language: str = Field("en", pattern="^(en|ar)$")
+
+
+@app.post("/api/twins")
+def two_languages(what: Twins, request: Request):
+    """Where the Arabic and the English of one contract do not say the same thing."""
+    limit(request)
+    return twins(what.first, what.second, busy_ask(), what.language)
 
 
 @app.post("/api/library/start")
