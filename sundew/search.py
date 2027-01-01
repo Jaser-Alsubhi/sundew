@@ -25,7 +25,7 @@ class Keyword:
         self.seen = Counter(word for d in self.docs for word in d)
         self.k1, self.b, self.glossary = k1, b, glossary
 
-    def rank(self, query: str, limit: int = 20) -> list[int]:
+    def rank(self, query: str, limit: int = 40) -> list[int]:
         own = set(tokens(query))
         scores = {}
         for word in set(expand(query)) if self.glossary else own:
@@ -47,11 +47,11 @@ class Meaning:
         self.embed = embed_query or embed
         self.vectors = _unit(np.array(embed(texts) if vectors is None else vectors, dtype=np.float32))
 
-    def rank_many(self, queries: list[str], limit: int = 20) -> list[list[int]]:
+    def rank_many(self, queries: list[str], limit: int = 40) -> list[list[int]]:
         scores = _unit(np.array(self.embed(queries), dtype=np.float32)) @ self.vectors.T
         return [[int(i) for i in np.argsort(-row, kind="stable")[:limit]] for row in scores]
 
-    def rank(self, query: str, limit: int = 20) -> list[int]:
+    def rank(self, query: str, limit: int = 40) -> list[int]:
         return self.rank_many([query], limit)[0]
 
 
@@ -107,12 +107,22 @@ class Index:
     def search_many(self, queries: list[str], limit: int = 5, ask=None, links: bool = False) -> list[list]:
         out = []
         for query, ranks in zip(queries, self.rankings(queries)):
-            order = merge(*(r for _, r in ranks))[:20]
+            order = merge(*(r for _, r in ranks))[:40]
             if ask and order:
-                order = rerank(query, self.texts, order, ask)
-            found = [self.chunks[i] for i in order[:limit]]
+                order = rerank(query, self.texts, order[:20], ask)
+            found = [self.chunks[i] for i in self.spread(order, limit)]
             out.append(found + self.linked(found)[:limit] if links else found)
         return out
+
+    def spread(self, order: list[int], limit: int, each: int = 3) -> list[int]:
+        """The best results, with at most three clauses from one article, so a long article cannot crowd out a short one."""
+        seen, out = Counter(), []
+        for i in order:
+            place = (self.chunks[i].source, self.chunks[i].article)
+            seen[place] += 1
+            if seen[place] <= each:
+                out.append(i)
+        return out[:limit]
 
     def linked(self, found: list) -> list:
         """Opening clauses of the articles that these passages point to."""

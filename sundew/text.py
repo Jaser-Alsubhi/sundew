@@ -50,17 +50,25 @@ def tokens(text: str) -> list[str]:
 @lru_cache
 def _glossary() -> dict:
     raw = json.loads(GLOSSARY.read_text(encoding="utf-8")) if GLOSSARY.exists() else {}
-    return {" ".join(tokens(term)): tokens(meaning) for term, meaning in raw.items()}
+    out = {" ".join(map(_bare, tokens(term))): tokens(meaning) for term, meaning in raw.items()}
+    return {**out, **{" ".join(tokens(term)): tokens(meaning) for term, meaning in raw.items()}}
+
+
+def _bare(word: str) -> str:
+    """Arabic joins "and", "by", "for" and "the" in front and "your", "our", "its" behind. Take them off."""
+    if word.isascii() or len(word) < 5:
+        return word
+    word = re.sub(r"^(?:و|ف)?(?:بال|لل|كال|ب|ل|ال)?(?=\w{3})", "", word)
+    return re.sub(r"(?<=\w{3})(?:كم|نا|ها|هم|ك|ي)$", "", word)
 
 
 def expand(query: str) -> list[str]:
     """Query words plus the law's own words for them, across both languages."""
     words, known = tokens(query), _glossary()
-    # Arabic joins "and", "by", "for" and "the" to the next word, so try the word without them too.
-    bare = [re.sub(r"^(?:و|ف)?(?:بال|لل|كال|ب|ل|ال)?", "", w) if not w.isascii() and len(w) > 4 else w for w in words]
     extra = []
-    for form in (words, bare):
+    for form in (words, [_bare(w) for w in words]):
         for size in (1, 2, 3):
             for i in range(len(form) - size + 1):
-                extra += known.get(" ".join(form[i:i + size]), [])
+                phrase = form[i:i + size]
+                extra += known.get(" ".join(phrase), known.get(" ".join(map(_bare, phrase)), []))
     return words + list(dict.fromkeys(extra))

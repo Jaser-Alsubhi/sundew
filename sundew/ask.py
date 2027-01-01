@@ -46,10 +46,10 @@ def retrieve(question: str, index, ask=None, limit: int = 10, rewrite: bool = Fa
             rankings.append(ranking)
             for i in ranking:
                 how.setdefault(i, set()).add(name)
-    order = merge(*rankings)[:24]
+    order = merge(*rankings)[:40]
     if ask and reorder and order:
-        order = rerank(question, index.texts, order, ask)
-    found = [(index.chunks[i], sorted(how[i])) for i in order[:limit]]
+        order = rerank(question, index.texts, order[:24], ask)
+    found = [(index.chunks[i], sorted(how[i])) for i in index.spread(order, limit)]
     linked = index.linked([c for c, _ in found[:3]])
     return found + [(c, ["linked article"]) for c in linked if c.part == 1][:2]
 

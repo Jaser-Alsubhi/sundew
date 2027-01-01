@@ -9,7 +9,7 @@ Each cell shows the share, the count and the 95% range. For *good items wrongly 
 | | Missing items caught | Trick sentences caught | Illegal promises caught | Good items wrongly flagged | Reported conflicts that were real |
 |---|---|---|---|---|---|
 | Word check, no AI | 87% (78/90, 78%–92%) | 63% (57/90, 53%–73%) | 8% (5/60, 4%–18%) | 72% (215/300, 66%–76%) | 100% (5/5, 57%–100%) |
-| Word check, no AI, Arabic | 68% (61/90, 58%–76%) | – | 0% (0/60, 0%–6%) | 67% (262/390, 62%–72%) | – |
+| Word check, no AI, Arabic | 76% (68/90, 66%–83%) | – | 0% (0/60, 0%–6%) | 67% (260/390, 62%–71%) | – |
 
 ## Finding the right article
 
