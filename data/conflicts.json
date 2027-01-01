@@ -59,7 +59,7 @@
    "(?:cannot|can not|may not|can't) (?:withdraw|revoke|cancel|take back)[^.\\n]{0,30}(?:consent|permission|agreement)|(?:consent|permission)[^.\\n]{0,30}(?:cannot|can not|may not|can't) (?:withdraw|revoke|cancel|take back)",
    "irrevocabl[ey][^.\\n]{0,30}consent",
    "(?:لا يمكنك|لا يجوز لك|لا يحق لك) (?:سحب|الرجوع عن|العدول عن)[^.\\n]{0,20}(?:موافق)",
-   "موافقتك[^.\\n]{0,20}(?:نهائية|غير قابلة)"
+   "موافق[^.\\n]{0,50}(?:نهائية|غير قابلة|لا رجعة|لا يمكن سحبها)"
   ],
   "limit": null
  },
@@ -246,7 +246,7 @@
   "why_ar": "لا يجوز استخدام البيانات الحساسة مثل البيانات الصحية في التسويق.",
   "patterns": [
    "(?<!not use )(?<!never use )(?:health|medical|genetic|biometric|religious)[^.\\n]{0,60}(?:to (?:market|advertise|promote)|for (?:marketing|advertising|promotion)|offers)",
-   "(?:الصحية|الطبية|الوراثية)[^.\\n]{0,40}(?:للتسويق|تسويقية|العروض|إعلانات)"
+   "(?:الصحية|الطبية|الوراثية|ملفك الطبي)[^.\\n]{0,50}(?:للتسويق|تسويق|عروض|العروض|إعلانات|دعاية)"
   ],
   "limit": null
  }

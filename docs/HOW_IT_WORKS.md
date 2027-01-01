@@ -10,7 +10,7 @@ The official PDFs are untidy: headings broken over two lines, list numbers in fu
 
 ## Search
 
-- **Keywords.** BM25 with light stemming. A hand-made glossary of about 170 entries maps everyday words, and Arabic ones, to the law's terms: "leak" and «تسرب» to *breach*, "fine" to *penalty*. A glossary word counts for 0.6 of a word the user typed.
+- **Keywords.** BM25 with light stemming. A hand-made glossary of about 190 entries maps everyday words, and Arabic ones, to the law's terms: "leak" and «تسرب» to *breach*, "fine" to *penalty*. A glossary word counts for 0.6 of a word the user typed.
 - **Meaning.** Gemini embeddings, 768 numbers per passage, compared by cosine. They work across Arabic and English.
 - **Merging.** Reciprocal rank fusion, so neither score has to be put on the other's scale.
 - **Links.** When an article says "subject to Article 16 of the Law", the linked article comes along. Links from a regulation to the law go to the law, not to the regulation's own article with the same number.
@@ -26,7 +26,7 @@ One call judges all sixteen and must quote the policy. Ordinary code then looks 
 Here search is essential, because a bad promise can touch any of 90 articles.
 
 1. **Written rules.** Sixteen patterns for well known problems, in both languages, each tied to a sentence of the law. A test checks that every one of those sentences is really in the law. They know the limits (30 days, 72 hours) and are not fooled by "we never sell your data".
-2. **The model.** Every sentence of the policy is a query. The best passages, up to forty, go to the model. It must quote the policy and the law, and both quotes are checked.
+2. **The model.** Every sentence of the policy is a query. The best passages go to the model, together with the clauses behind the written rules, because those forbid the commonest mistakes. An early version without them missed an Arabic clinic that used medical data for offers: Article 26 says "sensitive data" and never "medical". It must quote the policy and the law, and both quotes are checked.
 
 ## The second reading
 

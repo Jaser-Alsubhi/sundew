@@ -246,7 +246,7 @@ def on_site(address: str, policies: int, questions: int) -> dict:
             reply = httpx.post(f"{address.rstrip('/')}{path}", json={"text": text}, timeout=300)
             if reply.status_code == 200 and reply.json().get("mode") == "ai":
                 times.append(time.time() - began)
-                time.sleep(6)
+                time.sleep(15)  # within the free limit per minute
                 return reply.json()
             time.sleep(30)
         raise llm.Busy(f"the site answered {reply.status_code}")

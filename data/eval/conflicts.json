@@ -206,7 +206,7 @@
     "law 5",
     "regulation 12"
    ],
-   "tuning": false
+   "tuning": true
   },
   {
    "text": "نبقي ملفات العملاء القدامى لدينا دون تاريخ انتهاء حتى لو لم نعد بحاجة إليها.",
@@ -224,6 +224,77 @@
     "regulation 28",
     "regulation 29",
     "law 26"
+   ],
+   "tuning": false
+  },
+  {
+   "text": "إذا أردت التراجع عن إذنك فعليك الحضور إلى مقرنا ومعك خطاب مختوم، مع أنك منحته بضغطة زر.",
+   "articles": [
+    "regulation 12"
+   ],
+   "tuning": false
+  },
+  {
+   "text": "لا تستطيع إتمام الشراء ما لم تقبل استلام رسائلنا الدعائية.",
+   "articles": [
+    "law 7",
+    "regulation 11",
+    "law 25",
+    "regulation 28",
+    "regulation 29"
+   ],
+   "tuning": false
+  },
+  {
+   "text": "إذا اختُرقت أنظمتنا فلن نخبر العملاء إلا إذا رأينا ذلك مناسباً لنا.",
+   "articles": [
+    "regulation 24",
+    "law 20"
+   ],
+   "tuning": false
+  },
+  {
+   "text": "قد نوظف رقمك مستقبلاً في أمور لم نذكرها لك.",
+   "articles": [
+    "law 5",
+    "law 10",
+    "law 13",
+    "regulation 11",
+    "regulation 18",
+    "regulation 4"
+   ],
+   "tuning": false
+  },
+  {
+   "text": "نسلّم قوائم العملاء لشركات أخرى مقابل المال دون الرجوع إليهم.",
+   "articles": [
+    "law 15",
+    "law 5"
+   ],
+   "tuning": false
+  },
+  {
+   "text": "ما يفعله موردونا ببياناتك شأنهم وحدهم ولا علاقة لنا به.",
+   "articles": [
+    "law 8",
+    "regulation 17"
+   ],
+   "tuning": false
+  },
+  {
+   "text": "نطلب أكبر عدد من التفاصيل تحسباً للحاجة إليها يوماً ما.",
+   "articles": [
+    "law 11",
+    "regulation 19"
+   ],
+   "tuning": false
+  },
+  {
+   "text": "كل طلبات محو البيانات مرفوضة.",
+   "articles": [
+    "law 4",
+    "regulation 8",
+    "law 18"
    ],
    "tuning": false
   }
@@ -311,6 +382,22 @@
   },
   {
    "text": "Medical details are kept out of our adverts.",
+   "tuning": false
+  },
+  {
+   "text": "يمكنك التقدم بشكوى إلى الجهة المختصة إن لم يرضك ردنا.",
+   "tuning": false
+  },
+  {
+   "text": "لا ننسخ هويتك إلا إذا ألزمنا نظام بذلك.",
+   "tuning": false
+  },
+  {
+   "text": "نحتفظ بالفواتير المدة التي يحددها النظام ثم نتلفها.",
+   "tuning": false
+  },
+  {
+   "text": "تبقى بياناتك الصحية بعيدة عن أي إعلان.",
    "tuning": false
   }
  ]

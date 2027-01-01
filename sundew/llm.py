@@ -46,7 +46,7 @@ def _post(path: str, body: dict, timeout: float, tries: int = 3) -> dict:
 
 
 def model() -> str:
-    return os.environ.get("LLM_MODEL", "gemini-3.8-flash")
+    return os.environ.get("LLM_MODEL", "gemini-3.5-flash-lite")
 
 
 def ask(prompt: str, name: str = "", tries: int = 4) -> str:
@@ -67,7 +67,7 @@ def ask(prompt: str, name: str = "", tries: int = 4) -> str:
 
 def ask_any(prompt: str, patience: float = 15) -> str:
     """For visitors. When a model fails or is slow the next one starts too, and the first answer wins."""
-    waiting = [model()] + os.environ.get("LLM_FALLBACK", "gemini-3.6-flash,gemini-3.5-flash-lite").split(",")
+    waiting = [model()] + os.environ.get("LLM_FALLBACK", "gemini-3.6-flash,gemini-3.8-flash").split(",")
     running, problem = {}, None
     while waiting or running:
         if waiting:

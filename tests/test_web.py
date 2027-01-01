@@ -63,7 +63,7 @@ def test_the_quick_part_needs_no_ai_and_has_no_limit(client, monkeypatch):
 def test_a_slow_or_failing_model_is_overtaken(monkeypatch):
     import time
     monkeypatch.delenv("LLM_MODEL", raising=False)
-    speed = {"gemini-3.8-flash": .5, "gemini-3.6-flash": None, "gemini-3.5-flash-lite": 0}
+    speed = {"gemini-3.5-flash-lite": .5, "gemini-3.6-flash": None, "gemini-3.8-flash": 0}
 
     def ask(prompt, name, tries):
         if speed[name] is None:
@@ -71,7 +71,7 @@ def test_a_slow_or_failing_model_is_overtaken(monkeypatch):
         time.sleep(speed[name])
         return name
     monkeypatch.setattr(llm, "ask", ask)
-    assert llm.ask_any("x", patience=.05) == "gemini-3.5-flash-lite" and llm.ask_any("x", patience=2) == "gemini-3.8-flash"
+    assert llm.ask_any("x", patience=.05) == "gemini-3.8-flash" and llm.ask_any("x", patience=2) == "gemini-3.5-flash-lite"
     speed.update(dict.fromkeys(speed))
     with pytest.raises(llm.Busy):
         llm.ask_any("x", patience=.05)
