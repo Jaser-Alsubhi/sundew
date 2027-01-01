@@ -144,6 +144,11 @@ const Paper = (() => {
       for (const line of all) { if (y + step > H - EDGE) open(); write(line, block.t, block.dir || paper.dir, EDGE, width); }
       y += INK[block.t][2];
     }
+    if (pages.length > 1) pages.forEach((canvas, i) => {  // a page number, once it is known how many there are
+      const foot = canvas.getContext("2d");
+      Object.assign(foot, { font: `400 22px ${family}`, fillStyle: "#666", textAlign: "center", textBaseline: "middle", direction: "ltr" });
+      foot.fillText(`${i + 1} / ${pages.length}`, W / 2, H - EDGE / 2);
+    });
     const coder = new TextEncoder(), parts = [], places = [];
     let at = 0;
     const put = (p) => { const bytes = typeof p === "string" ? coder.encode(p) : p; parts.push(bytes); at += bytes.length; };
