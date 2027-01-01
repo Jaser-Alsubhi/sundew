@@ -18,7 +18,8 @@ List up to ten points that matter most to that person: money, time, duties, risk
 Reply with JSON only: {{"points": [{{"topic": "one or two words", "first": "exact words from the first document, or empty if it says nothing",
 "second": "exact words from the second, or empty", "better": "first" | "second" | "same", "why": "one short plain sentence"}}],
 "verdict": "two plain sentences: which one is better for this person, and what to ask for before signing"}}
-Write topic, why and verdict in {language}. A document that says nothing about something important is the worse one on that point."""
+Write topic, why and verdict in {language}, with no spelling mistakes. Cover every term that differs, and every one that
+only one document mentions. A document that says nothing about something important is the worse one on that point."""
 
 
 def versus(first: str, second: str, ask, language: str = "") -> dict:
