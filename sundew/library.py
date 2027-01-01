@@ -305,6 +305,8 @@ Find the passage that rules on the same matter before you decide. Prefer the art
 "breaks": doing what it says is forbidden by a passage, or takes away something a passage guarantees. Only with a passage.
 "care": lawful as far as these passages show, but it can cost the reader money, rights or time, so they should know before signing.
 Before you choose "care", look at the passages again: when one of them forbids the term, voids it, or gives the reader what the term takes away, it is "breaks" and you quote that passage.
+A legal minimum («لا تقل عن») is broken only by less than it, and a maximum («لا تزيد على») only by more than it. Going past a minimum is lawful.
+A passage about one kind of contract, such as a lease, a loan or work, says nothing about a contract of another kind.
 "good": gives the reader more than a passage requires. Only with a passage.
 "fine": an ordinary sentence. Give only its number and kind.
 A term that gives up a right, has no limit in time or place, lets one side act alone, or takes money or papers from the weaker side is never "fine": it is "breaks" when a passage rules on it, and otherwise "care".
