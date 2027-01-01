@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from sundew import conflicts
 from sundew.corpus import DATA
 from sundew.safety import LIMIT, redact, suspicious, tidy
-from sundew.text import normalise, squash
+from sundew.text import normalise, squash, within
 from sundew.upcoming import coming
 
 JUDGE = """You check a company's privacy policy against requirements of Saudi data protection law.
@@ -68,9 +68,9 @@ def quoted(quote: str, text: str) -> bool:
     pieces = [p for p in (squash(p) for p in re.split(r"\.{3}|\u2026", quote)) if p]
     if len(pieces) > 1 and any(len(p.split()) < 3 for p in pieces):
         return False
-    words = f" {squash(text)} "
+    words = squash(text)
     letters = words.replace(" ", "")
-    return bool(pieces) and all(f" {p} " in words or (len(p) >= 25 and p.replace(" ", "") in letters) for p in pieces)
+    return bool(pieces) and all(within(p, words) or (len(p) >= 25 and p.replace(" ", "") in letters) for p in pieces)
 
 
 def screen(need: dict, policy: str) -> dict:
