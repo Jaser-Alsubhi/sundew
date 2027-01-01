@@ -1,7 +1,9 @@
 // One after another, slowly enough for the free AI, and the page keeps the results in its own memory.
 let rows = [], running = false;
 const LEVEL = { high: t("High risk", "خطر مرتفع"), medium: t("Some risk", "خطر متوسط"), low: t("Low risk", "خطر منخفض") };
-const wait = (ms) => new Promise((go) => setTimeout(go, ms));
+const clock = new Worker("/static/clock.js"), waiting = new Map();
+clock.onmessage = (event) => { waiting.get(event.data)(); waiting.delete(event.data); };
+const wait = (ms) => new Promise((go) => { const id = crypto.randomUUID(); waiting.set(id, go); clock.postMessage({ id, ms }); });
 const count = (r, kind) => r.points.filter((p) => p.kind === kind).length;
 function draw() {
   const order = [...rows].sort((a, b) => (b.found?.risk.score ?? -1) - (a.found?.risk.score ?? -1)), ready = rows.filter((r) => r.found || r.fault).length;

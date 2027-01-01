@@ -20,7 +20,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from pydantic import BaseModel, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from sundew import assistant, atlas, library, llm
+from sundew import assistant, library, llm
 from sundew.appstore import app as app_label
 from sundew.ask import answer
 from sundew.audit import audit, requirements
@@ -46,7 +46,7 @@ HERE = Path(__file__).parent
 SITE = os.environ.get("RENDER_EXTERNAL_URL", "http://localhost:8000")
 MAX_FILE = 5_000_000
 PER_MINUTE, PER_DAY = 10, 200
-PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "changes": "changes", "app": "app", "data-map": "datamap", "risk": "risk", "watchlist": "watchlist", "end-of-service": "reward", "deadlines": "deadlines", "what-now": "whatnow", "contract": "contract", "compare": "compare", "start-a-business": "business", "laws": "laws", "time-machine": "history", "map": "map", "my-job": "myjob", "study": "study", "solve": "solve", "what-if": "whatif", "whats-missing": "gaps", "clause": "clause", "chat-proof": "proof", "scam": "scam", "practise": "practise", "talk": "talk", "handbook": "handbook", "many": "many", "affects-me": "affects", "is-it-true": "istrue", "two-languages": "twins", "prove-us-wrong": "prove", "sign": "sign", "company-check": "checkup", "should-i-sue": "sue", "two-offers": "twojobs", "translate": "translate", "case": "case", "pay": "pay", "inheritance": "inheritance", "zakat": "zakat", "court": "court", "rent": "rent", "fines": "fines", "agreement": "agreement", "flight": "flight", "account": "account", "maintenance": "maintenance", "how-it-works": "how", "scores": "scores",
+PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "changes": "changes", "app": "app", "data-map": "datamap", "risk": "risk", "watchlist": "watchlist", "end-of-service": "reward", "deadlines": "deadlines", "what-now": "whatnow", "contract": "contract", "compare": "compare", "start-a-business": "business", "laws": "laws", "time-machine": "history", "my-job": "myjob", "study": "study", "solve": "solve", "what-if": "whatif", "whats-missing": "gaps", "clause": "clause", "chat-proof": "proof", "scam": "scam", "practise": "practise", "talk": "talk", "handbook": "handbook", "many": "many", "affects-me": "affects", "is-it-true": "istrue", "two-languages": "twins", "prove-us-wrong": "prove", "sign": "sign", "company-check": "checkup", "should-i-sue": "sue", "two-offers": "twojobs", "translate": "translate", "case": "case", "pay": "pay", "inheritance": "inheritance", "zakat": "zakat", "court": "court", "rent": "rent", "fines": "fines", "agreement": "agreement", "flight": "flight", "account": "account", "maintenance": "maintenance", "how-it-works": "how", "scores": "scores",
          "about": "about", "privacy": "privacy", "terms": "terms"}
 log = logging.getLogger("uvicorn.error")
 SPENT = "Sundew has used up its free AI for today. It is back by 11 in the morning, Riyadh time. The tools that need no AI still work."
@@ -161,7 +161,7 @@ def samples() -> list[dict]:
 def numbers() -> dict:
     """What the front page boasts about. Counted here, never typed in, so it cannot drift from the truth."""
     laws = library.shown()
-    tools = [p for p, n in PAGES.items() if n not in ("start", "how", "scores", "about", "privacy", "terms", "account", "anywhere", "law", "laws", "prove", "study") and (laws.laws or n not in ("business", "history", "map"))]
+    tools = [p for p, n in PAGES.items() if n not in ("start", "how", "scores", "about", "privacy", "terms", "account", "anywhere", "law", "laws", "prove", "study") and (laws.laws or n not in ("business", "history"))]
     clauses = sum(len(law["articles"]) for law in laws.laws) if laws.laws else len(load())
     return {"tools": len(tools), "laws": len(laws.laws) or 3, "clauses": clauses}
 
@@ -215,12 +215,11 @@ def industry(field: str, request: Request):
     return page(request, "industry", "ar" if request.url.path.startswith("/ar/") else "en", path=f"industry/{field}", field=found)
 
 
-@app.get("/api/map")
-def law_map():
-    """Every law in the library, where it sits on the map, and which others it names."""
-    if not library.shown().laws:
-        raise HTTPException(404)
-    return FileResponse(atlas.FILE, media_type="application/json", headers={"Cache-Control": "public, max-age=3600"})
+@app.get("/map", include_in_schema=False)
+@app.get("/ar/map", include_in_schema=False)
+def old_map(request: Request):
+    """The map of dots is gone. The list of laws says the same thing and can be read."""
+    return RedirectResponse(request.url.path.removesuffix("map") + "laws", 308)
 
 
 @app.get("/laws/{law}", include_in_schema=False)
