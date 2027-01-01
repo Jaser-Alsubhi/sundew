@@ -60,8 +60,16 @@ def sentences(text: str) -> list[str]:
 
 
 def quoted(quote: str, text: str) -> bool:
-    """Is this quote really in the text? Line breaks and punctuation may differ. Words may not."""
-    return bool(squash(quote)) and f" {squash(quote)} " in f" {squash(text)} "
+    """Is this quote really in the text? Line breaks and punctuation may differ. Words may not.
+
+    Two things are forgiven. A quote may skip a passage with "...", if every piece is really there. And PDFs split
+    words ("Resid ency"), so a long quote may also match letter by letter with the spaces taken out."""
+    pieces = [p for p in (squash(p) for p in re.split(r"\.{3}|\u2026", quote)) if p]
+    if len(pieces) > 1 and any(len(p.split()) < 3 for p in pieces):
+        return False
+    words = f" {squash(text)} "
+    letters = words.replace(" ", "")
+    return bool(pieces) and all(f" {p} " in words or (len(p) >= 25 and p.replace(" ", "") in letters) for p in pieces)
 
 
 def screen(need: dict, policy: str) -> dict:

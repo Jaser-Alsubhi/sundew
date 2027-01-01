@@ -5,6 +5,7 @@
 @font-face { font-family: "SD Arabic"; font-weight: 600 800; font-display: swap; src: url(fonts/arabic-bold.woff2) format("woff2"); }
 
 :root {
+  color-scheme: dark;
   --ground: #210a14; --deep: #15050c; --panel: #15050c; --edge: #5e3a4a; --field: #15050c; --burgundy: #571532;
   --text: #fbf3ec; --soft: #d6c6bd; --leaf: #c5dc5c; --dew: #ff4f74; --dew-text: #ff7f9a; --amber: #ffb872;
   --display: "SD Display", "SD Arabic", system-ui, sans-serif; --body: "SD Text", "SD Arabic", system-ui, sans-serif;
