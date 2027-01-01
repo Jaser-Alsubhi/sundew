@@ -383,10 +383,9 @@ $("hear").onclick = () => {
   voice.lang = ar ? "ar-SA" : "en-GB";
   speechSynthesis.speak(voice);
 };
-$("save").onclick = () => {
-  for (const box of document.querySelectorAll("details.group")) box.open = true;
-  print();
-};
+// The report, read off the page: each group, each finding, and the words on both sides.
+Paper.menu($("save"), ar ? "تقرير Sundew" : "Sundew report", () => ({ dir: ar ? "rtl" : "ltr", blocks: [{ t: "h1", x: document.querySelector("#result h2").textContent }, ...[...document.querySelectorAll("#result details.group")].flatMap((g) => [{ t: "h2", x: g.querySelector("h3").textContent },
+  ...[...g.querySelectorAll(".item")].flatMap((item) => [{ t: "p", x: [item.querySelector("h4").textContent, ...[...item.querySelectorAll(":scope > p:not(.meta)")].map((p) => p.textContent), ...[...item.querySelectorAll(".quote")].map((q) => `${q.querySelector(".tag").textContent}: ${q.querySelector("blockquote").textContent}`)].filter(Boolean).join("\n") }])])] }));
 draw(null);
 // Phones share a page either as a link or inside a line of text.
 const sent = new URLSearchParams(location.search);

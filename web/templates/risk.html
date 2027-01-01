@@ -4,6 +4,6 @@
 <p class="lead">{% if ar %}يوجبه النظام قبل بعض المشاريع التي تستخدم بيانات الناس. أجب أولاً، ثم اكتبه هنا.{% else %}The law requires one before some projects that use people's data. Answer first, then write it here.{% endif %} <a href="{{ base }}/law#regulation-25">{{ "اللائحة، المادة 25" if ar else "Implementing Regulation, Article 25" }}</a></p>
 <fieldset id="cases"><legend>{{ "ما الذي ينطبق؟" if ar else "Which of these are true?" }}</legend></fieldset>
 <p id="verdict" class="bigsay" role="status"></p>
-<div class="letter" id="writer"><form id="form"></form><div class="stay"><div class="acts"><button type="button" class="main" id="word">{{ "تنزيل لبرنامج Word" if ar else "Download for Word" }}</button><button type="button" class="line" id="copyIt">{{ w.r_copy }}</button></div><pre id="letter"></pre></div></div>
+<div class="letter" id="writer"><form id="form"></form><div class="stay"><div class="acts"><span id="get"></span></div><pre id="letter"></pre></div></div>
 <p class="quiet">{{ w.legal }}</p></section>{% endblock %}
-{% block script %}<script src="/static/kit.js" defer></script><script src="/static/risk.js" defer></script>{% endblock %}
+{% block script %}<script src="/static/kit.js" defer></script><script src="/static/paper.js" defer></script><script src="/static/risk.js" defer></script>{% endblock %}

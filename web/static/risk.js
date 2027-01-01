@@ -38,6 +38,5 @@ function write() {
 }
 $("form").addEventListener("input", write);
 $("form").onsubmit = (event) => event.preventDefault();
-$("copyIt").onclick = () => copyFrom($("copyIt"), $("letter").textContent);
-$("word").onclick = () => save("risk-assessment.doc", "application/msword", wordPage($("letter").textContent.split("\n\n").map((p, i) => { const [head, ...rest] = p.split("\n"); return `<h${i ? 2 : 1}>${safe(head)}</h${i ? 2 : 1}>${rest.map((r) => `<p>${safe(r)}</p>`).join("")}`; }).join("")));
+Paper.menu($("get"), t("risk assessment", "تقييم الأثر"), () => Paper.plain($("letter").textContent, ar ? "rtl" : "ltr", true));
 judge();

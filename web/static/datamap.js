@@ -12,9 +12,16 @@ for (const [id, label, sample] of FIELDS) {
 }
 for (const id of ["company", "officer"]) { $(id).value = record[id]; $(id).oninput = () => { record[id] = $(id).value; keep(); }; }
 
+const top3 = () => [[t("Company", "الشركة"), record.company], [t("Data protection officer", "مسؤول حماية البيانات"), record.officer || t("None appointed", "لم يُعيَّن")], [t("Date", "التاريخ"), today()]];
+// A cell that starts like a formula would run in Excel, so it gets a quote mark in front.
+const cell = (v) => `"${String(v || "").replace(/^([=+\-@])/, "'$1").replace(/"/g, '""')}"`;
+const excel = () => save("data-map.csv", "text/csv", [...top3(), [], FIELDS.map((f) => f[1]), ...record.rows.map((r) => FIELDS.map(([id]) => r[id]))].map((r) => r.map(cell).join(",")).join("\r\n"));
+const get = Paper.menu($("get"), t("data map", "سجل البيانات"), () => ({ dir: ar ? "rtl" : "ltr", blocks: [{ t: "h1", x: t("Record of personal data processing", "سجل أنشطة معالجة البيانات الشخصية") }, { t: "p", x: top3().map(([a, b]) => `${a}: ${b || "-"}`).join("\n") },
+  ...record.rows.flatMap((r) => [{ t: "h2", x: r.purpose }, { t: "p", x: FIELDS.slice(1).map(([id, label]) => `${label.replace(/[?؟].*$/, "")}: ${r[id] || "-"}`).join("\n") }])] }), [["Excel", excel]]);
+
 function draw() {
   $("empty").textContent = record.rows.length ? "" : t("Nothing here yet. Fill in the first purpose.", "لا شيء بعد. ابدأ بأول غرض.");
-  $("sheet").disabled = $("word").disabled = !record.rows.length;
+  get.hidden = !record.rows.length;
   $("rows").replaceChildren(...record.rows.map((row, i) => {
     const item = make("li"), list = make("dl"), drop = make("button", t("Remove", "حذف"), "line small");
     for (const [id, label] of FIELDS.slice(1)) list.append(make("dt", label.replace(/[?؟].*$/, "")), make("dd", row[id] || "-", row[id] ? "" : "gap"));
@@ -33,9 +40,4 @@ $("head").onsubmit = (event) => {
   draw();
   $("purpose").focus();
 };
-const top3 = () => [[t("Company", "الشركة"), record.company], [t("Data protection officer", "مسؤول حماية البيانات"), record.officer || t("None appointed", "لم يُعيَّن")], [t("Date", "التاريخ"), today()]];
-// A cell that starts like a formula would run in Excel, so it gets a quote mark in front.
-const cell = (v) => `"${String(v || "").replace(/^([=+\-@])/, "'$1").replace(/"/g, '""')}"`;
-$("sheet").onclick = () => save("data-map.csv", "text/csv", [...top3(), [], FIELDS.map((f) => f[1]), ...record.rows.map((r) => FIELDS.map(([id]) => r[id]))].map((r) => r.map(cell).join(",")).join("\r\n"));
-$("word").onclick = () => save("data-map.doc", "application/msword", wordPage(`<h1>${t("Record of personal data processing", "سجل أنشطة معالجة البيانات الشخصية")}</h1>${top3().map(([a, b]) => `<p><b>${a}:</b> ${safe(b)}</p>`).join("")}<table border="1" cellpadding="6" style="border-collapse:collapse"><tr>${FIELDS.map((f) => `<th>${f[1]}</th>`).join("")}</tr>${record.rows.map((r) => `<tr>${FIELDS.map(([id]) => `<td>${safe(r[id])}</td>`).join("")}</tr>`).join("")}</table>`));
 draw();
