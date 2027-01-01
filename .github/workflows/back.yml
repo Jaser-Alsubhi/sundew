@@ -1,0 +1,18 @@
+# One click: the site returns to the last version that was live and well. Nothing is erased, a new commit restores the old files.
+name: go back
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  back:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 0 }
+      - run: |
+          good=$(git rev-parse good)
+          [ "$good" != "$(git rev-parse HEAD)" ] || { echo "The live version is already the good one."; exit 0; }
+          git rm -rq . && git checkout "$good" -- .
+          git config user.name "Jaser Alsubhi" && git config user.email "145990967+Jaser-Alsubhi@users.noreply.github.com"
+          git commit -m "Go back to ${good:0:7}, the last good version" && git push

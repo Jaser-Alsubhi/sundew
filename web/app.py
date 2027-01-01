@@ -6,7 +6,7 @@ import os
 import re
 import threading
 import time
-from collections import defaultdict
+from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 from functools import lru_cache
 from pathlib import Path
@@ -16,6 +16,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from jinja2 import Environment, FileSystemLoader, select_autoescape
 from pydantic import BaseModel, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
@@ -35,17 +36,18 @@ from sundew.search import Index, pack, saved_vectors
 from sundew.site import compare, visit
 from sundew.translate import translate
 from sundew.versus import versus
-from web import brand, mcp
+from web import accounts, brand, mcp
 from web.words import WORDS
 
 HERE = Path(__file__).parent
 SITE = os.environ.get("RENDER_EXTERNAL_URL", "http://localhost:8000")
 MAX_FILE = 5_000_000
 PER_MINUTE = 10
-PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "changes": "changes", "app": "app", "data-map": "datamap", "risk": "risk", "watchlist": "watchlist", "end-of-service": "reward", "deadlines": "deadlines", "what-now": "whatnow", "contract": "contract", "compare": "compare", "start-a-business": "business", "laws": "laws", "translate": "translate", "case": "case", "pay": "pay", "inheritance": "inheritance", "zakat": "zakat", "court": "court", "maintenance": "maintenance", "how-it-works": "how", "scores": "scores",
+PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "changes": "changes", "app": "app", "data-map": "datamap", "risk": "risk", "watchlist": "watchlist", "end-of-service": "reward", "deadlines": "deadlines", "what-now": "whatnow", "contract": "contract", "compare": "compare", "start-a-business": "business", "laws": "laws", "translate": "translate", "case": "case", "pay": "pay", "inheritance": "inheritance", "zakat": "zakat", "court": "court", "account": "account", "maintenance": "maintenance", "how-it-works": "how", "scores": "scores",
          "about": "about", "privacy": "privacy", "terms": "terms"}
 log = logging.getLogger("uvicorn.error")
 _recent = defaultdict(list)
+faults: deque = deque(maxlen=100)  # what broke lately: when, where and the kind of error, never what a visitor wrote
 _building = threading.Lock()
 _ready: dict = {}
 _samples: dict = {}  # results for the built-in samples only, never for a visitor's text
@@ -60,8 +62,9 @@ async def start(_):
 
 app = FastAPI(title="Sundew", description="Checks a privacy policy against Saudi data protection law.",
               docs_url="/api/docs", redoc_url=None, openapi_url="/api/openapi.json", lifespan=start)
+app.include_router(accounts.router)
 app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
-templates = Jinja2Templates(directory=HERE / "templates", trim_blocks=True, lstrip_blocks=True)
+templates = Jinja2Templates(env=Environment(loader=FileSystemLoader(HERE / "templates"), autoescape=select_autoescape(), trim_blocks=True, lstrip_blocks=True))
 
 
 class Policy(BaseModel):
@@ -143,7 +146,7 @@ def samples() -> list[dict]:
 def numbers() -> dict:
     """What the front page boasts about. Counted here, never typed in, so it cannot drift from the truth."""
     laws = library.shown()
-    tools = [p for p, n in PAGES.items() if n not in ("start", "how", "scores", "about", "privacy", "terms", "anywhere", "law", "laws") and (laws.laws or n not in ("business",))]
+    tools = [p for p, n in PAGES.items() if n not in ("start", "how", "scores", "about", "privacy", "terms", "account", "anywhere", "law", "laws") and (laws.laws or n not in ("business",))]
     clauses = sum(len(law["articles"]) for law in laws.laws) if laws.laws else len(load())
     return {"tools": len(tools), "laws": len(laws.laws) or 3, "clauses": clauses}
 
@@ -163,7 +166,7 @@ def page(request: Request, name: str, language: str, status: int = 200, path: st
             "mark": brand.mark(), "laws": articles() if name in ("law", "how", "home") else [],
             "needs": requirements(), "scores": scores() if name in ("scores", "home", "how") else {},
             "samples": [{"id": s["id"], "name": s["name_ar" if language == "ar" else "name"], "text": s["text"]} for s in samples()],
-            "ai": llm.available(), "library": bool(library.shown().laws), "industries": fields(), "every": library.shown().laws if name == "laws" else [], "numbers": numbers() if name == "start" else {}, **_data(name), **more}
+            "ai": llm.available(), "accounts": accounts.ready(), "google": accounts.google(), "signed": accounts.HINT in request.cookies, "library": bool(library.shown().laws), "industries": fields(), "every": library.shown().laws if name == "laws" else [], "numbers": numbers() if name == "start" else {}, **_data(name), **more}
     return templates.TemplateResponse(request, f"{name}.html", data, status_code=status)
 
 
@@ -173,6 +176,8 @@ def _route(path: str, name: str, language: str):
 
     @app.get(address, include_in_schema=False, name=f"{language}-{name}")
     def show(request: Request):
+        if name == "account" and not accounts.ready():
+            raise HTTPException(404)
         if not path and {"check", "shared"} & set(request.query_params):  # links made before the front page changed
             return RedirectResponse(f"{prefix}/policy?{request.url.query}", 307)
         return page(request, name, language)
@@ -210,12 +215,22 @@ async def problem(request: Request, error: StarletteHTTPException):
 
 @app.middleware("http")
 async def headers(request: Request, call_next):
-    reply = await call_next(request)
+    try:
+        reply = await call_next(request)
+    except Exception as error:  # the visitor sees a plain message, and the alert reads the count
+        faults.append((int(time.time()), request.url.path, type(error).__name__))
+        log.exception("fault on %s", request.url.path)
+        reply = JSONResponse({"detail": "Something went wrong on our side."}, 500)
     reply.headers["X-Content-Type-Options"] = "nosniff"
     reply.headers["Referrer-Policy"] = "no-referrer"
     reply.headers["X-Frame-Options"] = "DENY"
     if not request.url.path.startswith("/api/docs"):
-        reply.headers["Content-Security-Policy"] = "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:"
+        reply.headers["Content-Security-Policy"] = "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    reply.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
+    reply.headers["Permissions-Policy"] = "camera=(), geolocation=(), payment=(), usb=(), microphone=(self)"
+    reply.headers["Cross-Origin-Opener-Policy"] = "same-origin"
+    if "/account" in request.url.path:
+        reply.headers["Cache-Control"] = "no-store"
     if request.url.path.startswith("/static/fonts"):
         reply.headers["Cache-Control"] = "public, max-age=31536000, immutable"
     return reply
@@ -240,7 +255,7 @@ def robots():
 
 @app.get("/sitemap.xml", include_in_schema=False)
 def sitemap():
-    rows = "".join(f"<url><loc>{SITE}{prefix}/{path}</loc></url>" for path in PAGES for prefix in ("", "/ar"))
+    rows = "".join(f"<url><loc>{SITE}{prefix}/{path}</loc></url>" for path in PAGES if path != "account" for prefix in ("", "/ar"))
     return Response(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{rows}</urlset>',
                     media_type="application/xml")
 
@@ -252,7 +267,17 @@ def favicon():
 
 @app.get("/health", include_in_schema=False)
 def health():
-    return {"ok": True}
+    """For the host and for the alert, which looks here every quarter of an hour."""
+    lately = [f for f in faults if time.time() - f[0] < 3600]
+    state = {"ok": True, "version": os.environ.get("RENDER_GIT_COMMIT", ""), "faults": len(lately), "where": sorted({f"{path} {kind}" for _, path, kind in lately})[:5]}
+    if accounts.ready():
+        try:
+            with accounts.db().work() as run:
+                run("SELECT 1")
+            state["accounts"] = True
+        except Exception:
+            state["accounts"] = False
+    return state
 
 
 # API

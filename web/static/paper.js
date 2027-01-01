@@ -169,16 +169,26 @@ const Paper = (() => {
     print();
   }
 
+  // Saving needs an account. Without one this opens the page that explains it, and nothing is lost: the tool stays open.
+  async function store(name, make, tell) {
+    const paper = await make(), head = paper.blocks.find((b) => b.t === "h1"), about = asText(paper).match(/^(?:Subject|الموضوع): (.+)$/m);
+    const reply = await fetch("/api/account/items", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind: "paper", title: (head ? words(head.x) : about ? about[1] : name).slice(0, 180), body: JSON.stringify(paper) }) });
+    if (reply.status === 401) { open(`${arabic ? "/ar" : ""}/account`, "_blank", "noopener"); return; }
+    if (!reply.ok) throw new Error();
+    tell(say("Saved", "حُفظ"));
+  }
+
   // make() is asked for the document each time, so the file always holds what is on the page now.
-  function menu(slot, name, make, extras = []) {
+  function menu(slot, name, make, extras = [], keep = true) {
     const box = document.createElement("details"), label = document.createElement("summary"), list = document.createElement("div");
     box.className = "get";
     label.className = slot.dataset.look || "main";
     label.textContent = say("Download", "تنزيل");
     const tell = (text) => { label.textContent = text; setTimeout(() => { label.textContent = say("Download", "تنزيل"); }, 1800); };
-    const jobs = [[say("Word", "Word"), () => give(docx(make()), `${name}.docx`)], ["PDF", async () => give(await pdf(make()), `${name}.pdf`)], ...extras,
-      [say("Plain text", "نص عادي"), () => give(new Blob(["\ufeff", asText(make())], { type: "text/plain" }), `${name}.txt`)],
-      [say("Copy the text", "نسخ النص"), async () => { await navigator.clipboard.writeText(asText(make())); tell(say("Copied", "تم النسخ")); }], [say("Print", "طباعة"), () => sheet(make())]];
+    const jobs = [[say("Word", "Word"), async () => give(docx(await make()), `${name}.docx`)], ["PDF", async () => give(await pdf(await make()), `${name}.pdf`)], ...extras,
+      [say("Plain text", "نص عادي"), async () => give(new Blob(["\ufeff", asText(await make())], { type: "text/plain" }), `${name}.txt`)],
+      [say("Copy the text", "نسخ النص"), async () => { await navigator.clipboard.writeText(asText(await make())); tell(say("Copied", "تم النسخ")); }], [say("Print", "طباعة"), async () => sheet(await make())]];
+    if (keep && document.body.dataset.account) jobs.push([say("Save to my account", "احفظ في حسابي"), () => store(name, make, tell)]);
     list.append(...jobs.map(([text, run]) => {
       const button = document.createElement("button");
       button.type = "button";

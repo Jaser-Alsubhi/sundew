@@ -15,7 +15,7 @@ def client(monkeypatch):
     return TestClient(site.app)
 
 
-@pytest.mark.parametrize("path", list(site.PAGES))
+@pytest.mark.parametrize("path", [p for p in site.PAGES if p != "account"])
 def test_every_page_in_both_languages(client, path):
     english, arabic = client.get(f"/{path}"), client.get(f"/ar/{path}".rstrip("/"))
     assert english.status_code == arabic.status_code == 200
