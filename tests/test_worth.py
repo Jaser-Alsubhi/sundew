@@ -54,3 +54,9 @@ def test_a_signed_agreement_cannot_be_changed_without_showing():
     for(const spoil of [x=>{x.text+="."},x=>{x.signed[0].at="2026"},x=>{x.signed[1].name="C"},x=>{x.names[1]="D"},x=>{x.signed.reverse()}]){const x=structuredClone(r);spoil(x);out.push(await S.check(x))}
     process.stdout.write(JSON.stringify(out))})()"""
     assert json.loads(subprocess.run(["node", "-e", js], cwd=ROOT / "web" / "static", capture_output=True, text=True, check=True).stdout) == [True] + [False] * 5
+
+
+def test_a_new_page_never_meets_an_old_style_sheet():
+    visitor = TestClient(app)
+    assert visitor.get("/static/style.css").headers["cache-control"] == "no-cache"
+    assert "immutable" in visitor.get("/static/fonts/text.woff2").headers["cache-control"]

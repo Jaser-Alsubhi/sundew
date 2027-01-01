@@ -66,5 +66,5 @@ def reply(message: dict, index, ask) -> dict:
     except Unreadable as error:
         text, failed = str(error), True
     except Busy as problem:
-        text, failed = "The free AI for today is used up. Try again after 11 in the morning, Riyadh time." if isinstance(problem, Spent) else "The model is overloaded. Try again in a minute.", True
+        text, failed = "Sundew has reached today's AI limit. Try again after 11 in the morning, Riyadh time." if isinstance(problem, Spent) else "The model is overloaded. Try again in a minute.", True
     return {**out, "result": {"content": [{"type": "text", "text": text}], "isError": failed}}

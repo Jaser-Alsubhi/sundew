@@ -126,13 +126,11 @@ WORDS = {
     "t_ok": ("Found no fault", "لم يجد خطأ"),
     "t_fixed": ("Sent it back once:", "أعاد الإجابة مرة واحدة:"),
 
-    "foot": ("A free tool by Jaser Alsubhi. Not legal advice, and not connected to any authority.", "أداة مجانية من جاسر الصبحي. ليست استشارة قانونية ولا صلة لها بأي جهة حكومية."),
+    "foot": ("Know where you stand under Saudi law. Not legal advice, and not connected to any authority.", "اعرف موقفك في النظام السعودي. ليست استشارة قانونية ولا صلة لها بأي جهة حكومية."),
     "f_tool": ("Tool", "الأداة"),
     "f_trust": ("Behind it", "خلف الأداة"),
     "f_rules": ("Rules", "الأحكام"),
     "f_contact": ("Contact", "التواصل"),
     "f_api": ("API", "واجهة البرمجة"),
     "f_code": ("Source code", "الشيفرة المصدرية"),
-    "f_email": ("Email Jaser", "راسل جاسر"),
-    "f_site": ("Jaser's portfolio", "أعمال جاسر"),
 }

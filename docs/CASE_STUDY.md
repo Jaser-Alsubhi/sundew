@@ -2,7 +2,7 @@
 
 **Problem.** In Saudi Arabia a contract is often in two languages, the law is in Arabic, and the person signing has one evening to read it. A chatbot will happily check it for them. It will also invent an article number, and they have no way to notice.
 
-**Goal.** Anyone can hold a document up against Saudi law and see the exact words each answer rests on. Free, in Arabic and English, with nothing stored.
+**Goal.** Anyone can hold a document up against Saudi law and see the exact words each answer rests on. In Arabic and English, with nothing stored.
 
 ## What I built
 

@@ -118,4 +118,4 @@ def test_a_used_up_day_is_said_as_it_is(monkeypatch):
         llm.ask_any("x", patience=.05)
     web._recent.clear()
     reply = TestClient(web.app).post("/api/library/review", json={"text": "The employee works twelve hours a day with no overtime pay."})
-    assert reply.status_code == 503 and "used up its free AI for today" in reply.json()["detail"]
+    assert reply.status_code == 503 and "reached today's AI limit" in reply.json()["detail"]

@@ -99,7 +99,7 @@ Everything without AI works at once. For the rest, get a free [Gemini key](https
 
 - The library holds laws and some regulations. Most ministry rules and all court rulings are missing.
 - The exam has 40 questions. That is enough to catch a bad change, not enough to promise a rate.
-- The free AI has a daily limit. When it is used up, the tools without AI keep working.
+- The AI has a daily limit. When it is used up, the tools without AI keep working.
 - It is not legal advice, and it has no connection to any authority.
 
 ## Licence
