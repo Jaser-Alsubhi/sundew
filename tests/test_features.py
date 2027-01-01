@@ -70,3 +70,12 @@ def test_only_the_two_stores_are_read():
     for bad in ("https://evil.test/?x=play.google.com", "https://apps.apple.com.evil.test/app", "https://evil.test/apps.apple.com"):
         with pytest.raises(Unreadable, match="App Store or Google Play"):
             app(bad)
+
+
+def test_the_test_site_stays_out_of_search(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from web.app import app as site
+    assert "x-robots-tag" not in TestClient(site).get("/").headers
+    monkeypatch.setenv("TEST_SITE", "1")
+    assert TestClient(site).get("/").headers["x-robots-tag"] == "noindex"
