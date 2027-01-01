@@ -172,7 +172,7 @@ const Paper = (() => {
   // Saving needs an account. Without one this opens the page that explains it, and nothing is lost: the tool stays open.
   async function store(name, make, tell) {
     const paper = await make(), head = paper.blocks.find((b) => b.t === "h1"), about = asText(paper).match(/^(?:Subject|الموضوع): (.+)$/m);
-    const reply = await fetch("/api/account/items", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind: "paper", title: (head ? words(head.x) : about ? about[1] : name).slice(0, 180), body: JSON.stringify(paper) }) });
+    const reply = await fetch("/api/account/items", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind: "paper", title: (head ? words(head.x) : about ? about[1] : name.charAt(0).toUpperCase() + name.slice(1)).slice(0, 180), body: JSON.stringify(paper) }) });
     if (reply.status === 401) { open(`${arabic ? "/ar" : ""}/account`, "_blank", "noopener"); return; }
     if (!reply.ok) throw new Error();
     tell(say("Saved", "حُفظ"));
