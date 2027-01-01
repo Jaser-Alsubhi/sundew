@@ -128,9 +128,10 @@ $("spareCopy").onclick = () => copyFrom($("spareCopy"), $("spareCodes").textCont
 // Links from our letters carry their token after the #, which never reaches a server.
 (async () => {
   const [, kind, given] = location.hash.match(/^#(confirm|reset)=([\w-]+)$/) || [];
+  const failed = new URLSearchParams(location.search).get("google");  // read before the address is tidied
   history.replaceState(null, "", location.pathname);
   if (kind === "reset") { token = given; open("reset"); return; }
   if (kind === "confirm") { try { await call("confirm", { token: given }); } catch (error) { open("login"); $("doorSay").textContent = error.message; return; } }
   await settle();
-  if (new URLSearchParams(location.search).get("google")) $(LETTERS ? "doorSay" : "googleSay").textContent = t("Google sign-in did not finish. Try again.", "لم يكتمل الدخول بحساب Google. حاول مرة أخرى.");
+  if (failed) $(LETTERS ? "doorSay" : "googleSay").textContent = t("Google sign-in did not finish. Try again.", "لم يكتمل الدخول بحساب Google. حاول مرة أخرى.");
 })();
