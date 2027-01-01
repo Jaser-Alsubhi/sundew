@@ -12,7 +12,10 @@
 400,
 200
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Air conditioning that is broken or too weak to keep the shop at 25°C or below"
 },
 {
 "page": 3,
@@ -25,7 +28,10 @@
 200,
 100
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Water leaking from the air conditioning, or standing water"
 },
 {
 "page": 4,
@@ -38,7 +44,10 @@
 800,
 400
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "An inside layout that does not let work, staff and equipment move easily and in order"
 },
 {
 "page": 5,
@@ -51,7 +60,10 @@
 400,
 200
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Floors that do not meet the requirements"
 },
 {
 "page": 6,
@@ -64,7 +76,10 @@
 400,
 200
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "No clear glass that lets people see into the shop front"
 },
 {
 "page": 7,
@@ -77,7 +92,10 @@
 200,
 100
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Faults in the shop front glass, such as scratches, weld marks or holes"
 },
 {
 "page": 8,
@@ -90,7 +108,10 @@
 800,
 400
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "An outside staircase made of unsafe or slippery material"
 },
 {
 "page": 9,
@@ -103,7 +124,10 @@
 200,
 100
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Dirty, cracked or damaged walls or ceilings"
 },
 {
 "page": 10,
@@ -116,7 +140,10 @@
 800,
 400
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Ceilings that are not smooth or not painted"
 },
 {
 "page": 11,
@@ -129,7 +156,10 @@
 800,
 400
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "A false ceiling that is affected by damp"
 },
 {
 "page": 12,
@@ -142,7 +172,10 @@
 400,
 200
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "No ramp, toilet or parking space for people with disabilities"
 },
 {
 "page": 13,
@@ -155,7 +188,10 @@
 800,
 400
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Tools and equipment that are not maintained, cleaned and sterilised regularly, or are not fit for use"
 },
 {
 "page": 14,
@@ -168,7 +204,10 @@
 200,
 100
 ],
-"per": ""
+"unit": "device",
+"times": null,
+"share": "",
+"en": "Not having the working equipment the job needs"
 },
 {
 "page": 15,
@@ -181,12 +220,15 @@
 200,
 100
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Not having at least one insect or rodent trap"
 },
 {
 "page": 16,
 "group": "المبنى والتجهيزات",
-"text": "عدم تر كيب سخان مياه في محلات صوالين الحلاقة الرجالية، أو محلات التزيين النسائي",
+"text": "عدم تركيب سخان مياه في محلات صوالين الحلاقة الرجالية، أو محلات التزيين النسائي",
 "amounts": [
 500,
 400,
@@ -194,7 +236,10 @@
 200,
 100
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "No water heater in a barbershop or women's salon"
 },
 {
 "page": 17,
@@ -207,7 +252,10 @@
 200,
 100
 ],
-"per": ""
+"unit": "each",
+"times": null,
+"share": "",
+"en": "Any other breach of the premises or equipment rules that has no fine of its own"
 },
 {
 "page": 18,
@@ -220,12 +268,15 @@
 200,
 100
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Using an ordinary bulb in the steriliser instead of the ultraviolet lamp"
 },
 {
 "page": 19,
 "group": "محلات الحلاقة الرجالية",
-"text": "عدم استخدام أدوات الحلاقة ذات الاستخدام الواحد للمستفيد/ مثل شفرة بلاستيكية للحلاقة/ رداء بلاستيكي/ شريط لاصق للعنق/ فرشاة للرقبة والوجه ومسحة طبية وفق ا للمواصفات القياسية المعتمدة",
+"text": "عدم استخدام أدوات الحلاقة ذات الاستخدام الواحد للمستفيد/ مثل شفرة بلاستيكية للحلاقة/ رداء بلاستيكي/ شريط لاصق للعنق/ فرشاة للرقبة والوجه ومسحة طبية وفقاً للمواصفات القياسية المعتمدة",
 "amounts": [
 2000,
 1600,
@@ -233,7 +284,10 @@
 800,
 400
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Not using single-use shaving items for each customer, such as the blade, cape, neck strip, brush and wipe"
 },
 {
 "page": 20,
@@ -246,7 +300,10 @@
 800,
 400
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Using a sponge or reusable brush to put powder on the skin or head, or to remove hair after shaving"
 },
 {
 "page": 21,
@@ -259,7 +316,10 @@
 400,
 200
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "No cabinet for sterilised tools, for shaving supplies, or for cleaning products"
 },
 {
 "page": 22,
@@ -272,7 +332,10 @@
 400,
 200
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "No basin for washing hair"
 },
 {
 "page": 23,
@@ -285,12 +348,15 @@
 400,
 200
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Using cloth towels or aprons instead of absorbent paper towels"
 },
 {
 "page": 24,
 "group": "محلات الحلاقة الرجالية",
-"text": "عدم تقديم الخدمة لذوي الإعاقة على الكرسي المتحرك الخاص به، أو على كسري المحل إذا رغب في ذلك",
+"text": "عدم تقديم الخدمة لذوي الإعاقة على الكرسي المتحرك الخاص به، أو على كرسي المحل إذا رغب في ذلك",
 "amounts": [
 1000,
 800,
@@ -298,12 +364,15 @@
 400,
 200
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Not serving a customer with a disability in their own wheelchair, or in the shop's chair if they prefer"
 },
 {
 "page": 25,
 "group": "محلات الحلاقة الرجالية",
-"text": "وجود نشاط حلاقة للإطفال مجهز وغير مفصول عن كراسي الحلاقة الرجالية",
+"text": "وجود نشاط حلاقة للأطفال مجهز وغير مفصول عن كراسي الحلاقة الرجالية",
 "amounts": [
 1000,
 800,
@@ -311,12 +380,15 @@
 400,
 200
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Children's haircutting set up without being separated from the men's chairs"
 },
 {
 "page": 26,
 "group": "محلات الحلاقة الرجالية",
-"text": "تقديم خدمة الحلاقة لأي مستفيد يوجد في وجهه طفح لجدي، أو لديه أعراض مرضية في فروة الرأس",
+"text": "تقديم خدمة الحلاقة لأي مستفيد يوجد في وجهه طفح جلدي، أو لديه أعراض مرضية في فروة الرأس",
 "amounts": [
 2000,
 1600,
@@ -324,7 +396,10 @@
 800,
 400
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Shaving a customer who has a rash on the face or signs of illness on the scalp"
 },
 {
 "page": 27,
@@ -337,7 +412,10 @@
 2000,
 1000
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Doing medical work, such as treating skin conditions of the face or head"
 },
 {
 "page": 28,
@@ -350,7 +428,42 @@
 200,
 100
 ],
-"per": ""
+"unit": "device",
+"times": null,
+"share": "",
+"en": "Keeping a customer's own shaving kit in the shop"
+},
+{
+"page": 29,
+"group": "محلات الحلاقة الرجالية",
+"text": "استعمال أجهزة ذات الاستخدام الطبي",
+"amounts": [
+5000,
+4000,
+3000,
+2000,
+1000
+],
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Using devices meant for medical use"
+},
+{
+"page": 30,
+"group": "محلات الحلاقة الرجالية",
+"text": "استخدام صبغات الشعر، أو المستحضرات، أو خلطات غير المسموح بها، أو غير المطابقة للمواصفات القياسية المعتمدة، أو غير المرخصة، أو مجهولة المصدر، أو ذات الادعاء الطبي",
+"amounts": [
+5000,
+4000,
+3000,
+2000,
+1000
+],
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Using hair dyes, products or mixtures that are not allowed, not up to standard, unlicensed, of unknown origin, or that claim to be medical"
 },
 {
 "page": 31,
@@ -363,7 +476,10 @@
 200,
 100
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "No posters that explain good health practice"
 },
 {
 "page": 32,
@@ -376,12 +492,15 @@
 400,
 200
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "No service table, cracked or faulty mirrors, or chairs that are rough or cracked"
 },
 {
 "page": 33,
 "group": "محلات الحلاقة الرجالية",
-"text": "زيادة عدد الكراسي الخاصة بتقديم الخدمة عن العدد المسموح به، أو نقص المسافة بين كسري الخدمة والآخر عن متر",
+"text": "زيادة عدد الكراسي الخاصة بتقديم الخدمة عن العدد المسموح به، أو نقص المسافة بين كرسي الخدمة والآخر عن متر",
 "amounts": [
 1000,
 800,
@@ -389,7 +508,10 @@
 400,
 200
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "More service chairs than allowed, or chairs closer together than the required distance"
 },
 {
 "page": 34,
@@ -402,7 +524,10 @@
 400,
 200
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "No chairs that suit a child's size and age in a children's barbershop"
 },
 {
 "page": 35,
@@ -415,7 +540,10 @@
 400,
 200
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Using alum"
 },
 {
 "page": 36,
@@ -428,7 +556,10 @@
 200,
 100
 ],
-"per": ""
+"unit": "each",
+"times": null,
+"share": "",
+"en": "Any other breach of the barbershop rules that has no fine of its own"
 },
 {
 "page": 37,
@@ -441,7 +572,10 @@
 4000,
 2000
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "A shop front that lets people see inside a women's salon"
 },
 {
 "page": 38,
@@ -454,7 +588,10 @@
 8000,
 4000
 ],
-"per": ""
+"unit": "camera",
+"times": null,
+"share": "",
+"en": "Cameras inside a women's salon"
 },
 {
 "page": 39,
@@ -467,7 +604,10 @@
 800,
 400
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Not having at least one toilet and one hand basin in a women's salon"
 },
 {
 "page": 40,
@@ -480,12 +620,15 @@
 2000,
 1000
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "More than one entrance to a women's salon, apart from the emergency exit"
 },
 {
 "page": 41,
 "group": "محلات التزيين النسائي",
-"text": "عدم وجود لوحة تتضمن ́ممنوع دخول الرجال3 إلى محلات التزيين النسائي",
+"text": "عدم وجود لوحة تتضمن «ممنوع دخول الرجال» إلى محلات التزيين النسائي",
 "amounts": [
 500,
 400,
@@ -493,12 +636,15 @@
 200,
 100
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "No \"Men not allowed\" sign at a women's salon"
 },
 {
 "page": 42,
 "group": "محلات التزيين النسائي",
-"text": "عدم توفير كسري واحد على الأقل للخدمة",
+"text": "عدم توفير كرسي واحد على الأقل للخدمة",
 "amounts": [
 2000,
 1600,
@@ -506,7 +652,10 @@
 800,
 400
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Not having at least one service chair"
 },
 {
 "page": 43,
@@ -519,7 +668,10 @@
 2000,
 1000
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Using powders or products that do not meet the approved standards"
 },
 {
 "page": 44,
@@ -532,7 +684,10 @@
 4000,
 2000
 ],
-"per": ""
+"unit": "product",
+"times": null,
+"share": "",
+"en": "Making or inventing mixtures for beauty or medical purposes, to use or to sell"
 },
 {
 "page": 45,
@@ -545,7 +700,10 @@
 800,
 400
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Breaking the rules on storing beauty products"
 },
 {
 "page": 46,
@@ -558,7 +716,10 @@
 200,
 100
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Leaving beauty tools uncovered when they are not in use"
 },
 {
 "page": 47,
@@ -571,7 +732,10 @@
 800,
 400
 ],
-"per": ""
+"unit": "product",
+"times": null,
+"share": "",
+"en": "Using beauty products that have expired"
 },
 {
 "page": 48,
@@ -584,7 +748,10 @@
 200,
 100
 ],
-"per": ""
+"unit": "each",
+"times": null,
+"share": "",
+"en": "Any other breach of the women's salon rules that has no fine of its own"
 },
 {
 "page": 49,
@@ -597,7 +764,10 @@
 400,
 200
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Putting clothes straight on the floor in a laundry"
 },
 {
 "page": 50,
@@ -610,7 +780,10 @@
 400,
 200
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Not separating the place for collecting clean clothes from the ironing area"
 },
 {
 "page": 51,
@@ -623,7 +796,10 @@
 400,
 200
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "No proper collection counter with a surface that is easy to clean, such as marble or granite"
 },
 {
 "page": 52,
@@ -636,7 +812,10 @@
 200,
 100
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "No posters in a self-service laundry on how to use the washers and dryers"
 },
 {
 "page": 53,
@@ -649,7 +828,10 @@
 800,
 400
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Not connecting the steam outlet to the drain"
 },
 {
 "page": 54,
@@ -662,7 +844,10 @@
 800,
 400
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "No electric conveyors or rustproof rails in a laundry"
 },
 {
 "page": 55,
@@ -675,7 +860,10 @@
 1600,
 800
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Not following the rules on receiving patients' clothes or hospital linen, washing them, or protecting staff"
 },
 {
 "page": 56,
@@ -688,7 +876,10 @@
 2000,
 1000
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "No separate place and washers for hospital clothes"
 },
 {
 "page": 57,
@@ -701,7 +892,10 @@
 400,
 200
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "No separate place and washers for hospital clothes"
 },
 {
 "page": 58,
@@ -714,7 +908,10 @@
 200,
 100
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Not covering the ironing table with a clean cloth"
 },
 {
 "page": 59,
@@ -727,7 +924,10 @@
 400,
 200
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Not separating the sections of the laundry as the rules require"
 },
 {
 "page": 60,
@@ -740,7 +940,10 @@
 400,
 200
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "No proper place for the generator and steam outlet, or not leaving the space around machines that the manual asks for"
 },
 {
 "page": 61,
@@ -753,7 +956,10 @@
 200,
 100
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "No plastic or rustproof containers for items waiting to be washed, or dirty ones"
 },
 {
 "page": 62,
@@ -766,12 +972,15 @@
 800,
 400
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Breaking the storeroom rules for laundries"
 },
 {
 "page": 63,
 "group": "مغاسل الملابس والمنسوجات والسجاد",
-"text": "عدم وجود عقد بين المستشفيات، أو المؤسسات الصحية ومغاسل ملابس المرضى ومنسوجات المستشفيات لتقديم الخدمات 15 عدم وجود عقد بين المستشفيات، أو المؤسسات الصحية ومغاسل ملابس المرضى ومنسوجات المستشفيات لتقديم الخدمات",
+"text": "عدم وجود عقد بين المستشفيات، أو المؤسسات الصحية ومغاسل ملابس المرضى ومنسوجات المستشفيات لتقديم الخدمات",
 "amounts": [
 2000,
 1600,
@@ -779,7 +988,10 @@
 800,
 400
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "No contract between the hospital or health centre and the laundry that washes its linen"
 },
 {
 "page": 64,
@@ -792,7 +1004,10 @@
 1200,
 600
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Taking healthy people's clothes in a laundry for patients"
 },
 {
 "page": 65,
@@ -805,14 +1020,26 @@
 800,
 400
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Receiving patients' clothes in bags that are not sealed, or with no colour to show the risk"
 },
 {
 "page": 66,
 "group": "مغاسل الملابس والمنسوجات والسجاد",
 "text": "استخدام عمالة غير مدربة، أو غير متخصصة في محلات مغاسل المرضى ومنسوجات المستشفيات",
-"amounts": null,
-"per": "كل عامل"
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "worker",
+"times": null,
+"share": "",
+"en": "Using untrained staff in a laundry for patients' clothes and hospital linen"
 },
 {
 "page": 67,
@@ -825,12 +1052,15 @@
 1200,
 600
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Washing clothes in a shop that is only for drop-off and collection"
 },
 {
 "page": 68,
 "group": "مغاسل الملابس والمنسوجات والسجاد",
-"text": "عدم تركيب جهاز لقياس درجة الحرارة في أقسام المنشأة في مغاسل الملابس والسجاد ووالمنسوجات",
+"text": "عدم تركيب جهاز لقياس درجة الحرارة في أقسام المنشأة في مغاسل الملابس والسجاد والمنسوجات",
 "amounts": [
 300,
 240,
@@ -838,33 +1068,63 @@
 120,
 60
 ],
-"per": ""
+"unit": "section",
+"times": null,
+"share": "",
+"en": "No thermometer in the sections of a laundry"
 },
 {
 "page": 69,
 "group": "مغاسل الملابس والمنسوجات والسجاد",
 "text": "عدم كتابة بيانات المغسلة على سيارات النقل حسب المتطلبات",
-"amounts": null,
-"per": "للمنشأة"
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "business",
+"times": null,
+"share": "",
+"en": "Not writing the laundry's details on its delivery vehicles as required"
 },
 {
 "page": 70,
 "group": "مغاسل الملابس والمنسوجات والسجاد",
 "text": "عدم وجود سجل لتدوين كافة بيانات التوصيل المنزلي",
-"amounts": null,
-"per": "للمنشأة"
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "business",
+"times": null,
+"share": "",
+"en": "No record of home deliveries"
 },
 {
 "page": 71,
 "group": "مغاسل الملابس والمنسوجات والسجاد",
 "text": "عدم تثبيت الأجهزة والمعدات اللازمة في وسيلة النقل بطريقة محكمة",
-"amounts": null,
-"per": "للمنشأة"
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "business",
+"times": null,
+"share": "",
+"en": "Not fixing equipment firmly inside the delivery vehicle"
 },
 {
 "page": 72,
 "group": "مغاسل الملابس والمنسوجات والسجاد",
-"text": "عدم تعليق الملابس بشكل جيد ومرتب على الس يور أو الأنابيب أثناء خدمة توصيل الملابس الجاهزة للتسليم",
+"text": "عدم تعليق الملابس بشكل جيد ومرتب على السيور أو الأنابيب أثناء خدمة توصيل الملابس الجاهزة للتسليم",
 "amounts": [
 500,
 400,
@@ -872,12 +1132,15 @@
 200,
 100
 ],
-"per": "للمنشأة"
+"unit": "business",
+"times": null,
+"share": "",
+"en": "Not hanging clean clothes properly during delivery"
 },
 {
 "page": 73,
 "group": "مغاسل الملابس والمنسوجات والسجاد",
-"text": "أي مخالفة لاشتراطات مغاسل الملابس والمنسوجات والسجاد لم ت حدد لها عقوبة معينة",
+"text": "أي مخالفة لاشتراطات مغاسل الملابس والمنسوجات والسجاد لم تحدد لها عقوبة معينة",
 "amounts": [
 500,
 400,
@@ -885,7 +1148,10 @@
 200,
 100
 ],
-"per": ""
+"unit": "each",
+"times": null,
+"share": "",
+"en": "Any other breach of the laundry rules that has no fine of its own"
 },
 {
 "page": 74,
@@ -898,7 +1164,10 @@
 200,
 100
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Letting waste pile up"
 },
 {
 "page": 75,
@@ -911,7 +1180,10 @@
 200,
 100
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Dirty hand basins or toilets"
 },
 {
 "page": 76,
@@ -924,7 +1196,10 @@
 600,
 300
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Using cloth towels more than once to clean surfaces and tools"
 },
 {
 "page": 77,
@@ -937,7 +1212,10 @@
 400,
 200
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Dust and dirt on ceilings, walls, floors or lights, or insects on them"
 },
 {
 "page": 78,
@@ -950,7 +1228,10 @@
 200,
 100
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "No clear sign or poster about hygiene rules"
 },
 {
 "page": 79,
@@ -963,7 +1244,10 @@
 200,
 100
 ],
-"per": ""
+"unit": "container",
+"times": null,
+"share": "",
+"en": "No covered bin that opens without using hands"
 },
 {
 "page": 80,
@@ -976,14 +1260,26 @@
 800,
 400
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Pests in the premises, alive or dead, or their traces"
 },
 {
 "page": 81,
 "group": "النظافة العامة في محلات الصحة العامة",
-"text": "أي مخالفة لمتطلبات الصحة العامة، أو النظافة لم ت حدد لها عقوبة معينة",
-"amounts": null,
-"per": ""
+"text": "أي مخالفة لمتطلبات الصحة العامة، أو النظافة لم تحدد لها عقوبة معينة",
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "each",
+"times": null,
+"share": "",
+"en": "Any other breach of the hygiene rules that has no fine of its own"
 },
 {
 "page": 82,
@@ -996,14 +1292,26 @@
 800,
 400
 ],
-"per": "كل عامل"
+"unit": "worker",
+"times": null,
+"share": "",
+"en": "No health certificate for a worker who needs one"
 },
 {
 "page": 83,
 "group": "الشهادة الصحية",
 "text": "عدم تجديد الشهادة الصحية لأي عامل يستوجب عمله حصوله عليها",
-"amounts": null,
-"per": "كل عامل"
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "worker",
+"times": null,
+"share": "",
+"en": "Not renewing the health certificate of a worker who needs one"
 },
 {
 "page": 84,
@@ -1016,14 +1324,26 @@
 800,
 400
 ],
-"per": ""
+"unit": "certificate",
+"times": null,
+"share": "",
+"en": "Changing the details on a health certificate"
 },
 {
 "page": 85,
 "group": "الشهادة الصحية",
 "text": "تلف الشهادة الصحية وصعوبة التعرف إليها",
-"amounts": null,
-"per": ""
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "certificate",
+"times": null,
+"share": "",
+"en": "A health certificate so damaged that it is hard to recognise"
 },
 {
 "page": 86,
@@ -1036,7 +1356,10 @@
 800,
 400
 ],
-"per": ""
+"unit": "each",
+"times": null,
+"share": "",
+"en": "No health inspection record, or not showing it to inspectors, where the electronic system is not used"
 },
 {
 "page": 87,
@@ -1049,14 +1372,26 @@
 800,
 400
 ],
-"per": ""
+"unit": "each",
+"times": null,
+"share": "",
+"en": "Tampering with the health inspection record by scratching, erasing or any other way"
 },
 {
 "page": 88,
 "group": "العاملين في محلات الصحة العامة",
 "text": "وجود عمال تظهر عليهم أعراض مرضية، أو بهم جروح، أو بثور",
-"amounts": null,
-"per": "كل عامل"
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "worker",
+"times": null,
+"share": "",
+"en": "Workers with signs of illness, wounds or sores"
 },
 {
 "page": 89,
@@ -1069,28 +1404,58 @@
 200,
 100
 ],
-"per": "كل عامل"
+"unit": "worker",
+"times": null,
+"share": "",
+"en": "Poor personal hygiene, such as unwashed hands, long nails or uncovered long hair"
 },
 {
 "page": 90,
 "group": "العاملين في محلات الصحة العامة",
 "text": "عدم ارتداء العاملين القفازات/ الكمامات/ غطاء الشعر والزي الموحد أثناء ساعات العمل",
-"amounts": null,
-"per": "كل عامل"
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "worker",
+"times": null,
+"share": "",
+"en": "Staff not wearing gloves, masks, hair covers and uniform during working hours"
 },
 {
 "page": 91,
 "group": "العاملين في محلات الصحة العامة",
 "text": "عدم ارتداء العاملين في محلات مغاسل الملابس ملابس خاصة وأحذية بلاستيكية مانعة للانزلاق أثناء العمل",
-"amounts": null,
-"per": "كل عامل"
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "worker",
+"times": null,
+"share": "",
+"en": "Laundry staff not wearing work clothes and non-slip plastic shoes"
 },
 {
 "page": 92,
 "group": "العاملين في محلات الصحة العامة",
 "text": "تشغيل عمالة ثبت بالتحاليل الطبية إصابتهم بالميكروبات، أو الفيروسات الممرضة، أو أمراض معدية",
-"amounts": null,
-"per": "كل عامل"
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "worker",
+"times": null,
+"share": "",
+"en": "Employing someone whose medical tests show a germ, virus or disease that can spread"
 },
 {
 "page": 93,
@@ -1103,7 +1468,10 @@
 200,
 100
 ],
-"per": "كل عامل"
+"unit": "worker",
+"times": null,
+"share": "",
+"en": "Unhealthy habits while working, such as touching the nose or mouth, or spitting"
 },
 {
 "page": 94,
@@ -1116,7 +1484,10 @@
 100,
 50
 ],
-"per": "كل عامل"
+"unit": "worker",
+"times": null,
+"share": "",
+"en": "Eating or drinking at work outside the place meant for it"
 },
 {
 "page": 95,
@@ -1129,7 +1500,10 @@
 200,
 100
 ],
-"per": ""
+"unit": "each",
+"times": null,
+"share": "",
+"en": "Keeping workers' personal things outside the place meant for them"
 },
 {
 "page": 96,
@@ -1142,7 +1516,10 @@
 200,
 100
 ],
-"per": "كل عامل"
+"unit": "worker",
+"times": null,
+"share": "",
+"en": "Sleeping or smoking in the workplace"
 },
 {
 "page": 97,
@@ -1155,7 +1532,10 @@
 800,
 400
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "No barriers or space between sewing machines"
 },
 {
 "page": 98,
@@ -1168,14 +1548,26 @@
 800,
 400
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Not using cabinets or shelves for rolls of fabric"
 },
 {
 "page": 99,
 "group": "محلات الصحة العامة",
 "text": "زيادة ارتفاع الأرفف في منطقة العرض عن 2م شاملا السلع المعروضة",
-"amounts": null,
-"per": "للمحل"
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Display shelves higher than 2 metres, including the goods on them"
 },
 {
 "page": 100,
@@ -1188,7 +1580,10 @@
 200,
 100
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Putting goods on the shop floor"
 },
 {
 "page": 101,
@@ -1201,14 +1596,26 @@
 200,
 100
 ],
-"per": ""
+"unit": "each",
+"times": null,
+"share": "",
+"en": "Any other breach of the tailoring shop rules that has no fine of its own"
 },
 {
 "page": 102,
 "group": "محلات بيع قطع الغيار السيارات والشاحنات والدراجات النارية",
 "text": "زيادة ارتفاع الأرفف في منطقة العرض عن 2م شاملا السلع المعروضة",
-"amounts": null,
-"per": ""
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "",
+"times": null,
+"share": "",
+"en": "Display shelves higher than 2 metres, including the goods on them"
 },
 {
 "page": 103,
@@ -1221,7 +1628,10 @@
 200,
 100
 ],
-"per": ""
+"unit": "",
+"times": null,
+"share": "",
+"en": "Putting goods on the shop floor"
 },
 {
 "page": 104,
@@ -1234,14 +1644,26 @@
 800,
 400
 ],
-"per": ""
+"unit": "",
+"times": null,
+"share": "",
+"en": "Aisles between shelves narrower than 70 cm"
 },
 {
 "page": 105,
 "group": "محلات بيع قطع الغيار السيارات والشاحنات والدراجات النارية",
 "text": "عرض السلع على سطح طاولة المحاسبة",
-"amounts": null,
-"per": ""
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "",
+"times": null,
+"share": "",
+"en": "Displaying goods on the checkout counter"
 },
 {
 "page": 106,
@@ -1254,7 +1676,10 @@
 200,
 100
 ],
-"per": ""
+"unit": "",
+"times": null,
+"share": "",
+"en": "Any other breach of the spare parts shop rules that has no fine of its own"
 },
 {
 "page": 107,
@@ -1267,14 +1692,26 @@
 4000,
 2000
 ],
-"per": ""
+"unit": "cafe",
+"times": null,
+"share": "",
+"en": "Serving shisha without a permit"
 },
 {
 "page": 108,
 "group": "بيع منتجات التبغ وتقديم الشيشة في المقاهي والمطاعم",
 "text": "مكان تجهيز الشيشة في واجهة المقهى، أو المطعم",
-"amounts": null,
-"per": ""
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "cafe",
+"times": null,
+"share": "",
+"en": "Preparing shisha at the front of the café or restaurant"
 },
 {
 "page": 109,
@@ -1287,21 +1724,42 @@
 2000,
 1000
 ],
-"per": ""
+"unit": "cafe",
+"times": null,
+"share": "",
+"en": "Mixing tobacco inside the café or restaurant"
 },
 {
 "page": 110,
 "group": "بيع منتجات التبغ وتقديم الشيشة في المقاهي والمطاعم",
 "text": "سوء حفظ ونظافة المعسل والجراك",
-"amounts": null,
-"per": ""
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "cafe",
+"times": null,
+"share": "",
+"en": "Storing shisha tobacco badly or in dirty conditions"
 },
 {
 "page": 111,
 "group": "بيع منتجات التبغ وتقديم الشيشة في المقاهي والمطاعم",
 "text": "عدم تزويد الزبائن بمبسم خاص لكل شخص",
-"amounts": null,
-"per": ""
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "cafe",
+"times": null,
+"share": "",
+"en": "Not giving each customer their own mouthpiece"
 },
 {
 "page": 112,
@@ -1314,21 +1772,42 @@
 2000,
 1000
 ],
-"per": ""
+"unit": "cafe",
+"times": null,
+"share": "",
+"en": "Serving shisha to anyone under 18"
 },
 {
 "page": 113,
 "group": "بيع منتجات التبغ وتقديم الشيشة في المقاهي والمطاعم",
 "text": "بيع السجائر في محلات، أو منافذ بيع ذات مساحة أقل من المسموح بها",
-"amounts": null,
-"per": ""
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "each",
+"times": null,
+"share": "",
+"en": "Selling cigarettes in a shop or outlet smaller than the allowed size"
 },
 {
 "page": 114,
 "group": "بيع منتجات التبغ وتقديم الشيشة في المقاهي والمطاعم",
 "text": "أي مخالفة لاشتراطات بيع منتجات التبغ وتقديم الشيشة في المقاهي والمطاعم لم يحدد لها عقوبة معينة",
-"amounts": null,
-"per": ""
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "each",
+"times": null,
+"share": "",
+"en": "Any other breach of the tobacco and shisha rules that has no fine of its own"
 },
 {
 "page": 115,
@@ -1341,7 +1820,10 @@
 320,
 160
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "No commercial waste contract, or one that has expired"
 },
 {
 "page": 116,
@@ -1354,12 +1836,15 @@
 320,
 160
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Commercial waste containers so full that they look bad and spill over"
 },
 {
 "page": 117,
 "group": "نفايات الأنشطة التجارية",
-"text": "عدم توفير حاويات للإسواق المركزية",
+"text": "عدم توفير حاويات للأسواق المركزية",
 "amounts": [
 3000,
 2400,
@@ -1367,7 +1852,10 @@
 1200,
 600
 ],
-"per": ""
+"unit": "facility",
+"times": null,
+"share": "",
+"en": "No containers for a central market"
 },
 {
 "page": 118,
@@ -1380,12 +1868,15 @@
 1000,
 500
 ],
-"per": ""
+"unit": "facility",
+"times": null,
+"share": "",
+"en": "No containers for a place of lodging"
 },
 {
 "page": 119,
 "group": "نفايات الأنشطة التجارية",
-"text": "عدم توفير حاويات تناسب كمية النفايات المنتجة يومي ا للنشاط",
+"text": "عدم توفير حاويات تناسب كمية النفايات المنتجة يومياً للنشاط",
 "amounts": [
 800,
 640,
@@ -1393,7 +1884,10 @@
 320,
 160
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Not enough containers for the waste the business makes each day"
 },
 {
 "page": 120,
@@ -1406,7 +1900,10 @@
 200,
 100
 ],
-"per": ""
+"unit": "person",
+"times": null,
+"share": "",
+"en": "Not sorting waste into the place meant for each type"
 },
 {
 "page": 121,
@@ -1419,7 +1916,10 @@
 200,
 100
 ],
-"per": ""
+"unit": "person",
+"times": null,
+"share": "",
+"en": "Putting unlicensed containers in public places"
 },
 {
 "page": 122,
@@ -1432,7 +1932,10 @@
 200,
 200
 ],
-"per": ""
+"unit": "person",
+"times": null,
+"share": "",
+"en": "Getting a street cleaner to do private work during their shift"
 },
 {
 "page": 123,
@@ -1445,7 +1948,10 @@
 2000,
 1000
 ],
-"per": "للمنشأة"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Running a business without a licence"
 },
 {
 "page": 124,
@@ -1458,7 +1964,10 @@
 200,
 100
 ],
-"per": "للمنشأة"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Not showing the licence in a clear place"
 },
 {
 "page": 125,
@@ -1471,19 +1980,31 @@
 200,
 100
 ],
-"per": "للمنشأة"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Licence details that are not clear"
 },
 {
 "page": 126,
 "group": "الرخصة ومزاولة النشاط",
 "text": "عدم تجديد الرخصة بعد انتهائها",
-"amounts": null,
-"per": "للمنشأة"
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Not renewing the licence after it expires"
 },
 {
 "page": 127,
 "group": "الرخصة ومزاولة النشاط",
-"text": "مضاعفة الغرامة",
+"text": "الاستمرار في مزاولة النشاط برخصة منتهية دون تجديد",
 "amounts": [
 2000,
 1600,
@@ -1491,12 +2012,15 @@
 800,
 400
 ],
-"per": "للمنشأة"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Carrying on business with an expired licence"
 },
 {
 "page": 128,
 "group": "الرخصة ومزاولة النشاط",
-"text": "عدم إبراز رمز RQ الخاص بالرخصة في مكان ظاهر متاح الوصول إليه عند إغلاق المنشأة، أو المحل",
+"text": "عدم إبراز رمز QR الخاص بالرخصة في مكان ظاهر متاح الوصول إليه عند إغلاق المنشأة، أو المحل",
 "amounts": [
 500,
 400,
@@ -1504,7 +2028,10 @@
 200,
 100
 ],
-"per": "للمنشأة"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Not showing the licence QR code where people can reach it when the shop is closed"
 },
 {
 "page": 129,
@@ -1517,7 +2044,10 @@
 2000,
 1000
 ],
-"per": ""
+"unit": "facility",
+"times": null,
+"share": "",
+"en": "Adding another activity without a licence for it"
 },
 {
 "page": 130,
@@ -1530,7 +2060,10 @@
 2000,
 1000
 ],
-"per": "للمنشأة"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Running a different activity from the one on the licence"
 },
 {
 "page": 131,
@@ -1543,12 +2076,15 @@
 800,
 400
 ],
-"per": "للمنشأة"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Opening before the licensing steps are finished"
 },
 {
 "page": 132,
 "group": "الرخصة ومزاولة النشاط",
-"text": "مزاولة النشاط بعد الساعة الثانية عشرة صباح ا لجميع الأنشطة التجارية باستثناء نشاط محلات التزيين النسائي دون الحصول على تصريح 24 ساعة",
+"text": "مزاولة النشاط بعد الساعة الثانية عشرة صباحاً لجميع الأنشطة التجارية باستثناء نشاط محلات التزيين النسائي دون الحصول على تصريح 24 ساعة",
 "amounts": [
 5000,
 4000,
@@ -1556,7 +2092,10 @@
 2000,
 1000
 ],
-"per": "للمنشأة"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Opening after midnight without a 24-hour permit (all businesses except women's salons)"
 },
 {
 "page": 133,
@@ -1569,7 +2108,10 @@
 2000,
 1000
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Opening after 11 pm without a 24-hour permit (women's salons)"
 },
 {
 "page": 134,
@@ -1582,7 +2124,10 @@
 800,
 400
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Working outside the licensed premises, or using the pavement or setback without a permit"
 },
 {
 "page": 135,
@@ -1595,7 +2140,10 @@
 80,
 40
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "No sign, sticker or screen in the shop with the numbers for reporting problems"
 },
 {
 "page": 136,
@@ -1608,14 +2156,26 @@
 800,
 400
 ],
-"per": "للمنشأة"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "A size or name on the shop sign that does not match the licence"
 },
 {
 "page": 137,
 "group": "الرخصة ومزاولة النشاط",
-"text": "عدم مراجعة صاحب المحل، أو المنشأة للإمانة لاستكمال الإجراءات المطلوبة عند تلقيه إشعار ا رسمي ا بالمراجعة مرتين متتاليتين",
-"amounts": null,
-"per": "للمنشأة"
+"text": "عدم مراجعة صاحب المحل، أو المنشأة للأمانة لاستكمال الإجراءات المطلوبة عند تلقيه إشعاراً رسمياً بالمراجعة مرتين متتاليتين",
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "The owner not going to the municipality to finish the steps after two official notices in a row"
 },
 {
 "page": 138,
@@ -1628,12 +2188,15 @@
 200,
 100
 ],
-"per": "للمنشأة"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "No sign, sticker or screen in reception that shows the prices of services or products"
 },
 {
 "page": 139,
 "group": "الرخصة ومزاولة النشاط",
-"text": "تقديم وثائق غير صحيحة مرفقات عند إصدار الرخصة الفورية بعد تلقيه إشعار ا رسمي ا مرتين",
+"text": "تقديم وثائق غير صحيحة مرفقات عند إصدار الرخصة الفورية بعد تلقيه إشعاراً رسمياً مرتين",
 "amounts": [
 5000,
 4000,
@@ -1641,7 +2204,10 @@
 2000,
 1000
 ],
-"per": "للمنشأة"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Giving incorrect documents for an instant licence, after two official notices"
 },
 {
 "page": 140,
@@ -1654,40 +2220,79 @@
 2000,
 1000
 ],
-"per": "للمنشأة"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "The shop or business does not exist at the address"
 },
 {
 "page": 141,
 "group": "الرخصة ومزاولة النشاط",
 "text": "ممارسة الباعة الجائلين لنشاط في موقع غير المسموح به",
-"amounts": null,
-"per": ""
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "vendor",
+"times": null,
+"share": "",
+"en": "A street vendor working in a place that is not allowed"
 },
 {
 "page": 142,
 "group": "الرخصة ومزاولة النشاط",
 "text": "ممارسة الباعة الجائلين لنشاط بترخيص منته",
-"amounts": null,
-"per": ""
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "vendor",
+"times": null,
+"share": "",
+"en": "A street vendor working with an expired licence"
 },
 {
 "page": 143,
 "group": "الرخصة ومزاولة النشاط",
-"text": "ممارسة الباعة الجائلين لنشاط غير ما ر خ ص له",
-"amounts": null,
-"per": ""
+"text": "ممارسة الباعة الجائلين لنشاط غير ما رخص له",
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "vendor",
+"times": null,
+"share": "",
+"en": "A street vendor doing a different activity from the licensed one"
 },
 {
 "page": 144,
 "group": "الرخصة ومزاولة النشاط",
 "text": "ممارسة الباعة الجائلين لنشاط غير المسموح به",
-"amounts": null,
-"per": ""
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "vendor",
+"times": null,
+"share": "",
+"en": "A street vendor doing an activity that is not allowed"
 },
 {
 "page": 145,
 "group": "الرخصة ومزاولة النشاط",
-"text": "أي مخالفة لأنظمة التراخيص لم ت حدد لها عقوبة معينة",
+"text": "أي مخالفة لأنظمة التراخيص لم تحدد لها عقوبة معينة",
 "amounts": [
 500,
 400,
@@ -1695,7 +2300,10 @@
 200,
 100
 ],
-"per": ""
+"unit": "each",
+"times": null,
+"share": "",
+"en": "Any other breach of the licensing rules that has no fine of its own"
 },
 {
 "page": 146,
@@ -1708,7 +2316,10 @@
 4000,
 2000
 ],
-"per": "للمنشأة"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Breaking the seals and reopening before the municipality's closure period ends"
 },
 {
 "page": 147,
@@ -1721,7 +2332,10 @@
 1200,
 600
 ],
-"per": "للمنشأة"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Removing or covering the closure notice the municipality put on the premises"
 },
 {
 "page": 148,
@@ -1734,7 +2348,10 @@
 800,
 400
 ],
-"per": "كل عامل"
+"unit": "worker",
+"times": null,
+"share": "",
+"en": "Workers running away from the premises during an inspection"
 },
 {
 "page": 149,
@@ -1747,7 +2364,10 @@
 800,
 400
 ],
-"per": "كل عامل"
+"unit": "worker",
+"times": null,
+"share": "",
+"en": "The manager helping workers to run away, or stopping or getting in the way of the inspection"
 },
 {
 "page": 150,
@@ -1760,7 +2380,10 @@
 200,
 100
 ],
-"per": "للمنشأة"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "No outside sign that shows the opening hours"
 },
 {
 "page": 151,
@@ -1773,19 +2396,31 @@
 1600,
 800
 ],
-"per": "للمنشأة"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Taking down the shop sign while still doing business"
 },
 {
 "page": 152,
 "group": "عامة",
 "text": "إغلاق المواقف، أو وضع لوحات تمنع الوقوف لغير الزبائن",
-"amounts": null,
-"per": "للمنشأة"
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Closing off parking, or putting up \"customers only\" parking signs"
 },
 {
 "page": 153,
 "group": "عامة",
-"text": "عدم توفير مركز ضيافة للإطفال لا تقل مساحته عن 50 م2 في المجمعات والمراكز التجارية المغلقة التي لا تقل مساحتها عن أربعين ألف متر مربع",
+"text": "عدم توفير مركز ضيافة للأطفال لا تقل مساحته عن 50 م2 في المجمعات والمراكز التجارية المغلقة التي لا تقل مساحتها عن أربعين ألف متر مربع",
 "amounts": [
 25000,
 20000,
@@ -1793,12 +2428,15 @@
 10000,
 5000
 ],
-"per": ""
+"unit": "facility",
+"times": null,
+"share": "",
+"en": "No childcare centre of at least 50 m² in an enclosed mall of 40,000 m² or more"
 },
 {
 "page": 154,
 "group": "عامة",
-"text": "عدم تخصيص غرفة للرضاعة الطبيعية بمساحة لا تقل عن م2 في المجمعات والمراكز التجارية",
+"text": "عدم تخصيص غرفة للرضاعة الطبيعية بالمساحة المطلوبة في المجمعات والمراكز التجارية",
 "amounts": [
 5000,
 4000,
@@ -1806,7 +2444,10 @@
 2000,
 1000
 ],
-"per": ""
+"unit": "facility",
+"times": null,
+"share": "",
+"en": "No breastfeeding room of the required size in a mall or shopping centre"
 },
 {
 "page": 155,
@@ -1819,7 +2460,10 @@
 200,
 200
 ],
-"per": ""
+"unit": "person",
+"times": null,
+"share": "",
+"en": "Dropping litter while walking, or from a car window"
 },
 {
 "page": 156,
@@ -1832,7 +2476,10 @@
 500,
 500
 ],
-"per": ""
+"unit": "sticker",
+"times": null,
+"share": "",
+"en": "Putting stickers on traffic lights, lamp posts, shop fronts, buildings or house doors"
 },
 {
 "page": 157,
@@ -1845,7 +2492,10 @@
 500,
 500
 ],
-"per": ""
+"unit": "person",
+"times": null,
+"share": "",
+"en": "Writing on walls"
 },
 {
 "page": 158,
@@ -1858,7 +2508,10 @@
 500,
 500
 ],
-"per": ""
+"unit": "vehicle",
+"times": null,
+"share": "",
+"en": "Leaving a wrecked or broken-down vehicle in a public place, car park or street for more than seven days"
 },
 {
 "page": 159,
@@ -1871,7 +2524,10 @@
 1600,
 800
 ],
-"per": ""
+"unit": "",
+"times": null,
+"share": "",
+"en": "Damaging children's play equipment or benches in parks and public squares"
 },
 {
 "page": 160,
@@ -1884,14 +2540,26 @@
 1600,
 800
 ],
-"per": ""
+"unit": "",
+"times": null,
+"share": "",
+"en": "Lighting a fire on grass"
 },
 {
 "page": 161,
 "group": "ناقلي النفايات التجارية",
 "text": "وجود حاويات للناقل التجاري ممتلئة لأكثر من يوم",
-"amounts": null,
-"per": ""
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "container",
+"times": null,
+"share": "",
+"en": "A carrier's containers left full for more than a day"
 },
 {
 "page": 162,
@@ -1904,14 +2572,26 @@
 200,
 100
 ],
-"per": ""
+"unit": "container",
+"times": null,
+"share": "",
+"en": "Dirty commercial waste containers"
 },
 {
 "page": 163,
 "group": "ناقلي النفايات التجارية",
 "text": "عدم نظافة المركبات الناقلة لنفايات الأنشطة التجارية",
-"amounts": null,
-"per": ""
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "vehicle",
+"times": null,
+"share": "",
+"en": "Dirty vehicles that carry commercial waste"
 },
 {
 "page": 164,
@@ -1924,7 +2604,10 @@
 800,
 400
 ],
-"per": "للمنشأة"
+"unit": "business",
+"times": null,
+"share": "",
+"en": "The carrier not being registered on the electronic tracking platforms"
 },
 {
 "page": 165,
@@ -1937,7 +2620,10 @@
 800,
 400
 ],
-"per": ""
+"unit": "vehicle",
+"times": null,
+"share": "",
+"en": "No tracking device on the vehicle and container to the municipality's specification"
 },
 {
 "page": 166,
@@ -1950,7 +2636,10 @@
 800,
 400
 ],
-"per": ""
+"unit": "vehicle",
+"times": null,
+"share": "",
+"en": "No weight sensors on the vehicle and container"
 },
 {
 "page": 167,
@@ -1963,7 +2652,10 @@
 800,
 400
 ],
-"per": ""
+"unit": "vehicle",
+"times": null,
+"share": "",
+"en": "Changing the stickers on the vehicle that show the type of waste"
 },
 {
 "page": 168,
@@ -1976,7 +2668,10 @@
 800,
 400
 ],
-"per": ""
+"unit": "vehicle",
+"times": null,
+"share": "",
+"en": "No transport permit for the vehicle"
 },
 {
 "page": 169,
@@ -1989,12 +2684,15 @@
 800,
 400
 ],
-"per": ""
+"unit": "vehicle",
+"times": null,
+"share": "",
+"en": "Tampering with the tracking device or weight sensors"
 },
 {
 "page": 170,
 "group": "الطرق والشوارع",
-"text": "مضاعفة الغرامة للتصريح",
+"text": "عدم وجود اسم المقاول على صبات الحماية",
 "amounts": [
 5000,
 4000,
@@ -2002,12 +2700,15 @@
 2000,
 1000
 ],
-"per": ""
+"unit": "permit",
+"times": null,
+"share": "",
+"en": "No contractor's name on the safety barriers"
 },
 {
 "page": 171,
 "group": "الطرق والشوارع",
-"text": "مضاعفة الغرامة للتصريح",
+"text": "عدم التزام المقاول بوضع معابر للمشاة",
 "amounts": [
 5000,
 4000,
@@ -2015,12 +2716,15 @@
 2000,
 1000
 ],
-"per": ""
+"unit": "permit",
+"times": null,
+"share": "",
+"en": "The contractor not putting in crossings for pedestrians"
 },
 {
 "page": 172,
 "group": "الطرق والشوارع",
-"text": "الحفر دون ترخيص، أو العمل في موقع مخالف لما ن ص عليه في الرخصة للمتر الطولي بما لا يتجاوز 50 ضعفا",
+"text": "الحفر دون ترخيص، أو العمل في موقع مخالف لما نص عليه في الرخصة",
 "amounts": [
 3000,
 2400,
@@ -2028,7 +2732,10 @@
 1200,
 600
 ],
-"per": ""
+"unit": "length",
+"times": 50,
+"share": "",
+"en": "Digging without a licence, or in a different place from the one on the licence"
 },
 {
 "page": 173,
@@ -2041,14 +2748,26 @@
 4000,
 2000
 ],
-"per": ""
+"unit": "permit",
+"times": null,
+"share": "",
+"en": "Not renewing a digging licence, or going beyond it"
 },
 {
 "page": 174,
 "group": "الطرق والشوارع",
-"text": "مضاعفة الغرامة للمتر الطولي بما لا يتجاوز 50 ضعفا",
-"amounts": null,
-"per": ""
+"text": "عدم قطع طبقات الأسفلت والأساس الحجري حسب الطريقة الفنية التي تحددها البلدية",
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "length",
+"times": 50,
+"share": "",
+"en": "Not cutting the asphalt and base layers the way the municipality requires"
 },
 {
 "page": 175,
@@ -2061,7 +2780,10 @@
 12000,
 6000
 ],
-"per": ""
+"unit": "permit",
+"times": null,
+"share": "",
+"en": "Not filling the hole and putting the site back as it was"
 },
 {
 "page": 176,
@@ -2074,12 +2796,15 @@
 4000,
 2000
 ],
-"per": ""
+"unit": "site",
+"times": null,
+"share": "",
+"en": "Not clearing the rubble after the work ends"
 },
 {
 "page": 177,
 "group": "الطرق والشوارع",
-"text": "عدم وضع سياج أرضي، أو لوحات إرشادية، أو إشارة تحذيرية عاكسة عند منطقة العمل التي تسبب خطر ا على المشاة، أو الحركة المرورية",
+"text": "عدم وضع سياج أرضي، أو لوحات إرشادية، أو إشارة تحذيرية عاكسة عند منطقة العمل التي تسبب خطراً على المشاة، أو الحركة المرورية",
 "amounts": [
 30000,
 24000,
@@ -2087,12 +2812,15 @@
 12000,
 6000
 ],
-"per": ""
+"unit": "permit",
+"times": null,
+"share": "",
+"en": "No fence, signs or reflective warnings where the work is a danger to pedestrians or traffic"
 },
 {
 "page": 178,
 "group": "الطرق والشوارع",
-"text": "عدم صيانة السياج، أو اللوحات الإرشادية، أو التحذيرية عند منطقة العمل لكل موقع",
+"text": "عدم صيانة السياج، أو اللوحات الإرشادية، أو التحذيرية عند منطقة العمل",
 "amounts": [
 5000,
 4000,
@@ -2100,7 +2828,10 @@
 2000,
 1000
 ],
-"per": ""
+"unit": "site",
+"times": null,
+"share": "",
+"en": "Not maintaining the fence or warning signs at the work site"
 },
 {
 "page": 179,
@@ -2113,12 +2844,15 @@
 2000,
 1000
 ],
-"per": ""
+"unit": "permit",
+"times": null,
+"share": "",
+"en": "No signs with the names of the client, the supervising consultant and the contractor"
 },
 {
 "page": 180,
 "group": "الطرق والشوارع",
-"text": "إتلاف الشوارع المسفلتة والمصروفة عند استخدام المعدات المجنزرة، أو أي معدة أخرى تسبب ضرر ا",
+"text": "إتلاف الشوارع المسفلتة والمرصوفة عند استخدام المعدات المجنزرة، أو أي معدة أخرى تسبب ضرراً",
 "amounts": [
 30000,
 24000,
@@ -2126,7 +2860,10 @@
 12000,
 6000
 ],
-"per": ""
+"unit": "permit",
+"times": null,
+"share": "",
+"en": "Damaging asphalt or paved streets with tracked vehicles or other equipment"
 },
 {
 "page": 181,
@@ -2139,7 +2876,10 @@
 12000,
 6000
 ],
-"per": "للمنشأة"
+"unit": "business",
+"times": null,
+"share": "",
+"en": "Closing a street without a permit"
 },
 {
 "page": 182,
@@ -2152,7 +2892,10 @@
 6000,
 3000
 ],
-"per": ""
+"unit": "permit",
+"times": null,
+"share": "",
+"en": "Cutting lamp post cables"
 },
 {
 "page": 183,
@@ -2165,7 +2908,10 @@
 12000,
 6000
 ],
-"per": ""
+"unit": "permit",
+"times": null,
+"share": "",
+"en": "Damaging pavements, kerbs, lamp posts, distribution boards or other municipal property, or the pavement outside homes"
 },
 {
 "page": 184,
@@ -2178,7 +2924,10 @@
 4000,
 2000
 ],
-"per": ""
+"unit": "person",
+"times": null,
+"share": "",
+"en": "Removing plants or trees, or damaging public gardens, palms, tree guards or watering systems"
 },
 {
 "page": 185,
@@ -2191,12 +2940,15 @@
 2000,
 1000
 ],
-"per": "للمنشأة"
+"unit": "business",
+"times": null,
+"share": "",
+"en": "Soil, ready-mix concrete or similar falling from trucks, or not covering the load"
 },
 {
 "page": 186,
 "group": "الطرق والشوارع",
-"text": "مضاعفة الغرامة",
+"text": "تسرب مياه الصرف الصحي من المساكن في الشوارع",
 "amounts": [
 2500,
 2000,
@@ -2204,7 +2956,10 @@
 1000,
 500
 ],
-"per": ""
+"unit": "home",
+"times": null,
+"share": "",
+"en": "Sewage leaking into the street from a home"
 },
 {
 "page": 187,
@@ -2217,7 +2972,10 @@
 2000,
 1000
 ],
-"per": "للمبنى"
+"unit": "building",
+"times": null,
+"share": "",
+"en": "Sewage leaking into the street from a commercial building"
 },
 {
 "page": 188,
@@ -2230,7 +2988,10 @@
 2000,
 1000
 ],
-"per": "للمبنى"
+"unit": "building",
+"times": null,
+"share": "",
+"en": "Sewage leaking into the street from a suction tanker"
 },
 {
 "page": 189,
@@ -2243,7 +3004,10 @@
 4000,
 2000
 ],
-"per": ""
+"unit": "permit",
+"times": null,
+"share": "",
+"en": "Mixing cement on the asphalt or pavement"
 },
 {
 "page": 190,
@@ -2256,7 +3020,10 @@
 12000,
 6000
 ],
-"per": "للمنشأة"
+"unit": "business",
+"times": null,
+"share": "",
+"en": "Pumping water into flood channels or places that are not allowed"
 },
 {
 "page": 191,
@@ -2269,7 +3036,10 @@
 4000,
 2000
 ],
-"per": ""
+"unit": "",
+"times": null,
+"share": "",
+"en": "Adding speed bumps without approval"
 },
 {
 "page": 192,
@@ -2282,7 +3052,26 @@
 12000,
 6000
 ],
-"per": "للمنشأة"
+"unit": "business",
+"times": null,
+"share": "",
+"en": "The supervising consultant not following the contractor's digging, filling and reinstatement to the end"
+},
+{
+"page": 193,
+"group": "الطرق والشوارع",
+"text": "استخدام مواد ردم غير مطابقة للمواصفات المعتمدة",
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "length",
+"times": 50,
+"share": "",
+"en": "Using filling material that does not meet the approved standards"
 },
 {
 "page": 194,
@@ -2295,7 +3084,10 @@
 4000,
 2000
 ],
-"per": "للمنشأة"
+"unit": "business",
+"times": null,
+"share": "",
+"en": "Blocking pedestrians on pavements or crossings in any way"
 },
 {
 "page": 195,
@@ -2308,7 +3100,10 @@
 12000,
 6000
 ],
-"per": ""
+"unit": "person",
+"times": null,
+"share": "",
+"en": "Using a digging licence for something it does not cover"
 },
 {
 "page": 196,
@@ -2321,7 +3116,10 @@
 6000,
 3000
 ],
-"per": "للمنشأة"
+"unit": "business",
+"times": null,
+"share": "",
+"en": "Cutting a main or branch line of a public service, such as water, sewage or firefighting"
 },
 {
 "page": 197,
@@ -2334,7 +3132,10 @@
 4000,
 2000
 ],
-"per": ""
+"unit": "permit",
+"times": null,
+"share": "",
+"en": "Not using a paving machine for asphalt work"
 },
 {
 "page": 198,
@@ -2347,7 +3148,10 @@
 2000,
 1000
 ],
-"per": ""
+"unit": "permit",
+"times": null,
+"share": "",
+"en": "A dirty site during or after the work"
 },
 {
 "page": 199,
@@ -2360,7 +3164,10 @@
 4000,
 2000
 ],
-"per": ""
+"unit": "permit",
+"times": null,
+"share": "",
+"en": "Not securing road crossings to the required standard"
 },
 {
 "page": 200,
@@ -2373,14 +3180,26 @@
 12000,
 6000
 ],
-"per": ""
+"unit": "permit",
+"times": null,
+"share": "",
+"en": "Storing materials outside the line of the digging"
 },
 {
 "page": 201,
 "group": "الطرق والشوارع",
-"text": "مضاعفة الغرامة لكل عامل",
-"amounts": null,
-"per": "كل عامل"
+"text": "عدم تقيد العاملين في المواقع بوسائل السلامة الشخصية",
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "worker",
+"times": null,
+"share": "",
+"en": "Site workers not using personal safety equipment"
 },
 {
 "page": 202,
@@ -2393,14 +3212,26 @@
 1200,
 600
 ],
-"per": ""
+"unit": "permit",
+"times": null,
+"share": "",
+"en": "Not pumping the water out of the bottom of the trench"
 },
 {
 "page": 203,
 "group": "الطرق والشوارع",
-"text": "عدم سد جوانب الحفر للمتر الطولي بما لا يتجاوز 100 ضعف",
-"amounts": null,
-"per": ""
+"text": "عدم سد جوانب الحفر",
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "length",
+"times": 100,
+"share": "",
+"en": "Not supporting the sides of the trench"
 },
 {
 "page": 204,
@@ -2413,7 +3244,10 @@
 20000,
 10000
 ],
-"per": ""
+"unit": "permit",
+"times": null,
+"share": "",
+"en": "Using an emergency digging permit for work that is not an emergency"
 },
 {
 "page": 205,
@@ -2426,7 +3260,10 @@
 4000,
 2000
 ],
-"per": ""
+"unit": "cover",
+"times": null,
+"share": "",
+"en": "No cover on a manhole, or not maintaining the cover"
 },
 {
 "page": 206,
@@ -2439,7 +3276,10 @@
 2000,
 1000
 ],
-"per": "للمنشأة"
+"unit": "business",
+"times": null,
+"share": "",
+"en": "Leaving concrete blocks on empty land for 48 hours"
 },
 {
 "page": 207,
@@ -2452,7 +3292,10 @@
 2000,
 1000
 ],
-"per": ""
+"unit": "person",
+"times": null,
+"share": "",
+"en": "Removing an official speed bump, or part of it, without permission"
 },
 {
 "page": 208,
@@ -2465,12 +3308,15 @@
 1200,
 600
 ],
-"per": ""
+"unit": "person",
+"times": null,
+"share": "",
+"en": "Any other breach of the road rules that has no fine of its own"
 },
 {
 "page": 209,
 "group": "البناء",
-"text": "زيادة نسبة البناء عن الحد المسموح به في الترخيص بما يخالف أنظمة البناء إذا كان المبنى مخالف ا لأنظمة البناء مع وجود رخصة بناء",
+"text": "زيادة نسبة البناء عن الحد المسموح به في الترخيص بما يخالف أنظمة البناء إذا كان المبنى مخالفاً لأنظمة البناء مع وجود رخصة بناء",
 "amounts": [
 2000,
 1600,
@@ -2478,7 +3324,10 @@
 800,
 400
 ],
-"per": "للمبنى"
+"unit": "area",
+"times": 100,
+"share": "",
+"en": "Building over a larger share of the land than the licence and the building rules allow, when there is a building licence"
 },
 {
 "page": 210,
@@ -2491,7 +3340,10 @@
 800,
 400
 ],
-"per": "للمبنى"
+"unit": "area",
+"times": 100,
+"share": "",
+"en": "Building more floors than the licence and the building rules allow"
 },
 {
 "page": 211,
@@ -2504,12 +3356,15 @@
 200,
 100
 ],
-"per": "للمبنى"
+"unit": "area",
+"times": 50,
+"share": "",
+"en": "Not keeping the required setbacks, while staying within the allowed building share"
 },
 {
 "page": 212,
 "group": "البناء",
-"text": "إذا تجاوز المرخص له بالبناء حدود الترخيص تجاوز ا غير متوافق مع المسموح به في أنظمة البناء غير ما ذكر أعلاه",
+"text": "إذا تجاوز المرخص له بالبناء حدود الترخيص تجاوزاً غير متوافق مع المسموح به في أنظمة البناء غير ما ذكر أعلاه",
 "amounts": [
 500,
 400,
@@ -2517,12 +3372,15 @@
 200,
 100
 ],
-"per": "للمبنى"
+"unit": "area",
+"times": 50,
+"share": "",
+"en": "Going beyond the licence in any other way that the building rules do not allow"
 },
 {
 "page": 213,
 "group": "البناء",
-"text": "إذا كان المبنى المقام متعارض ا مع خطوط التنظيم",
+"text": "إذا كان المبنى المقام متعارضاً مع خطوط التنظيم",
 "amounts": [
 2000,
 1600,
@@ -2530,12 +3388,15 @@
 800,
 400
 ],
-"per": "للمبنى"
+"unit": "area",
+"times": 100,
+"share": "",
+"en": "A building that conflicts with the planning lines"
 },
 {
 "page": 214,
 "group": "البناء",
-"text": "إذا كان المبنى المقام لا يتعارض مع خطوط التنظيم ومتوافق ا مع المسموح به في أنظمة البناء وليس منه ضرر على المجاورين، أو نتج عن المبنى ضرر يمكن إزالته",
+"text": "إذا كان المبنى المقام لا يتعارض مع خطوط التنظيم ومتوافقاً مع المسموح به في أنظمة البناء وليس منه ضرر على المجاورين، أو نتج عن المبنى ضرر يمكن إزالته",
 "amounts": [
 600,
 480,
@@ -2543,14 +3404,26 @@
 240,
 120
 ],
-"per": "للمبنى"
+"unit": "area",
+"times": 50,
+"share": "",
+"en": "A building that fits the planning lines and building rules and does not harm the neighbours, or whose harm can be removed"
 },
 {
 "page": 215,
 "group": "البناء",
-"text": "إذا كان المبنى المقام مخالف ا لأنظمة البناء وعليه ترتب ضرر بالمجاورين لا يمكن معه تصحيحه بإزالة محل الضرر",
-"amounts": null,
-"per": "للمبنى"
+"text": "إذا كان المبنى المقام مخالفاً لأنظمة البناء وعليه ترتب ضرر بالمجاورين لا يمكن معه تصحيحه بإزالة محل الضرر",
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "area",
+"times": 100,
+"share": "",
+"en": "A building that breaks the building rules and harms the neighbours in a way that cannot be put right"
 },
 {
 "page": 216,
@@ -2563,7 +3436,10 @@
 4000,
 2000
 ],
-"per": ""
+"unit": "person",
+"times": null,
+"share": "",
+"en": "Starting to build, demolish or renovate without a licence"
 },
 {
 "page": 217,
@@ -2576,19 +3452,31 @@
 800,
 400
 ],
-"per": ""
+"unit": "person",
+"times": null,
+"share": "",
+"en": "Building, demolishing or renovating without a contract with an approved waste carrier"
 },
 {
 "page": 218,
 "group": "البناء العامة",
 "text": "عدم تجديد رخصة البناء",
-"amounts": null,
-"per": ""
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "permit",
+"times": null,
+"share": "",
+"en": "Not renewing the building licence"
 },
 {
 "page": 219,
 "group": "البناء العامة",
-"text": "إقامة مبنى خلاف ا للمخططات المرخصة ولكنه غير مخالف لأنظمة البناء",
+"text": "إقامة مبنى خلافاً للمخططات المرخصة ولكنه غير مخالف لأنظمة البناء",
 "amounts": [
 150,
 120,
@@ -2596,7 +3484,10 @@
 60,
 30
 ],
-"per": "للمبنى"
+"unit": "area",
+"times": 50,
+"share": "",
+"en": "Building differently from the licensed plans, without breaking the building rules"
 },
 {
 "page": 220,
@@ -2609,7 +3500,10 @@
 10000,
 5000
 ],
-"per": "للمبنى"
+"unit": "building",
+"times": null,
+"share": "",
+"en": "An engineering office supervising work that follows the building rules but has no licence"
 },
 {
 "page": 221,
@@ -2622,7 +3516,10 @@
 20000,
 10000
 ],
-"per": "للمبنى"
+"unit": "building",
+"times": null,
+"share": "",
+"en": "An engineering office supervising work that breaks the building rules"
 },
 {
 "page": 222,
@@ -2635,7 +3532,10 @@
 2000,
 1000
 ],
-"per": ""
+"unit": "permit",
+"times": null,
+"share": "",
+"en": "An engineering office not meeting the requirements and documents for a building licence"
 },
 {
 "page": 223,
@@ -2648,7 +3548,10 @@
 20000,
 10000
 ],
-"per": "للمبنى"
+"unit": "building",
+"times": null,
+"share": "",
+"en": "A contractor who takes part in building without a licence"
 },
 {
 "page": 224,
@@ -2661,12 +3564,15 @@
 4000,
 2000
 ],
-"per": "للمبنى"
+"unit": "building",
+"times": null,
+"share": "",
+"en": "A contractor who takes part in going beyond a building licence or its conditions"
 },
 {
 "page": 225,
 "group": "البناء العامة",
-"text": "عدم إزالة الأبنية الآلية للسقوط خلال شهرين من إبلاغ مالكها",
+"text": "عدم إزالة الأبنية الآيلة للسقوط خلال شهرين من إبلاغ مالكها",
 "amounts": [
 50000,
 40000,
@@ -2674,7 +3580,10 @@
 20000,
 10000
 ],
-"per": "للمبنى"
+"unit": "building",
+"times": null,
+"share": "",
+"en": "Not removing a building at risk of collapse within two months of the owner being told"
 },
 {
 "page": 226,
@@ -2687,7 +3596,10 @@
 800,
 400
 ],
-"per": "للمبنى"
+"unit": "building",
+"times": null,
+"share": "",
+"en": "Not removing building or renovation waste"
 },
 {
 "page": 227,
@@ -2700,7 +3612,10 @@
 4000,
 2000
 ],
-"per": ""
+"unit": "each",
+"times": null,
+"share": "",
+"en": "Dumping building waste on other people's land or in public places"
 },
 {
 "page": 228,
@@ -2713,7 +3628,10 @@
 2000,
 1000
 ],
-"per": ""
+"unit": "each",
+"times": null,
+"share": "",
+"en": "Taking soil from a place that is not meant for it"
 },
 {
 "page": 229,
@@ -2726,7 +3644,10 @@
 4000,
 2000
 ],
-"per": ""
+"unit": "cover",
+"times": null,
+"share": "",
+"en": "Leaving cesspits without protective covers"
 },
 {
 "page": 230,
@@ -2739,19 +3660,31 @@
 40,
 20
 ],
-"per": ""
+"unit": "length",
+"times": 100,
+"share": "",
+"en": "Not fencing or planting around land in the areas the municipality names"
 },
 {
 "page": 231,
 "group": "البناء العامة",
 "text": "عدم وضع لوحة في مواقع البناء توضح بيانات الرخصة",
-"amounts": null,
-"per": ""
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "permit",
+"times": null,
+"share": "",
+"en": "No sign at the building site that shows the licence details"
 },
 {
 "page": 232,
 "group": "البناء العامة",
-"text": "استخدام المبنى لغير ما خ ص ص له",
+"text": "استخدام المبنى لغير ما خصص له",
 "amounts": [
 10000,
 8000,
@@ -2759,14 +3692,26 @@
 4000,
 2000
 ],
-"per": ""
+"unit": "permit",
+"times": null,
+"share": "",
+"en": "Using a building for something other than its purpose"
 },
 {
 "page": 233,
 "group": "البناء العامة",
-"text": "عدم توفير مواقف للسيارات المطالب بها نظام ا وفق اشتراطات رخصة البناء",
-"amounts": null,
-"per": ""
+"text": "عدم توفير مواقف للسيارات المطالب بها نظاماً وفق اشتراطات رخصة البناء",
+"amounts": [
+1000,
+800,
+600,
+400,
+200
+],
+"unit": "parking",
+"times": null,
+"share": "",
+"en": "Not providing the parking the building licence requires"
 },
 {
 "page": 234,
@@ -2779,7 +3724,10 @@
 4000,
 2000
 ],
-"per": ""
+"unit": "permit",
+"times": null,
+"share": "",
+"en": "Turning a parking floor into something else"
 },
 {
 "page": 235,
@@ -2792,7 +3740,10 @@
 25000,
 25000
 ],
-"per": ""
+"unit": "facility",
+"times": null,
+"share": "",
+"en": "A ready-mix plant supplying concrete to a site with no building licence"
 },
 {
 "page": 236,
@@ -2805,7 +3756,10 @@
 10000,
 5000
 ],
-"per": "للمنشأة"
+"unit": "tower",
+"times": null,
+"share": "",
+"en": "Building a mobile tower or antenna without a licence, when it meets the technical rules"
 },
 {
 "page": 237,
@@ -2818,7 +3772,10 @@
 20000,
 10000
 ],
-"per": "للمنشأة"
+"unit": "tower",
+"times": null,
+"share": "",
+"en": "Building a mobile tower or antenna without a licence, when it does not meet the technical rules"
 },
 {
 "page": 238,
@@ -2831,7 +3788,10 @@
 10000,
 5000
 ],
-"per": ""
+"unit": "tower",
+"times": null,
+"share": "",
+"en": "Involving the contractor in building a tower that has no permit"
 },
 {
 "page": 239,
@@ -2844,7 +3804,10 @@
 2000,
 1000
 ],
-"per": ""
+"unit": "unit",
+"times": null,
+"share": "",
+"en": "Placing mobile units and electrical loads without a licence"
 },
 {
 "page": 240,
@@ -2857,7 +3820,10 @@
 1000,
 500
 ],
-"per": ""
+"unit": "area",
+"times": 50,
+"share": "",
+"en": "Not keeping the required setbacks for towers"
 },
 {
 "page": 241,
@@ -2870,7 +3836,10 @@
 2000,
 1000
 ],
-"per": ""
+"unit": "length",
+"times": 50,
+"share": "",
+"en": "Not keeping to the allowed tower height"
 },
 {
 "page": 242,
@@ -2883,7 +3852,10 @@
 1000,
 500
 ],
-"per": ""
+"unit": "area",
+"times": 50,
+"share": "",
+"en": "Not keeping to the licensed area"
 },
 {
 "page": 243,
@@ -2896,7 +3868,10 @@
 2000,
 1000
 ],
-"per": ""
+"unit": "each",
+"times": null,
+"share": "",
+"en": "Any other breach of the tower and antenna rules that has no fine of its own"
 },
 {
 "page": 244,
@@ -2909,7 +3884,10 @@
 2000,
 1000
 ],
-"per": ""
+"unit": "service",
+"times": null,
+"share": "",
+"en": "Not providing the basic services at a petrol station"
 },
 {
 "page": 245,
@@ -2922,7 +3900,10 @@
 1000,
 500
 ],
-"per": ""
+"unit": "station",
+"times": null,
+"share": "",
+"en": "Dirty toilets at a petrol station"
 },
 {
 "page": 246,
@@ -2935,7 +3916,10 @@
 2000,
 1000
 ],
-"per": ""
+"unit": "station",
+"times": null,
+"share": "",
+"en": "A dirty petrol station"
 },
 {
 "page": 247,
@@ -2948,7 +3932,10 @@
 1000,
 500
 ],
-"per": ""
+"unit": "station",
+"times": null,
+"share": "",
+"en": "No free air service at a petrol station"
 },
 {
 "page": 248,
@@ -2961,7 +3948,10 @@
 4000,
 2000
 ],
-"per": ""
+"unit": "station",
+"times": null,
+"share": "",
+"en": "No operating licence for a petrol station"
 },
 {
 "page": 249,
@@ -2974,7 +3964,10 @@
 1000,
 500
 ],
-"per": ""
+"unit": "station",
+"times": null,
+"share": "",
+"en": "Not renewing a petrol station's operating licence"
 },
 {
 "page": 250,
@@ -2987,7 +3980,10 @@
 4000,
 2000
 ],
-"per": ""
+"unit": "station",
+"times": null,
+"share": "",
+"en": "No public toilets at a petrol station"
 },
 {
 "page": 251,
@@ -3000,12 +3996,15 @@
 2000,
 1000
 ],
-"per": ""
+"unit": "station",
+"times": null,
+"share": "",
+"en": "No signs at the entrance and exit of a petrol station"
 },
 {
 "page": 252,
 "group": "محطات الوقود",
-"text": "عدم وجود أو عدم تركيب شاشة لعرض الأسعار في محطات الوقود وفق ا للاشتراطات المنظمة لذلك",
+"text": "عدم وجود أو عدم تركيب شاشة لعرض الأسعار في محطات الوقود وفقاً للاشتراطات المنظمة لذلك",
 "amounts": [
 10000,
 8000,
@@ -3013,7 +4012,10 @@
 4000,
 2000
 ],
-"per": ""
+"unit": "station",
+"times": null,
+"share": "",
+"en": "No price screen at a petrol station, as the rules require"
 },
 {
 "page": 253,
@@ -3026,7 +4028,10 @@
 1000,
 500
 ],
-"per": ""
+"unit": "station",
+"times": null,
+"share": "",
+"en": "Price screen at a petrol station not switched on"
 },
 {
 "page": 254,
@@ -3039,7 +4044,10 @@
 1000,
 500
 ],
-"per": ""
+"unit": "station",
+"times": null,
+"share": "",
+"en": "Not supplying all types of petrol, for class A and B stations"
 },
 {
 "page": 255,
@@ -3052,7 +4060,10 @@
 1000,
 500
 ],
-"per": ""
+"unit": "station",
+"times": null,
+"share": "",
+"en": "Not supplying diesel, for class A stations"
 },
 {
 "page": 256,
@@ -3065,7 +4076,10 @@
 1000,
 500
 ],
-"per": ""
+"unit": "each",
+"times": null,
+"share": "",
+"en": "Not repairing damaged roads, parking or pavements inside the station"
 },
 {
 "page": 257,
@@ -3078,7 +4092,10 @@
 1000,
 500
 ],
-"per": ""
+"unit": "each",
+"times": null,
+"share": "",
+"en": "Not providing parking, toilets and ramps for people with disabilities"
 },
 {
 "page": 258,
@@ -3091,7 +4108,10 @@
 1000,
 500
 ],
-"per": ""
+"unit": "each",
+"times": null,
+"share": "",
+"en": "Any other breach of the petrol station rules that has no fine of its own"
 },
 {
 "page": 259,
@@ -3104,7 +4124,10 @@
 2000,
 1000
 ],
-"per": ""
+"unit": "each",
+"times": null,
+"share": "",
+"en": "Not showing the fee collection certificate clearly to everyone"
 },
 {
 "page": 260,
@@ -3117,7 +4140,10 @@
 2000,
 1000
 ],
-"per": ""
+"unit": "each",
+"times": null,
+"share": "",
+"en": "Showing an out-of-date fee collection certificate"
 },
 {
 "page": 261,
@@ -3130,34 +4156,40 @@
 10000,
 5000
 ],
-"per": ""
+"unit": "each",
+"times": null,
+"share": "",
+"en": "Showing a fee collection certificate that was changed or is not clear"
 },
 {
 "page": 262,
 "group": "الرسوم البلدية المرتبطة بنسبة المبيعات",
 "text": "عدم الإفصاح عن جميع الإيرادات في غضون خمسة أيام من نهاية كل شهر ميلادي",
 "amounts": null,
-"per": ""
+"unit": "undeclared",
+"times": null,
+"share": "5%",
+"en": "Not declaring all revenue within five days of the end of each month"
 },
 {
 "page": 263,
 "group": "الرسوم البلدية المرتبطة بنسبة المبيعات",
 "text": "احتساب رسم مختلف عن الرسم المفروض، أو الإفصاح عن مبلغ أقل من المبلغ المستحق",
-"amounts": [
-50,
-50,
-50,
-50,
-50
-],
-"per": ""
+"amounts": null,
+"unit": "shortfall",
+"times": null,
+"share": "50%",
+"en": "Charging a different fee from the set one, or declaring less than is due"
 },
 {
 "page": 264,
 "group": "الرسوم البلدية المرتبطة بنسبة المبيعات",
-"text": "عدم سداد الرسم في غضون خمسة عشر يوم ا من نهاية كل شهر ميلادي",
+"text": "عدم سداد الرسم في غضون خمسة عشر يوماً من نهاية كل شهر ميلادي",
 "amounts": null,
-"per": ""
+"unit": "unpaid",
+"times": null,
+"share": "5%",
+"en": "Not paying the fee within fifteen days of the end of each month"
 },
 {
 "page": 265,
@@ -3170,7 +4202,10 @@
 6000,
 3000
 ],
-"per": ""
+"unit": "each",
+"times": null,
+"share": "",
+"en": "No accounting system that meets the fee collection requirements"
 },
 {
 "page": 266,
@@ -3183,7 +4218,10 @@
 6000,
 3000
 ],
-"per": ""
+"unit": "each",
+"times": null,
+"share": "",
+"en": "Not showing the fee rate clearly as a separate line on the customer's invoice"
 },
 {
 "page": 267,
@@ -3196,14 +4234,26 @@
 10000,
 5000
 ],
-"per": ""
+"unit": "each",
+"times": null,
+"share": "",
+"en": "Getting in the way of a fee inspection, or not giving the inspector the information and documents"
 },
 {
 "page": 268,
 "group": "اللوحات الدعائية والإعلانية",
 "text": "إقامة لوحة، أو ملصق دعائي، أو إعلاني بدون ترخيص",
-"amounts": null,
-"per": ""
+"amounts": [
+1600,
+1400,
+1200,
+1000,
+1000
+],
+"unit": "sign_area",
+"times": null,
+"share": "",
+"en": "Putting up a sign or advert without a licence"
 },
 {
 "page": 269,
@@ -3216,14 +4266,26 @@
 1000,
 500
 ],
-"per": ""
+"unit": "vehicle",
+"times": null,
+"share": "",
+"en": "Putting a sign or advert on a vehicle without a licence"
 },
 {
 "page": 270,
 "group": "اللوحات الدعائية والإعلانية",
 "text": "إقامة لوحة، أو ملصق دعائي، أو إعلاني يتجاوز المساحة، أو الأبعاد المحددة في الرخصة",
-"amounts": null,
-"per": ""
+"amounts": [
+1600,
+1400,
+1200,
+1000,
+1000
+],
+"unit": "sign_extra",
+"times": null,
+"share": "",
+"en": "A sign or advert larger than the licence allows"
 },
 {
 "page": 271,
@@ -3236,7 +4298,10 @@
 4000,
 2000
 ],
-"per": ""
+"unit": "generator",
+"times": null,
+"share": "",
+"en": "Using generators without approval, or ones that leak, smell or disturb people"
 },
 {
 "page": 272,
@@ -3249,7 +4314,10 @@
 4000,
 2000
 ],
-"per": ""
+"unit": "sign",
+"times": null,
+"share": "",
+"en": "Not removing a sign or advert after the licence ends and putting the place back as it was"
 },
 {
 "page": 273,
@@ -3262,7 +4330,10 @@
 2000,
 1000
 ],
-"per": ""
+"unit": "sign",
+"times": null,
+"share": "",
+"en": "Any other breach of the sign and advert rules that has no fine of its own"
 },
 {
 "page": 274,
@@ -3275,7 +4346,10 @@
 1000,
 1000
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Refusing to sell"
 },
 {
 "page": 275,
@@ -3288,21 +4362,30 @@
 1000,
 1000
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Refusing to give an invoice"
 },
 {
 "page": 276,
 "group": "البيع",
 "text": "زيادة السعر عن الأسعار المحددة بقرار وزير التجارة في السلع التموينية",
 "amounts": null,
-"per": ""
+"unit": "dearer",
+"times": null,
+"share": "",
+"en": "Charging more than the price the Minister of Commerce set for essential goods"
 },
 {
 "page": 277,
 "group": "البيع",
 "text": "زيادة السعر عن الأسعار المحددة بقرار الجهة المختصة",
 "amounts": null,
-"per": ""
+"unit": "dearer",
+"times": null,
+"share": "",
+"en": "Charging more than the price the responsible authority set"
 },
 {
 "page": 278,
@@ -3315,12 +4398,15 @@
 1000,
 1000
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "No prices on goods on display"
 },
 {
 "page": 279,
 "group": "البيع",
-"text": "الهدر في الدقيق، أو العجين، أو الخبز بنسبة تتجاوز 5% من الكمية المخصصة للمنشأة أسبوعي ا",
+"text": "الهدر في الدقيق، أو العجين، أو الخبز بنسبة تتجاوز 5% من الكمية المخصصة للمنشأة أسبوعياً",
 "amounts": [
 5000,
 5000,
@@ -3328,7 +4414,10 @@
 5000,
 5000
 ],
-"per": "للمنشأة"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Wasting more than 5% of the weekly allowance of flour, dough or bread"
 },
 {
 "page": 280,
@@ -3341,12 +4430,15 @@
 10000,
 10000
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Repacking subsidised flour, or using it for something it was not meant for"
 },
 {
 "page": 281,
 "group": "البيع",
-"text": "عدم توفير المفرود والصامولي من قبل المخابز الآلية والنصف آلية التي تستلم دقيق عمان",
+"text": "عدم توفير المفرود والصامولي من قبل المخابز الآلية والنصف آلية التي تستلم الدقيق المدعوم",
 "amounts": [
 1000,
 1000,
@@ -3354,7 +4446,10 @@
 1000,
 1000
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "An automatic or semi-automatic bakery that receives subsidised flour not offering flat bread and samoli rolls"
 },
 {
 "page": 282,
@@ -3367,7 +4462,10 @@
 1000,
 1000
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Refusing electronic payment, or not offering it"
 },
 {
 "page": 283,
@@ -3380,7 +4478,10 @@
 5000,
 5000
 ],
-"per": "للمحل"
+"unit": "shop",
+"times": null,
+"share": "",
+"en": "Holding or displaying goods of unknown origin or with misleading information"
 },
 {
 "page": 284,
@@ -3393,7 +4494,10 @@
 100,
 100
 ],
-"per": ""
+"unit": "product",
+"times": null,
+"share": "",
+"en": "Breaches of the energy efficiency label"
 },
 {
 "page": 285,
@@ -3406,7 +4510,10 @@
 1000,
 1000
 ],
-"per": ""
+"unit": "each",
+"times": null,
+"share": "",
+"en": "Any other breach of the selling rules that has no fine of its own"
 },
 {
 "page": 286,
@@ -3419,7 +4526,10 @@
 3000,
 3000
 ],
-"per": "للمنشأة"
+"unit": "business",
+"times": null,
+"share": "",
+"en": "Not renewing the operating licence of the establishment"
 },
 {
 "page": 287,
@@ -3432,7 +4542,10 @@
 1000,
 1000
 ],
-"per": "للمنشأة"
+"unit": "business",
+"times": null,
+"share": "",
+"en": "Not renewing the licence of health practitioners who work there"
 },
 {
 "page": 288,
@@ -3445,7 +4558,10 @@
 5000,
 5000
 ],
-"per": "للمنشأة"
+"unit": "business",
+"times": null,
+"share": "",
+"en": "Poor general cleanliness"
 },
 {
 "page": 289,
@@ -3458,7 +4574,10 @@
 5000,
 5000
 ],
-"per": "للمنشأة"
+"unit": "business",
+"times": null,
+"share": "",
+"en": "Not following the rules for getting rid of medical waste"
 },
 {
 "page": 290,
@@ -3471,7 +4590,10 @@
 40000,
 40000
 ],
-"per": "للمنشأة"
+"unit": "business",
+"times": null,
+"share": "",
+"en": "Removing the closure notice from the entrance, or reopening without approval"
 },
 {
 "page": 291,
@@ -3484,7 +4606,10 @@
 25000,
 25000
 ],
-"per": "للمنشأة"
+"unit": "business",
+"times": null,
+"share": "",
+"en": "Getting in the way of health inspectors"
 },
 {
 "page": 292,
@@ -3497,7 +4622,10 @@
 10000,
 10000
 ],
-"per": "كل عامل"
+"unit": "worker",
+"times": null,
+"share": "",
+"en": "Staff running away during an inspection in any way"
 },
 {
 "page": 293,
@@ -3510,7 +4638,10 @@
 3000,
 3000
 ],
-"per": "للمنشأة"
+"unit": "business",
+"times": null,
+"share": "",
+"en": "Refusing to sell or serve without a legal reason"
 },
 {
 "page": 294,
@@ -3523,7 +4654,10 @@
 20000,
 20000
 ],
-"per": "كل عامل"
+"unit": "worker",
+"times": null,
+"share": "",
+"en": "Letting health practitioners work outside their specialism without acting against them"
 }
 ]
 }
