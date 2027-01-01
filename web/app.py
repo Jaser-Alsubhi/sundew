@@ -46,6 +46,7 @@ PER_MINUTE, PER_DAY = 10, 200
 PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "changes": "changes", "app": "app", "data-map": "datamap", "risk": "risk", "watchlist": "watchlist", "end-of-service": "reward", "deadlines": "deadlines", "what-now": "whatnow", "contract": "contract", "compare": "compare", "start-a-business": "business", "laws": "laws", "translate": "translate", "case": "case", "pay": "pay", "inheritance": "inheritance", "zakat": "zakat", "court": "court", "rent": "rent", "fines": "fines", "agreement": "agreement", "flight": "flight", "account": "account", "maintenance": "maintenance", "how-it-works": "how", "scores": "scores",
          "about": "about", "privacy": "privacy", "terms": "terms"}
 log = logging.getLogger("uvicorn.error")
+SPENT = "Sundew has used up its free AI for today. It is back by 11 in the morning, Riyadh time. The tools that need no AI still work."
 _recent = defaultdict(list)
 _today: dict = {}
 faults: deque = deque(maxlen=100)  # what broke lately: when, where and the kind of error, never what a visitor wrote
@@ -219,6 +220,13 @@ async def problem(request: Request, error: StarletteHTTPException):
     if request.url.path.startswith("/api/") or error.status_code != 404:
         return Response(json.dumps({"detail": error.detail}), error.status_code, media_type="application/json")
     return page(request, "missing", "ar" if request.url.path.startswith("/ar") else "en", 404)
+
+
+@app.exception_handler(llm.Busy)
+async def no_ai(request: Request, problem: llm.Busy):
+    """Said the same way everywhere, and the page translates it."""
+    spent = isinstance(problem, llm.Spent)
+    return JSONResponse({"detail": SPENT if spent else "The AI is overloaded right now. Try again in a minute."}, 503)
 
 
 @app.middleware("http")
@@ -465,10 +473,7 @@ def seen(what: Seen, request: Request):
 def thirty_seconds(what: Brief, request: Request):
     """A long document in a few plain sentences, each resting on a real quote."""
     limit(request)
-    try:
-        return {"points": brief(what.text, busy_ask(), what.language)}
-    except llm.Busy:
-        raise HTTPException(503, "The AI is overloaded right now. Try again in a minute.")
+    return {"points": brief(what.text, busy_ask(), what.language)}
 
 
 @app.post("/api/changes")
@@ -489,10 +494,7 @@ def versions(what: Versions, request: Request):
     if len(old) < 50 or len(new) < 50:
         raise HTTPException(400, "Two versions are needed.")
     listed = changes(old, new)
-    try:
-        listed = explain(listed, busy_ask())
-    except llm.Busy:
-        raise HTTPException(503, "The AI is overloaded right now. Try again in a minute.")
+    listed = explain(listed, busy_ask())
     return {"changes": listed, "since": when}
 
 
@@ -532,10 +534,7 @@ class Venture(BaseModel):
 def two(what: Two, request: Request):
     """Two contracts or offers side by side, with the words each one uses."""
     limit(request)
-    try:
-        return versus(what.first, what.second, busy_ask(), what.language)
-    except llm.Busy:
-        raise HTTPException(503, "The AI is overloaded right now. Try again in a minute.")
+    return versus(what.first, what.second, busy_ask(), what.language)
 
 
 class Words(BaseModel):
@@ -547,20 +546,14 @@ class Words(BaseModel):
 def translation(what: Words, request: Request):
     """Legal translation between Arabic and English, paragraph by paragraph, with lost numbers pointed out."""
     limit(request)
-    try:
-        return translate(what.text, busy_ask(), what.to)
-    except llm.Busy:
-        raise HTTPException(503, "The AI is overloaded right now. Try again in a minute.")
+    return translate(what.text, busy_ask(), what.to)
 
 
 @app.post("/api/case")
 def papers(what: Brief, request: Request):
     """A dispute in short, the proof behind each fact, and what the other side will say."""
     limit(request)
-    try:
-        return case(what.text, busy_ask(), what.language)
-    except llm.Busy:
-        raise HTTPException(503, "The AI is overloaded right now. Try again in a minute.")
+    return case(what.text, busy_ask(), what.language)
 
 
 @app.post("/api/redline")
@@ -590,10 +583,7 @@ def court_paper(what: Paper, request: Request):
     laws = library.load()
     if not laws.laws:
         raise HTTPException(503, "The wider laws are not loaded yet.")
-    try:
-        return draft(what.kind, what.story, what.wants, laws, busy_ask(), what.language)
-    except llm.Busy:
-        raise HTTPException(503, "The AI is overloaded right now. Try again in a minute.")
+    return draft(what.kind, what.story, what.wants, laws, busy_ask(), what.language)
 
 
 @app.post("/api/library/start")
@@ -603,10 +593,7 @@ def venture(what: Venture, request: Request):
     laws = library.load()
     if not laws.laws:
         raise HTTPException(503, "The wider laws are not loaded yet.")
-    try:
-        return {"steps": library.start(what.kind, what.foreign, laws, busy_ask())}
-    except llm.Busy:
-        raise HTTPException(503, "The AI is overloaded right now. Try again in a minute.")
+    return {"steps": library.start(what.kind, what.foreign, laws, busy_ask())}
 
 
 class Message(BaseModel):
@@ -627,10 +614,7 @@ def chat(said: Chat, request: Request):
     began = time.time()
     if not llm.available():
         raise HTTPException(503, "The assistant is off right now.")
-    try:
-        reply = assistant.talk([m.model_dump() for m in said.messages], said.page, said.language, index, library.shown(), llm.ask_any)
-    except llm.Busy:
-        raise HTTPException(503, "The assistant is overloaded right now. Try again in a minute.")
+    reply = assistant.talk([m.model_dump() for m in said.messages], said.page, said.language, index, library.shown(), llm.ask_any)
     log.info("chat kind=%s seconds=%.1f", reply["kind"], time.time() - began)
     return reply
 
@@ -649,10 +633,7 @@ def wide(question: Question, request: Request):
     laws = library.load()
     if not laws.laws:
         raise HTTPException(503, "The wider laws are not loaded yet.")
-    try:
-        return library.answer(question.text, laws, busy_ask())
-    except llm.Busy:
-        raise HTTPException(503, "The AI is overloaded right now. Try again in a minute.")
+    return library.answer(question.text, laws, busy_ask())
 
 
 @app.post("/api/library/review")
@@ -664,10 +645,7 @@ def contract(policy: Policy, request: Request):
         raise HTTPException(503, "The wider laws are not loaded yet.")
     if not llm.available():
         raise HTTPException(503, "This check needs the AI, which is off right now.")
-    try:
-        return library.review(policy.text, laws, llm.ask_any)
-    except llm.Busy:
-        raise HTTPException(503, "The AI is overloaded right now. Try again in a minute.")
+    return library.review(policy.text, laws, llm.ask_any)
 
 
 @app.post("/mcp", include_in_schema=False)
