@@ -1,6 +1,6 @@
 const { library } = JSON.parse($("data").textContent);
 const isLink = (text) => /^(https?:\/\/\S+|[\w-]+(\.[\w-]+)*\.[a-z]{2,}(\/\S*)?)$/i.test(text.trim());
-const TITLES = { job: t("Check a job contract", "افحص عقد عمل"), rent: t("Check a rental contract", "افحص عقد إيجار"), sale: t("Check a purchase or its terms", "افحص شراءً أو شروطه"), supplier: t("Check a business contract", "افحص عقداً تجارياً") };
+const TITLES = { job: t("Check a job contract", "افحص عقد عمل"), rent: t("Check a rental contract", "افحص عقد إيجار"), sale: t("Check a purchase or its terms", "افحص شراءً أو شروطه"), supplier: t("Check a business contract", "افحص عقداً تجارياً"), loan: t("Check a loan or instalment contract", "افحص عقد قرض أو تقسيط") };
 const kind = new URLSearchParams(location.search).get("kind");
 if (TITLES[kind]) $("checkTitle").textContent = TITLES[kind];
 

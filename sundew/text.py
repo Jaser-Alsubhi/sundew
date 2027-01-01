@@ -19,6 +19,29 @@ def normalise(text: str) -> str:
     return _MARKS.sub("", text).translate(_LETTERS).translate(_DIGITS).casefold()
 
 
+_SCRIPTS = (("Hindi", "\u0900-\u097f"), ("Bengali", "\u0980-\u09ff"), ("Tamil", "\u0b80-\u0bff"), ("Telugu", "\u0c00-\u0c7f"),
+            ("Malayalam", "\u0d00-\u0d7f"), ("Sinhala", "\u0d80-\u0dff"), ("Amharic", "\u1200-\u137f"))
+_FILIPINO = re.compile(r"\b(?:ako|ang|ng|mga|po|ko|kung|paano|ilang|hindi|sahod|trabaho|ba|pwede|puwede|bakit|saan)\b", re.IGNORECASE)
+
+
+def tongue(text: str) -> str:
+    """The language someone writes in, for the communities who work here. Anything else counts as Arabic or English."""
+    for name, letters in _SCRIPTS:
+        if len(re.findall(f"[{letters}]", text)) > 3:
+            return name
+    if re.search(r"[\u0679\u0688\u0691\u06ba\u06be\u06c1\u06d2]", text):
+        return "Urdu"
+    if re.search(r"[\u0600-\u06ff]", text):
+        return "Arabic"
+    return "Filipino" if len({w.lower() for w in _FILIPINO.findall(text)}) >= 2 else "English"
+
+
+def tongue_rule(text: str) -> str:
+    """How a prompt is told to answer in it. Plain digits, because the numbers are checked against the article."""
+    name = tongue(text)
+    return "English" if name == "English" else f"simple everyday {name}, with every number in the digits 0-9 and the name of the law also in Arabic"
+
+
 def squash(text: str) -> str:
     """Words only, so a quote still matches after line breaks and punctuation change."""
     return " ".join(re.findall(r"\w+", normalise(text)))

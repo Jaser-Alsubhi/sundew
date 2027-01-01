@@ -85,4 +85,15 @@
       try { sessionStorage.setItem(key, JSON.stringify(Object.fromEntries(boxes.filter((b) => b.value && b.value.length < 200000).map((b) => [b.id, b.value])))); } catch { /* too long, or storage is off */ }
     });
   });
+
+  // The visitor can wipe whatever this site left in their browser.
+  addEventListener("click", async (event) => {
+    const button = event.target.closest("[data-forget]");
+    if (!button) return;
+    if (!button.dataset.sure) { button.dataset.sure = "1"; button.textContent = t("Press again to clear it", "اضغط مرة أخرى للمسح"); return; }
+    try { localStorage.clear(); sessionStorage.clear(); } catch { /* storage is off */ }
+    try { for (const key of await caches.keys()) await caches.delete(key); } catch { /* none */ }
+    show();
+    window.toast(t("Cleared. Nothing is left on this device.", "تم المسح. لم يبقَ شيء على هذا الجهاز."));
+  });
 }

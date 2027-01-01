@@ -43,11 +43,12 @@
 {% if library %}{{ job("/check?kind=job", "My job contract", "عقد عملي", "Hours, leave, notice and end of service", "الساعات والإجازات والإشعار ومكافأة نهاية الخدمة") }}{% endif %}
 {% if library %}{{ job("/check?kind=rent", "My rental contract", "عقد إيجاري", "What the owner may and may not ask for", "ما يحق للمؤجر وما لا يحق له") }}{% endif %}
 {% if library %}{{ job("/check?kind=sale", "Something I bought", "شيء اشتريته", "Returns, refunds and warranties", "الاسترجاع والضمان") }}{% endif %}
+{% if library %}{{ job("/check?kind=loan", "Loan or instalments", "قرض أو تقسيط", "Extra charges, early payment and late fees", "الزيادات والسداد المبكر ورسوم التأخير") }}{% endif %}
 {{ job("/two-languages", "Arabic against English", "العربي أمام الإنجليزي", "Where the two halves of a contract say different things", "أين يختلف نصفا العقد") }}
 {% if library %}{{ job("/what-if", "What if?", "ماذا لو؟", "Ask your own contract what happens next", "اسأل عقدك عما سيحدث") }}{% endif %}
 {% if library %}{{ job("/whats-missing", "What's missing?", "ماذا ينقص؟", "What your contract should say and does not", "ما يجب أن يقوله عقدك ولا يقوله") }}{% endif %}
 {{ job("/compare", "Compare two contracts", "قارن بين عقدين", "Two offers, and which one is better for you", "عرضان، وأيهما أفضل لك") }}
-{% if library %}{{ job("/clause", "Clause writer", "كاتب البنود", "Say it in your words, get it in both languages", "قلها بكلماتك وخذها باللغتين") }}{% endif %}
+{% if library %}{{ job("/versions", "What moved?", "ماذا تغيّر؟", "Two versions of one contract, every changed word", "نسختان من عقد واحد وكل كلمة تغيّرت") }}{{ job("/clause", "Clause writer", "كاتب البنود", "Say it in your words, get it in both languages", "قلها بكلماتك وخذها باللغتين") }}{% endif %}
 {{ job("/sign", "Signing room", "غرفة التوقيع", "Two people sign one agreement, with one link", "طرفان يوقعان اتفاقاً واحداً برابط واحد") }}
 </ul></div>
 <div><h3>{{ "عملك" if ar else "Your job" }}</h3><ul class="jobs">
@@ -71,6 +72,7 @@
 <div><h3>{{ "البيت والسفر والأسرة" if ar else "Home, travel and family" }}</h3><ul class="jobs">
 {{ job("/rent", "Can they raise my rent?", "هل يحق له رفع الإيجار؟", "The Riyadh freeze, renewals and notice", "تثبيت الرياض والتجديد والإشعار") }}
 {{ job("/refund", "Return an online purchase", "إرجاع مشتريات الإنترنت", "Seven days, the exceptions, and the message to send", "سبعة أيام والاستثناءات والرسالة الجاهزة") }}
+{{ job("/faulty", "A faulty car or a bad repair", "سيارة معيبة أو إصلاح سيئ", "What you can ask for, and until when", "ما يحق لك وحتى متى") }}
 {{ job("/flight", "Flight compensation", "تعويض الرحلات", "Late, cancelled, or a lost bag", "تأخير أو إلغاء أو حقيبة ضائعة") }}
 {{ job("/inheritance", "Inheritance calculator", "حاسبة المواريث", "Who inherits, and each person's share", "من يرث ونصيب كل وارث") }}
 {{ job("/maintenance", "Family maintenance", "حساب النفقة", "What to ask for, and how far back", "كم تطلب وعن أي مدة") }}

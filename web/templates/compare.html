@@ -7,4 +7,4 @@
 <p class="under"><button class="main" id="go">{{ "قارن" if ar else "Compare them" }}</button></p><p class="say" id="say" role="status"></p><p class="quiet">{{ w.short_privacy }}</p></form>
 <section class="result" id="out" hidden tabindex="-1" aria-live="polite"><h2 id="verdict"></h2><div id="points"></div><p class="quiet">{{ w.legal }}</p></section>
 </section>{% endblock %}
-{% block script %}<script src="/static/kit.js" defer></script><script src="/static/compare.js" defer></script>{% endblock %}
+{% block script %}<script src="/static/kit.js" defer></script><script src="/static/sides.js" defer></script><script src="/static/compare.js" defer></script>{% endblock %}

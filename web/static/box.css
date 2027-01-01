@@ -1,0 +1,9 @@
+body { margin: 0; font: 16px/1.5 system-ui, "Segoe UI", Tahoma, sans-serif; color: #fff4ee; background: #210a14; }
+form { display: grid; grid-template-columns: 1fr auto; gap: .6rem; padding: 1rem 1.1rem; }
+p { grid-column: 1 / -1; display: flex; align-items: center; gap: .5rem; margin: 0; font-size: 1.05rem; }
+svg { width: 28px; height: 28px; }
+input { min-width: 0; padding: .7rem .8rem; font: inherit; color: inherit; background: #14050c; border: 1px solid #8a6a78; border-radius: 8px; }
+button { padding: .7rem 1.1rem; font: inherit; font-weight: 700; color: #210a14; background: #c5dc5c; border: 0; border-radius: 8px; cursor: pointer; }
+:focus-visible { outline: 2px solid #c5dc5c; outline-offset: 2px; }
+small { grid-column: 1 / -1; color: #d6c6bd; }
+.away { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

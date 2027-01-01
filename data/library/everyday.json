@@ -1,0 +1,270 @@
+[
+ {
+  "said": "تجربه|تجريبيه|probation|trial period",
+  "law": "العامل خاضعا للتجربة مدة التجربة"
+ },
+ {
+  "said": "اوفرتايم|اضافي|ساعه زياده|overtime|extra hours",
+  "law": "ساعات العمل الإضافية أجر الساعة"
+ },
+ {
+  "said": "بستقيل|استقلت|استقيل|استقاله|resign|resignation|quit my job",
+  "law": "استقالة العامل"
+ },
+ {
+  "said": "نهايه الخدمه|النهايه|حقوقي بعد|end of service|gratuity|eosb",
+  "law": "مكافأة نهاية الخدمة"
+ },
+ {
+  "said": "فصلوني|طردوني|طردني|انهاء خدمات|fired|dismissed|terminated|laid off",
+  "law": "إنهاء عقد العمل لسبب غير مشروع تعويض فسخ العقد"
+ },
+ {
+  "said": "راتبي|الراتب|معاشي|salary|wage|wages|paid late",
+  "law": "أجر العامل دفع الأجور"
+ },
+ {
+  "said": "خصم|يخصمون|deduct|deduction",
+  "law": "حسم من أجر العامل"
+ },
+ {
+  "said": "مولود|ولدت|بيبي|newborn|paternity|gave birth|baby|father leave",
+  "law": "إجازة ولادة مولود للعامل"
+ },
+ {
+  "said": "حامل|امومه|حمل|maternity|pregnant|pregnancy",
+  "law": "إجازة وضع المرأة العاملة"
+ },
+ {
+  "said": "مريض|مرضيه|سك ليف|sick leave|sick",
+  "law": "إجازة مرضية للعامل"
+ },
+ {
+  "said": "اجازه سنويه|اجازتي|فكيشن|annual leave|vacation|holiday days",
+  "law": "إجازة سنوية العامل"
+ },
+ {
+  "said": "زواج العامل|اجازه زواج|wedding leave|marriage leave",
+  "law": "إجازة عند زواجه العامل"
+ },
+ {
+  "said": "اشعار|نوتس|notice period|notice",
+  "law": "إشعار كتابي إنهاء العقد غير محدد المدة"
+ },
+ {
+  "said": "منافس|non.?compete|competitor",
+  "law": "عدم منافسة صاحب العمل بعد انتهاء العقد"
+ },
+ {
+  "said": "سجل تجاري|السجل|commercial regist\\w+|\\bcr\\b",
+  "law": "السجل التجاري"
+ },
+ {
+  "said": "تاكيد سنوي|annual confirmation",
+  "law": "التأكيد السنوي لبيانات السجل التجاري تعليق السجل"
+ },
+ {
+  "said": "معلومات غلط|بيانات كاذبه|false data|wrong info|false information",
+  "law": "بيانات غير صحيحة غرامة"
+ },
+ {
+  "said": "تستر|tasattur|tasatur|cover.?up|باسمه",
+  "law": "التستر عقوبة جريمة التستر"
+ },
+ {
+  "said": "مغشوش\\w*|تقليد|مقلد|fake|counterfeit",
+  "law": "منتج مغشوش الغش التجاري عقوبة"
+ },
+ {
+  "said": "من النت|من الانترنت|اونلاين|متجر الكتروني|المتجر|online|e.?commerce|noon|amazon",
+  "law": "التجارة الإلكترونية موفر الخدمة المستهلك"
+ },
+ {
+  "said": "ارجعه|استرجاع|ارجاع|استرد|refund|return an?|return something|return it|want return",
+  "law": "المستهلك فسخ العقد خلال الأيام تسلمه المنتج استرداد"
+ },
+ {
+  "said": "توصيل|تاخر الطلب|late delivery|delivery",
+  "law": "تأخر التسليم موفر الخدمة"
+ },
+ {
+  "said": "وكيل|ضمان|كفاله|warranty",
+  "law": "ضمان الصيانة المنتج"
+ },
+ {
+  "said": "العيال|حضانه|اطفالي بعد الطلاق|custody|who take the kids",
+  "law": "الحضانة للأم افترقا"
+ },
+ {
+  "said": "تطلقنا|طلاق|divorce",
+  "law": "الطلاق الفرقة بين الزوجين"
+ },
+ {
+  "said": "نفقه|alimony|child support|maintenance",
+  "law": "النفقة الزوجة الأولاد"
+ },
+ {
+  "said": "خطبت|خطوبه|مهر|engagement|dowry|mahr",
+  "law": "الخطبة هدية مهر الخاطب المخطوبة"
+ },
+ {
+  "said": "وصيه|اوصي|\\bwill\\b",
+  "law": "الوصية ثلث التركة"
+ },
+ {
+  "said": "ورث|ميراث|تركه|inherit|inheritance",
+  "law": "الورثة التركة الإرث"
+ },
+ {
+  "said": "يهددني|هددني|ابتزاز|ابتزني|blackmail|threaten\\w*",
+  "law": "ابتزازه تهديد شخص الدخول غير المشروع الجرائم المعلوماتية"
+ },
+ {
+  "said": "هكر|اخترق|hacked|hacking",
+  "law": "الدخول غير المشروع نظام معلوماتي"
+ },
+ {
+  "said": "تحرش|harass\\w*",
+  "law": "جريمة التحرش عقوبة السجن"
+ },
+ {
+  "said": "رشوه|bribe\\w*|bribery",
+  "law": "الرشوة موظف عام مرتشيا"
+ },
+ {
+  "said": "اتجار بالبشر|traf+ic?k\\w*",
+  "law": "الاتجار بالأشخاص"
+ },
+ {
+  "said": "طفل|child|children under|minor",
+  "law": "الطفل لم يتجاوز الثامنة عشرة حماية الطفل"
+ },
+ {
+  "said": "الدكتور|الطبيب|طبيب|دكتور|عمليه|doctor|surgery|operat\\w+|hospital",
+  "law": "الممارس الصحي المريض عمل طبي"
+ },
+ {
+  "said": "بدون ما يسال|موافقتي|my consent|without asking the patient",
+  "law": "رضا المريض موافقة عمل طبي"
+ },
+ {
+  "said": "علم اهلي|سري|سر المريض|my disease|medical secret|patient secret",
+  "law": "يحافظ على الأسرار الممارس الصحي إفشاؤها"
+ },
+ {
+  "said": "سعي|سمسار|مكتب العقار|عموله|commission|comission|broker|real estate agent",
+  "law": "عمولة الوساطة العقارية الوسيط العقاري"
+ },
+ {
+  "said": "ايجار|ماجور|المؤجر|rent|landlord|tenant|lease",
+  "law": "عقد الإيجار المستأجر المؤجر"
+ },
+ {
+  "said": "اجنبي تملك|foreigner property|foreigners? (?:who break|own)|property ownership",
+  "law": "تملك غير السعوديين للعقار"
+ },
+ {
+  "said": "تاخذ بيتي|تاخذ ارض\\w*|تعوض\\w* عن ارض|taking my land|takes my property|takes land|expropriat\\w*",
+  "law": "نزع ملكية العقار تعويض القيمة السوقية"
+ },
+ {
+  "said": "استانف|استئناف|اعتراض علي الحكم|appeal",
+  "law": "مدة الاعتراض الاستئناف الحكم"
+ },
+ {
+  "said": "ارفع دعوي|قضيه|محكمه|sue|lawsuit|court",
+  "law": "رفع الدعوى المحكمة المختصة"
+ },
+ {
+  "said": "عربون|arboon|3arboon|deposit",
+  "law": "العربون العدول عن العقد"
+ },
+ {
+  "said": "يتهرب|تهرب|evasion",
+  "law": "التهرب الضريبي غرامة"
+ },
+ {
+  "said": "ضريبه|القيمه المضافه|\\bvat\\b",
+  "law": "ضريبة القيمة المضافة"
+ },
+ {
+  "said": "ما سجلت|عدم التسجيل|late vat registration|not register\\w*",
+  "law": "لم يتقدم بطلب التسجيل غرامة"
+ },
+ {
+  "said": "مطعم|الغذا|اكل|food|restaurant",
+  "law": "نظام الغذاء مخالفة غرامة"
+ },
+ {
+  "said": "البيئه|بر |تلوث|environment\\w*|pollution",
+  "law": "نظام البيئة عقوبة"
+ },
+ {
+  "said": "سياحي|سياحه|tour\\w*",
+  "law": "الأنشطة السياحية الترخيص"
+ },
+ {
+  "said": "الكاتب|مولف|كتاب|copyright|author",
+  "law": "حقوق المؤلف مدة الحماية المصنف وفاته"
+ },
+ {
+  "said": "علامه تجاريه|trade ?mark",
+  "law": "العلامة التجارية"
+ },
+ {
+  "said": "المشتريات|منافسه حكوميه|مناقصه|tender|procurement|direct buying",
+  "law": "تجزئة الأعمال والمشتريات المنافسات الشراء المباشر"
+ },
+ {
+  "said": "جواز|السفر|passport|travel document|leave (?:the country|saudi)",
+  "law": "وثيقة سفر مغادرة المملكة"
+ },
+ {
+  "said": "رخصه سياقه|رخصه قياده|رخصه سواقه|driving licen[cs]e|driver'?s? licen[cs]e",
+  "law": "رخصة القيادة الخاصة إتمام سن"
+ },
+ {
+  "said": "مخالفه مروريه|سرعه|traffic fine|speeding",
+  "law": "المخالفات المرورية نظام المرور"
+ },
+ {
+  "said": "حادث|accident",
+  "law": "الحوادث المرورية تعويض الضرر"
+ },
+ {
+  "said": "الشركا|شريك|partner|shareholder|llc",
+  "law": "الشركاء الشركة ذات المسؤولية المحدودة"
+ },
+ {
+  "said": "تامين|insurance",
+  "law": "التأمين"
+ },
+ {
+  "said": "عامله منزليه|شغاله|domestic worker|housemaid|maid",
+  "law": "العمالة المنزلية"
+ },
+ {
+  "said": "كفيل|نقل الكفاله|sponsor|transfer.*employer",
+  "law": "نقل خدمات العامل صاحب عمل آخر"
+ },
+ {
+  "said": "سب|شتم|قذف|insult|defam\\w*",
+  "law": "التشهير بالآخرين الإساءة"
+ },
+ {
+  "said": "مخدرات|drug",
+  "law": "المخدرات عقوبة"
+ },
+ {
+  "said": "كلب|حيوان|animal|dog",
+  "law": "الرفق بالحيوان"
+ },
+ {
+  "said": "عقوبه|وش يصير|وش عليه|سجن|punish\\w*|penalty|jail|prison",
+  "law": "يعاقب بالسجن غرامة عقوبة"
+ },
+ {
+  "said": "غرامه|\\bfine\\b|fines",
+  "law": "غرامة لا تزيد على"
+ }
+]

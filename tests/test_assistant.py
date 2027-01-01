@@ -58,3 +58,10 @@ def test_simpler_words_may_not_add_a_number():
     passages = [{"n": 1, "article": 20, "lead": "x", "text": "The Controller shall notify within 72 hours."}]
     assert simpler("Notify within 72 hours [1].", passages, lambda p: "Tell them within 72 hours [1].") == "Tell them within 72 hours [1]."
     assert simpler("Notify within 72 hours [1].", passages, lambda p: "Tell them within 90 hours [1].") == ""
+
+
+def test_without_ai_the_right_articles_are_still_shown():
+    from sundew import assistant, library
+    reply = assistant.shelf([{"role": "user", "text": "How long can a probation period be?"}], "en", library.load())
+    assert reply["kind"] == "shelf" and any("الثالثة والخمسون" in s["article"] for s in reply["sources"])
+    assert assistant.shelf([{"role": "user", "text": "hello there"}], "en", library.load()) is None

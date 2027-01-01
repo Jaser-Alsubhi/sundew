@@ -18,6 +18,10 @@
 <p>يعمل Sundew أداةً داخل Claude وغيره من المساعدات التي تدعم MCP. أضف هذا العنوان موصلاً مخصصاً، ولا حاجة إلى مفتاح:</p>
 <pre class="code" dir="ltr">{{ site }}/mcp</pre>
 <p>ثم اسأل مثلاً: «استخدم Sundew وقارن موقع shop.sa بسياسته».</p>
+<h2>على موقعك</h2>
+<p>ضع هذا الصندوق الصغير في موقعك ليسأل زوارك الأنظمة السعودية. لا يضع ملفات تعريف ارتباط ولا يعرف من زوارك.</p>
+<iframe class="tiny" src="/ar/box" title="Sundew" loading="lazy"></iframe>
+<pre class="code" dir="ltr">&lt;iframe src="{{ site }}/ar/box" title="Sundew" width="100%" height="170" style="border:0;border-radius:12px"&gt;&lt;/iframe&gt;</pre>
 <h2>من برنامجك</h2>
 <pre class="code" dir="ltr">curl {{ site }}/api/site -H "content-type: application/json" -d '{"url": "shop.sa"}'</pre>
 <p>أو أوقف نشر موقعك إذا خالفت سياسته النظام، عبر GitHub Actions:</p>
@@ -40,6 +44,10 @@
 <p>Sundew works as a tool inside Claude and other assistants that support MCP. Add this address as a custom connector. It needs no key:</p>
 <pre class="code">{{ site }}/mcp</pre>
 <p>Then ask something like “use Sundew to compare shop.sa with its policy”.</p>
+<h2>On your own website</h2>
+<p>Put this small box on your site and let visitors ask Saudi law. It sets no cookies and does not know who they are.</p>
+<iframe class="tiny" src="/box" title="Sundew" loading="lazy"></iframe>
+<pre class="code">&lt;iframe src="{{ site }}/box" title="Sundew" width="100%" height="170" style="border:0;border-radius:12px"&gt;&lt;/iframe&gt;</pre>
 <h2>From your own code</h2>
 <pre class="code">curl {{ site }}/api/site -H "content-type: application/json" -d '{"url": "shop.sa"}'</pre>
 <p>Or fail a build when your own policy breaks the law, with a GitHub Action:</p>

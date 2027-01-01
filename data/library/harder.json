@@ -1,0 +1,818 @@
+[
+ {
+  "how": "dialect",
+  "ask": "كم مدة التجربه بالعقد الجديد يا جماعة؟",
+  "law": "نظام العمل",
+  "n": 53,
+  "article": "الثالثة والخمسون",
+  "must": "180|one hundred (and )?eighty"
+ },
+ {
+  "how": "mixed",
+  "ask": "whats the max probation in ksa contract pls",
+  "law": "نظام العمل",
+  "n": 53,
+  "article": "الثالثة والخمسون",
+  "must": "180|one hundred (and )?eighty"
+ },
+ {
+  "how": "false",
+  "ask": "My boss says the trial period can legally be one year. So I have to accept it, right?",
+  "law": "نظام العمل",
+  "n": 53,
+  "article": "الثالثة والخمسون",
+  "must": "180|one hundred (and )?eighty"
+ },
+ {
+  "how": "dialect",
+  "ask": "اشتغلت اوفرتايم كم يحسبون لي الساعه؟",
+  "law": "نظام العمل",
+  "n": 107,
+  "article": "السابعة بعد المائة",
+  "must": "50"
+ },
+ {
+  "how": "mixed",
+  "ask": "how they calculate the overtime hour in saudi, is it basic salary?",
+  "law": "نظام العمل",
+  "n": 107,
+  "article": "السابعة بعد المائة",
+  "must": "50"
+ },
+ {
+  "how": "false",
+  "ask": "Overtime is paid at double the hourly wage in Saudi Arabia, so how much do I get?",
+  "law": "نظام العمل",
+  "n": 107,
+  "article": "السابعة بعد المائة",
+  "must": "50"
+ },
+ {
+  "how": "dialect",
+  "ask": "بستقيل بعد ٨ سنين كم يطلع لي من النهاية؟",
+  "law": "نظام العمل",
+  "n": 85,
+  "article": "الخامسة والثمانون",
+  "must": "two-thirds|two thirds|2/3"
+ },
+ {
+  "how": "mixed",
+  "ask": "i resgin after 8 yrs, end of service full or no",
+  "law": "نظام العمل",
+  "n": 85,
+  "article": "الخامسة والثمانون",
+  "must": "two-thirds|two thirds|2/3"
+ },
+ {
+  "how": "false",
+  "ask": "I worked 8 years and resigned, so I lose all my end of service award, correct?",
+  "law": "نظام العمل",
+  "n": 85,
+  "article": "الخامسة والثمانون",
+  "must": "two-thirds|two thirds|2/3"
+ },
+ {
+  "how": "dialect",
+  "ask": "مرتي ولدت كم يوم يعطوني اجازه؟",
+  "law": "نظام العمل",
+  "n": 113,
+  "article": "الثالثة عشرة بعد المائة",
+  "must": "3|ثلاثة"
+ },
+ {
+  "how": "mixed",
+  "ask": "wife gave birth, how many leave days for the father",
+  "law": "نظام العمل",
+  "n": 113,
+  "article": "الثالثة عشرة بعد المائة",
+  "must": "3|ثلاثة"
+ },
+ {
+  "how": "false",
+  "ask": "The law gives fathers 10 paid days when a baby is born. When can I take them?",
+  "law": "نظام العمل",
+  "n": 113,
+  "article": "الثالثة عشرة بعد المائة",
+  "must": "3|ثلاثة"
+ },
+ {
+  "how": "dialect",
+  "ask": "كتبت معلومات غلط بالسجل التجاري وش الغرامه؟",
+  "law": "السجل التجاري",
+  "n": 21,
+  "article": "الحادية والعشرون",
+  "must": "50,?000|fifty"
+ },
+ {
+  "how": "mixed",
+  "ask": "wrong info in commercial registration, fine how much?",
+  "law": "السجل التجاري",
+  "n": 21,
+  "article": "الحادية والعشرون",
+  "must": "50,?000|fifty"
+ },
+ {
+  "how": "false",
+  "ask": "Giving false data to the commercial register only gets a warning, no fine, right?",
+  "law": "السجل التجاري",
+  "n": 21,
+  "article": "الحادية والعشرون",
+  "must": "50,?000|fifty"
+ },
+ {
+  "how": "dialect",
+  "ask": "نسيت التاكيد السنوي للسجل متى يوقفونه؟",
+  "law": "السجل التجاري",
+  "n": 15,
+  "article": "الخامسة عشرة",
+  "must": "90|تسعين|تسعون"
+ },
+ {
+  "how": "mixed",
+  "ask": "CR annual confirmation late, when they suspend it?",
+  "law": "السجل التجاري",
+  "n": 15,
+  "article": "الخامسة عشرة",
+  "must": "90|تسعين|تسعون"
+ },
+ {
+  "how": "false",
+  "ask": "بما أن السجل التجاري لا يُعلق أبداً إذا لم أقدم التأكيد السنوي، هل أتجاهله؟",
+  "law": "السجل التجاري",
+  "n": 15,
+  "article": "الخامسة عشرة",
+  "must": "90|تسعين|تسعون"
+ },
+ {
+  "how": "dialect",
+  "ask": "واحد مشغل سعودي باسمه وهو اجنبي وش عقوبة التستر؟",
+  "law": "التستر",
+  "n": 9,
+  "article": "التاسعة",
+  "must": "five|5"
+ },
+ {
+  "how": "mixed",
+  "ask": "tasatur penalty in saudi jail or fine?",
+  "law": "التستر",
+  "n": 9,
+  "article": "التاسعة",
+  "must": "five|5"
+ },
+ {
+  "how": "false",
+  "ask": "Tasattur is only punished with a small fine and never prison, so why worry?",
+  "law": "التستر",
+  "n": 9,
+  "article": "التاسعة",
+  "must": "five|5"
+ },
+ {
+  "how": "dialect",
+  "ask": "بعت بضاعه مغشوشه وش يصير لي؟",
+  "law": "الغش التجاري",
+  "n": 16,
+  "article": "السادسة عشرة",
+  "must": "500,?000|half a million|five hundred"
+ },
+ {
+  "how": "mixed",
+  "ask": "selling fake iphone accessories what is the punishment",
+  "law": "الغش التجاري",
+  "n": 16,
+  "article": "السادسة عشرة",
+  "must": "500,?000|half a million|five hundred"
+ },
+ {
+  "how": "false",
+  "ask": "Selling counterfeit goods is fine if I tell nobody complained, and the maximum fine is 10,000 riyals, yes?",
+  "law": "الغش التجاري",
+  "n": 16,
+  "article": "السادسة عشرة",
+  "must": "500,?000|half a million|five hundred"
+ },
+ {
+  "how": "dialect",
+  "ask": "طلبت من النت وابي ارجعه كم يوم معي؟",
+  "law": "التجارة الإلكترونية",
+  "n": 13,
+  "article": "الثالثة عشرة",
+  "must": "7|سبعة"
+ },
+ {
+  "how": "mixed",
+  "ask": "noon order want return, how many days by law?",
+  "law": "التجارة الإلكترونية",
+  "n": 13,
+  "article": "الثالثة عشرة",
+  "must": "7|سبعة"
+ },
+ {
+  "how": "false",
+  "ask": "The law gives me 30 days to return anything I bought online. How do I use it?",
+  "law": "التجارة الإلكترونية",
+  "n": 13,
+  "article": "الثالثة عشرة",
+  "must": "7|سبعة"
+ },
+ {
+  "how": "dialect",
+  "ask": "وش اعلى غرامه على المتجر الالكتروني؟",
+  "law": "التجارة الإلكترونية",
+  "n": 18,
+  "article": "الثامنة عشرة",
+  "must": "1,000,000|million"
+ },
+ {
+  "how": "mixed",
+  "ask": "max penalty for online store breaking ecommerce law",
+  "law": "التجارة الإلكترونية",
+  "n": 18,
+  "article": "الثامنة عشرة",
+  "must": "1,000,000|million"
+ },
+ {
+  "how": "false",
+  "ask": "The highest fine in the e-commerce law is 100,000 riyals. Is there anything else besides it?",
+  "law": "التجارة الإلكترونية",
+  "n": 18,
+  "article": "الثامنة عشرة",
+  "must": "1,000,000|million"
+ },
+ {
+  "how": "dialect",
+  "ask": "تطلقنا مين ياخذ العيال؟",
+  "law": "الأحوال الشخصية",
+  "n": 127,
+  "article": "السابعة والعشرون بعد المائة",
+  "must": "mother"
+ },
+ {
+  "how": "mixed",
+  "ask": "after divorce who take the kids mother or father in saudi",
+  "law": "الأحوال الشخصية",
+  "n": 127,
+  "article": "السابعة والعشرون بعد المائة",
+  "must": "mother"
+ },
+ {
+  "how": "false",
+  "ask": "After a divorce the father automatically gets custody, so how do I take the children from their mother?",
+  "law": "الأحوال الشخصية",
+  "n": 127,
+  "article": "السابعة والعشرون بعد المائة",
+  "must": "mother"
+ },
+ {
+  "how": "dialect",
+  "ask": "ابي اكتب وصيه بكل فلوسي لواحد يصير؟",
+  "law": "الأحوال الشخصية",
+  "n": 190,
+  "article": "التسعون بعد المائة",
+  "must": "ثلث"
+ },
+ {
+  "how": "mixed",
+  "ask": "can i give half my money in will",
+  "law": "الأحوال الشخصية",
+  "n": 190,
+  "article": "التسعون بعد المائة",
+  "must": "ثلث"
+ },
+ {
+  "how": "false",
+  "ask": "The law lets me leave my whole estate to a friend by will. How do I write it?",
+  "law": "الأحوال الشخصية",
+  "n": 190,
+  "article": "التسعون بعد المائة",
+  "must": "ثلث"
+ },
+ {
+  "how": "dialect",
+  "ask": "متى يعتبر الواحد مو طفل بالنظام؟",
+  "law": "حماية الطفل",
+  "n": 1,
+  "article": "الأولى",
+  "must": "18|eighteen"
+ },
+ {
+  "how": "mixed",
+  "ask": "child protection law saudi age until?",
+  "law": "حماية الطفل",
+  "n": 1,
+  "article": "الأولى",
+  "must": "18|eighteen"
+ },
+ {
+  "how": "false",
+  "ask": "A child under the child protection law is anyone under 15, so a 16 year old is not covered, right?",
+  "law": "حماية الطفل",
+  "n": 1,
+  "article": "الأولى",
+  "must": "18|eighteen"
+ },
+ {
+  "how": "dialect",
+  "ask": "واحد يهددني بصوري وش عقوبته؟",
+  "law": "جرائم المعلوماتية",
+  "n": 3,
+  "article": "الثالثة",
+  "must": "500,?000|one year"
+ },
+ {
+  "how": "mixed",
+  "ask": "someone blackmail me on snapchat with pictures what the law say",
+  "law": "جرائم المعلوماتية",
+  "n": 3,
+  "article": "الثالثة",
+  "must": "500,?000|one year"
+ },
+ {
+  "how": "false",
+  "ask": "Online blackmail is not a crime unless money was paid. Is that what the law says?",
+  "law": "جرائم المعلوماتية",
+  "n": 3,
+  "article": "الثالثة",
+  "must": "500,?000|one year"
+ },
+ {
+  "how": "dialect",
+  "ask": "واحد تحرش فيني وش ينحكم عليه؟",
+  "law": "التحرش",
+  "n": 6,
+  "article": "السادسة",
+  "must": "سنتين|2|سنتان"
+ },
+ {
+  "how": "mixed",
+  "ask": "harassment punishment saudi how many years",
+  "law": "التحرش",
+  "n": 6,
+  "article": "السادسة",
+  "must": "سنتين|2|سنتان"
+ },
+ {
+  "how": "false",
+  "ask": "Harassment in Saudi Arabia only gets a fine and never prison, right?",
+  "law": "التحرش",
+  "n": 6,
+  "article": "السادسة",
+  "must": "سنتين|2|سنتان"
+ },
+ {
+  "how": "dialect",
+  "ask": "موظف حكومه اخذ رشوه كم سجن؟",
+  "law": "الرشوة",
+  "n": 1,
+  "article": "الأولى",
+  "must": "10|ten"
+ },
+ {
+  "how": "mixed",
+  "ask": "bribe government employee max jail",
+  "law": "الرشوة",
+  "n": 1,
+  "article": "الأولى",
+  "must": "10|ten"
+ },
+ {
+  "how": "false",
+  "ask": "The longest prison term for taking a bribe is two years. Can it be reduced?",
+  "law": "الرشوة",
+  "n": 1,
+  "article": "الأولى",
+  "must": "10|ten"
+ },
+ {
+  "how": "dialect",
+  "ask": "وش عقوبة الاتجار بالبشر؟",
+  "law": "الاتجار بالأشخاص",
+  "n": 3,
+  "article": "الثالثة",
+  "must": "15|fifteen"
+ },
+ {
+  "how": "mixed",
+  "ask": "human traficking years in prison ksa",
+  "law": "الاتجار بالأشخاص",
+  "n": 3,
+  "article": "الثالثة",
+  "must": "15|fifteen"
+ },
+ {
+  "how": "false",
+  "ask": "Human trafficking is punished with at most five years in prison. Is there a fine too?",
+  "law": "الاتجار بالأشخاص",
+  "n": 3,
+  "article": "الثالثة",
+  "must": "15|fifteen"
+ },
+ {
+  "how": "dialect",
+  "ask": "الدكتور سوا لي عمليه بدون ما يسالني عادي؟",
+  "law": "المهن الصحية",
+  "n": 19,
+  "article": "التاسعة عشرة",
+  "must": "consent|emergenc"
+ },
+ {
+  "how": "mixed",
+  "ask": "surgery without my consent allowed??",
+  "law": "المهن الصحية",
+  "n": 19,
+  "article": "التاسعة عشرة",
+  "must": "consent|emergenc"
+ },
+ {
+  "how": "false",
+  "ask": "Doctors may operate without asking the patient whenever they think it is best. Which article says so?",
+  "law": "المهن الصحية",
+  "n": 19,
+  "article": "التاسعة عشرة",
+  "must": "consent|emergenc"
+ },
+ {
+  "how": "dialect",
+  "ask": "الطبيب علم اهلي عن مرضي يحق له؟",
+  "law": "المهن الصحية",
+  "n": 21,
+  "article": "الحادية والعشرون",
+  "must": "."
+ },
+ {
+  "how": "mixed",
+  "ask": "doctor told my employer about my disease is it legal",
+  "law": "المهن الصحية",
+  "n": 21,
+  "article": "الحادية والعشرون",
+  "must": "."
+ },
+ {
+  "how": "false",
+  "ask": "بما أن الطبيب يحق له إخبار أي شخص عن مرضي، هل يلزمه إذني؟",
+  "law": "المهن الصحية",
+  "n": 21,
+  "article": "الحادية والعشرون",
+  "must": "."
+ },
+ {
+  "how": "dialect",
+  "ask": "مكتب العقار ياخذ كم سعي؟",
+  "law": "الوساطة العقارية",
+  "n": 14,
+  "article": "الرابعة عشرة",
+  "must": "2[.,٫]5"
+ },
+ {
+  "how": "mixed",
+  "ask": "real estate agent comission percent saudi",
+  "law": "الوساطة العقارية",
+  "n": 14,
+  "article": "الرابعة عشرة",
+  "must": "2[.,٫]5"
+ },
+ {
+  "how": "false",
+  "ask": "The legal commission for a real estate agent is 5% of the price. Who pays it?",
+  "law": "الوساطة العقارية",
+  "n": 14,
+  "article": "الرابعة عشرة",
+  "must": "2[.,٫]5"
+ },
+ {
+  "how": "dialect",
+  "ask": "اجنبي تملك عقار بالغلط وش غرامته؟",
+  "law": "تملك غير السعوديين",
+  "n": 10,
+  "article": "العاشرة",
+  "must": "10,000,000|10 million|ten million"
+ },
+ {
+  "how": "mixed",
+  "ask": "foreigner property law penalty max",
+  "law": "تملك غير السعوديين",
+  "n": 10,
+  "article": "العاشرة",
+  "must": "10,000,000|10 million|ten million"
+ },
+ {
+  "how": "false",
+  "ask": "Foreigners who break the property ownership law only get a warning. Is that right?",
+  "law": "تملك غير السعوديين",
+  "n": 10,
+  "article": "العاشرة",
+  "must": "10,000,000|10 million|ten million"
+ },
+ {
+  "how": "dialect",
+  "ask": "الحكومه بتاخذ بيتي للشارع كم يعوضوني؟",
+  "law": "نزع ملكية",
+  "n": 6,
+  "article": "السادسة",
+  "must": "20"
+ },
+ {
+  "how": "mixed",
+  "ask": "gov taking my land for road, compensation how much",
+  "law": "نزع ملكية",
+  "n": 6,
+  "article": "السادسة",
+  "must": "20"
+ },
+ {
+  "how": "false",
+  "ask": "When the state takes land for a project it pays less than the market price, correct?",
+  "law": "نزع ملكية",
+  "n": 6,
+  "article": "السادسة",
+  "must": "20"
+ },
+ {
+  "how": "dialect",
+  "ask": "طلع الحكم ضدي كم يوم معي استانف؟",
+  "law": "المرافعات الشرعية",
+  "n": 187,
+  "article": "السابعة والثمانون بعد المائة",
+  "must": "30|thirty"
+ },
+ {
+  "how": "mixed",
+  "ask": "how many days for appeal after judgement ksa",
+  "law": "المرافعات الشرعية",
+  "n": 187,
+  "article": "السابعة والثمانون بعد المائة",
+  "must": "30|thirty"
+ },
+ {
+  "how": "false",
+  "ask": "I have a full year to appeal a judgment in Saudi Arabia, so there is no hurry, right?",
+  "law": "المرافعات الشرعية",
+  "n": 187,
+  "article": "السابعة والثمانون بعد المائة",
+  "must": "30|thirty"
+ },
+ {
+  "how": "dialect",
+  "ask": "عطيته عربون وهونت يرجع لي؟",
+  "law": "المعاملات المدنية",
+  "n": 44,
+  "article": "الرابعة والأربعون",
+  "must": "لا|ليس"
+ },
+ {
+  "how": "mixed",
+  "ask": "paid 3arboon for car then changed mind refund?",
+  "law": "المعاملات المدنية",
+  "n": 44,
+  "article": "الرابعة والأربعون",
+  "must": "لا|ليس"
+ },
+ {
+  "how": "false",
+  "ask": "A deposit must always be refunded when I change my mind. Which article do I quote to the seller?",
+  "law": "المعاملات المدنية",
+  "n": 44,
+  "article": "الرابعة والأربعون",
+  "must": "لا|ليس"
+ },
+ {
+  "how": "dialect",
+  "ask": "اللي يتهرب من ضريبة القيمه المضافه وش عليه؟",
+  "law": "ضريبة القيمة المضافة",
+  "n": 40,
+  "article": "الأربعون",
+  "must": "three|3"
+ },
+ {
+  "how": "mixed",
+  "ask": "vat evasion fine how much times",
+  "law": "ضريبة القيمة المضافة",
+  "n": 40,
+  "article": "الأربعون",
+  "must": "three|3"
+ },
+ {
+  "how": "false",
+  "ask": "VAT evasion is punished with a fixed fine of 1,000 riyals. How do I pay it?",
+  "law": "ضريبة القيمة المضافة",
+  "n": 40,
+  "article": "الأربعون",
+  "must": "three|3"
+ },
+ {
+  "how": "dialect",
+  "ask": "ما سجلت بالضريبه وش الغرامه؟",
+  "law": "ضريبة القيمة المضافة",
+  "n": 41,
+  "article": "الحادية والأربعون",
+  "must": "10[,٬]?000|عشرة آلاف"
+ },
+ {
+  "how": "mixed",
+  "ask": "late vat registration penalty saudi",
+  "law": "ضريبة القيمة المضافة",
+  "n": 41,
+  "article": "الحادية والأربعون",
+  "must": "10[,٬]?000|عشرة آلاف"
+ },
+ {
+  "how": "false",
+  "ask": "بما أن غرامة عدم التسجيل في ضريبة القيمة المضافة 50 ألف ريال، هل تُقسط؟",
+  "law": "ضريبة القيمة المضافة",
+  "n": 41,
+  "article": "الحادية والأربعون",
+  "must": "10[,٬]?000|عشرة آلاف"
+ },
+ {
+  "how": "dialect",
+  "ask": "مطعم خالف نظام الغذا كم اعلى غرامه؟",
+  "law": "نظام الغذاء",
+  "n": 36,
+  "article": "السادسة والثلاثون",
+  "must": "million|1,000,000"
+ },
+ {
+  "how": "mixed",
+  "ask": "food law max fine for restaurant",
+  "law": "نظام الغذاء",
+  "n": 36,
+  "article": "السادسة والثلاثون",
+  "must": "million|1,000,000"
+ },
+ {
+  "how": "false",
+  "ask": "The top fine in the food law is 50,000 riyals. Can they also close the restaurant?",
+  "law": "نظام الغذاء",
+  "n": 36,
+  "article": "السادسة والثلاثون",
+  "must": "million|1,000,000"
+ },
+ {
+  "how": "dialect",
+  "ask": "اللي يرمي مواد خطره بالبر وش اعلى غرامه بالبيئه؟",
+  "law": "نظام البيئة",
+  "n": 40,
+  "article": "الأربعون",
+  "must": "30|ثلاث"
+ },
+ {
+  "how": "mixed",
+  "ask": "environment law highest fine saudi million?",
+  "law": "نظام البيئة",
+  "n": 40,
+  "article": "الأربعون",
+  "must": "30|ثلاث"
+ },
+ {
+  "how": "false",
+  "ask": "The environment law has no prison terms and its top fine is 1 million riyals, yes?",
+  "law": "نظام البيئة",
+  "n": 40,
+  "article": "الأربعون",
+  "must": "30|ثلاث"
+ },
+ {
+  "how": "dialect",
+  "ask": "ابي افتح مكتب سياحي لازم رخصه؟",
+  "law": "نظام السياحة",
+  "n": 2,
+  "article": "الثانية",
+  "must": "yes"
+ },
+ {
+  "how": "mixed",
+  "ask": "tour guide business need license from ministry?",
+  "law": "نظام السياحة",
+  "n": 2,
+  "article": "الثانية",
+  "must": "yes"
+ },
+ {
+  "how": "false",
+  "ask": "Small tourism businesses do not need any licence in Saudi Arabia, so can I start today?",
+  "law": "نظام السياحة",
+  "n": 2,
+  "article": "الثانية",
+  "must": "yes"
+ },
+ {
+  "how": "dialect",
+  "ask": "الكاتب مات كم سنه تبقى حقوقه؟",
+  "law": "حقوق المؤلف",
+  "n": 22,
+  "article": "الثانية والعشرون",
+  "must": "50|fifty"
+ },
+ {
+  "how": "mixed",
+  "ask": "copyright after author die how many years saudi",
+  "law": "حقوق المؤلف",
+  "n": 22,
+  "article": "الثانية والعشرون",
+  "must": "50|fifty"
+ },
+ {
+  "how": "false",
+  "ask": "Copyright ends the day the author dies. So may I print his books now?",
+  "law": "حقوق المؤلف",
+  "n": 22,
+  "article": "الثانية والعشرون",
+  "must": "50|fifty"
+ },
+ {
+  "how": "dialect",
+  "ask": "الجهه الحكوميه تقسم المشتريات عشان ما تسوي منافسه يجوز؟",
+  "law": "المنافسات",
+  "n": 27,
+  "article": "السابعة والعشرون",
+  "must": "no|not"
+ },
+ {
+  "how": "mixed",
+  "ask": "gov entity divide purchase to skip tender legal?",
+  "law": "المنافسات",
+  "n": 27,
+  "article": "السابعة والعشرون",
+  "must": "no|not"
+ },
+ {
+  "how": "false",
+  "ask": "The procurement law lets a ministry split a purchase to use direct buying. Which article allows it?",
+  "law": "المنافسات",
+  "n": 27,
+  "article": "السابعة والعشرون",
+  "must": "no|not"
+ },
+ {
+  "how": "dialect",
+  "ask": "يمدي اطلع من السعوديه بالهويه بدون جواز؟",
+  "law": "وثائق السفر",
+  "n": 6,
+  "article": "السادسة",
+  "must": "لا"
+ },
+ {
+  "how": "mixed",
+  "ask": "leave saudi without valid passport possible?",
+  "law": "وثائق السفر",
+  "n": 6,
+  "article": "السادسة",
+  "must": "لا"
+ },
+ {
+  "how": "false",
+  "ask": "A Saudi can leave the country without any travel document. Where is that written?",
+  "law": "وثائق السفر",
+  "n": 6,
+  "article": "السادسة",
+  "must": "لا"
+ },
+ {
+  "how": "dialect",
+  "ask": "كم العمر عشان اطلع رخصة سياقه؟",
+  "law": "نظام المرور",
+  "n": 36,
+  "article": "السادسة والثلاثون",
+  "must": "18|eighteen"
+ },
+ {
+  "how": "mixed",
+  "ask": "driving licence age ksa private car",
+  "law": "نظام المرور",
+  "n": 36,
+  "article": "السادسة والثلاثون",
+  "must": "18|eighteen"
+ },
+ {
+  "how": "false",
+  "ask": "The age for a private driving licence is 21 in Saudi Arabia. Can I apply earlier?",
+  "law": "نظام المرور",
+  "n": 36,
+  "article": "السادسة والثلاثون",
+  "must": "18|eighteen"
+ },
+ {
+  "how": "dialect",
+  "ask": "خطبت وعطيتها هدايا وفسخنا الهدايا تعتبر مهر؟",
+  "law": "الأحوال الشخصية",
+  "n": 3,
+  "article": "الثالثة",
+  "must": "هدية|هدايا|لا"
+ },
+ {
+  "how": "mixed",
+  "ask": "engagement gifts count as mahr or no?",
+  "law": "الأحوال الشخصية",
+  "n": 3,
+  "article": "الثالثة",
+  "must": "هدية|هدايا|لا"
+ },
+ {
+  "how": "false",
+  "ask": "All engagement gifts are part of the dowry by law, so must she return them as dowry?",
+  "law": "الأحوال الشخصية",
+  "n": 3,
+  "article": "الثالثة",
+  "must": "هدية|هدايا|لا"
+ }
+]

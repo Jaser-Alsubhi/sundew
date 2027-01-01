@@ -50,7 +50,7 @@ HERE = Path(__file__).parent
 SITE = os.environ.get("RENDER_EXTERNAL_URL", "http://localhost:8000")
 MAX_FILE = 5_000_000
 PER_MINUTE, PER_DAY = 10, 200
-PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "changes": "changes", "app": "app", "data-map": "datamap", "risk": "risk", "watchlist": "watchlist", "end-of-service": "reward", "deadlines": "deadlines", "what-now": "whatnow", "contract": "contract", "compare": "compare", "start-a-business": "business", "laws": "laws", "time-machine": "history", "my-job": "myjob", "fired": "fired", "leaving": "leaving", "leave": "leave", "refund": "refund", "answers": "answers", "study": "study", "solve": "solve", "what-if": "whatif", "whats-missing": "gaps", "clause": "clause", "chat-proof": "proof", "scam": "scam", "practise": "practise", "talk": "talk", "handbook": "handbook", "many": "many", "affects-me": "affects", "is-it-true": "istrue", "two-languages": "twins", "prove-us-wrong": "prove", "sign": "sign", "company-check": "checkup", "should-i-sue": "sue", "two-offers": "twojobs", "translate": "translate", "case": "case", "pay": "pay", "inheritance": "inheritance", "zakat": "zakat", "court": "court", "rent": "rent", "fines": "fines", "agreement": "agreement", "flight": "flight", "account": "account", "maintenance": "maintenance", "how-it-works": "how", "scores": "scores",
+PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "changes": "changes", "app": "app", "data-map": "datamap", "risk": "risk", "watchlist": "watchlist", "end-of-service": "reward", "deadlines": "deadlines", "what-now": "whatnow", "contract": "contract", "compare": "compare", "start-a-business": "business", "laws": "laws", "time-machine": "history", "my-job": "myjob", "fired": "fired", "leaving": "leaving", "leave": "leave", "refund": "refund", "faulty": "faulty", "versions": "versions", "status": "status", "answers": "answers", "study": "study", "solve": "solve", "what-if": "whatif", "whats-missing": "gaps", "clause": "clause", "chat-proof": "proof", "scam": "scam", "practise": "practise", "talk": "talk", "handbook": "handbook", "many": "many", "affects-me": "affects", "is-it-true": "istrue", "two-languages": "twins", "prove-us-wrong": "prove", "sign": "sign", "company-check": "checkup", "should-i-sue": "sue", "two-offers": "twojobs", "translate": "translate", "case": "case", "pay": "pay", "inheritance": "inheritance", "zakat": "zakat", "court": "court", "rent": "rent", "fines": "fines", "agreement": "agreement", "flight": "flight", "account": "account", "maintenance": "maintenance", "how-it-works": "how", "scores": "scores",
          "about": "about", "privacy": "privacy", "terms": "terms", "demo": "demo"}
 log = logging.getLogger("uvicorn.error")
 SPENT = "Sundew has reached today's AI limit. It is back by 11 in the morning, Riyadh time. The tools that need no AI still work."
@@ -172,7 +172,7 @@ def samples() -> list[dict]:
 def numbers() -> dict:
     """What the front page boasts about. Counted here, never typed in, so it cannot drift from the truth."""
     laws = library.shown()
-    tools = [p for p, n in PAGES.items() if n not in ("start", "how", "scores", "about", "privacy", "terms", "account", "anywhere", "law", "laws", "prove", "study", "demo", "answers") and (laws.laws or n not in ("business", "history"))]
+    tools = [p for p, n in PAGES.items() if n not in ("start", "how", "scores", "about", "privacy", "terms", "account", "anywhere", "law", "laws", "prove", "study", "demo", "answers", "status") and (laws.laws or n not in ("business", "history"))]
     clauses = sum(len(law["articles"]) for law in laws.laws) if laws.laws else len(load())
     return {"tools": len(tools), "laws": len(laws.laws) or 3, "clauses": clauses}
 
@@ -199,7 +199,7 @@ def page(request: Request, name: str, language: str, status: int = 200, path: st
     base = "/ar" if language == "ar" else ""
     other = ("/" if language == "ar" else "/ar/") + path if path else ("/" if language == "ar" else "/ar")
     data = {"w": word, "ar": language == "ar", "base": base, "name": name, "path": path, "other": other, "site": SITE,
-            "mark": brand.mark(), "example": example(name, language), "laws": articles() if name in ("law", "how", "home") else [],
+            "mark": brand.mark(), "example": example(name, language), "picture": f"share/{name}{'-ar' if language == 'ar' else ''}.png" if (HERE / "static" / "share" / f"{name}.png").exists() else "share.png", "laws": articles() if name in ("law", "how", "home") else [],
             "needs": requirements(), "scores": scores() if name in ("scores", "home", "how") else {},
             "samples": [{"id": s["id"], "name": s["name_ar" if language == "ar" else "name"], "text": s["text"]} for s in samples()],
             "ai": llm.available(), "accounts": accounts.letters() or accounts.google(), "google": accounts.google(), "letters": accounts.letters(), "signed": accounts.HINT in request.cookies, "library": bool(library.shown().laws), "industries": fields(), "every": library.shown().laws if name == "laws" else [], "every_law": {law["title"].strip(): law["id"] for law in library.shown().laws} if name == "affects" else {}, "amended": wordings.shelf(library.shown().laws) if name == "history" else [], "numbers_all": len(library.shown().laws), "numbers": numbers() if name == "start" else {}, **_data(name), **more}
@@ -352,6 +352,9 @@ async def headers(request: Request, call_next):
         reply.headers["Cache-Control"] = "public, max-age=31536000, immutable"
     elif request.url.path.startswith("/static/"):  # kept, but checked each time, so a new page never meets an old style sheet
         reply.headers["Cache-Control"] = "no-cache"
+    if request.url.path in ("/box", "/ar/box"):  # made to stand inside other websites. It holds nothing private and sends nothing.
+        del reply.headers["X-Frame-Options"]
+        reply.headers["Content-Security-Policy"] = "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors *"
     if request.url.path in ("/word", "/ar/word"):  # Word on the web shows the panel in a frame, and Microsoft's own script runs in it
         del reply.headers["X-Frame-Options"], reply.headers["Cross-Origin-Opener-Policy"]
         reply.headers["Content-Security-Policy"] = (
@@ -366,6 +369,13 @@ async def headers(request: Request, call_next):
 def word_panel(request: Request):
     """The panel that opens inside Microsoft Word."""
     return page(request, "word", "ar" if request.url.path.startswith("/ar") else "en", path="word")
+
+
+@app.get("/box", include_in_schema=False)
+@app.get("/ar/box", include_in_schema=False)
+def box(request: Request):
+    """The small question box that other websites can show."""
+    return HTMLResponse(templates.get_template("box.html").render(request=request, ar=request.url.path.startswith("/ar"), mark=brand.mark()))
 
 
 @app.get("/word.xml", include_in_schema=False)
@@ -426,7 +436,7 @@ def health():
 def status():
     """Whether AI is on, and how much of the law is loaded."""
     meaning = bool(_ready.get("index") and _ready["index"].meaning)
-    return {"ai": llm.available(), "meaning_search": meaning, "passages": len(load()),
+    return {"ai": llm.available(), "resting": llm.resting(), "laws": len(library.shown().laws), "meaning_search": meaning, "passages": len(load()),
             "sources": [s["id"] for s in sources()], "model": llm.model() if llm.available() else None}
 
 
@@ -832,9 +842,15 @@ def chat(said: Chat, request: Request):
     """One turn of a conversation with Ask Sundew. The browser sends the whole chat each time, and nothing is kept here."""
     limit(request)
     began = time.time()
-    if not llm.available():
-        raise HTTPException(503, "The assistant is off right now.")
-    reply = assistant.talk([m.model_dump() for m in said.messages], said.page, said.language, index, library.shown(), llm.ask_any)
+    messages = [m.model_dump() for m in said.messages]
+    try:
+        if not llm.available():
+            raise llm.Busy("off")
+        reply = assistant.talk(messages, said.page, said.language, index, library.shown(), llm.ask_any)
+    except llm.Busy:  # out of AI for today: the search still works, so the right articles are shown instead of an error
+        reply = assistant.shelf(messages, said.language, library.shown())
+        if not reply:
+            raise
     log.info("chat kind=%s seconds=%.1f", reply["kind"], time.time() - began)
     return reply
 
@@ -870,7 +886,10 @@ def wide(question: Question, request: Request):
         raise HTTPException(503, "The wider laws are not loaded yet.")
     if kept := recall.get("ask", question.text):
         return kept
-    result = library.answer(question.text, laws, busy_ask())
+    try:
+        result = library.answer(question.text, laws, busy_ask())
+    except (llm.Busy, HTTPException):
+        result = {**library.answer(question.text, laws), "note": "busy"}
     if result["found"]:
         recall.put("ask", question.text, result)
     return result
