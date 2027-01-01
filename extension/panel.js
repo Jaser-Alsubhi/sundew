@@ -26,7 +26,8 @@ async function read() {
 }
 
 async function post(path, body) {
-  const reply = await fetch(SITE + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  const reply = await fetch(SITE + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).catch(() => null);
+  if (!reply) throw new Error("Sundew could not be reached. Check your connection and try again.");
   const data = await reply.json().catch(() => ({}));
   if (!reply.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Sundew did not answer. Try again in a minute.");
   return data;

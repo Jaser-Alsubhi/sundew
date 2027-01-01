@@ -32,3 +32,18 @@ jobs:
           docker run -d -p 8000:8000 sundew
           for i in $(seq 30); do curl -sf localhost:8000/health && break; sleep 1; done
           curl -sf localhost:8000/api/audit -H 'content-type: application/json' -d '{"text":"We reply to requests within 90 days."}' | grep -q slow-reply
+  check:  # the GitHub check that other projects use, run here the way they would
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          echo "We collect your email address to send your order. You may ask us for a copy of your data at any time and we reply within 30 days." > good.md
+          echo "We keep your personal data forever. We reply to requests within 90 days." > bad.md
+      - uses: ./
+        with: { policy: good.md }
+      - id: bad
+        uses: ./
+        continue-on-error: true
+        with: { policy: bad.md }
+      - if: steps.bad.outcome != 'failure'
+        run: echo "A policy that breaks the law passed." && exit 1
