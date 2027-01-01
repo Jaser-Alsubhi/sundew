@@ -55,3 +55,9 @@ def test_word_files():
     with zipfile.ZipFile(box, "w") as z:
         z.writestr("word/document.xml", "<w:document><w:p><w:t>We sell R&amp;D data.</w:t></w:p><w:p><w:t>Second</w:t></w:p></w:document>")
     assert page.text_from(box.getvalue()).split("\n")[:2] == ["We sell R&D data.", "Second"]
+
+
+def test_pdf_lines_are_joined_again():
+    footer = "Ministry of Examples, Riyadh\n"
+    got = page.unwrap(footer + "We keep your data for as\nlong as the law says.\n3\n" + footer + "1. Your rights\n\u2022 To access\n" + footer)
+    assert got == "We keep your data for as long as the law says.\n1. Your rights\n\u2022 To access"

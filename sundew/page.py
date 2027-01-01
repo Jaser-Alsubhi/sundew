@@ -8,6 +8,7 @@ import ipaddress
 import re
 import socket
 import zipfile
+from collections import Counter
 from html import unescape
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
@@ -95,10 +96,26 @@ def download(url: str, transport=None) -> tuple[bytes, str]:
     raise Unreadable("That address keeps sending us somewhere else.")
 
 
+def unwrap(text: str) -> str:
+    """Put a PDF's sentences back together: drop lines repeated on every page and join lines cut by the margin."""
+    lines = [re.sub(r"\s+", " ", line).strip() for line in text.split("\n")]
+    count = Counter(lines)
+    out = []
+    for line in lines:
+        if not line or re.fullmatch(r"\d{1,3}", line) or (len(line) > 8 and count[line] > 2):
+            continue
+        cut = out and not re.search(r"[.!?؟:;؛]$", out[-1]) and not re.match(r"[\u2022\u25cf\u25aa*\-–]|\(?\w{1,2}[.)\-]", line)
+        if cut and (line[0].islower() or len(out[-1]) > 60):
+            out[-1] += f" {line}"
+        else:
+            out.append(line)
+    return "\n".join(out)
+
+
 def text_from(data: bytes, charset: str = "utf-8") -> str:
     """Text from a PDF, a Word file or plain text."""
     if data.startswith(b"%PDF"):
-        return "\n".join(p.extract_text() or "" for p in PdfReader(io.BytesIO(data)).pages[:60])
+        return unwrap("\n".join(p.extract_text() or "" for p in PdfReader(io.BytesIO(data)).pages[:60]))
     if data.startswith(b"PK"):
         with zipfile.ZipFile(io.BytesIO(data)) as box, box.open("word/document.xml") as body:
             xml = body.read(LARGEST * 4 + 1)  # a small file can unpack into a huge one

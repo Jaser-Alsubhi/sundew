@@ -258,8 +258,9 @@
   "why": "Official documents may be copied only where a law requires it or an authority asks.",
   "why_ar": "لا يجوز تصوير الوثائق الرسمية إلا تنفيذاً لنظام أو بطلب من جهة عامة مختصة.",
   "patterns": [
-   "(?:copy|copies|photo|photograph|scan|picture)s? of (?:your|the|every|each)[^.\\n]{0,40}(?:national id|identity card|id card|iqama|passport)",
-   "(?:صورة|نسخة) (?:من )?(?:هويتك|الهوية|بطاقة الهوية|الإقامة|جواز)"
+   "\\b(?:take|make|keep|retain|store|hold|need|require|demand|collect|send us|upload|provide)\\b[^.;:\\n]{0,30}?(?:cop(?:y|ies)|photo|photograph|scan|picture)s? of (?:your|the|every|each)[^.;\\n]{0,40}(?:national id|identity card|id card|iqama|passport)",
+   "\\bwe (?:copy|scan|photograph)\\b[^.;\\n]{0,20}(?:national id|identity card|id card|\\bid\\b|iqama|passport)(?![^.\\n]*\\bonly\\b)",
+   "(?:نأخذ|نحتفظ|نلتقط|نصور|نطلب|نخزن|نحفظ|ارسل|إرفاق|تزويدنا)[^.؛\\n]{0,30}(?:صورة|نسخة) (?:من )?(?:هويتك|الهوية|بطاقة الهوية|الإقامة|جواز)"
   ],
   "limit": null,
   "instead": "We copy your ID only when a law requires it or a competent public authority asks for it.",
