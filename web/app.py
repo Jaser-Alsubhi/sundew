@@ -50,7 +50,7 @@ HERE = Path(__file__).parent
 SITE = os.environ.get("RENDER_EXTERNAL_URL", "http://localhost:8000")
 MAX_FILE = 5_000_000
 PER_MINUTE, PER_DAY = 10, 200
-PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "changes": "changes", "app": "app", "data-map": "datamap", "risk": "risk", "watchlist": "watchlist", "end-of-service": "reward", "deadlines": "deadlines", "what-now": "whatnow", "contract": "contract", "compare": "compare", "start-a-business": "business", "laws": "laws", "time-machine": "history", "my-job": "myjob", "fired": "fired", "leaving": "leaving", "leave": "leave", "study": "study", "solve": "solve", "what-if": "whatif", "whats-missing": "gaps", "clause": "clause", "chat-proof": "proof", "scam": "scam", "practise": "practise", "talk": "talk", "handbook": "handbook", "many": "many", "affects-me": "affects", "is-it-true": "istrue", "two-languages": "twins", "prove-us-wrong": "prove", "sign": "sign", "company-check": "checkup", "should-i-sue": "sue", "two-offers": "twojobs", "translate": "translate", "case": "case", "pay": "pay", "inheritance": "inheritance", "zakat": "zakat", "court": "court", "rent": "rent", "fines": "fines", "agreement": "agreement", "flight": "flight", "account": "account", "maintenance": "maintenance", "how-it-works": "how", "scores": "scores",
+PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "changes": "changes", "app": "app", "data-map": "datamap", "risk": "risk", "watchlist": "watchlist", "end-of-service": "reward", "deadlines": "deadlines", "what-now": "whatnow", "contract": "contract", "compare": "compare", "start-a-business": "business", "laws": "laws", "time-machine": "history", "my-job": "myjob", "fired": "fired", "leaving": "leaving", "leave": "leave", "refund": "refund", "answers": "answers", "study": "study", "solve": "solve", "what-if": "whatif", "whats-missing": "gaps", "clause": "clause", "chat-proof": "proof", "scam": "scam", "practise": "practise", "talk": "talk", "handbook": "handbook", "many": "many", "affects-me": "affects", "is-it-true": "istrue", "two-languages": "twins", "prove-us-wrong": "prove", "sign": "sign", "company-check": "checkup", "should-i-sue": "sue", "two-offers": "twojobs", "translate": "translate", "case": "case", "pay": "pay", "inheritance": "inheritance", "zakat": "zakat", "court": "court", "rent": "rent", "fines": "fines", "agreement": "agreement", "flight": "flight", "account": "account", "maintenance": "maintenance", "how-it-works": "how", "scores": "scores",
          "about": "about", "privacy": "privacy", "terms": "terms", "demo": "demo"}
 log = logging.getLogger("uvicorn.error")
 SPENT = "Sundew has reached today's AI limit. It is back by 11 in the morning, Riyadh time. The tools that need no AI still work."
@@ -61,6 +61,8 @@ _building = threading.Lock()
 _pages: dict = {}
 _ready: dict = {}
 recall = Recall()
+_line: list = []  # the contract checks running now, then those waiting
+AT_ONCE = 4
 _samples: dict = {}  # results for the built-in samples only, never for a visitor's text
 
 
@@ -170,7 +172,7 @@ def samples() -> list[dict]:
 def numbers() -> dict:
     """What the front page boasts about. Counted here, never typed in, so it cannot drift from the truth."""
     laws = library.shown()
-    tools = [p for p, n in PAGES.items() if n not in ("start", "how", "scores", "about", "privacy", "terms", "account", "anywhere", "law", "laws", "prove", "study", "demo") and (laws.laws or n not in ("business", "history"))]
+    tools = [p for p, n in PAGES.items() if n not in ("start", "how", "scores", "about", "privacy", "terms", "account", "anywhere", "law", "laws", "prove", "study", "demo", "answers") and (laws.laws or n not in ("business", "history"))]
     clauses = sum(len(law["articles"]) for law in laws.laws) if laws.laws else len(load())
     return {"tools": len(tools), "laws": len(laws.laws) or 3, "clauses": clauses}
 
@@ -181,7 +183,14 @@ def _data(name: str) -> dict:
     if name == "prove":
         asked = json.loads((DATA / "library" / "questions.json").read_text(encoding="utf-8"))
         return {"caught": json.loads((DATA / "caught.json").read_text(encoding="utf-8")), "questions": asked, "exam": {**json.loads((DATA / "library" / "exam.json").read_text(encoding="utf-8")), "of": len(asked), "law": sum(bool(q["law"]) for q in asked)}, "duel": json.loads((DATA / "duel.json").read_text(encoding="utf-8")) if (DATA / "duel.json").exists() else {}}
-    return {name: json.loads(path.read_text(encoding="utf-8"))} if name in ("deadlines", "whatnow", "fines", "checkup", "affects", "study", "leave") else {"offers": json.loads((DATA / "offers.json").read_text(encoding="utf-8"))} if name == "start" else {"moments": json.loads((DATA / "moments.json").read_text(encoding="utf-8"))} if name == "history" else {}
+    return {name: json.loads(path.read_text(encoding="utf-8"))} if name in ("deadlines", "whatnow", "fines", "checkup", "affects", "study", "leave", "answers") else {"offers": json.loads((DATA / "offers.json").read_text(encoding="utf-8"))} if name == "start" else {"moments": json.loads((DATA / "moments.json").read_text(encoding="utf-8"))} if name == "history" else {}
+
+
+@lru_cache
+def example(name: str, language: str) -> dict:
+    """What «Try an example» puts in the boxes of a tool."""
+    found = json.loads((DATA / "examples.json").read_text(encoding="utf-8")).get(name, {})
+    return {box: value[language == "ar"] if isinstance(value, list) else value for box, value in found.items()}
 
 
 def page(request: Request, name: str, language: str, status: int = 200, path: str | None = None, **more):
@@ -190,7 +199,7 @@ def page(request: Request, name: str, language: str, status: int = 200, path: st
     base = "/ar" if language == "ar" else ""
     other = ("/" if language == "ar" else "/ar/") + path if path else ("/" if language == "ar" else "/ar")
     data = {"w": word, "ar": language == "ar", "base": base, "name": name, "path": path, "other": other, "site": SITE,
-            "mark": brand.mark(), "laws": articles() if name in ("law", "how", "home") else [],
+            "mark": brand.mark(), "example": example(name, language), "laws": articles() if name in ("law", "how", "home") else [],
             "needs": requirements(), "scores": scores() if name in ("scores", "home", "how") else {},
             "samples": [{"id": s["id"], "name": s["name_ar" if language == "ar" else "name"], "text": s["text"]} for s in samples()],
             "ai": llm.available(), "accounts": accounts.letters() or accounts.google(), "google": accounts.google(), "letters": accounts.letters(), "signed": accounts.HINT in request.cookies, "library": bool(library.shown().laws), "industries": fields(), "every": library.shown().laws if name == "laws" else [], "every_law": {law["title"].strip(): law["id"] for law in library.shown().laws} if name == "affects" else {}, "amended": wordings.shelf(library.shown().laws) if name == "history" else [], "numbers_all": len(library.shown().laws), "numbers": numbers() if name == "start" else {}, **_data(name), **more}
@@ -260,6 +269,25 @@ def one_law(law: str, request: Request):
     if not found:
         raise HTTPException(404)
     return page(request, "onelaw", "ar" if request.url.path.startswith("/ar/") else "en", path=f"laws/{law}", law=found)
+
+
+CHECKED = ("1 January 2027", "1 يناير 2027")  # the day the library was last compared with the official texts
+
+
+@app.get("/answers/{slug}", include_in_schema=False)
+@app.get("/ar/answers/{slug}", include_in_schema=False)
+def one_answer(slug: str, request: Request):
+    """One common question with its answer and the article itself, which is read from the library and never typed here."""
+    asked = json.loads((DATA / "answers.json").read_text(encoding="utf-8"))
+    one = next((x for x in asked if x["slug"] == slug), None)
+    law = next((law for law in library.shown().laws if one and law["title"].strip() == one["law"]), None)
+    if not law:
+        raise HTTPException(404)
+    place, article, words = library.holding(law, one["proof"])
+    tools = {x["link"]: x for x in json.loads((DATA / "tools.json").read_text(encoding="utf-8"))}
+    near = sorted((x for x in asked if x is not one), key=lambda x: (x["law"] != one["law"], abs(asked.index(x) - asked.index(one))))[:5]
+    return page(request, "oneanswer", "ar" if request.url.path.startswith("/ar/") else "en", path=f"answers/{slug}", one=one, law=law["id"], place=place, label=article["label"].strip(" :"), words=words,
+                tool=tools[one["tool"]], near=near, checked=CHECKED[0], checked_ar=CHECKED[1])
 
 
 @app.get("/find.json", include_in_schema=False)
@@ -366,7 +394,8 @@ def robots():
 
 @app.get("/sitemap.xml", include_in_schema=False)
 def sitemap():
-    rows = "".join(f"<url><loc>{SITE}{prefix}/{path}</loc></url>" for path in PAGES if path != "account" for prefix in ("", "/ar"))
+    asked = [f"answers/{x['slug']}" for x in json.loads((DATA / "answers.json").read_text(encoding="utf-8"))]
+    rows = "".join(f"<url><loc>{SITE}{prefix}/{path}</loc></url>" for path in [*PAGES, *asked, *(f"laws/{law['id']}" for law in library.shown().laws)] if path != "account" for prefix in ("", "/ar"))
     return Response(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{rows}</urlset>',
                     media_type="application/xml")
 
@@ -878,7 +907,12 @@ def contract_live(policy: Policy, request: Request):
     news: queue.Queue = queue.Queue()
 
     def work():
+        mine = object()
+        _line.append(mine)
         try:
+            while (ahead := _line.index(mine)) >= AT_ONCE:  # everyone is served in the order they came
+                news.put({"ahead": ahead - AT_ONCE + 1})
+                time.sleep(1.5)
             result = library.review(policy.text, laws, llm.ask_any, tell=news.put)
             recall.put("review", policy.text, result)
             news.put({"done": result})
@@ -890,7 +924,9 @@ def contract_live(policy: Policy, request: Request):
             faults.append((int(time.time()), "/api/library/stream", type(error).__name__))
             log.exception("fault in a live check")
             news.put({"fault": "Something went wrong on our side."})
-        news.put(None)
+        finally:
+            _line.remove(mine)
+            news.put(None)
 
     def lines():
         threading.Thread(target=work, daemon=True).start()

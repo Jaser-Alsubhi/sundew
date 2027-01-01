@@ -48,6 +48,7 @@ GUIDE = """Pages of the site, by address:
 /agreement: write a freelance contract or an NDA (secrecy agreement), in Arabic and English
 /fines: every municipal (Balady) fine for shops, buildings and streets, with the amount by city
 /rent: whether a landlord may raise the rent or refuse to renew, and the last day for notice
+/refund: whether something bought online can go back, until which day, and the message to send
 /flight: what an airline owes for a late or cancelled flight or a lost bag
 /inheritance: who inherits and each share, by the Personal Status Law
 /maintenance: how much family maintenance (alimony, child support) to ask for, and how far back

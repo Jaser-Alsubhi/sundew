@@ -422,5 +422,21 @@
   "say": "Sick, wedding, baby, Hajj, exams",
   "say_ar": "مرض أو زواج أو مولود أو حج أو اختبار",
   "words": "vacation holiday sick maternity paternity pregnant wedding married hajj exam days off إجازة مرضية أمومة وضع زواج حج اختبار مولود حامل وفاة"
+ },
+ {
+  "link": "/refund",
+  "name": "Return an online purchase",
+  "name_ar": "إرجاع مشتريات الإنترنت",
+  "say": "Seven days, the exceptions, and the message to send",
+  "say_ar": "سبعة أيام والاستثناءات والرسالة الجاهزة",
+  "words": "refund return online order shop late delivery cancel money back noon amazon استرجاع إرجاع استرداد طلب متجر تأخر إلغاء فلوس"
+ },
+ {
+  "link": "/answers",
+  "name": "Questions everyone asks",
+  "name_ar": "أسئلة يسألها الجميع",
+  "say": "Short answers with the article",
+  "say_ar": "أجوبة قصيرة مع المادة",
+  "words": "questions faq common أسئلة شائعة"
  }
 ]

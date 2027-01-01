@@ -1,0 +1,222 @@
+[
+ {
+  "slug": "trial-period",
+  "q": "How long can a trial period be in Saudi Arabia?",
+  "q_ar": "كم أقصى مدة لفترة التجربة؟",
+  "a": "No more than 180 days in all, and only if the trial is written in the contract with its length. Either side may end the contract during it.",
+  "a_ar": "لا تزيد على 180 يوماً في جميع الأحوال، بشرط أن تُكتب في العقد وتُحدد مدتها. ولكل طرف إنهاء العقد خلالها.",
+  "law": "نظام العمل",
+  "n": 53,
+  "proof": "ألا يزيد مجموع المدة في جميع الأحوال على (مائة وثمانين) يوماً",
+  "tool": "/check?kind=job"
+ },
+ {
+  "slug": "overtime-pay",
+  "q": "How much is overtime paid?",
+  "q_ar": "كم أجر الساعة الإضافية؟",
+  "a": "The pay for the hour plus 50% of your basic pay. If you agree, the employer may give you paid time off instead.",
+  "a_ar": "أجر الساعة مضافاً إليه 50% من أجرك الأساسي. ويجوز بموافقتك تعويضها بإجازة مدفوعة الأجر.",
+  "law": "نظام العمل",
+  "n": 107,
+  "proof": "مضافاً إليه (50%) من أجره الأساسي",
+  "tool": "/check?kind=job"
+ },
+ {
+  "slug": "annual-leave",
+  "q": "How many days of annual leave do I get?",
+  "q_ar": "كم يوماً إجازتي السنوية؟",
+  "a": "At least 21 days a year, and at least 30 once you have spent five years in a row with the same employer. It is paid in advance and cannot be swapped for money while you still work there.",
+  "a_ar": "21 يوماً على الأقل في السنة، و30 على الأقل بعد خمس سنوات متصلة لدى صاحب العمل نفسه. تُدفع مقدماً ولا يجوز أخذ بدل نقدي عنها أثناء الخدمة.",
+  "law": "نظام العمل",
+  "n": 109,
+  "proof": "لا تقل مدتها عن واحد وعشرين يومًا",
+  "tool": "/leave"
+ },
+ {
+  "slug": "sick-leave",
+  "q": "Is sick leave paid?",
+  "q_ar": "هل الإجازة المرضية مدفوعة؟",
+  "a": "Yes, in steps. The first 30 days are at full pay, the next 60 at three quarters of it, and the 30 after that are without pay. The year starts on your first sick day.",
+  "a_ar": "نعم، على مراحل: أول 30 يوماً بأجر كامل، ثم 60 بثلاثة أرباع الأجر، ثم 30 دون أجر. وتبدأ السنة من أول إجازة مرضية.",
+  "law": "نظام العمل",
+  "n": 117,
+  "proof": "بثلاثة أرباع الأجر عن الستين يومًا التالية",
+  "tool": "/leave"
+ },
+ {
+  "slug": "maternity-leave",
+  "q": "How long is maternity leave?",
+  "q_ar": "كم مدة إجازة الوضع؟",
+  "a": "Twelve weeks at full pay. The six weeks after the birth are compulsory. The other six can be placed as the mother likes, from four weeks before the due date. She may add a month without pay.",
+  "a_ar": "اثنا عشر أسبوعاً بأجر كامل. الأسابيع الستة بعد الوضع إلزامية، والستة الباقية توزعها الأم كما تشاء ابتداءً من أربعة أسابيع قبل التاريخ المرجح. ولها تمديدها شهراً دون أجر.",
+  "law": "نظام العمل",
+  "n": 151,
+  "proof": "(اثني عشر) أسبوعاً",
+  "tool": "/leave"
+ },
+ {
+  "slug": "paternity-leave",
+  "q": "How many days does a father get when his child is born?",
+  "q_ar": "كم يوماً إجازة الأب عند ولادة مولوده؟",
+  "a": "Three days at full pay, taken within seven days of the birth.",
+  "a_ar": "ثلاثة أيام بأجر كامل خلال سبعة أيام من الولادة.",
+  "law": "نظام العمل",
+  "n": 113,
+  "proof": "(سبعة) أيام من تاريخ الولادة",
+  "tool": "/leave"
+ },
+ {
+  "slug": "notice-period",
+  "q": "How much notice do I have to give before I leave?",
+  "q_ar": "كم مدة الإشعار قبل ترك العمل؟",
+  "a": "If your contract has no end date and you are paid monthly, at least 30 days in writing. Your employer has to give you at least 60. A contract with an end date is left by resignation, which has its own rules.",
+  "a_ar": "إذا كان عقدك غير محدد المدة وأجرك شهرياً فثلاثون يوماً على الأقل كتابةً، وعلى صاحب العمل ستون يوماً على الأقل. أما العقد المحدد المدة فيُترك بالاستقالة ولها أحكامها.",
+  "law": "نظام العمل",
+  "n": 75,
+  "proof": "قبل (ثلاثين) يوماً على الأقل من تاريخ الإنهاء",
+  "tool": "/leaving"
+ },
+ {
+  "slug": "resign-award",
+  "q": "If I resign, do I lose my end of service award?",
+  "q_ar": "إذا استقلت هل تضيع مكافأة نهاية الخدمة؟",
+  "a": "Not after two years. You get a third of it between two and five years of service, two thirds after five, and all of it from ten years.",
+  "a_ar": "لا، بعد سنتين من الخدمة. لك ثلثها بين سنتين وخمس، وثلثاها بعد خمس سنوات، وكاملة من عشر سنوات فأكثر.",
+  "law": "نظام العمل",
+  "n": 85,
+  "proof": "ثلث المكافأة بعد خدمة لا تقل مدتها عن سنتين",
+  "tool": "/end-of-service"
+ },
+ {
+  "slug": "fired-compensation",
+  "q": "What am I owed if I am fired without a valid reason?",
+  "q_ar": "ماذا أستحق إذا فُصلت دون سبب مشروع؟",
+  "a": "If the contract names no other sum: 15 days of pay for each year of service on an open contract, or the pay for the time left on a contract with an end date. Never less than two months of pay. Your end of service award and unused leave come on top.",
+  "a_ar": "ما لم يحدد العقد تعويضاً: أجر 15 يوماً عن كل سنة خدمة في العقد غير المحدد المدة، أو أجر المدة الباقية في العقد المحدد. ولا يقل عن أجر شهرين. وذلك إضافة إلى مكافأة نهاية الخدمة ورصيد الإجازات.",
+  "law": "نظام العمل",
+  "n": 77,
+  "proof": "أجر خمسة عشر يوماً عن كل سنة",
+  "tool": "/fired"
+ },
+ {
+  "slug": "final-pay-deadline",
+  "q": "When must my employer pay me after I leave?",
+  "q_ar": "متى يجب أن تُدفع مستحقاتي بعد ترك العمل؟",
+  "a": "Within one week if the employer ended the job, and within two weeks if you did.",
+  "a_ar": "خلال أسبوع إذا أنهى صاحب العمل العلاقة، وخلال أسبوعين إذا كنت أنت من أنهاها.",
+  "law": "نظام العمل",
+  "n": 88,
+  "proof": "خلال مدة لا تزيد على أسبوعين",
+  "tool": "/end-of-service"
+ },
+ {
+  "slug": "non-compete",
+  "q": "Can my employer stop me from working for a competitor?",
+  "q_ar": "هل يحق لصاحب العمل منعي من العمل لدى منافس؟",
+  "a": "Only if your job let you know the clients, and only in writing with a clear time, place and kind of work. It may not last more than two years after you leave.",
+  "a_ar": "فقط إذا كان عملك يتيح لك معرفة العملاء، وبشرط مكتوب يحدد الزمان والمكان ونوع العمل، ولا تزيد مدته على سنتين من انتهاء العلاقة.",
+  "law": "نظام العمل",
+  "n": 83,
+  "proof": "ألا تزيد مدته على سنتين من تاريخ انتهاء العلاقة",
+  "tool": "/check?kind=job"
+ },
+ {
+  "slug": "labour-claim-deadline",
+  "q": "How long do I have to sue my employer?",
+  "q_ar": "كم المدة المتاحة لرفع دعوى عمالية؟",
+  "a": "Twelve months from the day the job ended. After that a court may refuse to hear it, unless you have an excuse it accepts or the employer admits the debt.",
+  "a_ar": "اثنا عشر شهراً من انتهاء علاقة العمل. وبعدها لا تُقبل الدعوى ما لم تقبل المحكمة عذرك أو يقر صاحب العمل بالحق.",
+  "law": "نظام العمل",
+  "n": 234,
+  "proof": "ما لم يقدم المدعي عذراً تقبله المحكمة",
+  "tool": "/should-i-sue"
+ },
+ {
+  "slug": "return-online-purchase",
+  "q": "Can I return something I bought online?",
+  "q_ar": "هل يحق لي إرجاع ما اشتريته من الإنترنت؟",
+  "a": "Yes, within seven days of receiving it, if you have not used it. You usually pay for sending it back. Some things are excluded, such as goods made to your order, books, and food or travel services, unless they are faulty.",
+  "a_ar": "نعم، خلال سبعة أيام من استلامه ما دمت لم تستخدمه، وتتحمل عادةً تكلفة الإرجاع. وتُستثنى أشياء مثل ما صُنع بطلبك والكتب وخدمات الطعام والنقل، ما لم يكن فيها عيب.",
+  "law": "نظام التجارة الإلكترونية",
+  "n": 13,
+  "proof": "خلال الأيام السبعة التالية لتاريخ تسلمه المنتج",
+  "tool": "/refund"
+ },
+ {
+  "slug": "late-delivery",
+  "q": "My online order is late. Can I cancel it?",
+  "q_ar": "طلبي من الإنترنت تأخر، هل يحق لي إلغاؤه؟",
+  "a": "Yes, if it is more than 15 days late and you did not agree on another time. You get back what you paid, unless the delay was outside everyone's control.",
+  "a_ar": "نعم، إذا تأخر أكثر من 15 يوماً ولم تتفقا على مدة أخرى. وتسترد ما دفعته ما لم يكن التأخير بقوة قاهرة.",
+  "law": "نظام التجارة الإلكترونية",
+  "n": 14,
+  "proof": "مدة تزيد على (خمسة عشر) يوماً",
+  "tool": "/refund"
+ },
+ {
+  "slug": "deposit-changed-mind",
+  "q": "I paid a deposit and changed my mind. Do I get it back?",
+  "q_ar": "دفعت عربوناً وغيّرت رأيي، هل يرجع لي؟",
+  "a": "Usually not. The one who paid the deposit may walk away, but leaves the deposit behind, unless you both agreed otherwise.",
+  "a_ar": "غالباً لا. لدافع العربون وحده أن يعدل عن العقد، لكنه لا يسترد العربون إلا إذا اتفقتما على خلاف ذلك.",
+  "law": "نظام المعاملات المدنية",
+  "n": 44,
+  "proof": "وليس له إذا عدل أن يسترد مبلغ العربون",
+  "tool": "/clause"
+ },
+ {
+  "slug": "agent-commission",
+  "q": "How much is a real estate agent's commission?",
+  "q_ar": "كم عمولة الوسيط العقاري؟",
+  "a": "2.5% of the price in a sale, or of the first year's rent in a rental, unless you agreed something else in writing. The one who hired the agent pays it.",
+  "a_ar": "2.5% من قيمة البيع، أو من إيجار السنة الأولى فقط، ما لم تتفقوا كتابةً على غير ذلك. ويدفعها من تعاقد مع الوسيط.",
+  "law": "نظام الوساطة العقارية",
+  "n": 14,
+  "proof": "بنسبة (2.5%) من قيمة الصفقة",
+  "tool": "/rent"
+ },
+ {
+  "slug": "child-custody",
+  "q": "Who gets custody of the children after divorce?",
+  "q_ar": "لمن تكون الحضانة بعد الطلاق؟",
+  "a": "The mother first, then the father, then the mother's mother, then the father's mother. A court may decide otherwise if it is better for the child.",
+  "a_ar": "للأم أولاً، ثم الأب، ثم أم الأم، ثم أم الأب. وللمحكمة أن تقرر خلاف ذلك لمصلحة المحضون.",
+  "law": "نظام الأحوال الشخصية",
+  "n": 127,
+  "proof": "فإن افترقا فتكون الحضانة للأم",
+  "tool": "/maintenance"
+ },
+ {
+  "slug": "will-limit",
+  "q": "How much of my money can I leave by will?",
+  "q_ar": "كم يجوز أن أوصي به من مالي؟",
+  "a": "Up to a third of the estate. Anything above it needs the consent of the heirs, and counts only from the shares of those who agree.",
+  "a_ar": "حتى ثلث التركة. وما زاد يتوقف على إجازة الورثة، وينفذ من نصيب من أجازه.",
+  "law": "نظام الأحوال الشخصية",
+  "n": 190,
+  "proof": "إذا لم تزد على (ثلث) التركة",
+  "tool": "/inheritance"
+ },
+ {
+  "slug": "online-blackmail",
+  "q": "What is the punishment for blackmailing someone online?",
+  "q_ar": "ما عقوبة الابتزاز الإلكتروني؟",
+  "a": "Breaking into an account or device to threaten or blackmail someone: up to one year in prison, a fine of up to 500,000 riyals, or both. Do not pay. Keep the messages and report it.",
+  "a_ar": "الدخول غير المشروع لتهديد شخص أو ابتزازه: السجن حتى سنة أو غرامة حتى 500,000 ريال أو كلاهما. لا تدفع، واحتفظ بالرسائل وأبلغ.",
+  "law": "نظام مكافحة جرائم المعلوماتية",
+  "n": 3,
+  "proof": "الدخول غير المشروع لتهديد شخص أو ابتزازه",
+  "tool": "/what-now"
+ },
+ {
+  "slug": "appeal-deadline",
+  "q": "How long do I have to appeal a judgment?",
+  "q_ar": "كم مدة الاعتراض على الحكم؟",
+  "a": "Thirty days, or ten in urgent matters. Miss it and the right to appeal is gone.",
+  "a_ar": "ثلاثون يوماً، وعشرة أيام في المسائل المستعجلة. وإن فاتت سقط حق الاعتراض.",
+  "law": "نظام المرافعات الشرعية",
+  "n": 187,
+  "proof": "مدة الاعتراض بطلب الاستئناف أو التدقيق ثلاثون يومًا",
+  "tool": "/deadlines"
+ }
+]

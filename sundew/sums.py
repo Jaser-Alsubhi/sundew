@@ -94,3 +94,12 @@ def slips(text: str, arabic: bool = False) -> list[dict]:
             if length and each * length != total and re.search(r"\d", plain):
                 found.append((line, say("The total is not the monthly amount times the months", "الإجمالي لا يساوي القسط في عدد الأشهر"), say(f"{each:,} for {length} months is {each * length:,}, but the text says {total:,}.", f"{each:,} في {length} شهراً يساوي {each * length:,}، والمكتوب {total:,}.")))
     return [{"kind": "care", "quote": q, "title": t, "why": w, "instead": "", "law_quote": "", "sure": "sum"} for q, t, w in found]
+
+
+def diary(lines: list[str]) -> list[dict]:
+    """Every date the document names, with the sentence it stands in, for the reader's calendar."""
+    out = {}
+    for line in lines:
+        for _, day in _days(line.translate(_digits)):
+            out.setdefault(day.isoformat(), line[:300])
+    return [{"day": day, "say": say} for day, say in sorted(out.items())][:20]

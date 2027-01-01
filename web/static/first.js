@@ -37,6 +37,26 @@
       mark();
       button.onclick = () => { set(key, get(key) === value ? "" : value); show(); mark(); };
     }
+    for (const sheet of document.querySelectorAll("pre, .paper-sheet[id], .scroll")) sheet.tabIndex = 0;  // so the arrow keys can scroll it
+    // One press fills the tool with a made-up case, so nobody has to guess what it does.
+    const sample = document.getElementById("example"), lead = document.querySelector("main .lead");
+    if (sample && lead) {
+      const line = document.createElement("p"), button = Object.assign(document.createElement("button"), { type: "button", className: "link", textContent: t("Try an example", "جرّب مثالاً") });
+      line.className = "sample";
+      button.onclick = () => {
+        for (const [name, value] of Object.entries(JSON.parse(sample.textContent))) {
+          const box = document.getElementById(name) || document.querySelector(`input[name="${name}"][value="${value}"]`);
+          if (!box) continue;
+          if (box.type === "radio") { box.checked = true; } else box.value = value;
+          box.dispatchEvent(new Event("input", { bubbles: true }));
+          box.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        const go = document.querySelector("main button.main");
+        if (go && go.offsetParent && document.querySelector("main textarea")) go.focus({ preventScroll: true });
+      };
+      line.append(button);
+      lead.after(line);
+    }
     // Facts already told to the assistant fill the boxes of the page it opened.
     try {
       const facts = JSON.parse(sessionStorage.getItem("facts") || "null");
