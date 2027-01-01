@@ -12,7 +12,7 @@ function draw() {
   }
   more.hidden = n <= most;
   more.textContent = t(`Show more (${n - most} left)`, `اعرض المزيد (بقي ${n - most})`);
-  $("count").textContent = n ? t(`${n} ${n === 1 ? "fine" : "fines"}`, counted(n, "مخالفة واحدة", "مخالفتان", "مخالفات", "مخالفة")) : t("Nothing matches. Try one simpler word.", "لا نتائج. جرب كلمة أبسط.");
+  $("count").textContent = n ? t(`${n} ${n === 1 ? "fine" : "fines"}`, counted(n, "مخالفة واحدة", "مخالفتان", "مخالفات", "مخالفة")) : t("Nothing matches. Try one simpler word.", "لا نتائج. جرّب كلمة أبسط.");
 }
 for (const id of ["city", "group", "q"]) $(id).addEventListener("input", () => { most = 15; draw(); });
 const more = make("button", "", "line");

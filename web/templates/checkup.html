@@ -2,7 +2,7 @@
 {% set GROUPS = (("register", "Register and accounts", "السجل والحسابات"), ("staff", "People who work for you", "العاملون لديك"), ("data", "Customers' data", "بيانات العملاء"), ("online", "Selling online", "البيع عبر الإنترنت"), ("place", "Your premises", "مقر العمل")) %}
 {% block main %}<section class="page">
 <h1>{{ "هل منشأتك في أمان نظامي؟" if ar else "How healthy is your company?" }}</h1>
-<p class="lead">{{ "أجب بنعم أو لا. في نهاية دقيقتين تعرف ما ينقصك، وما قد يكلفك، وبماذا تبدأ." if ar else "Answer yes or no. Two minutes later you know what is missing, what it could cost, and what to fix first." }}</p>
+<p class="lead">{{ "أجب بنعم أو لا. بعد دقيقتين تعرف ما ينقصك، وما قد يكلفك، وبماذا تبدأ." if ar else "Answer yes or no. Two minutes later you know what is missing, what it could cost, and what to fix first." }}</p>
 <div class="letter"><form id="f">
 <p class="sofar" id="sofar" aria-hidden="true"></p>
 <fieldset class="about"><legend>{{ "عن منشأتك" if ar else "About you" }}</legend>

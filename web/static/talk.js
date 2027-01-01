@@ -92,7 +92,7 @@ function question(text) {
 const spoken = (text) => text.split(/(?<=[.!?؟])\s+/).slice(0, 2).join(" ");  // two sentences are enough for the ear
 function aloud(words, spans, then) {
   if (!voice) return then();
-  const arabic = /[\u0600-\u06ff]/.test(words), speech = new SpeechSynthesisUtterance(words), own = voice.getVoices().find((v) => v.lang.startsWith(arabic ? "ar" : "en"));
+  const arabic = /[\u0600-\u06ff]/.test(words), speech = new SpeechSynthesisUtterance(words), own = (() => { const good = /natural|neural|premium|enhanced|siri|google/i, fits = voice.getVoices().filter((v) => v.lang.startsWith(arabic ? "ar" : "en")), rank = (v) => (good.test(v.name) ? 2 : 0) + (v.lang === (arabic ? "ar-SA" : "en-US") ? 1 : 0); return fits.sort((a, b) => rank(b) - rank(a))[0]; })();
   speech.lang = arabic ? "ar-SA" : "en-US";
   if (own) speech.voice = own;
   let heard = false, n = 0;

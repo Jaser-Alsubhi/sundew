@@ -18,7 +18,7 @@
     if (same) return;
     const words = new SpeechSynthesisUtterance(text.replace(/\s*\[[\d,،\s]+\]/g, ""));
     words.lang = /[\u0600-\u06ff]/.test(text) ? "ar-SA" : "en-GB";
-    const voice = speechSynthesis.getVoices().find((v) => v.lang.startsWith(words.lang.slice(0, 2)));
+    const clear = /natural|neural|premium|enhanced|siri|google/i, voice = speechSynthesis.getVoices().filter((v) => v.lang.startsWith(words.lang.slice(0, 2))).sort((a, b) => clear.test(b.name) - clear.test(a.name))[0];
     if (voice) words.voice = voice;
     words.onend = words.onerror = () => { if (speaking === button) quiet(); };
     speaking = button;

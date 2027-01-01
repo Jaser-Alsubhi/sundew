@@ -1,4 +1,4 @@
-const ERRORS = { short: t("Use at least ten characters.", "استخدم عشرة أحرف على الأقل."), easy: t("That one is easy to guess. Try a short sentence.", "يسهل تخمينها. جرب جملة قصيرة."), wrong: t("That email and password do not match an account.", "البريد وكلمة المرور لا يطابقان أي حساب."),
+const ERRORS = { short: t("Use at least ten characters.", "استخدم عشرة أحرف على الأقل."), easy: t("That one is easy to guess. Try a short sentence.", "يسهل تخمينها. جرّب جملة قصيرة."), wrong: t("That email and password do not match an account.", "البريد وكلمة المرور لا يطابقان أي حساب."),
   code: t("That code did not work. Wait for the next one.", "لم يعمل الرمز. انتظر الرمز التالي."), slow: t("Too many tries. Wait fifteen minutes.", "محاولات كثيرة. انتظر ربع ساعة."), mail: t("We could not send the email just now. Try again later.", "تعذر إرسال الرسالة الآن. حاول لاحقاً."),
   "old link": t("That link is used or too old. Ask for a new one.", "الرابط مستخدم أو انتهت مدته. اطلب رابطاً جديداً."), out: t("You have been signed out. Sign in again.", "انتهت جلستك. سجل الدخول مجدداً.") };
 async function call(path, body) {
