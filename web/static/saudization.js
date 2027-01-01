@@ -13,7 +13,7 @@ function draw() {
   $("sum").textContent = BANDS[r.at]; $("sum").style.color = r.at ? "" : "var(--dew-text)";
   $("until").textContent = t(`${share(r.rate)} Saudi. ${r.counted} counted out of ${r.workers} workers.`, `نسبة السعوديين ${share(r.rate)}. المحتسب ${r.counted} من ${r.workers} عاملاً.`);
   const rows = r.reach.map((x, i) => {
-    const title = `${BANDS[i + 1]}: ${share(x.floor)}`;
+    const title = `${BANDS[i + 1]}: ${x.floor.toFixed(2)}%`;
     if (i < r.at) return record([title, t("Reached", "محقق"), ""]);
     const hire = x.hire === null ? t("Hiring alone does not reach it.", "لا يتحقق بالتوظيف وحده.") : t(`${x.hire} more Saudi ${x.hire === 1 ? "hire" : "hires"}`, `توظيف ${counted(x.hire, "سعودي", "سعوديين", "سعوديين", "سعودياً")} إضافة إلى الحاليين`);
     return record([title, `${hire}${x.swap ? t(`, or ${x.swap} Saudi${x.swap === 1 ? "" : "s"} in place of non-Saudis`, `، أو إحلال ${counted(x.swap, "سعودي", "سعوديين", "سعوديين", "سعودياً")} محل غير السعوديين`) : ""}.`, ""]);
