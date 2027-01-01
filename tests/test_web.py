@@ -119,3 +119,12 @@ def test_a_used_up_day_is_said_as_it_is(monkeypatch):
     web._recent.clear()
     reply = TestClient(web.app).post("/api/library/review", json={"text": "The employee works twelve hours a day with no overtime pay."})
     assert reply.status_code == 503 and "reached today's AI limit" in reply.json()["detail"]
+
+
+def test_a_huge_request_is_turned_away(client):
+    assert client.post("/api/ask", content=b"x" * 6_500_000).status_code == 413
+
+    def pieces():
+        for _ in range(70):
+            yield b"x" * 100_000
+    assert client.post("/api/ask", content=pieces()).status_code == 413

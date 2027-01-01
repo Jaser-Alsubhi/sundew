@@ -92,6 +92,8 @@
 <div><h3>{{ "العقود" if ar else "Contracts" }}</h3><ul class="jobs">
 {% if library %}{{ job("/check?kind=supplier", "Check a contract", "فحص عقد", "Suppliers, services and partners", "الموردون والخدمات والشركاء") }}{% endif %}
 {% if library %}{{ job("/many", "Many contracts at once", "عقود كثيرة معاً", "Up to 50, the riskiest on top", "حتى 50 عقداً والأخطر في الأعلى") }}{% endif %}
+{% if library %}{{ job("/our-rules", "Our own rules", "قواعد شركتنا", "Your company's rules against any contract", "قواعد شركتك أمام أي عقد") }}{% endif %}
+{{ job("/my-contracts", "My contracts", "عقودي", "What ends soon, and which laws have changed", "ما ينتهي قريباً وما تغيّر من أنظمة") }}
 {{ job("/contract", "Write a job contract", "اكتب عقد عمل", "In Arabic and English, checked as you type", "بالعربية والإنجليزية، ويُراجع أثناء الكتابة") }}
 {{ job("/agreement", "Freelance contract or NDA", "عقد عمل حر أو اتفاقية سرية", "Who owns the work, when it is paid, what stays secret", "لمن العمل ومتى يُدفع وما يبقى سراً") }}
 {{ job("/translate", "Legal translation", "ترجمة قانونية", "Arabic and English, every number checked", "عربي وإنجليزي، وكل رقم مُراجع") }}

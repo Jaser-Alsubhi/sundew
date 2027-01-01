@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}{{ "قواعد شركتنا" if ar else "Our own rules" }} | Sundew{% endblock %}
+{% block main %}<section class="page">
+<h1>{{ "هل يلتزم العقد بقواعدكم؟" if ar else "Does it follow your own rules?" }}</h1>
+<p class="lead">{{ "النظام حد أدنى، ولكل شركة قواعد فوقه. اكتبوها مرة واحدة، وضعوا أمامها أي عقد." if ar else "The law is the floor, and every company has rules on top of it. Write yours once and hold any contract against them." }}</p>
+<form id="f"><div class="sides">
+<div class="side"><label for="rules">{{ "قواعدكم، قاعدة في كل سطر" if ar else "Your rules, one on each line" }}</label><textarea id="rules" dir="auto" rows="11" aria-describedby="how" placeholder="{{ 'ندفع خلال 60 يوماً كحد أدنى' if ar else 'We pay in 60 days or more' }}"></textarea><p class="quiet" id="how">{{ "ويمكن إضافة الصياغة المعتمدة بعد السهم: القاعدة => البند الذي نقبله. تُحفظ في هذا المتصفح." if ar else "Add wording you have approved after an arrow: rule => the clause we accept. They stay in this browser." }}</p></div>
+<div class="side" data-side="first"><label for="first">{{ "العقد" if ar else "The contract" }}</label><textarea id="first" dir="auto" rows="11" placeholder="{{ 'الصق النص أو أفلت ملفاً هنا' if ar else 'Paste the text, or drop a file here' }}"></textarea><label class="file line"><input type="file" data-into="first" accept=".pdf,.docx,.odt,.rtf,.html,.htm,.txt,.md,image/*"><span>{{ w.file }}</span></label></div></div>
+<p class="under"><button class="main" id="go">{{ "قارن العقد بقواعدنا" if ar else "Hold it against our rules" }}</button></p><p class="say" id="say" role="status"></p><p class="quiet">{{ w.short_privacy }}</p></form>
+<section class="result" id="out" hidden tabindex="-1" aria-live="polite"><div class="result-head"><h2 id="verdict"></h2><div class="acts"><span id="get"></span></div></div><div id="points" class="moved"></div><p class="quiet">{{ w.legal }}</p></section>
+</section>{% endblock %}
+{% block script %}{% for f in ("kit.js", "paper.js", "sides.js", "house.js") %}<script src="/static/{{ f }}" defer></script>{% endfor %}{% endblock %}

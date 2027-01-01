@@ -51,6 +51,8 @@ GUIDE = """Pages of the site, by address:
 /refund: whether something bought online can go back, until which day, and the message to send
 /faulty: a faulty car, machine or other purchase, or a repair done badly: what to ask for, the last day, and the message
 /versions: two versions of one contract and every word that moved
+/my-contracts: every contract the visitor checked and kept, what ends soon, which laws changed, a report for the manager, and the company logo on reports
+/our-rules: hold a contract against the company's own rules and approved wording
 /status: whether the site and the AI are working now
 /flight: what an airline owes for a late or cancelled flight or a lost bag
 /inheritance: who inherits and each share, by the Personal Status Law

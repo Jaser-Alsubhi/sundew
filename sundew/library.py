@@ -276,6 +276,8 @@ Start with the answer itself, yes or no when that is what was asked. Use two to 
 Give the exact limits, fines and periods. Name the conditions and exceptions that decide the case. Say nothing about matters that were not asked.
 Where a passage begins with an amendment («تعديل ساري»), the newest amendment is the law. What it changed in the older wording below no longer holds.
 Where a passage begins with «تنبيه», it was amended later and the new wording is missing: give what it says, and warn that its numbers may have changed.
+When the question takes something for granted that a passage contradicts, say first that it is not so, and give the right rule.
+When two passages in force rule differently on the same point, say so plainly, give both, and say which one is the special or the newer rule if the passages show it.
 A general law does not replace a special rule. If the passages only cover part of the question, answer that part and say which part they do not cover.
 Say found is false when no passage has a rule that decides the question. Answer in {language}.
 Passages:
