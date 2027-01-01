@@ -35,3 +35,13 @@ def test_citations_after_the_full_stop_and_arabic_figures():
     assert supported("Within 72 hours. [1] Requests get 30 days. [2]", passages)
     assert supported("خلال ٧٢ ساعة [1]. والرد خلال 30 يوماً [2].", passages)
     assert not supported("Within 72 hours [2].", passages)
+
+
+def test_a_badly_cited_answer_gets_one_chance_to_be_fixed():
+    prompts = []
+
+    def ask(prompt):
+        prompts.append(prompt)
+        good = "It was rejected" in prompt
+        return '{"found": true, "answer": "Within 72 hours%s."}' % (" [1]" if good else "")
+    assert answer("leak?", INDEX, ask)["answer"] == "Within 72 hours [1]." and len(prompts) == 2

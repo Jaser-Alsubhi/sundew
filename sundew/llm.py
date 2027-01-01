@@ -9,6 +9,7 @@ import httpx
 
 BASE = "https://generativelanguage.googleapis.com/v1beta/models/"
 SIZE = 768  # numbers per embedding
+PAUSE = 4  # seconds before the second try
 log = logging.getLogger("uvicorn.error")
 usage = {"calls": 0, "tokens": 0, "seconds": 0.0}
 _lock = threading.Lock()
@@ -68,8 +69,14 @@ def ask(prompt: str, name: str = "", tries: int = 4) -> str:
 def ask_any(prompt: str, patience: float = 15) -> str:
     """For visitors. When a model fails or is slow the next one starts too, and the first answer wins."""
     waiting = [model()] + os.environ.get("LLM_FALLBACK", "gemini-3.6-flash,gemini-3.8-flash").split(",")
-    running, problem = {}, None
-    while waiting or running:
+    running, problem, rounds = {}, None, 2
+    while waiting or running or rounds:
+        if not waiting and not running:  # all refused at once, which usually passes in seconds
+            rounds -= 1
+            if not rounds:
+                break
+            time.sleep(PAUSE)
+            waiting = [model()]
         if waiting:
             name = waiting.pop(0)
             running[_pool.submit(ask, prompt, name, 1)] = name
