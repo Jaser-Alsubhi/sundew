@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}{{ "مكتبة الأنظمة" if ar else "The law library" }} | Sundew{% endblock %}
+{% block main %}<section class="page">
+<h1>{{ "كل الأنظمة في مكان واحد" if ar else "Every law, in one place" }}</h1>
+<p class="lead">{% if ar %}{{ every | length }} نظاماً ولائحة سارية، مع تعديلاتها. ابحث بالاسم أو بالموضوع.{% else %}{{ every | length }} laws and regulations in force, with their amendments. The texts are in Arabic, as they were issued.{% endif %}</p>
+<form class="narrow" role="search"><label for="q">{{ "ابحث" if ar else "Search by name, in Arabic" }}</label><input id="q" type="search" dir="rtl" autocomplete="off" placeholder="العمل، المرور، الشركات"></form>
+<p class="quiet" id="count" role="status"></p>
+<ul class="shelf" id="shelf">{% for law in every %}<li><a href="{{ base }}/laws/{{ law.id }}" lang="ar" dir="rtl">{{ law.title }}</a></li>{% endfor %}</ul>
+<p class="quiet">{{ "المصدر: هيئة الخبراء بمجلس الوزراء." if ar else "Source: the Bureau of Experts at the Council of Ministers." }}</p>
+</section>{% endblock %}
+{% block script %}<script src="/static/kit.js" defer></script><script src="/static/laws.js" defer></script>{% endblock %}

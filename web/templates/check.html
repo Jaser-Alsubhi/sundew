@@ -15,7 +15,7 @@
 <p id="docSay" class="say" role="status"></p>
 <p class="quiet">{{ w.short_privacy }}</p>
 </form>
-<section id="docResult" class="result" hidden tabindex="-1" aria-live="polite"><h2 id="docSummary"></h2><p class="quiet" id="docLaws"></p>
+<section id="docResult" class="result" hidden tabindex="-1" aria-live="polite"><h2 id="docSummary"></h2><p class="risk" id="risk" hidden><b id="riskNumber"></b><span id="riskSay"></span><small>{{ "من 100: 18 لكل مخالفة و6 لكل ما ينبغي الانتباه له" if ar else "Out of 100: 18 for each broken rule, 6 for each thing to watch" }}</small></p><p class="quiet" id="docLaws"></p>
 <div id="fixBox" hidden><button type="button" class="main" id="fix">{% if ar %}أعد لي المستند مصححاً{% else %}Give me the document back, fixed{% endif %}</button><p class="say" id="fixSay" role="status"></p></div>
 <details class="group traps" id="traps" hidden open><summary><h3>{% if ar %}المستند مع ما يستوقفك{% else %}Your document, with the traps marked{% endif %}</h3></summary><p class="key"><span class="mark breaks">{% if ar %}يخالف النظام{% else %}Breaks the law{% endif %}</span> <span class="mark care">{% if ar %}انتبه{% else %}Watch out{% endif %}</span> <span class="mark good">{% if ar %}في صالحك{% else %}In your favour{% endif %}</span></p><div class="paper-sheet marked" id="marked" dir="auto"></div></details><div id="docGroups"></div><p class="quiet">{{ w.legal }}</p></section>
 </section>
