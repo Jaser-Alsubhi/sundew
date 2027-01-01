@@ -62,7 +62,12 @@ def test_an_address_gives_a_scam_away(text, kind):
         assert desk.scam(text + " please hurry", lambda _: '{"verdict": "quiet", "say": ""}')["verdict"] == "doubt"
 
 
-@pytest.mark.parametrize("path", ["solve", "what-if", "whats-missing", "clause", "chat-proof", "scam", "practise", "talk", "handbook", "many", "affects-me"])
+@pytest.mark.parametrize("path", ["solve", "what-if", "whats-missing", "clause", "chat-proof", "scam", "practise", "talk", "handbook", "many", "affects-me", "study"])
 def test_every_helper_opens_in_both_languages(path):
     visitor = TestClient(app)
     assert visitor.get(f"/{path}").status_code == visitor.get(f"/ar/{path}").status_code == 200
+
+
+def test_a_wrong_passage_number_is_put_right():
+    plan = desk.solve("They keep me on trial for a whole year", LAWS, model(lambda n: {"short": "s", "rights": [{"say": "At most 180 days", "passage": n + 1, "law_quote": QUOTE}], "steps": []}))
+    assert plan["rights"][0]["article"] == "المادة الثالثة والخمسون" and "now" not in plan["rights"][0]
