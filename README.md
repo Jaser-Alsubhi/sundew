@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/banner.png" alt="Sundew" width="100%"></p>
+<p align="center"><a href="docs/demo.mp4"><img src="docs/demo.webp" alt="Sundew reads a contract, marks five illegal lines and fixes them" width="100%"></a><br><a href="docs/demo.mp4"><b>Watch the demo</b></a> (80 seconds, with sound)</p>
 
 <p align="center">
 <a href="https://github.com/Jaser-Alsubhi/sundew/actions/workflows/ci.yml"><img src="https://github.com/Jaser-Alsubhi/sundew/actions/workflows/ci.yml/badge.svg" alt="Tests"></a>
