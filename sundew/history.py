@@ -63,7 +63,10 @@ def explain(found: list[dict], ask) -> list[dict]:
 def archived(url: str, years: float = 1, transport=None) -> tuple[str, str]:
     """The same page as the Internet Archive saw it about a year ago, and the date of that copy."""
     day = (date.today() - timedelta(days=int(365 * years))).strftime("%Y%m%d")
-    page: Page = download(f"{ARCHIVE}{day}id_/{quote(url, safe=':/?=&%')}", transport)
+    try:
+        page: Page = download(f"{ARCHIVE}{day}id_/{quote(url, safe=':/?=&%')}", transport, patience=60)
+    except Unreadable:
+        raise Unreadable("The Internet Archive has no older copy of that page, or it is too busy. Open \"I have both versions\" and paste the old one.") from None
     when = re.search(r"/web/(\d{4})(\d{2})(\d{2})", page.url)
     if not when:
         raise Unreadable("The Internet Archive has no older copy of that page. Paste the old version instead.")

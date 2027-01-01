@@ -25,6 +25,15 @@ def _google(url: str) -> str:
     return f"https://play.google.com/store/apps/datasafety?id={found[1]}&hl=en" if found else ""
 
 
+def label_part(text: str) -> str:
+    """Only the privacy label. The rest of a store page names other apps, categories and age ratings."""
+    start = re.search(r"Data (?:Used to Track You|Linked to You|Not Linked to You|Not Collected|shared|collected)\b|البيانات المستخدمة لتتبعك|البيانات المرتبطة بك|البيانات غير المرتبطة بك", text)
+    if not start:
+        return ""
+    end = re.search(r"Privacy practices may vary|Learn More|Security practices|قد تختلف ممارسات الخصوصية", text[start.start():])
+    return text[start.start():start.start() + (end.start() if end else 6000)]
+
+
 def app(url: str, transport=None) -> dict:
     """Find the label and the policy from a store address, then compare the two."""
     google, apple = "play.google.com" in url, "apps.apple.com" in url
@@ -32,7 +41,7 @@ def app(url: str, transport=None) -> dict:
         raise Unreadable("Use the app's address from the App Store or Google Play.")
     page = download(_google(url) if google else url, transport)
     raw = entities.unescape(page.html)
-    label = text_of(raw) + " " + " ".join(re.findall(r'"(?:title|identifier|purpose|dataCategory)":"([^"]{3,60})"', raw))
+    label = label_part(text_of(raw))
     name = re.search(r'<meta[^>]+property="og:title"[^>]+content="([^"]+)"', raw) or re.search(r"<title>([^<]+)", raw)
     links = [u for u in re.findall(r'https?://[^\s"\'<>\\]+', raw) if re.search(r"privacy|خصوصي", u, re.IGNORECASE)
              and not re.search(r"google\.com|apple\.com|gstatic|schema\.org", u)]
