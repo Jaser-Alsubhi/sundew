@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ w.n_check }} | Sundew{% endblock %}
+{% block main %}
+<section class="page">
+<h1 id="checkTitle">{{ w.n_check }}</h1>
+<p class="lead">{% if library %}{% if ar %}عقد أو اتفاقية أو سياسة أو موقع. ترى ما يخالف النظام وما قد يضرك وما هو في صالحك.{% else %}A contract, agreement, policy or website. See what breaks the law, what could hurt you and what is in your favour.{% endif %}{% else %}{% if ar %}يفحص Sundew الآن سياسات الخصوصية والمواقع. وستُضاف العقود بعد اكتمال تحميل بقية الأنظمة واختبارها.{% else %}Sundew checks privacy policies and websites today. Contracts open once the other laws are loaded and tested.{% endif %}{% endif %}</p>
+<form id="docForm" novalidate>
+<label for="doc">{% if ar %}الصق النص أو الرابط، أو أفلت ملفاً{% else %}Paste the text or a link, or drop a file{% endif %}</label>
+<textarea id="doc" dir="auto" rows="9"></textarea>
+<div class="under">
+<button class="main" id="docGo">{% if ar %}افحص{% else %}Check it{% endif %}</button>
+<button type="button" class="line" id="docPaste" hidden>{{ w.paste }}</button>
+<label class="file line"><input type="file" id="docFile" accept=".pdf,.docx,.odt,.rtf,.html,.htm,.txt,.md,image/*"><span>{{ w.file }}</span></label>
+</div>
+<p id="docSay" class="say" role="status"></p>
+<p class="quiet">{{ w.short_privacy }}</p>
+</form>
+<section id="docResult" class="result" hidden tabindex="-1" aria-live="polite"><h2 id="docSummary"></h2><p class="quiet" id="docLaws"></p><div id="docGroups"></div><p class="quiet">{{ w.legal }}</p></section>
+</section>
+{% endblock %}
+{% block script %}<script type="application/json" id="data">{{ {"ar": ar, "base": base, "library": library, "copy": w.r_copy, "copied": w.r_copied} | tojson }}</script>
+<script src="/static/document.js" defer></script>{% endblock %}
