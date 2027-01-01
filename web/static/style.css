@@ -35,6 +35,11 @@ h2 { font-size: clamp(1.55rem, 2.8vw, 2.25rem); line-height: 1.12; letter-spacin
 nav { margin-inline-start: auto; display: flex; gap: 1.9rem; align-items: center; }
 nav a { text-decoration: none; padding: .3rem 0; color: var(--soft); }
 nav a:hover { color: var(--text); } nav a[aria-current] { color: var(--leaf); }
+@media (hover: hover) and (min-width: 70.01rem) {  /* a line that slides in under the pointer and leaves on the other side */
+  nav a { background: linear-gradient(var(--dew), var(--dew)) no-repeat 100% 100% / 0 3px; transition: background-size .38s cubic-bezier(.2, .7, .2, 1), color .2s; }
+  nav a:hover { background-position: 0 100%; background-size: 100% 3px; }
+  [dir="rtl"] nav a { background-position: 0 100%; } [dir="rtl"] nav a:hover { background-position: 100% 100%; }
+}
 .switch { display: inline-flex; border: 1px solid var(--edge); border-radius: 999px; padding: 3px; }
 .switch a { padding: .2rem .8rem; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: .95rem; line-height: 1.7; }
 .switch [aria-current] { background: var(--leaf); color: var(--ground); }

@@ -10,6 +10,7 @@ jobs:
   copy:
     runs-on: ubuntu-latest
     env:
+      GH_TOKEN: ${{ github.token }}
       SITE: ${{ inputs.site }}
     steps:
       - uses: actions/checkout@v7
@@ -23,7 +24,5 @@ jobs:
           from sundew.search import saved_vectors
           assert saved_vectors([c.context for c in load()]) is not None, 'these vectors belong to another text'"
       - run: |
-          git config user.name "Jaser Alsubhi"
-          git config user.email "145990967+Jaser-Alsubhi@users.noreply.github.com"
           git add data/vectors.npz
-          git diff --cached --quiet || { git commit -m "perf: keep the law's embeddings in the repository" && git pull --rebase && git push; }
+          python .github/commit.py "perf: keep the law's embeddings in the repository"
