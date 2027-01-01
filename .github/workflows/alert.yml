@@ -1,8 +1,9 @@
-# Opens the live site every quarter of an hour. If it is down or throwing errors, an issue is opened, and GitHub emails Jaser.
+# Opens the live site every two hours. Any oftener and the free server would never sleep, and its 750 free hours a month are
+# shared with the other sites. If it is down or throwing errors, an issue is opened, and GitHub emails Jaser.
 # The issue closes itself once the site is well again.
 name: alert
 on:
-  schedule: [{ cron: "7,22,37,52 * * * *" }]
+  schedule: [{ cron: "7 */2 * * *" }]
   workflow_dispatch:
 permissions:
   issues: write
