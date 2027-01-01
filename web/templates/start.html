@@ -34,8 +34,12 @@
 {{ job("/what-now", "Something happened", "حدث لي شيء", "Lost your job, late pay, a bad purchase: what to do, in order", "فقدت عملك أو تأخر راتبك أو ساء شراؤك: ماذا تفعل بالترتيب") }}
 {{ job("/end-of-service", "End of service calculator", "حاسبة نهاية الخدمة", "What you are owed when you leave a job", "ما تستحقه عند ترك العمل") }}
 {{ job("/pay", "Salary and insurance", "الراتب والتأمينات", "What you really take home", "ما يصلك فعلاً") }}
+{{ job("/inheritance", "Inheritance calculator", "حاسبة المواريث", "Who inherits, and each person's share", "من يرث ونصيب كل وارث") }}
+{{ job("/maintenance", "Family maintenance", "حساب النفقة", "What to ask for, and how far back", "كم تطلب وعن أي مدة") }}
+{{ job("/zakat", "Zakat calculator", "حاسبة الزكاة", "Money, gold, shares and goods", "النقد والذهب والأسهم والبضائع") }}
 {{ job("/case", "Sum up a dispute", "لخص خلافاً", "The facts, the proof and the other side", "الوقائع والأدلة والطرف الآخر") }}
-{{ job("/compare", "Compare two contracts", "قارن بين عقدين", "Two offers, and which one is better for you", "عرضان، وأيهما أفضل لك") }}
+{% if library %}{{ job("/court", "Court papers", "أوراق المحكمة", "A claim, a reply or an objection, in court Arabic", "صحيفة دعوى أو رد أو اعتراض") }}
+{% endif %}{{ job("/compare", "Compare two contracts", "قارن بين عقدين", "Two offers, and which one is better for you", "عرضان، وأيهما أفضل لك") }}
 {{ job("/rights", "Write a letter", "اكتب خطاباً", "Resign, get paid, get a refund, get your data deleted", "استقالة أو مطالبة براتب أو استرداد مبلغ أو إتلاف بياناتك") }}
 {{ job("/deadlines", "How long do I have?", "كم بقي من الوقت؟", "Legal deadlines, saved to your calendar", "المهل النظامية محفوظة في تقويمك") }}
 {{ job("/policy", "What a website does with my data", "ما يفعله موقع ببياناتي", "Trackers and promises, side by side", "أدوات التتبع مقابل الوعود") }}
@@ -57,7 +61,7 @@
 <section id="laws"><h2>{{ w.g_laws }}</h2><ul class="jobs">
 {% for field in industries %}{{ job("/industry/" ~ field.id, field.en, field.ar, field.say, field.say_ar) }}{% endfor %}
 {{ job("/law", "Data protection", "حماية البيانات", "The law and both regulations, article by article", "النظام واللائحتان، مادة مادة") }}
-</ul>{% if not library %}<p class="quiet">{% if ar %}نضيف بقية الأنظمة الآن، قطاعاً بعد قطاع.{% else %}The other laws are being added now, one field at a time.{% endif %}</p>{% endif %}</section>
+{% if library %}{{ job("/laws", "All the laws", "كل الأنظمة", "The whole library, free to read", "المكتبة كاملة، مجاناً") }}{% endif %}</ul>{% if not library %}<p class="quiet">{% if ar %}نضيف بقية الأنظمة الآن، قطاعاً بعد قطاع.{% else %}The other laws are being added now, one field at a time.{% endif %}</p>{% endif %}</section>
 </section>
 
 <form class="unsure" id="unsure"><label for="anyFile">{% if ar %}لا تعرف أيها تختار؟ <b>أفلت ملفك هنا</b> وسنختار عنك.{% else %}Not sure which one? <b>Drop your file here</b> and we will pick for you.{% endif %}</label><input type="file" id="anyFile" accept=".pdf,.docx,.odt,.rtf,.html,.htm,.txt,.md,image/*"><p id="unsureSay" class="say" role="status"></p></form>

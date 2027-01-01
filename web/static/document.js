@@ -86,6 +86,9 @@ function show(data, text) {
   $("docSummary").textContent = data.points.length
     ? t(`${count("breaks")} breaking the law, ${count("care")} to watch, ${count("good")} in your favour`, `${count("breaks")} مخالف للنظام، و${count("care")} للانتباه، و${count("good")} في صالحك`)
     : t("Nothing stood out", "لا شيء يستدعي الانتباه");
+  const risk = data.risk, level = risk && { high: t("High risk. Do not sign it as it is.", "خطر مرتفع. لا توقعه كما هو."), medium: t("Some risk. Ask for changes first.", "خطر متوسط. اطلب التعديل أولاً."), low: t("Low risk.", "خطر منخفض.") }[risk.level];
+  $("risk").hidden = !risk || !data.points.length;
+  if (risk) { $("risk").className = `risk ${risk.level}`; $("riskSay").textContent = level; $("riskNumber").textContent = risk.score; }
   $("docLaws").textContent = data.laws.length ? `${t("Compared with", "قورن مع")}: ${data.laws.join(ar ? "، " : ", ")}` : "";
   $("docGroups").replaceChildren(...groups.filter(([k]) => count(k)).map(([k, title, cls]) => {
     const box = make("details", "", `group ${cls}`), head = make("summary"), list = make("ol");

@@ -88,3 +88,18 @@ def test_a_long_schedule_is_searched_page_by_page_and_the_saved_index_is_the_sam
     library.save(tmp_path / "index.npz")
     again = Library(laws, dict(np.load(tmp_path / "index.npz")))
     assert again.rank("قطع الإشارة") == library.rank("قطع الإشارة")
+
+
+def test_the_risk_score_follows_its_rule():
+    from sundew.library import risk
+    points = lambda b, c: [{"kind": "breaks"}] * b + [{"kind": "care"}] * c + [{"kind": "good"}]  # noqa: E731
+    assert risk(points(0, 0)) == {"score": 0, "level": "low"} and risk(points(1, 0)) == {"score": 18, "level": "medium"}
+    assert risk(points(2, 1)) == {"score": 42, "level": "high"} and risk(points(9, 9))["score"] == 100
+
+
+def test_the_article_is_found_inside_the_law_that_was_named():
+    from sundew.library import load
+    library = load()
+    register = next(law["id"] for law in library.laws if law["title"] == "نظام السجل التجاري")
+    found = library.find(["متى يعلق السجل التجاري إذا لم أقدم التأكيد السنوي؟", "تعليق السجل التجاري"], [register])
+    assert any("الخامسة عشرة" in p.label and p.law == register for p in found)

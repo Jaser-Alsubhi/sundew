@@ -41,3 +41,6 @@ const today = () => new Date().toLocaleDateString(ar ? "ar-SA-u-ca-gregory-nu-la
 // Arabic counts change shape: one, two, three to ten, then eleven and up.
 const counted = (n, one, two, few, many) => (n === 1 ? one : n === 2 ? two : n % 100 >= 3 && n % 100 <= 10 ? `${n} ${few}` : `${n} ${many}`);
 const arDays = (n) => counted(n, "يوم واحد", "يومان", "أيام", "يوماً");
+const sar = (n) => `${n.toLocaleString("en-GB", { maximumFractionDigits: 2 })} ${t("SAR", "ريال")}`;
+// A number as people type it: Arabic digits, commas and spaces are all fine.
+const amount = (id) => Math.max(Number($(id).value.replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[,،\s]/g, "").replace("٫", ".")) || 0, 0);

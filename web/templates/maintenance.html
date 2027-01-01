@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}{{ "حساب النفقة" if ar else "Family maintenance" }} | Sundew{% endblock %}
+{% block main %}<section class="page">
+<h1>{{ "كم نفقة تطلب؟" if ar else "How much maintenance should you ask for?" }}</h1>
+<p class="lead">{{ "لا يحدد النظام رقماً. القاضي ينظر إلى حاجتك وقدرة المنفق، فهذه الصفحة تجمع حاجتك في كشف تقدمه له." if ar else "The law sets no number. A judge weighs what you need against what the other side can afford, so this page turns your needs into a sheet to hand over." }}</p>
+<div class="letter"><form id="f">
+<label for="whom" style="margin-top:0">{{ "لمن النفقة؟" if ar else "Who is it for?" }}</label><select id="whom">{% for k, en, a in (("children", "The children", "الأولاد"), ("wife", "The wife", "الزوجة"), ("both", "The wife and children", "الزوجة والأولاد"), ("waiting", "A divorced wife in her waiting period", "مطلقة في العدة"), ("parents", "A parent", "أحد الوالدين")) %}<option value="{{ k }}">{{ a if ar else en }}</option>{% endfor %}</select>
+<p class="above">{{ "التكاليف الشهرية بالريال" if ar else "What it costs each month, in riyals" }}</p>
+<div class="counts">{% for id, en, a in (("food", "Food", "الطعام"), ("clothes", "Clothes", "الكسوة"), ("home", "Home and bills", "السكن والفواتير"), ("school", "School", "التعليم"), ("health", "Health", "العلاج"), ("travel", "Transport", "التنقل"), ("else", "Anything else", "غير ذلك")) %}<label class="howmany" for="{{ id }}"><span>{{ a if ar else en }}</span><input id="{{ id }}" data-cost inputmode="decimal" dir="ltr" autocomplete="off"></label>{% endfor %}</div>
+<label for="gets">{{ "كم يُدفع الآن كل شهر؟" if ar else "How much is paid now each month?" }}</label><input id="gets" inputmode="decimal" dir="ltr" autocomplete="off">
+<label for="months">{{ "كم شهراً مضى دون نفقة؟" if ar else "How many past months were not paid?" }}</label><input id="months" inputmode="numeric" dir="ltr" autocomplete="off">
+<p class="quiet">{{ "يجري الحساب في متصفحك، ولا يصلنا شيء." if ar else "Worked out in your own browser. Nothing is sent to us." }}</p></form>
+<div class="stay"><p class="quiet" id="ask">{{ "اكتب تكلفة واحدة على الأقل لترى الكشف." if ar else "Type at least one cost to see the sheet." }}</p><div id="out" hidden aria-live="polite"><p class="clock money" id="total"></p><p class="bigsay" id="say"></p><ol id="steps" class="records"></ol><div class="acts" id="get"></div></div></div></div>
+<p class="quiet">{{ "وفق نظام الأحوال الشخصية. احتفظ بالفواتير، فالقاضي يقدّر بها. ليس استشارة قانونية." if ar else "Based on the Personal Status Law. Keep the receipts, because the judge will weigh them. Not legal advice." }}</p>
+</section>{% endblock %}
+{% block script %}<script src="/static/kit.js" defer></script><script src="/static/paper.js" defer></script><script src="/static/maintenance.js" defer></script>{% endblock %}
