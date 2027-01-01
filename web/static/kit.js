@@ -33,7 +33,6 @@ function save(name, type, text) {
   link.click();
 }
 const safe = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-const wordPage = (body) => `<html dir="${ar ? "rtl" : "ltr"}"><meta charset="utf-8"><body style="font-family:Arial">${body}</body></html>`;
 function busy(button, yes, label) {
   button.disabled = yes;
   if (yes) { button.dataset.label = button.textContent; button.textContent = label; } else button.textContent = button.dataset.label;

@@ -246,7 +246,10 @@ legend { font-weight: 600; padding: 0; margin-bottom: .5rem; }
 .letter .picks label { display: inline-flex; gap: .5rem; align-items: center; margin: 0; font-weight: 400; border: 1px solid var(--edge); border-radius: 999px; padding: .35rem .9rem; cursor: pointer; }
 .letter .picks label:has(:checked) { border-color: var(--leaf); }
 .picks input { width: auto !important; accent-color: var(--leaf); }
-.stay { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; }
+.stay { position: sticky; top: 1rem; }
+.stay pre, .stay .paper-sheet { max-height: calc(100vh - 6.5rem); overflow: auto; margin: 0; }
+.stay pre, .paper-sheet, .log { scrollbar-width: thin; scrollbar-color: #c4a99c transparent; }
+.p-datamap .stay { position: static; }
 .stay .acts { margin-bottom: 1rem; }
 .clock { font: 800 clamp(3.4rem, 12vw, 8rem)/1 var(--display); color: var(--leaf); margin: 0; font-variant-numeric: tabular-nums; direction: ltr; }
 [dir="rtl"] .clock { text-align: right; }
@@ -356,6 +359,14 @@ select.pick { width: 100%; background: var(--field); color: var(--text); border:
 .p-reward .bigsay { margin: 0 0 1.2rem; }
 .p-reward .stay { max-height: none; position: static; }
 .row .main { white-space: nowrap; }
+.get { position: relative; }
+.get summary { list-style: none; cursor: pointer; font-weight: 600; user-select: none; }
+.get summary::-webkit-details-marker { display: none; }
+.get > div { position: absolute; z-index: 6; inset-inline-start: 0; top: calc(100% + .45rem); min-width: 12.5rem; background: var(--deep); border: 1px solid var(--edge); border-radius: 12px; padding: .4rem; box-shadow: 0 10px 34px rgba(0, 0, 0, .55); }
+.get > div.flip { inset-inline: auto 0; }
+.get button { display: block; width: 100%; background: none; border: 0; border-radius: 8px; color: var(--text); font-weight: 400; font-size: 1rem; text-align: start; padding: .6rem .8rem; }
+.get button:hover, .get button:focus-visible { background: #3a1624; }
+#printout { display: none; }
 .part { font-size: 1.35rem; margin: 2.2rem 0 0; }
 .part + label { margin-top: .8rem; }
 .warn { color: var(--amber); margin: .5rem 0 0; font-weight: 600; }
@@ -448,15 +459,20 @@ button.mark:hover { outline: 2px solid #210a14; }
 
 @media (max-width: 70rem) {
   .letter { grid-template-columns: minmax(0, 1fr); }
-  .stay { position: static; max-height: none; }
+  .stay { position: static; }
+  .stay pre, .stay .paper-sheet { max-height: none; }
 }
 
 textarea.drop { border-color: var(--leaf); outline: 2px dashed var(--leaf); outline-offset: 4px; }
 
 @media print {
-  .p-contract h1, .p-contract .lead, .p-contract form, .p-contract .page > .quiet, .p-contract .say { display: none !important; }
-  .p-contract .letter { display: block; }
-  .p-contract .paper-sheet section { break-inside: avoid; grid-template-columns: 1fr 1fr; }
+  body.printing { background: #fff; }
+  body.printing > :not(#printout) { display: none !important; }
+  body.printing #printout { display: block; color: #000; font-size: 11pt; }
+  #printout h1 { font-size: 17pt; }
+  #printout h2 { font: 600 12pt var(--body); margin: 9pt 0 3pt; }
+  #printout p { white-space: pre-line; margin: 0 0 6pt; }
+  #printout section { display: grid; grid-template-columns: 1fr 1fr; gap: 18pt; break-inside: avoid; }
   :root { --ground: #fff; --deep: #fff; --panel: #fff; --text: #000; --soft: #333; --edge: #bbb; --amber: #000; --burgundy: #fff; }
   .top, footer, .hero, .bubble, .chat, .acts, .small, .group summary::after { display: none !important; }
   .item, .note { border: 1px solid #bbb; break-inside: avoid; background: #fff !important; color: #000; }

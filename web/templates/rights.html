@@ -25,7 +25,7 @@
 <div class="acts">
 <button type="button" class="main" id="copyLetter">{% if ar %}نسخ الخطاب{% else %}Copy the letter{% endif %}</button>
 <a class="line" id="mail" style="text-decoration:none;font-weight:600">{% if ar %}افتحه في البريد{% else %}Open in email{% endif %}</a>
-<button type="button" class="line" id="wordLetter">{% if ar %}تنزيل لبرنامج Word{% else %}Download for Word{% endif %}</button>
+<span id="get" data-look="line"></span>
 <button type="button" class="line" id="remind">{% if ar %}ذكّرني بعد 30 يوماً{% else %}Remind me in 30 days{% endif %}</button>
 </div>
 </div>
@@ -36,4 +36,4 @@
 <p class="quiet">{% if ar %}اقرأ الخطاب قبل إرساله وأكمل ما بين [الأقواس]. هذا ليس استشارة قانونية.{% else %}Read it before you send it, and fill in what is in [brackets]. This is not legal advice.{% endif %}</p>
 </section>
 {% endblock %}
-{% block script %}<script src="/static/kit.js" defer></script><script src="/static/rights.js" defer></script>{% endblock %}
+{% block script %}<script src="/static/kit.js" defer></script><script src="/static/paper.js" defer></script><script src="/static/rights.js" defer></script>{% endblock %}

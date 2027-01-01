@@ -23,7 +23,7 @@
 <div id="rivalBox" hidden>{{ field("compete", "For how many months?", "كم شهراً؟", 'inputmode="numeric" dir="ltr" value="12"') }}{{ field("area", "In which city or area?", "في أي مدينة أو منطقة؟") }}{{ field("work", "What kind of work?", "ما نوع العمل؟") }}<p class="warn" data-for="compete"></p></div>
 <label for="more">{{ "بند آخر" if ar else "Another clause" }}</label><textarea id="more" rows="3" dir="auto"></textarea>
 <p class="quiet">{{ "يُكتب في متصفحك ولا يصلنا شيء." if ar else "Written in your own browser. Nothing is sent to us." }}</p></form>
-<div class="stay"><div class="acts"><button type="button" class="main" id="word">{{ "تنزيل لبرنامج Word" if ar else "Download for Word" }}</button><button type="button" class="line" id="print">{{ "طباعة أو PDF" if ar else "Print or PDF" }}</button></div><p class="say" id="state" role="status"></p><article class="paper-sheet" id="sheet"></article></div></div>
+<div class="stay"><div class="acts"><span id="get"></span></div><p class="say" id="state" role="status"></p><article class="paper-sheet" id="sheet"></article></div></div>
 <p class="quiet">{{ "النص العربي هو المعتمد (المادة 9). ويجب كذلك توثيق العقد (المادة 51)، ويتم ذلك عبر منصة قوى. هذه مسودة وليست استشارة قانونية." if ar else "The Arabic text is the one that counts (Article 9). The employer also has to register the contract (Article 51), which is done on the Qiwa platform. This is a draft, not legal advice." }}</p>
 </section>{% endblock %}
-{% block script %}<script src="/static/kit.js" defer></script><script src="/static/contract.rules.js" defer></script><script src="/static/contract.js" defer></script>{% endblock %}
+{% block script %}<script src="/static/kit.js" defer></script><script src="/static/paper.js" defer></script><script src="/static/contract.rules.js" defer></script><script src="/static/contract.js" defer></script>{% endblock %}
