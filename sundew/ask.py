@@ -8,6 +8,7 @@ import json
 import re
 
 from sundew.corpus import NAMES
+from sundew.numbers import figures
 from sundew.safety import redact, tidy
 from sundew.search import merge, rerank
 from sundew.text import normalise
@@ -105,7 +106,7 @@ def whole(found: list[tuple], index, articles: int = 4, limit: int = 32) -> list
 
 
 def _numbers(text: str) -> set[str]:
-    return set(re.findall(r"\d+", normalise(text)))
+    return {n.replace(",", "").rstrip(".") for n in re.findall(r"\d[\d,]*(?:\.\d+)?", normalise(text))}
 
 
 def supported(text: str, passages: list[dict]) -> bool:
@@ -120,7 +121,7 @@ def supported(text: str, passages: list[dict]) -> bool:
         if not cited or any(n not in by_n for n in cited):
             return False
         said = _numbers(re.sub(r"\[[\d,،\s]+\]", " ", line))
-        known = set().union(*(_numbers(f"{by_n[n]['article']} {by_n[n]['lead']} {by_n[n]['text']}") for n in cited))
+        known = set().union(*(figures(f"{by_n[n]['article']} . {by_n[n]['lead']} . {by_n[n]['text']}") for n in cited))
         if said - known:
             return False
     return True

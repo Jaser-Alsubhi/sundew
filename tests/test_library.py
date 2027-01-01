@@ -1,0 +1,44 @@
+import json
+
+from sundew.library import Library, answer, build, review
+
+RAW = [{"id": "w", "title": "نظام العمل", "info": "تاريخ الإصدار\n1426/08/23 هـ\nالحالة\nساري", "items": [
+    {"k": "article", "c": "", "h": ["الفصل الثالث: ساعات العمل", "المادة الثامنة والتسعون"], "t": "لا يجوز تشغيل العامل تشغيلاً فعلياً أكثر من ثماني ساعات في اليوم الواحد."},
+    {"k": "article", "c": "changed-article", "h": ["المادة الثالثة والخمسون"], "t": "لا يجوز أن تزيد مدة التجربة على تسعين يوماً."},
+    {"k": "change", "c": "", "h": ["المادة الثالثة والخمسون"], "t": "تعدل المادة لتكون: لا يجوز أن تزيد مدة التجربة على مائة وثمانين يوماً."},
+    {"k": "article", "c": "canceled", "h": ["المادة العاشرة"], "t": "نص قديم"}]},
+    {"id": "t", "title": "نظام المرور", "info": "الحالة\nساري", "items": [{"k": "article", "c": "", "h": ["المادة الأولى"], "t": "يجب على قائد المركبة حمل رخصة القيادة."}]},
+    {"id": "x", "title": "نظام قديم", "info": "الحالة\nملغي", "items": [{"k": "article", "c": "", "h": ["المادة الأولى"], "t": "مدة التجربة شهر."}]}]
+LIB = Library(build(RAW))
+
+
+def test_repealed_text_is_left_out_and_changes_travel_with_their_article():
+    assert [law["title"] for law in LIB.laws] == ["نظام العمل", "نظام المرور"] and len(LIB.passages) == 3
+    trial = LIB.find(["مدة التجربة"])[0]
+    assert trial.label == "المادة الثالثة والخمسون" and trial.now.startswith("تعديل ساري") and "مائة وثمانين" in trial.now
+    assert trial.chapter == "الفصل الثالث: ساعات العمل"
+
+
+def test_an_answer_in_digits_rests_on_a_law_in_words():
+    def ask(prompt):
+        if prompt.startswith("You help search"):
+            return '{"search": ["مدة التجربة"], "laws": [1]}'
+        if prompt.startswith("Check an answer"):
+            return '{"ok": true}'
+        return json.dumps({"found": True, "answer": "Trial may last up to %s days [1]." % number})
+    number = 180
+    good = answer("How long can a trial period be?", LIB, ask)
+    assert good["found"] and good["steps"]["chosen"] == ["نظام العمل"]
+    number = 365
+    assert not answer("How long can a trial period be?", LIB, ask)["found"]
+
+
+def test_a_contract_is_checked_and_invented_law_is_dropped():
+    def ask(prompt):
+        if prompt.startswith("You help search"):
+            return '{"search": ["ساعات العمل"], "laws": [1]}'
+        n = next(i for i in range(1, 9) if f"[{i}] نظام العمل، المادة الثامنة" in prompt)
+        real = {"sentence": 1, "kind": "breaks", "passage": n, "law_quote": "أكثر من ثماني ساعات في اليوم", "title": "ساعات طويلة", "why": "w", "instead": "يعمل العامل ثماني ساعات"}
+        return json.dumps([real, {**real, "law_quote": "لا يوجد هذا النص"}, {"sentence": 2, "kind": "care", "title": "t", "why": "w"}, {"sentence": 99, "kind": "care"}], ensure_ascii=False)
+    points = review("يعمل العامل اثنتي عشرة ساعة يومياً.\nيلتزم العامل بالسرية بعد انتهاء العقد.", LIB, ask)["points"]
+    assert [p["kind"] for p in points] == ["breaks", "care"] and points[0]["article"] == "المادة الثامنة والتسعون"
