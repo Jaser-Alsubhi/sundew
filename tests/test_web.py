@@ -104,3 +104,18 @@ def test_a_forged_address_does_not_dodge_the_limit(client):
     codes = [client.post("/api/compare", json={"page": "https://a.com/x.js", "policy": "We collect names."},
                          headers={"cf-connecting-ip": "5.5.5.5", "x-forwarded-for": f"1.2.3.{n}"}).status_code for n in range(12)]
     assert codes == [200] * 10 + [429] * 2
+
+
+def test_a_used_up_day_is_said_as_it_is(monkeypatch):
+    import httpx
+    from fastapi.testclient import TestClient
+
+    from web import app as web
+    monkeypatch.setenv("LLM_API_KEY", "x")
+    monkeypatch.setattr(llm, "PAUSE", 0)
+    monkeypatch.setattr(llm.httpx, "post", lambda *a, **k: httpx.Response(429, text='{"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"}'))
+    with pytest.raises(llm.Spent):
+        llm.ask_any("x", patience=.05)
+    web._recent.clear()
+    reply = TestClient(web.app).post("/api/library/review", json={"text": "The employee works twelve hours a day with no overtime pay."})
+    assert reply.status_code == 503 and "used up its free AI for today" in reply.json()["detail"]

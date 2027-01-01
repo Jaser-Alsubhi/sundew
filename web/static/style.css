@@ -557,6 +557,7 @@ textarea.drop { border-color: var(--leaf); outline: 2px dashed var(--leaf); outl
 .plainlist small { color: var(--soft); }
 .danger { background: var(--dew); color: var(--deep); border: 0; border-radius: 8px; padding: .8rem 1.3rem; font: inherit; font-weight: 600; cursor: pointer; }
 .p-word { padding: .9rem 1rem 2rem; font-size: .97rem; }
+.p-word main { padding: 0; }
 .word-top { display: flex; align-items: center; gap: .5rem; font-family: var(--display); font-size: 1.15rem; margin-bottom: 1rem; }
 .word-top a { margin-inline-start: auto; font: 400 .9rem var(--body); }
 .p-word .risk b { font-size: 2.4rem; }

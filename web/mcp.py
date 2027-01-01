@@ -2,7 +2,7 @@
 from sundew.ask import answer
 from sundew.audit import audit
 from sundew.corpus import NAMES
-from sundew.llm import Busy
+from sundew.llm import Busy, Spent
 from sundew.page import Unreadable
 from sundew.site import visit
 
@@ -65,6 +65,6 @@ def reply(message: dict, index, ask) -> dict:
         text, failed = _run(tool["name"], values, index, ask), False
     except Unreadable as error:
         text, failed = str(error), True
-    except Busy:
-        text, failed = "The model is overloaded. Try again in a minute.", True
+    except Busy as problem:
+        text, failed = "The free AI for today is used up. Try again after 11 in the morning, Riyadh time." if isinstance(problem, Spent) else "The model is overloaded. Try again in a minute.", True
     return {**out, "result": {"content": [{"type": "text", "text": text}], "isError": failed}}

@@ -17,7 +17,7 @@ function quote(label, text, cls) {
 async function post(path, body) {
   const reply = await fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
   const data = await reply.json().catch(() => ({}));
-  if (!reply.ok) throw new Error(reply.status === 429 && /today/.test(data.detail) ? t("You have reached today's limit. Come back tomorrow.", "بلغت حد اليوم. عد غداً.") : reply.status === 429 ? t("That was a lot at once. Wait a minute.", "طلبات كثيرة دفعة واحدة. انتظر دقيقة.") : typeof data.detail === "string" ? data.detail : t("Something went wrong. Try again.", "حدث خطأ. حاول مرة أخرى."));
+  if (!reply.ok) throw new Error(reply.status === 429 && /today/.test(data.detail) ? t("You have reached today's limit. Come back tomorrow.", "بلغت حد اليوم. عد غداً.") : reply.status === 429 ? t("That was a lot at once. Wait a minute.", "طلبات كثيرة دفعة واحدة. انتظر دقيقة.") : /free AI for today/.test(data.detail) ? t(data.detail, "استهلك Sundew حصة اليوم من الذكاء الاصطناعي المجاني. يعود قبل الساعة 11 صباحاً بتوقيت الرياض، والأدوات التي لا تحتاج إليه تعمل الآن.") : /overloaded/.test(data.detail) ? t(data.detail, "الذكاء الاصطناعي مزدحم الآن. حاول بعد دقيقة.") : typeof data.detail === "string" ? data.detail : t("Something went wrong. Try again.", "حدث خطأ. حاول مرة أخرى."));
   return data;
 }
 async function copyFrom(button, text) {
