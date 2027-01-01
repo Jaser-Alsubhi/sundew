@@ -695,3 +695,8 @@ textarea.drop { border-color: var(--leaf); outline: 2px dashed var(--leaf); outl
 .bigsay.bad { color: var(--dew); }
 .signform .pairs { margin-top: 1.4rem; }
 #room #keep { margin: 1rem 0 0; }
+/* Prove us wrong */
+.two-start { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem 4rem; }
+.tricks { padding-inline-start: 1.15rem; margin: 0; font-size: 1.08rem; }
+.tricks li { margin-bottom: .55rem; } .tricks li::marker { color: var(--dew); }
+.exam { padding-inline-start: 1.15rem; color: var(--soft); columns: 20rem; }
