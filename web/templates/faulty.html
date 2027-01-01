@@ -14,6 +14,6 @@
 <p class="quiet">{{ "يجري كل شيء في متصفحك، ولا يصلنا شيء." if ar else "It all happens in your own browser. Nothing is sent to us." }}</p></form>
 <div class="stay"><p class="quiet" id="ask">{{ "اختر التاريخ لترى الجواب." if ar else "Pick the date to see the answer." }}</p><div id="out" hidden aria-live="polite"><p class="clock money" id="answer"></p><p class="bigsay" id="until"></p><ol id="steps" class="records"></ol>
 <div class="letter-box" id="letterBox"><h2>{{ "الرسالة جاهزة" if ar else "The message, ready to send" }}</h2><pre class="paper-sheet" id="letter" dir="auto"></pre><p class="under"><button type="button" class="main" id="copyIt">{{ w.r_copy }}</button></p></div></div></div></div>
-<p class="quiet">{{ "إن كان معه ضمان من الوكيل فاستخدمه أولاً، فهو حق منفصل. وهذه أحكام نظام المعاملات المدنية." if ar else "If it still has a guarantee from the dealer, use that first. It is a separate right. These are the rules of the Civil Transactions Law." }} {{ w.legal }}</p>
+<p class="quiet">{{ "إن كان عليه ضمان من الوكيل فاستخدمه أولاً، فهو حق منفصل. وهذه أحكام نظام المعاملات المدنية." if ar else "If it still has a guarantee from the dealer, use that first. It is a separate right. These are the rules of the Civil Transactions Law." }} {{ w.legal }}</p>
 </section>{% endblock %}
 {% block script %}<script src="/static/kit.js" defer></script><script src="/static/faulty.calc.js" defer></script><script src="/static/faulty.js" defer></script>{% endblock %}
