@@ -10,7 +10,18 @@ Sundew checks a privacy policy against Saudi Arabia's Personal Data Protection L
 1. **What did the policy leave out?** Sixteen things the law requires a policy to say.
 2. **What does it promise that the law forbids?** For example, "we reply within 90 days" when the limit is 30.
 
-Give it a link, a PDF, a Word file or the text. It can also write a corrected draft for you to finish.
+Give it a website, a file, a photo or the text. It can also write a corrected draft for you to finish.
+
+Around that sits a small kit:
+
+| | |
+|---|---|
+| **Says vs does** | Opens a website, finds its policy, and lists the trackers, forms and cookies the policy never mentions |
+| **Policy writer** | Turns a few answers into a full policy, in Arabic or English, and checks it |
+| **Use your rights** | Writes the request a person can send to any company, with the article and the 30 day deadline |
+| **Data leaked?** | A 72 hour clock, the notice to SDAIA and the message to the people affected |
+| **Anywhere** | Chrome extension, phone app with Share, AI assistants through MCP, command line, API and a [GitHub Action](action.yml) |
+| **Law watch** | Looks at the official documents every week and opens an issue when one changes |
 
 Every result comes with the exact sentence from the policy and the article behind it. You can also ask the law a question and get an answer with sources.
 
@@ -52,7 +63,8 @@ flowchart LR
 | Missing items | One call judges all sixteen. Quotes are checked, then challenged | [`audit.py`](sundew/audit.py) |
 | Forbidden promises | Written rules plus a model that must quote both sides | [`conflicts.py`](sundew/conflicts.py) |
 | Questions | Finds clauses, reads whole articles. Every sentence needs a source, and a second call checks the meaning | [`ask.py`](sundew/ask.py) |
-| Links | Opens a public page safely, with every redirect checked | [`page.py`](sundew/page.py) |
+| Websites | Opens public pages safely, finds the policy, compares it with the page's own code | [`page.py`](sundew/page.py) [`site.py`](sundew/site.py) |
+| For AI assistants | The same three tools over the Model Context Protocol | [`mcp.py`](web/mcp.py) |
 | Safety | Hides emails, phones, IDs, cards and IBANs. Removes invisible characters | [`safety.py`](sundew/safety.py) |
 | Testing | Planted faults, trick sentences, look-alikes, baselines | [`evaluate.py`](sundew/evaluate.py) |
 
@@ -80,6 +92,7 @@ It works without a key, using the word check and the written rules. For the full
 make test       # the tests, no key needed
 make score      # what can be measured without AI
 make score-ai   # everything, needs a key
+python -m sundew check shop.sa        # from the command line
 ```
 
 With Docker: `docker build -t sundew . && docker run -p 8000:8000 -e LLM_API_KEY sundew`

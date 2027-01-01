@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ w.n_rights }} | Sundew{% endblock %}
+{% block main %}
+<section class="page">
+<h1>{% if ar %}اطلب بياناتك من أي شركة{% else %}Make any company answer for your data{% endif %}</h1>
+<p class="lead">{% if ar %}يعطيك النظام السعودي حقوقاً على بياناتك. اختر ما تريد وانسخ الخطاب وأرسله. أمام الشركة 30 يوماً للرد.{% else %}Saudi law gives you rights over your own data. Pick what you want, copy the letter and send it. The company then has 30 days to act.{% endif %}</p>
+<div class="letter">
+<form id="letterForm">
+<label for="want" style="margin-top:0">{% if ar %}ماذا تريد؟{% else %}What do you want?{% endif %}</label>
+<select id="want">
+{% for key, en, arabic in (("copy", "Get a copy of my data", "نسخة من بياناتي"), ("why", "Know why they have my data", "معرفة سبب احتفاظهم ببياناتي"), ("correct", "Correct my data", "تصحيح بياناتي"), ("destroy", "Have my data destroyed", "إتلاف بياناتي"), ("marketing", "Stop marketing messages", "إيقاف الرسائل التسويقية"), ("withdraw", "Withdraw my consent", "سحب موافقتي")) %}
+<option value="{{ key }}">{{ arabic if ar else en }}</option>
+{% endfor %}
+</select>
+<label for="company">{% if ar %}اسم الشركة{% else %}The company{% endif %}</label><input id="company" autocomplete="off" dir="auto">
+<label for="who">{% if ar %}اسمك{% else %}Your name{% endif %}</label><input id="who" autocomplete="name" dir="auto">
+<label for="known">{% if ar %}كيف يعرفونك: رقم الحساب أو البريد أو الجوال{% else %}How they know you: account number, email or mobile{% endif %}</label><input id="known" autocomplete="off" dir="auto">
+<label for="more">{% if ar %}تفاصيل إضافية، اختياري{% else %}Anything to add, optional{% endif %}</label><input id="more" autocomplete="off" dir="auto">
+<label for="tongue">{% if ar %}لغة الخطاب{% else %}Language of the letter{% endif %}</label>
+<select id="tongue"><option value="ar"{% if ar %} selected{% endif %}>العربية</option><option value="en"{% if not ar %} selected{% endif %}>English</option></select>
+<p class="quiet">{% if ar %}يُكتب الخطاب في متصفحك. لا يُرسل ما تكتبه إلينا.{% else %}The letter is written in your own browser. Nothing you type here is sent to us.{% endif %}</p>
+</form>
+<div>
+<pre id="letter"></pre>
+<div class="acts">
+<button type="button" class="main" id="copyLetter">{% if ar %}نسخ الخطاب{% else %}Copy the letter{% endif %}</button>
+<a class="line" id="mail" style="text-decoration:none;font-weight:600">{% if ar %}افتحه في البريد{% else %}Open in email{% endif %}</a>
+<button type="button" class="line" id="remind">{% if ar %}ذكّرني بعد 30 يوماً{% else %}Remind me in 30 days{% endif %}</button>
+</div>
+</div>
+</div>
+<h2 style="margin-top:3.5rem">{% if ar %}إذا لم يردوا{% else %}If they do not answer{% endif %}</h2>
+<p class="lead">{% if ar %}يحق لك تقديم شكوى إلى سدايا خلال 90 يوماً من الواقعة أو من علمك بها. احتفظ بالخطاب وتاريخ إرساله، فستحتاج إلى دليل. <a href="/ar/law#regulation-37">اقرأ المادة 37</a>{% else %}You can complain to SDAIA within 90 days of the problem, or of finding out about it. Keep the letter and the date you sent it, because a complaint needs evidence. <a href="/law#regulation-37">Read Article 37</a>{% endif %}</p>
+<p class="quiet">{% if ar %}قد تطلب الشركة إثبات هويتك، وقد تمدد المدة أو ترفض في حالات يحددها النظام. هذا ليس استشارة قانونية.{% else %}A company may ask you to prove who you are, and in some cases the law lets it take longer or refuse. This is not legal advice.{% endif %}</p>
+</section>
+{% endblock %}
+{% block script %}<script src="/static/rights.js" defer></script>{% endblock %}

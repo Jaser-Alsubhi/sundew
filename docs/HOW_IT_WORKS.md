@@ -45,6 +45,12 @@ What both readings agree on is shown as confirmed. When they disagree, a third c
 - **The corrected draft.** Unlawful sentences are replaced, missing ones are added, and what only the company knows stays in [brackets]. A test checks that none of these suggestions breaks the written rules.
 - **What may change.** The October 2026 draft amendments are shown apart from the results, and only where they touch this policy. They are not law.
 
+## Says vs does
+
+A policy is only words, so Sundew also looks at the site. It opens the home page like any visitor, finds the policy link, and reads the code of both pages. Twenty-three known services are recognised by their own script addresses. Form fields show which kinds of data are asked for. Each one is then looked up in the policy: named, only hinted at ("we use cookies"), or never mentioned.
+
+There is no AI in this part, on purpose. A script address is a fact, and a fact should not pass through a model. The limit is that services loaded later by other scripts stay unseen, so the result is the least that happens.
+
 ## Questions
 
 A question is searched both ways, then the whole articles behind the best passages go to the model. A single clause is easy to find but too small to answer from: a rule in one clause often has its exceptions in the next. Rewriting the question in legal wording and re-ranking the passages are also built, but each adds a slow model call, so they stay off unless the tests show they earn it. The answer is shown only if every sentence cites a passage it was given, and every figure in a sentence appears in the passage it cites. A second call then looks for twisted meaning and for conditions that were left out. An answer that fails gets one chance to be corrected. Otherwise Sundew says the law loaded here does not answer it.

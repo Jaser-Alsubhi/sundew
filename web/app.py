@@ -1,5 +1,4 @@
 """The website and its API. Policies are checked in memory and never stored."""
-import io
 import json
 import logging
 import os
@@ -12,7 +11,8 @@ from functools import lru_cache
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, PlainTextResponse, Response
+from fastapi.concurrency import run_in_threadpool
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, Field
@@ -22,17 +22,18 @@ from sundew import llm
 from sundew.ask import answer
 from sundew.audit import audit, requirements
 from sundew.corpus import DATA, load, sources
-from sundew.page import Unreadable, read_page, text_from
+from sundew.page import Unreadable, picture, text_from
 from sundew.safety import LIMIT
 from sundew.search import Index, pack, saved_vectors
-from web import brand
+from sundew.site import visit
+from web import brand, mcp
 from web.words import WORDS
 
 HERE = Path(__file__).parent
 SITE = os.environ.get("RENDER_EXTERNAL_URL", "http://localhost:8000")
 MAX_FILE = 5_000_000
 PER_MINUTE = 10
-PAGES = {"": "home", "ask": "ask", "law": "law", "how-it-works": "how", "scores": "scores",
+PAGES = {"": "home", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "how-it-works": "how", "scores": "scores",
          "about": "about", "privacy": "privacy", "terms": "terms"}
 log = logging.getLogger("uvicorn.error")
 _recent = defaultdict(list)
@@ -171,6 +172,18 @@ async def headers(request: Request, call_next):
     return reply
 
 
+@app.get("/manifest.webmanifest", include_in_schema=False)
+def manifest():
+    """Lets a phone install Sundew, and share any page to it."""
+    return JSONResponse({
+        "name": "Sundew", "short_name": "Sundew", "description": WORDS["description"][0], "start_url": "/", "scope": "/",
+        "display": "standalone", "background_color": "#210a14", "theme_color": "#210a14",
+        "icons": [{"src": f"/static/app-{size}.png", "sizes": f"{size}x{size}", "type": "image/png", "purpose": use}
+                  for size in (192, 512) for use in ("any", "maskable")],
+        "share_target": {"action": "/", "method": "GET", "params": {"title": "title", "text": "shared", "url": "check"}},
+    }, media_type="application/manifest+json")
+
+
 @app.get("/robots.txt", include_in_schema=False)
 def robots():
     return PlainTextResponse(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
@@ -228,20 +241,34 @@ def score_file():
     return scores()
 
 
-@app.post("/api/page")
-def from_link(link: Link, request: Request):
-    """The text of a policy that is published on a website. Nothing is kept."""
+@app.post("/api/site")
+def website(link: Link, request: Request):
+    """Find a website's privacy policy and compare it with what the site does: trackers, forms and cookies. Nothing is kept."""
     limit(request)
     url = link.url.strip()
     try:
-        return {"text": read_page(url if "://" in url else f"https://{url}")[:LIMIT]}
+        found = visit(url if "://" in url else f"https://{url}")
     except Unreadable as error:
         raise HTTPException(400, str(error))
+    return {**found, "text": found["text"][:LIMIT]}
+
+
+def text_from_file(data: bytes) -> str:
+    """Text from any supported file. Photos and scanned PDFs are read by the model."""
+    kind = picture(data)
+    text = "" if kind else text_from(data)
+    if not kind and data.startswith(b"%PDF") and len(text.split()) < 20:
+        kind = "application/pdf"  # pages with no text in them are a scan
+    if not kind:
+        return text
+    if not llm.available():
+        raise Unreadable("Photos and scans need the AI, which is off right now. Paste the text instead.")
+    return llm.read(data, kind)
 
 
 @app.post("/api/extract")
 async def extract(request: Request):
-    """Turn an uploaded PDF, Word or text file into text. Held in memory only."""
+    """Turn a PDF, Word, OpenDocument, RTF, web page, text file or photo into text. Held in memory only."""
     limit(request)
     data = bytearray()
     async for piece in request.stream():
@@ -249,11 +276,15 @@ async def extract(request: Request):
         if len(data) > MAX_FILE:
             raise HTTPException(413, "The file is larger than 5 MB.")
     try:
-        text = text_from(bytes(data))
+        text = await run_in_threadpool(text_from_file, bytes(data))
+    except llm.Busy:
+        raise HTTPException(503, "Photos and scans need the AI, and it is overloaded. Try again in a minute, or paste the text.")
+    except Unreadable as error:
+        raise HTTPException(400, str(error))
     except Exception:  # damaged files fail in many ways
-        raise HTTPException(400, "That file could not be read. Use a PDF, Word or text file.")
+        raise HTTPException(400, "That file could not be read. Try a PDF, a Word file, a photo or plain text.")
     if not text.strip():
-        raise HTTPException(400, "No text found. A scanned PDF will not work.")
+        raise HTTPException(400, "No text was found in that file.")
     return {"text": text[:LIMIT]}
 
 
@@ -294,3 +325,18 @@ def question(asked: Question, request: Request):
     result["seconds"] = round(time.time() - began, 1)
     log.info("ask mode=%s seconds=%s", result["mode"], result["seconds"])
     return result
+
+
+@app.post("/mcp", include_in_schema=False)
+async def tools(request: Request):
+    """Sundew as a tool for AI assistants (Model Context Protocol over HTTP)."""
+    try:
+        message = json.loads((await request.body())[:400_000])
+        assert isinstance(message, dict)
+    except (ValueError, AssertionError):
+        return JSONResponse({"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "Send one JSON object."}}, 400)
+    if "id" not in message:  # a notification wants no answer
+        return Response(status_code=202)
+    if message.get("method") == "tools/call":
+        limit(request)
+    return JSONResponse(await run_in_threadpool(mcp.reply, message, index, llm.ask_any if llm.available() else None))
