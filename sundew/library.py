@@ -313,7 +313,8 @@ A term that gives up a right, has no limit in time or place, lets one side act a
 Every sentence appears at least once. Where a passage begins with an amendment («تعديل ساري»), only the amendment counts.
 Reply with JSON only: an array:
 [{{"sentence": 2, "kind": "breaks" | "care" | "good" | "fine", "passage": 7, "law_quote": "exact words from that passage, or empty for care",
-"title": "the point in under eight words", "why": "one plain sentence", "instead": "for breaks: the sentence changed just enough to be lawful, or empty"}}]
+"title": "the point in under eight words", "why": "one plain sentence", "instead": "for breaks: the whole sentence rewritten so that everything in it is lawful, or empty"}}]
+In "instead", follow the ordinary rule, not the outermost limit: eight hours a day, not the most that overtime may reach. When a sentence has two items, both carry the same full rewrite, with every fault in it repaired.
 Write title, why and instead in {language}."""
 
 
@@ -432,7 +433,13 @@ def review(document: str, library: Library, ask, batch: int = 20) -> dict:
             items = json.loads(re.search(r"\[.*\]", reply, re.DOTALL).group(0))
         except (AttributeError, ValueError):
             return []
-        return [c for item in items if isinstance(item, dict) and (c := _claim(item, part, near))]
+        kept, mended = [c for item in items if isinstance(item, dict) and (c := _claim(item, part, near))], set()
+        for c in kept:  # one rewrite for one sentence, or the second would be looked for in words that are already gone
+            if c["instead"] and c["quote"] in mended:
+                c["instead"] = ""
+            elif c["instead"]:
+                mended.add(c["quote"])
+        return kept
     with ThreadPoolExecutor(4) as pool:
         found = [c for part in pool.map(read, parts) for c in part]
     names = {law["id"]: law["title"] for law in library.laws}
