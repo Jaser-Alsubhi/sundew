@@ -1,0 +1,426 @@
+[
+ {
+  "link": "/solve",
+  "name": "Solve my problem",
+  "name_ar": "حل مشكلتي",
+  "say": "Tell it what happened and get a plan",
+  "say_ar": "احكِ ما حدث وخذ خطة",
+  "words": "problem help unfair advice lawyer trouble مشكلة ساعدني ظلم محامي نصيحة"
+ },
+ {
+  "link": "/is-it-true",
+  "name": "Is this true?",
+  "name_ar": "هل هذا صحيح؟",
+  "say": "A rumour, a message or something you were told, against the law",
+  "say_ar": "إشاعة أو رسالة أو كلام قيل لك، أمام النظام",
+  "words": "rumour rumor whatsapp heard true false إشاعة سمعت صحيح حقيقة واتساب"
+ },
+ {
+  "link": "/scam",
+  "name": "Is it a scam?",
+  "name_ar": "هل هو احتيال؟",
+  "say": "Check a strange message before you touch it",
+  "say_ar": "افحص الرسالة الغريبة قبل أن تلمسها",
+  "words": "scam fraud phishing link otp absher bank message hacked احتيال نصب نصاب رابط رمز أبشر رسالة مشبوهة"
+ },
+ {
+  "link": "/what-now",
+  "name": "Something happened",
+  "name_ar": "حدث لي شيء",
+  "say": "Lost your job, scammed, fined or threatened: what to do, in order",
+  "say_ar": "فقدت عملك أو احتيل عليك أو خولفت أو هُددت: ماذا تفعل بالترتيب",
+  "words": "fired accident stolen fined threatened blackmail arrested happened emergency فصل طرد حادث سرقة ابتزاز تهديد مخالفة فصلوني طردوني فصلني laid off dismissed"
+ },
+ {
+  "link": "/talk",
+  "name": "Just talk",
+  "name_ar": "تحدث فقط",
+  "say": "Ask out loud, hear the answer",
+  "say_ar": "اسأل بصوتك واسمع الجواب",
+  "words": "voice speak talk ask question صوت تحدث سؤال"
+ },
+ {
+  "link": "/affects-me",
+  "name": "What changed for you",
+  "name_ar": "ما الذي تغيّر لك",
+  "say": "New laws that touch your life",
+  "say_ar": "الأنظمة الجديدة التي تعنيك",
+  "words": "new law changes update news نظام جديد تعديل تحديث"
+ },
+ {
+  "link": "/check?kind=job",
+  "name": "My job contract",
+  "name_ar": "عقد عملي",
+  "say": "Hours, leave, notice and end of service",
+  "say_ar": "الساعات والإجازات والإشعار ومكافأة نهاية الخدمة",
+  "words": "employment contract probation trial overtime leave vacation salary non compete offer عقد عمل تجربة دوام إجازة راتب منافسة حق العامل"
+ },
+ {
+  "link": "/check?kind=rent",
+  "name": "My rental contract",
+  "name_ar": "عقد إيجاري",
+  "say": "What the owner may and may not ask for",
+  "say_ar": "ما يحق للمؤجر وما لا يحق له",
+  "words": "lease tenant landlord apartment flat deposit ejar إيجار شقة مستأجر مؤجر تأمين إيجار عقد"
+ },
+ {
+  "link": "/check?kind=sale",
+  "name": "Something I bought",
+  "name_ar": "شيء اشتريته",
+  "say": "Returns, refunds and warranties",
+  "say_ar": "الاسترجاع والضمان",
+  "words": "refund return warranty shop broken online order استرجاع ضمان متجر شراء طلب خربان"
+ },
+ {
+  "link": "/two-languages",
+  "name": "Arabic against English",
+  "name_ar": "العربي أمام الإنجليزي",
+  "say": "Where the two halves of a contract say different things",
+  "say_ar": "أين يختلف نصفا العقد",
+  "words": "arabic english difference translation mismatch عربي انجليزي فرق اختلاف"
+ },
+ {
+  "link": "/what-if",
+  "name": "What if?",
+  "name_ar": "ماذا لو؟",
+  "say": "Ask your own contract what happens next",
+  "say_ar": "اسأل عقدك عما سيحدث",
+  "words": "what if leave sick resign early quit contract ماذا لو استقالة مرض ترك"
+ },
+ {
+  "link": "/whats-missing",
+  "name": "What's missing?",
+  "name_ar": "ماذا ينقص؟",
+  "say": "What your contract should say and does not",
+  "say_ar": "ما يجب أن يقوله عقدك ولا يقوله",
+  "words": "missing clause forgot gap ناقص بند"
+ },
+ {
+  "link": "/compare",
+  "name": "Compare two contracts",
+  "name_ar": "قارن بين عقدين",
+  "say": "Two offers, and which one is better for you",
+  "say_ar": "عرضان، وأيهما أفضل لك",
+  "words": "compare contracts offers difference مقارنة عقود"
+ },
+ {
+  "link": "/clause",
+  "name": "Clause writer",
+  "name_ar": "كاتب البنود",
+  "say": "Say it in your words, get it in both languages",
+  "say_ar": "قلها بكلماتك وخذها باللغتين",
+  "words": "clause write term wording بند صياغة شرط"
+ },
+ {
+  "link": "/sign",
+  "name": "Signing room",
+  "name_ar": "غرفة التوقيع",
+  "say": "Two people sign one agreement, with one link",
+  "say_ar": "طرفان يوقعان اتفاقاً واحداً برابط واحد",
+  "words": "sign signature agreement توقيع اتفاق"
+ },
+ {
+  "link": "/my-job",
+  "name": "My job, live",
+  "name_ar": "عملي الآن",
+  "say": "What you have earned so far, and the best day to leave",
+  "say_ar": "ما كسبته حتى اليوم، وأفضل يوم للمغادرة",
+  "words": "earned leave balance years end best day رصيد إجازة سنوات مكافأة"
+ },
+ {
+  "link": "/two-offers",
+  "name": "Two job offers",
+  "name_ar": "عرضا عمل",
+  "say": "Which one is really worth more over the years",
+  "say_ar": "أيهما أعلى قيمة فعلاً على مدى السنوات",
+  "words": "job offer salary compare عرض وظيفي راتب"
+ },
+ {
+  "link": "/end-of-service",
+  "name": "End of service calculator",
+  "name_ar": "حاسبة نهاية الخدمة",
+  "say": "What you are owed when you leave a job",
+  "say_ar": "ما تستحقه عند ترك العمل",
+  "words": "end of service gratuity award resign fired owed نهاية الخدمة مكافأة استقالة فصل تصفية فصلوني استقلت"
+ },
+ {
+  "link": "/pay",
+  "name": "Salary and insurance",
+  "name_ar": "الراتب والتأمينات",
+  "say": "What you really take home",
+  "say_ar": "ما يصلك فعلاً",
+  "words": "salary gosi insurance net take home deduction راتب تأمينات صافي خصم"
+ },
+ {
+  "link": "/practise",
+  "name": "Practise the conversation",
+  "name_ar": "تدرّب على المحادثة",
+  "say": "Face your boss or landlord here first",
+  "say_ar": "واجه مديرك أو المؤجر هنا أولاً",
+  "words": "practise negotiate raise boss conversation تدريب تفاوض زيادة مدير"
+ },
+ {
+  "link": "/should-i-sue",
+  "name": "Should I sue?",
+  "name_ar": "هل أرفع دعوى؟",
+  "say": "Is it too late, what it costs, and who pays",
+  "say_ar": "هل فات الوقت، وكم تكلف، ومن يدفع",
+  "words": "sue court case fees lawsuit late دعوى محكمة قضية رسوم"
+ },
+ {
+  "link": "/chat-proof",
+  "name": "Chat to evidence",
+  "name_ar": "من محادثة إلى دليل",
+  "say": "The WhatsApp messages that matter, in order",
+  "say_ar": "رسائل واتساب المهمة بالترتيب",
+  "words": "whatsapp chat evidence proof export واتساب محادثة دليل إثبات"
+ },
+ {
+  "link": "/case",
+  "name": "Sum up a dispute",
+  "name_ar": "لخص خلافاً",
+  "say": "The facts, the proof and the other side",
+  "say_ar": "الوقائع والأدلة والطرف الآخر",
+  "words": "dispute summary evidence other side نزاع خلاف ملخص"
+ },
+ {
+  "link": "/rights",
+  "name": "Write a letter",
+  "name_ar": "اكتب خطاباً",
+  "say": "Resign, get paid, get a refund, get your data deleted",
+  "say_ar": "استقالة أو مطالبة براتب أو استرداد مبلغ أو إتلاف بياناتك",
+  "words": "letter resign late salary unpaid refund demand complaint delete data خطاب استقالة راتب متأخر شكوى مطالبة استرداد اعطوني راتبي ما نزل لم يدفعوا boss wont pay"
+ },
+ {
+  "link": "/court",
+  "name": "Court papers",
+  "name_ar": "أوراق المحكمة",
+  "say": "A claim, a reply or an objection, in court Arabic",
+  "say_ar": "صحيفة دعوى أو رد أو اعتراض",
+  "words": "claim statement objection appeal najiz صحيفة دعوى اعتراض استئناف ناجز لائحة"
+ },
+ {
+  "link": "/deadlines",
+  "name": "How long do I have?",
+  "name_ar": "كم بقي من الوقت؟",
+  "say": "Legal deadlines, saved to your calendar",
+  "say_ar": "المهل النظامية محفوظة في تقويمك",
+  "words": "deadline time limit how long days مهلة مدة موعد كم يوم"
+ },
+ {
+  "link": "/rent",
+  "name": "Can they raise my rent?",
+  "name_ar": "هل يحق له رفع الإيجار؟",
+  "say": "The Riyadh freeze, renewals and notice",
+  "say_ar": "تثبيت الرياض والتجديد والإشعار",
+  "words": "rent increase raise eviction notice renew riyadh freeze رفع الإيجار إخلاء تجديد الرياض زيادة مالك البيت يرفع"
+ },
+ {
+  "link": "/flight",
+  "name": "Flight compensation",
+  "name_ar": "تعويض الرحلات",
+  "say": "Late, cancelled, or a lost bag",
+  "say_ar": "تأخير أو إلغاء أو حقيبة ضائعة",
+  "words": "flight airline delay cancelled baggage luggage saudia flynas رحلة طيران تأخير إلغاء حقيبة عفش"
+ },
+ {
+  "link": "/inheritance",
+  "name": "Inheritance calculator",
+  "name_ar": "حاسبة المواريث",
+  "say": "Who inherits, and each person's share",
+  "say_ar": "من يرث ونصيب كل وارث",
+  "words": "inheritance will heirs death share father ميراث ورث تركة وفاة وصية"
+ },
+ {
+  "link": "/maintenance",
+  "name": "Family maintenance",
+  "name_ar": "حساب النفقة",
+  "say": "What to ask for, and how far back",
+  "say_ar": "كم تطلب وعن أي مدة",
+  "words": "divorce children alimony support custody wife نفقة طلاق أطفال حضانة زوجة"
+ },
+ {
+  "link": "/zakat",
+  "name": "Zakat calculator",
+  "name_ar": "حاسبة الزكاة",
+  "say": "Money, gold, shares and goods",
+  "say_ar": "النقد والذهب والأسهم والبضائع",
+  "words": "zakat gold money shares زكاة ذهب مال أسهم"
+ },
+ {
+  "link": "/policy",
+  "name": "What a website does with my data",
+  "name_ar": "ما يفعله موقع ببياناتي",
+  "say": "Trackers and promises, side by side",
+  "say_ar": "أدوات التتبع مقابل الوعود",
+  "words": "privacy policy data tracking cookies website pdpl خصوصية بيانات تتبع موقع سياسة"
+ },
+ {
+  "link": "/app",
+  "name": "Check an app",
+  "name_ar": "فحص تطبيق",
+  "say": "What it told the store and what it told you",
+  "say_ar": "ما قاله للمتجر وما قاله لك",
+  "words": "app store data collects privacy تطبيق متجر بيانات"
+ },
+ {
+  "link": "/changes",
+  "name": "What did they change?",
+  "name_ar": "ماذا غيّروا؟",
+  "say": "A policy today and a year ago",
+  "say_ar": "السياسة اليوم وقبل سنة",
+  "words": "policy changed before after سياسة تغيرت"
+ },
+ {
+  "link": "/company-check",
+  "name": "Company health check",
+  "name_ar": "فحص المنشأة",
+  "say": "What is missing, what it could cost, what to fix first",
+  "say_ar": "ما ينقصك وما قد يكلفك وبماذا تبدأ",
+  "words": "company compliance audit health small business منشأة شركة التزام فحص"
+ },
+ {
+  "link": "/start-a-business",
+  "name": "Start a business",
+  "name_ar": "ابدأ مشروعاً",
+  "say": "What the law asks before you open",
+  "say_ar": "ما يطلبه النظام قبل الافتتاح",
+  "words": "open shop restaurant licence register company startup cr محل مطعم رخصة سجل تجاري مشروع"
+ },
+ {
+  "link": "/fines",
+  "name": "City fines",
+  "name_ar": "غرامات البلدية",
+  "say": "290 violations, and the amount in your city",
+  "say_ar": "290 مخالفة ومبلغها في مدينتك",
+  "words": "municipal fine balady shop sign hygiene غرامة بلدية مخالفة لوحة نظافة"
+ },
+ {
+  "link": "/handbook",
+  "name": "Handbook bot",
+  "name_ar": "مساعد لائحة العمل",
+  "say": "One link your whole team can ask",
+  "say_ar": "رابط واحد يسأله فريقك كله",
+  "words": "handbook staff policy rules bot لائحة موظفين دليل"
+ },
+ {
+  "link": "/many",
+  "name": "Many contracts at once",
+  "name_ar": "عقود كثيرة معاً",
+  "say": "Up to 50, the riskiest on top",
+  "say_ar": "حتى 50 عقداً والأخطر في الأعلى",
+  "words": "many contracts bulk upload batch عقود كثيرة دفعة واحدة"
+ },
+ {
+  "link": "/contract",
+  "name": "Write a job contract",
+  "name_ar": "اكتب عقد عمل",
+  "say": "In Arabic and English, checked as you type",
+  "say_ar": "بالعربية والإنجليزية، ويُراجع أثناء الكتابة",
+  "words": "write job contract employer hire create كتابة عقد عمل توظيف"
+ },
+ {
+  "link": "/agreement",
+  "name": "Freelance contract or NDA",
+  "name_ar": "عقد عمل حر أو اتفاقية سرية",
+  "say": "Who owns the work, when it is paid, what stays secret",
+  "say_ar": "لمن العمل ومتى يُدفع وما يبقى سراً",
+  "words": "freelance nda confidentiality secret contractor عمل حر سرية مستقل اتفاقية"
+ },
+ {
+  "link": "/translate",
+  "name": "Legal translation",
+  "name_ar": "ترجمة قانونية",
+  "say": "Arabic and English, every number checked",
+  "say_ar": "عربي وإنجليزي، وكل رقم مُراجع",
+  "words": "translate legal arabic english ترجمة"
+ },
+ {
+  "link": "/write",
+  "name": "Write a privacy policy",
+  "name_ar": "كتابة سياسة خصوصية",
+  "say": "A few questions, in Arabic or English",
+  "say_ar": "أسئلة قليلة، بالعربية أو الإنجليزية",
+  "words": "write privacy policy website shop كتابة سياسة خصوصية"
+ },
+ {
+  "link": "/breach",
+  "name": "Our data leaked",
+  "name_ar": "تسربت بياناتنا",
+  "say": "A 72 hour clock and both notices",
+  "say_ar": "مهلة 72 ساعة والإشعاران جاهزان",
+  "words": "data leak breach hacked sdaia 72 hours تسرب اختراق بيانات سدايا"
+ },
+ {
+  "link": "/data-map",
+  "name": "Map our data",
+  "name_ar": "خريطة بياناتنا",
+  "say": "The record the law asks every company to keep",
+  "say_ar": "السجل الذي يوجبه النظام على كل شركة",
+  "words": "record of processing data map سجل معالجة بيانات"
+ },
+ {
+  "link": "/risk",
+  "name": "Risk assessment",
+  "name_ar": "تقييم الأثر",
+  "say": "Find out if you need one, and write it",
+  "say_ar": "اعرف إن كنت تحتاجه واكتبه",
+  "words": "impact assessment dpia risk تقييم أثر مخاطر"
+ },
+ {
+  "link": "/watchlist",
+  "name": "All our websites",
+  "name_ar": "كل مواقعنا",
+  "say": "Check them together and see what moved",
+  "say_ar": "افحصها معاً وشاهد ما تغيّر",
+  "words": "monitor websites clients watch مراقبة مواقع"
+ },
+ {
+  "link": "/laws",
+  "name": "All the laws",
+  "name_ar": "كل الأنظمة",
+  "say": "The whole library, ready to read",
+  "say_ar": "المكتبة كاملة، جاهزة للقراءة",
+  "words": "all laws library list كل الأنظمة مكتبة"
+ },
+ {
+  "link": "/time-machine",
+  "name": "Law time machine",
+  "name_ar": "آلة الزمن للأنظمة",
+  "say": "Any law on any past date, and what changed since",
+  "say_ar": "أي نظام في أي يوم مضى وما تغيّر بعده",
+  "words": "old law past date amendment history نظام قديم تاريخ تعديل"
+ },
+ {
+  "link": "/ask",
+  "name": "Ask data protection law",
+  "name_ar": "اسأل نظام حماية البيانات",
+  "say": "Every sentence with its article",
+  "say_ar": "كل جملة بمادتها",
+  "words": "data protection question pdpl سؤال حماية البيانات"
+ },
+ {
+  "link": "/fired",
+  "name": "Was I fired legally?",
+  "name_ar": "هل كان فصلي نظامياً؟",
+  "say": "A few questions, and what you are owed",
+  "say_ar": "بضعة أسئلة وما تستحقه",
+  "words": "fired dismissed laid off terminated unfair sacked compensation notice فصل فصلوني طرد طردوني إنهاء تعسفي تعويض"
+ },
+ {
+  "link": "/leaving",
+  "name": "I want to resign",
+  "name_ar": "أريد ترك عملي",
+  "say": "Every date, from the letter to the last payment",
+  "say_ar": "كل موعد من الطلب إلى آخر دفعة",
+  "words": "resign quit notice period leave job resignation استقالة استقيل ترك إشعار"
+ },
+ {
+  "link": "/leave",
+  "name": "My leave",
+  "name_ar": "إجازاتي",
+  "say": "Sick, wedding, baby, Hajj, exams",
+  "say_ar": "مرض أو زواج أو مولود أو حج أو اختبار",
+  "words": "vacation holiday sick maternity paternity pregnant wedding married hajj exam days off إجازة مرضية أمومة وضع زواج حج اختبار مولود حامل وفاة"
+ }
+]

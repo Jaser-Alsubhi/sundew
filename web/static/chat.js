@@ -1,8 +1,9 @@
 // Ask Sundew. The chat lives in this tab only, and follows the visitor from page to page.
-{
+(() => {
+  "use strict";
   const ar = document.documentElement.lang === "ar", base = ar ? "/ar" : "", $ = (id) => document.getElementById(id);
   const t = (en, arabic) => (ar ? arabic : en);
-  const NAMES = { "/solve": t("Solve my problem", "حل مشكلتي"), "/what-if": t("What if?", "ماذا لو؟"), "/whats-missing": t("What's missing?", "ماذا ينقص؟"), "/clause": t("Clause writer", "كاتب البنود"), "/chat-proof": t("Chat to evidence", "من محادثة إلى دليل"), "/scam": t("Is it a scam?", "هل هو احتيال؟"), "/practise": t("Practise the conversation", "تدرّب على المحادثة"), "/talk": t("Just talk", "تحدث فقط"), "/handbook": t("Handbook bot", "مساعد لائحة العمل"), "/many": t("Many contracts at once", "عقود كثيرة معاً"), "/affects-me": t("What changed for you", "ما الذي تغيّر لك"), "/is-it-true": t("Is this true?", "هل هذا صحيح؟"), "/two-languages": t("Arabic against English", "العربي أمام الإنجليزي"), "/my-job": t("My job, live", "عملي الآن"), "/two-offers": t("Two job offers", "عرضا عمل"), "/should-i-sue": t("Should I sue?", "هل أرفع دعوى؟"), "/company-check": t("Company health check", "فحص المنشأة"), "/sign": t("Signing room", "غرفة التوقيع"), "/prove-us-wrong": t("Prove us wrong", "أثبت أننا أخطأنا"), "/time-machine": t("Law time machine", "آلة الزمن للأنظمة"), "/check": t("Check a document", "افحص مستنداً"), "/policy": t("Privacy policy check", "فحص سياسة الخصوصية"), "/write": t("Write a policy", "اكتب سياسة"), "/rights": t("Write a letter", "اكتب خطاباً"), "/end-of-service": t("End of service calculator", "حاسبة نهاية الخدمة"), "/what-now": t("What do I do now?", "ماذا أفعل الآن؟"), "/deadlines": t("Deadlines", "المواعيد"), "/contract": t("Write a job contract", "اكتب عقد عمل"), "/laws": t("The law library", "مكتبة الأنظمة"), "/court": t("Court papers", "أوراق المحكمة"), "/agreement": t("Freelance contract or NDA", "عقد عمل حر أو اتفاقية سرية"), "/fines": t("City fines", "غرامات البلدية"), "/rent": t("Can they raise my rent?", "هل يحق له رفع الإيجار؟"), "/flight": t("Flight compensation", "تعويض الرحلات"), "/inheritance": t("Inheritance calculator", "حاسبة المواريث"), "/maintenance": t("Family maintenance", "حساب النفقة"), "/zakat": t("Zakat calculator", "حاسبة الزكاة"), "/pay": t("Salary and insurance", "الراتب والتأمينات"), "/case": t("Sum up a dispute", "لخص خلافاً"), "/translate": t("Legal translation", "ترجمة قانونية"), "/compare": t("Compare two contracts", "قارن بين عقدين"), "/start-a-business": t("Start a business", "ابدأ مشروعاً"), "/breach": t("Data leak helper", "تسرب البيانات"), "/app": t("Check an app", "فحص تطبيق"), "/changes": t("What did they change?", "ماذا غيّروا؟"), "/data-map": t("Map our data", "خريطة البيانات"), "/risk": t("Risk assessment", "تقييم الأثر"), "/watchlist": t("All our websites", "كل مواقعنا"), "/law": t("Read the law", "اقرأ النظام"), "/scores": t("Test results", "نتائج الاختبار"), "/how-it-works": t("How it works", "كيف يعمل"), "/anywhere": t("Use it anywhere", "استخدمه في أي مكان"), "/privacy": t("Privacy", "الخصوصية") };
+  const NAMES = { "/fired": t("Was I fired legally?", "هل كان فصلي نظامياً؟"), "/leaving": t("I want to resign", "أريد ترك عملي"), "/leave": t("My leave", "إجازاتي"), "/solve": t("Solve my problem", "حل مشكلتي"), "/what-if": t("What if?", "ماذا لو؟"), "/whats-missing": t("What's missing?", "ماذا ينقص؟"), "/clause": t("Clause writer", "كاتب البنود"), "/chat-proof": t("Chat to evidence", "من محادثة إلى دليل"), "/scam": t("Is it a scam?", "هل هو احتيال؟"), "/practise": t("Practise the conversation", "تدرّب على المحادثة"), "/talk": t("Just talk", "تحدث فقط"), "/handbook": t("Handbook bot", "مساعد لائحة العمل"), "/many": t("Many contracts at once", "عقود كثيرة معاً"), "/affects-me": t("What changed for you", "ما الذي تغيّر لك"), "/is-it-true": t("Is this true?", "هل هذا صحيح؟"), "/two-languages": t("Arabic against English", "العربي أمام الإنجليزي"), "/my-job": t("My job, live", "عملي الآن"), "/two-offers": t("Two job offers", "عرضا عمل"), "/should-i-sue": t("Should I sue?", "هل أرفع دعوى؟"), "/company-check": t("Company health check", "فحص المنشأة"), "/sign": t("Signing room", "غرفة التوقيع"), "/prove-us-wrong": t("Prove us wrong", "أثبت أننا أخطأنا"), "/time-machine": t("Law time machine", "آلة الزمن للأنظمة"), "/check": t("Check a document", "افحص مستنداً"), "/policy": t("Privacy policy check", "فحص سياسة الخصوصية"), "/write": t("Write a policy", "اكتب سياسة"), "/rights": t("Write a letter", "اكتب خطاباً"), "/end-of-service": t("End of service calculator", "حاسبة نهاية الخدمة"), "/what-now": t("What do I do now?", "ماذا أفعل الآن؟"), "/deadlines": t("Deadlines", "المواعيد"), "/contract": t("Write a job contract", "اكتب عقد عمل"), "/laws": t("The law library", "مكتبة الأنظمة"), "/court": t("Court papers", "أوراق المحكمة"), "/agreement": t("Freelance contract or NDA", "عقد عمل حر أو اتفاقية سرية"), "/fines": t("City fines", "غرامات البلدية"), "/rent": t("Can they raise my rent?", "هل يحق له رفع الإيجار؟"), "/flight": t("Flight compensation", "تعويض الرحلات"), "/inheritance": t("Inheritance calculator", "حاسبة المواريث"), "/maintenance": t("Family maintenance", "حساب النفقة"), "/zakat": t("Zakat calculator", "حاسبة الزكاة"), "/pay": t("Salary and insurance", "الراتب والتأمينات"), "/case": t("Sum up a dispute", "لخص خلافاً"), "/translate": t("Legal translation", "ترجمة قانونية"), "/compare": t("Compare two contracts", "قارن بين عقدين"), "/start-a-business": t("Start a business", "ابدأ مشروعاً"), "/breach": t("Data leak helper", "تسرب البيانات"), "/app": t("Check an app", "فحص تطبيق"), "/changes": t("What did they change?", "ماذا غيّروا؟"), "/data-map": t("Map our data", "خريطة البيانات"), "/risk": t("Risk assessment", "تقييم الأثر"), "/watchlist": t("All our websites", "كل مواقعنا"), "/law": t("Read the law", "اقرأ النظام"), "/scores": t("Test results", "نتائج الاختبار"), "/how-it-works": t("How it works", "كيف يعمل"), "/anywhere": t("Use it anywhere", "استخدمه في أي مكان"), "/privacy": t("Privacy", "الخصوصية") };
   let said = [], busy = false;
   try { said = JSON.parse(sessionStorage.getItem("chat") || "[]"); } catch { /* storage is off */ }
   const keep = () => { try { sessionStorage.setItem("chat", JSON.stringify(said.slice(-30))); } catch { /* storage is off */ } };
@@ -52,14 +53,69 @@
       hear.onclick = () => speak(m.text, hear);
       box.append(hear);
     }
-    if (m.tool && NAMES[m.tool]) { const a = make("a", NAMES[m.tool], "line small"); a.href = base + m.tool; box.append(a); }
+    if (m.tool && NAMES[m.tool]) {
+      const a = make("a", NAMES[m.tool], "line small");
+      a.href = base + m.tool;
+      a.onclick = () => carry(m);  // what the person already said goes along, so nothing is typed twice
+      box.append(a);
+    }
+    if (m.kind === "law") box.append(after(m));
     return box;
+  }
+
+  function carry(m) {
+    try {
+      if (m.facts && Object.keys(m.facts).length) sessionStorage.setItem("facts", JSON.stringify(m.facts));
+      const mine = said.slice(0, said.indexOf(m)).filter((x) => x.role === "user" && !x.file).pop();
+      if (mine && mine.text.length > 25 && ["/solve", "/is-it-true", "/scam", "/case", "/court", "/clause"].includes(m.tool)) sessionStorage.setItem("draft", mine.text);
+    } catch { /* storage is off */ }
+  }
+
+  // Under an answer from the law: easier words, copying it with its articles, and whether it was right.
+  function after(m) {
+    const row = make("div", "", "after"), plain = m.text.replace(/\s*\[[\d,،\s]+\]/g, "");
+    const full = () => `${plain}\n\n${(m.sources || []).map((s) => `${s.title}${/[\u0600-\u06ff]/.test(s.title) ? "،" : `, ${t("Article", "المادة")}`} ${s.article}`).join("\n")}\n${location.origin}`;
+    const press = (label, act) => { const b = make("button", label, "hear"); b.type = "button"; b.onclick = () => act(b); row.append(b); return b; };
+    if (!m.easy) press(t("Say it simpler", "بكلمات أبسط"), async (b) => {
+      b.disabled = true;
+      b.textContent = t("One moment", "لحظة");
+      try {
+        const reply = await fetch("/api/simpler", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ answer: m.text, sources: m.sources }) }), data = await reply.json();
+        if (!reply.ok || !data.text) throw new Error();
+        m.easy = true;
+        said.push({ role: "sundew", kind: "law", text: data.text, sources: m.sources, easy: true });
+        keep(); draw();
+      } catch { b.textContent = t("This is as simple as I can say it safely", "لا أستطيع تبسيطه أكثر دون الإخلال به"); }
+    });
+    if (navigator.share && matchMedia("(pointer: coarse)").matches) press(t("Share", "مشاركة"), () => navigator.share({ text: full() }).catch(() => {}));
+    else press(t("Copy", "نسخ"), async (b) => { await navigator.clipboard.writeText(full()); b.textContent = t("Copied", "تم النسخ"); });
+    const tell = (good, words = "") => fetch("/api/verdict", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tool: "/chat", good, words }) }).catch(() => {});
+    if (m.judged) row.append(make("span", t("Thank you", "شكراً لك"), "thanks"));
+    else {
+      press(t("Right", "صحيح"), () => { m.judged = true; keep(); tell(true); draw(); });
+      press(t("Wrong", "خطأ"), () => {
+        const form = make("form", "", "wrong"), box = make("textarea"), tick = make("label", "", "tick"), check = Object.assign(make("input"), { type: "checkbox" }), send = make("button", t("Send", "أرسل"), "main");
+        box.rows = 2; box.dir = "auto"; box.placeholder = t("What is wrong with it?", "ما الخطأ فيه؟"); box.setAttribute("aria-label", box.placeholder);
+        tick.append(check, t("Send my question and this answer with it, so it can be fixed", "أرسل سؤالي وهذا الجواب معه ليُصحح"));
+        form.append(box, tick, send);
+        form.onsubmit = (event) => { event.preventDefault(); const asked = said.slice(0, said.indexOf(m)).filter((x) => x.role === "user").pop(); m.judged = true; keep(); tell(false, [box.value.trim(), check.checked ? `Q: ${asked ? asked.text.slice(0, 2000) : ""}\nA: ${m.text}` : ""].filter(Boolean).join("\n")); draw(); };
+        row.replaceWith(form);
+        box.focus();
+      });
+    }
+    return row;
   }
 
   function draw() {
     const hello = { role: "sundew", text: t("Hi. Ask me anything about Saudi law or this site, or give me a document to read with you.", "أهلاً. اسألني عن الأنظمة السعودية أو عن هذا الموقع، أو أعطني مستنداً نقرؤه معاً.") };
     $("log").replaceChildren(...[hello, ...said].map(bubbleOf));
     if (busy) $("log").append(make("div", t("Reading", "أقرأ"), "it wait"));
+    const last = said[said.length - 1];
+    if (!busy && last && last.next && last.next.length) {
+      const row = make("div", "", "next");
+      for (const q of last.next) { const b = make("button", q); b.type = "button"; b.dir = "auto"; b.onclick = () => { if (!busy) send({ role: "user", text: q }); }; row.append(b); }
+      $("log").append(row);
+    }
     $("log").scrollTop = $("log").scrollHeight;
   }
 
@@ -71,7 +127,7 @@
       const reply = await fetch("/api/chat", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: said.slice(-14).map(({ role, text }) => ({ role, text: text.slice(0, 20000) })), page: location.pathname, language: ar ? "ar" : "en" }) });
       const data = await reply.json().catch(() => ({}));
       if (!reply.ok) throw new Error(reply.status === 429 ? t("That was fast. Give me a minute.", "مهلاً، أعطني دقيقة.") : typeof data.detail === "string" ? data.detail : "");
-      said.push({ role: "sundew", text: data.text, sources: data.sources, tool: data.tool });
+      said.push({ role: "sundew", kind: data.kind, text: data.text, sources: data.sources, tool: data.tool, facts: data.facts, next: data.next });
     } catch (error) { said.push({ role: "sundew", text: (!(error instanceof TypeError) && error.message) || t("I could not answer just now. Try again.", "تعذر الرد الآن. حاول مرة أخرى.") }); }
     busy = false;
     keep();
@@ -146,4 +202,4 @@
     } catch (error) { busy = false; said.push({ role: "sundew", text: error instanceof TypeError ? t("That file did not open.", "لم يُفتح الملف.") : error.message }); draw(); }
   };
   try { if (sessionStorage.getItem("chatOpen") && matchMedia("(min-width: 60rem)").matches) open(true); } catch { /* storage is off */ }
-}
+})();
