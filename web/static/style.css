@@ -144,7 +144,7 @@ blockquote.law, blockquote.add { border-color: var(--leaf); }
 /* Text pages */
 .page { padding-top: clamp(1.5rem, 5vw, 4rem); }
 .page h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
-.page > h2 { margin-top: 3.2rem; }
+.page > h2, #room > h2 { margin-top: 3.2rem; }
 .text { max-width: 46rem; margin-inline: 0 auto; }
 .text h2 { font-size: 1.55rem; margin-top: 2.6rem; }
 .text li { margin-bottom: .5rem; }
