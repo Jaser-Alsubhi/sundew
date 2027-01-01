@@ -244,24 +244,33 @@ Reply with JSON only, in {language} except quotes:
 "signs": [{{"quote": "exact words from the message", "why": "why that is a warning, in under fifteen words"}}],
 "check": "one safe way to check it yourself, without using anything in the message"}}
 "quiet" means you see no warning sign. It never means safe. Be fair: an ordinary message from a person or a shop is not a scam because it has a link or a price."""
-_LINK = re.compile(r"(?:https?://)?(?:www\.)?((?:[a-z0-9-]+\.)+[a-z]{2,})(?:/\S*)?", re.IGNORECASE)
+_ADDRESS = re.compile(r"[a-z0-9.:/?=&%_#~+@-]+", re.IGNORECASE)
 _NAMES = {"absher": "absher.sa", "ابشر": "absher.sa", "nafath": "nafath.sa", "نفاذ": "nafath.sa", "najiz": "najiz.sa", "ناجز": "najiz.sa", "البريد السعودي": "splonline.com.sa", "سبل": "splonline.com.sa"}
 _SHORT = {"bit.ly", "tinyurl.com", "t.co", "cutt.ly", "is.gd", "goo.su", "rb.gy", "shorturl.at", "ow.ly", "s.id"}
+
+
+def _hosts(message: str):
+    """Every web address in a message with the site it leads to. Cut into pieces first, so no odd message can slow the search down."""
+    for hit in _ADDRESS.finditer(message):
+        whole = hit[0].strip(".:/?=&%_#~+@-")
+        home = whole.lower().split("://")[-1].split("/")[0].split("?")[0].split(":")[0].split("@")[-1].removeprefix("www.")
+        parts = home.split(".")
+        if len(parts) > 1 and all(parts) and len(parts[-1]) > 1 and parts[-1].isalpha():
+            yield whole, home
 
 
 def links(message: str) -> list[dict]:
     """What the addresses give away. Rules, not opinion, so this part cannot be talked out of it."""
     out, low = [], message.lower().replace("أ", "ا")
-    for hit in _LINK.finditer(message):
-        home = hit[1].lower()
+    for whole, home in _hosts(message):
         if home in _SHORT:
-            out.append({"quote": hit[0], "kind": "short"})
+            out.append({"quote": whole, "kind": "short"})
         elif re.search(r"gov-?sa|sa-?gov|gov\.sa\.", home) and not home.endswith(".gov.sa"):
-            out.append({"quote": hit[0], "kind": "gov"})
+            out.append({"quote": whole, "kind": "gov"})
         else:
             claimed = next((real for name, real in _NAMES.items() if name in low and home != real and not home.endswith("." + real) and not home.endswith(".gov.sa")), "")
             if claimed:
-                out.append({"quote": hit[0], "kind": "name"})
+                out.append({"quote": whole, "kind": "name"})
     return out[:4]
 
 
