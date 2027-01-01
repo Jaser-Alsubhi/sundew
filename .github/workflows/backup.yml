@@ -23,5 +23,5 @@ jobs:
           # A backup nobody has opened is only a hope, so it is opened here.
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:BACKUP_KEY -in accounts.sql.enc | grep -q "CREATE TABLE public.users"
       - if: steps.on.outputs.yes
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with: { name: accounts, path: accounts.sql.enc, retention-days: 30 }
