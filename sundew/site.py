@@ -57,7 +57,7 @@ def asked_for(html: str) -> list[tuple]:
 
 
 def compare(html: str, policy: str) -> list[dict]:
-    """Each thing the site does: named in the policy, only hinted at, or never mentioned."""
+    """Each thing the site does: named in the policy, only hinted at, or never mentioned. Just seen, if no policy could be read."""
     low, out = normalise(policy), []
     lines = [s for s in re.split(r"(?<=[.!?؟])\s+|\n+", policy) if s.strip()]
 
@@ -72,7 +72,9 @@ def compare(html: str, policy: str) -> list[dict]:
         where = sentence(normalise(said)) if re.search(normalise(said), low) else ""
         out.append({"kind": "form", "name": name, "name_ar": arabic, "does": "", "does_ar": "",
                     "status": "named" if where else "silent", "evidence": where, "source": "law", "article": "12"})
-    order = {"silent": 0, "hinted": 1, "named": 2}
+    if not policy:  # nothing was read, so nothing can be said about what the policy admits
+        out = [{**x, "status": "seen"} for x in out]
+    order = {"seen": 0, "silent": 0, "hinted": 1, "named": 2}
     return sorted(out, key=lambda x: (order[x["status"]], x["kind"]))
 
 
