@@ -6,7 +6,7 @@
 <h1>{% if ar %}اعرف موقفك.{% else %}Know where you stand.{% endif %}</h1>
 <p class="lead">{% if ar %}يقرأ Sundew {% if library %}عقودك وسياساتك{% else %}السياسات والمواقع{% endif %} ويقارن كل جملة بالأنظمة السعودية، ويريك النصين جنباً إلى جنب.{% else %}Sundew reads {% if library %}your contracts and policies{% else %}policies and websites{% endif %}, holds every sentence up against Saudi law, and shows you both.{% endif %}</p>
 <a class="main big" href="{{ base }}/check">{{ w.n_check }}</a>
-<p class="quiet">{% if library %}{% if ar %}عقد أو سياسة أو موقع. مجاناً ودون تسجيل.{% else %}A contract, a policy or a website. Free, no account.{% endif %}{% else %}{% if ar %}سياسة أو موقع اليوم، والعقود قريباً. مجاناً ودون تسجيل.{% else %}A policy or a website today, contracts soon. Free, no account.{% endif %}{% endif %}</p>
+<p class="quiet">{% if library %}{% if ar %}عقد أو سياسة أو موقع. دون تسجيل.{% else %}A contract, a policy or a website. No account needed.{% endif %}{% else %}{% if ar %}سياسة أو موقع اليوم، والعقود قريباً. دون تسجيل.{% else %}A policy or a website today, contracts soon. Free, no account.{% endif %}{% endif %}</p>
 </div>
 <img src="/static/logo.svg" alt="" width="300" height="300">
 </section>
@@ -15,7 +15,7 @@
 <div><dt>{% if library %}{{ "نظاماً ولائحة" if ar else "laws and regulations" }}{% else %}{{ "بنداً من نظام حماية البيانات ولائحتيه" if ar else "clauses of data protection law" }}{% endif %}</dt><dd dir="ltr">{{ numbers.laws // 50 * 50 if library else numbers.clauses }}{{ "+" if library }}</dd></div>
 {% if library %}<div><dt>{{ "مادة تُقرأ قبل كل جواب" if ar else "articles to answer from" }}</dt><dd dir="ltr">{{ numbers.clauses // 1000 }}K+</dd></div>{% endif %}
 <div><dt>{{ "أداة في مكان واحد" if ar else "tools in one place" }}</dt><dd>{{ numbers.tools }}</dd></div>
-<div><dt>{{ "ريال، ولا حساب تفتحه" if ar else "riyals, and no account" }}</dt><dd>0</dd></div>
+<div><dt>{{ "لغتان، العربية والإنجليزية" if ar else "languages, Arabic and English" }}</dt><dd>2</dd></div>
 <div><dt>{{ "من مستنداتك نحتفظ به" if ar else "of your documents kept" }}</dt><dd>0</dd></div>
 </dl>
 
@@ -95,7 +95,7 @@
 {{ job("/watchlist", "All our websites", "كل مواقعنا", "Check them together and see what moved", "افحصها معاً وشاهد ما تغيّر") }}
 </ul></div></section>
 <section id="laws"><div><h3>{{ "استكشف" if ar else "Explore" }}</h3><ul class="jobs">
-{% if library %}{{ job("/laws", "All the laws", "كل الأنظمة", "The whole library, free to read", "المكتبة كاملة، مجاناً") }}{% endif %}
+{% if library %}{{ job("/laws", "All the laws", "كل الأنظمة", "The whole library, ready to read", "المكتبة كاملة، مجاناً") }}{% endif %}
 {% if library %}{{ job("/time-machine", "Law time machine", "آلة الزمن للأنظمة", "Any law on any past date, and what changed since", "أي نظام في أي يوم مضى وما تغيّر بعده") }}{% endif %}
 {% if library %}{{ job("/affects-me", "What changed for you", "ما الذي تغيّر لك", "New laws that touch your life", "الأنظمة الجديدة التي تعنيك") }}{% endif %}
 {{ job("/law", "Data protection", "حماية البيانات", "The law and both regulations, article by article", "النظام واللائحتان، مادة مادة") }}

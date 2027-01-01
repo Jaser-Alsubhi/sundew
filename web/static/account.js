@@ -12,7 +12,7 @@ async function call(path, body) {
 const LETTERS = $("account").dataset.letters === "1";
 const VIEWS = {
   login: [t("Sign in", "تسجيل الدخول"), t("Your saved papers and dates, on every device.", "أوراقك ومواعيدك المحفوظة على كل أجهزتك."), t("Sign in", "ادخل")],
-  join: [t("Open an account", "افتح حساباً"), t("It is free, and it only keeps what you choose to save.", "مجاني، ولا يحفظ إلا ما تختار حفظه."), t("Open it", "افتحه")],
+  join: [t("Open an account", "افتح حساباً"), t("It only keeps what you choose to save.", "لا يحفظ إلا ما تختار حفظه."), t("Open it", "افتحه")],
   forgot: [t("Choose a new password", "اختر كلمة مرور جديدة"), t("Type your email and we will send you a link.", "اكتب بريدك ونرسل إليك رابطاً."), t("Send the link", "أرسل الرابط")],
   reset: [t("Choose a new password", "اختر كلمة مرور جديدة"), t("Every device will be signed out.", "ستخرج كل الأجهزة."), t("Save it", "احفظها")] };
 let view = "login", token = "";

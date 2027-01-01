@@ -4,7 +4,8 @@ let on = false, ears = null, said = [];
 const state = (text, cls) => { $("orbSay").textContent = text; $("orb").className = cls || ""; $("orb").setAttribute("aria-pressed", on); };
 const rest = () => { on = false; if (ears) ears.abort(); if (voice) voice.cancel(); $("after").hidden = true; state(t("Press and ask", "اضغط واسأل")); };
 function aloud(text, then) {
-  const words = text.replace(/\[[\d,،\s]+\]/g, "");
+  // Two sentences are enough for the ear. The whole answer stays on the screen.
+  const words = text.replace(/\s*\[[\d,،\s]+\]/g, "").split(/(?<=[.!?؟])\s+/).slice(0, 2).join(" ");
   if (!voice) return then();
   const arabic = /[\u0600-\u06ff]/.test(words), speech = new SpeechSynthesisUtterance(words), own = voice.getVoices().find((v) => v.lang.startsWith(arabic ? "ar" : "en"));
   speech.lang = arabic ? "ar-SA" : "en-US";
