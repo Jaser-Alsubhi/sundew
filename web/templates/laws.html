@@ -2,7 +2,7 @@
 {% block main %}<section class="page">
 <h1>{{ "كل الأنظمة في مكان واحد" if ar else "Every law, in one place" }}</h1>
 <p class="lead">{% if ar %}{{ every | length }} نظاماً ولائحة سارية، مع تعديلاتها. ابحث بالاسم أو بالموضوع.{% else %}{{ every | length }} laws and regulations in force, with their amendments. The texts are in Arabic, as they were issued.{% endif %}</p>
-<p><a href="{{ base }}/time-machine">{{ "اقرأ أي نظام كما كان في أي يوم مضى" if ar else "Read a law as it stood on any day in the past" }}</a></p>
+<p><a href="{{ base }}/time-machine">{{ "اقرأ أي نظام كما كان في أي يوم مضى" if ar else "Read a law as it stood on any day in the past" }}</a>. <a href="{{ base }}/map">{{ "أو شاهدها كلها على خريطة واحدة" if ar else "Or see them all on one map" }}</a></p>
 <form class="narrow" role="search"><label for="q">{{ "ابحث" if ar else "Search by name, in Arabic" }}</label><input id="q" type="search" dir="rtl" autocomplete="off" placeholder="العمل، المرور، الشركات"></form>
 <p class="quiet" id="count" role="status"></p>
 <ul class="shelf" id="shelf">{% for law in every %}<li><a href="{{ base }}/laws/{{ law.id }}" lang="ar" dir="rtl">{{ law.title }}</a></li>{% endfor %}</ul>

@@ -60,3 +60,12 @@ def test_the_wording_on_a_day_and_the_words_that_moved():
     at, moved = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
     assert at == [-1, 0, 2, 3]
     assert [kind for kind, _ in moved["parts"]] == ["same", "old", "new", "same"] and moved["parts"][-1][1] == "بأجر"
+
+
+def test_the_map_matches_the_library_and_labour_law_is_leaned_on_most(monkeypatch):
+    from web import app as site
+    monkeypatch.setattr(site.library, "shown", library.load)
+    drawn = TestClient(site.app).get("/api/map").json()
+    assert [law[0] for law in drawn["laws"]] == [law["id"] for law in library.load().laws]
+    named = [b for _, b in drawn["links"]]
+    assert drawn["laws"][max(set(named), key=named.count)][1] == "نظام العمل"

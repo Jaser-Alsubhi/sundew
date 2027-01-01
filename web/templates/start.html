@@ -71,6 +71,7 @@
 {% for field in industries %}{{ job("/industry/" ~ field.id, field.en, field.ar, field.say, field.say_ar) }}{% endfor %}
 {{ job("/law", "Data protection", "حماية البيانات", "The law and both regulations, article by article", "النظام واللائحتان، مادة مادة") }}
 {% if library %}{{ job("/time-machine", "Law time machine", "آلة الزمن للأنظمة", "Any law on any past date, and what changed since", "أي نظام في أي يوم مضى وما تغيّر بعده") }}
+{{ job("/map", "Map of Saudi law", "خريطة الأنظمة", "Every law, and which ones lean on which", "كل نظام وما يستند إليه") }}
 {{ job("/laws", "All the laws", "كل الأنظمة", "The whole library, free to read", "المكتبة كاملة، مجاناً") }}{% endif %}</ul>{% if not library %}<p class="quiet">{% if ar %}نضيف بقية الأنظمة الآن، قطاعاً بعد قطاع.{% else %}The other laws are being added now, one field at a time.{% endif %}</p>{% endif %}</section>
 </section>
 
