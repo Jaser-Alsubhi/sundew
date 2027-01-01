@@ -45,6 +45,7 @@ def test_every_page_opens_in_both_languages_with_and_without_the_library(monkeyp
     law = {"id": "w", "title": "نظام العمل", "info": "الحالة\nساري", "items": [{"k": "article", "c": "", "h": ["المادة الأولى :"], "t": "يسمى هذا النظام نظام العمل."}]}
     for laws in (library.Library([]), library.Library(library.build([law]))):
         monkeypatch.setattr(library, "load", lambda *_, laws=laws: laws)
+        monkeypatch.setattr(library, "OPEN", library.DATA)
         for name in ("numbers", "fields"):
             getattr(getattr(web, name), "cache_clear", lambda: None)()
         client = TestClient(web.app)

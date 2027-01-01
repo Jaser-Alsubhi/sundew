@@ -51,6 +51,7 @@ def test_fields_and_law_pages(monkeypatch):
     from sundew.library import industries
     assert {f["id"] for f in industries(LIB)} == {"work", "transport"}
     monkeypatch.setattr(site.library, "load", lambda: LIB)
+    monkeypatch.setattr(site.library, "OPEN", site.library.DATA)
     site.fields.cache_clear()
     with TestClient(site.app) as client:
         assert "نظام العمل" in client.get("/industry/work").text and "My job contract" in client.get("/").text
