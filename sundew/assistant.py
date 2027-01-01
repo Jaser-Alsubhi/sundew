@@ -23,6 +23,17 @@ GUIDE = """Pages of the site, by address:
 /prove-us-wrong: the mistakes Sundew was caught making, how each was fixed, and how to report a new one
 /is-it-true: paste a rumour or something you were told about the law and see whether it is true
 /two-languages: a contract in Arabic and English, and every place where the two do not say the same
+/solve: tell what happened in your own words and get where you stand, the law on it and steps in order
+/what-if: ask your own contract what happens if you leave, get sick, pay late and so on
+/whats-missing: what a contract does not say and should, with the sentence to add
+/clause: write one contract clause in Arabic and English from a plain wish
+/chat-proof: an exported WhatsApp chat turned into the messages that matter in a dispute
+/scam: check a strange message, offer or link for signs of a scam
+/practise: practise a hard talk with a manager, a landlord, a shop or a client
+/talk: ask out loud and hear the answer
+/handbook: turn a staff handbook into a link the team can ask
+/many: check up to 50 contracts and sort them by risk
+/affects-me: recent changes in the law for workers, employers, drivers, owners and others
 /my-job: for someone still in a job: what they would be owed if they left today, and the next date when leaving pays more
 /two-offers: two job offers compared in money over the years, after insurance and end of service
 /should-i-sue: whether a claim is still in time, the court fee, who pays it, and what proof counts

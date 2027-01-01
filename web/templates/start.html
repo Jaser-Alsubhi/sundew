@@ -27,56 +27,81 @@
 
 <div class="pickgroup">{% for id, label in (("rights", w.g_rights), ("business", w.g_business), ("laws", w.g_laws)) %}<button type="button" data-group="{{ id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ label }}</button>{% endfor %}</div>
 <section class="groups" data-show="rights">
-<section id="rights"><h2>{{ w.g_rights }}</h2><ul class="jobs">
-{% if library %}
-{{ job("/check?kind=job", "My job contract", "عقد عملي", "Hours, leave, notice and end of service", "الساعات والإجازات والإشعار ومكافأة نهاية الخدمة") }}
-{{ job("/check?kind=rent", "My rental contract", "عقد إيجاري", "What the owner may and may not ask for", "ما يحق للمؤجر وما لا يحق له") }}
-{{ job("/check?kind=sale", "Something I bought", "شيء اشتريته", "Returns, refunds and warranties", "الاسترجاع والضمان") }}
-{% endif %}
+<section id="rights"><div><h3>{{ "ابدأ من هنا" if ar else "Start here" }}</h3><ul class="jobs">
+{% if library %}{{ job("/solve", "Solve my problem", "حل مشكلتي", "Tell it what happened and get a plan", "احكِ ما حدث وخذ خطة") }}{% endif %}
+{% if library %}{{ job("/is-it-true", "Is this true?", "هل هذا صحيح؟", "A rumour, a message or something you were told, against the law", "إشاعة أو رسالة أو كلام قيل لك، أمام النظام") }}{% endif %}
+{{ job("/scam", "Is it a scam?", "هل هو احتيال؟", "Check a strange message before you touch it", "افحص الرسالة الغريبة قبل أن تلمسها") }}
 {{ job("/what-now", "Something happened", "حدث لي شيء", "Lost your job, scammed, fined or threatened: what to do, in order", "فقدت عملك أو احتيل عليك أو خولفت أو هُددت: ماذا تفعل بالترتيب") }}
-{{ job("/is-it-true", "Is this true?", "هل هذا صحيح؟", "A rumour, a message or something you were told, against the law", "إشاعة أو رسالة أو كلام قيل لك، أمام النظام") }}
+{{ job("/talk", "Just talk", "تحدث فقط", "Ask out loud, hear the answer", "اسأل بصوتك واسمع الجواب") }}
+{% if library %}{{ job("/affects-me", "What changed for you", "ما الذي تغيّر لك", "New laws that touch your life", "الأنظمة الجديدة التي تعنيك") }}{% endif %}
+</ul></div>
+<div><h3>{{ "قبل أن توقع" if ar else "Before you sign" }}</h3><ul class="jobs">
+{% if library %}{{ job("/check?kind=job", "My job contract", "عقد عملي", "Hours, leave, notice and end of service", "الساعات والإجازات والإشعار ومكافأة نهاية الخدمة") }}{% endif %}
+{% if library %}{{ job("/check?kind=rent", "My rental contract", "عقد إيجاري", "What the owner may and may not ask for", "ما يحق للمؤجر وما لا يحق له") }}{% endif %}
+{% if library %}{{ job("/check?kind=sale", "Something I bought", "شيء اشتريته", "Returns, refunds and warranties", "الاسترجاع والضمان") }}{% endif %}
 {{ job("/two-languages", "Arabic against English", "العربي أمام الإنجليزي", "Where the two halves of a contract say different things", "أين يختلف نصفا العقد") }}
+{% if library %}{{ job("/what-if", "What if?", "ماذا لو؟", "Ask your own contract what happens next", "اسأل عقدك عما سيحدث") }}{% endif %}
+{% if library %}{{ job("/whats-missing", "What's missing?", "ماذا ينقص؟", "What your contract should say and does not", "ما يجب أن يقوله عقدك ولا يقوله") }}{% endif %}
+{{ job("/compare", "Compare two contracts", "قارن بين عقدين", "Two offers, and which one is better for you", "عرضان، وأيهما أفضل لك") }}
+{% if library %}{{ job("/clause", "Clause writer", "كاتب البنود", "Say it in your words, get it in both languages", "قلها بكلماتك وخذها باللغتين") }}{% endif %}
+{{ job("/sign", "Signing room", "غرفة التوقيع", "Two people sign one agreement, with one link", "طرفان يوقعان اتفاقاً واحداً برابط واحد") }}
+</ul></div>
+<div><h3>{{ "عملك" if ar else "Your job" }}</h3><ul class="jobs">
 {{ job("/my-job", "My job, live", "عملي الآن", "What you have earned so far, and the best day to leave", "ما كسبته حتى اليوم، وأفضل يوم للمغادرة") }}
 {{ job("/two-offers", "Two job offers", "عرضا عمل", "Which one is really worth more over the years", "أيهما أعلى قيمة فعلاً على مدى السنوات") }}
-{{ job("/should-i-sue", "Should I sue?", "هل أرفع دعوى؟", "Is it too late, what it costs, and who pays", "هل فات الوقت، وكم تكلف، ومن يدفع") }}
 {{ job("/end-of-service", "End of service calculator", "حاسبة نهاية الخدمة", "What you are owed when you leave a job", "ما تستحقه عند ترك العمل") }}
 {{ job("/pay", "Salary and insurance", "الراتب والتأمينات", "What you really take home", "ما يصلك فعلاً") }}
+{% if library %}{{ job("/practise", "Practise the conversation", "تدرّب على المحادثة", "Face your boss or landlord here first", "واجه مديرك أو المؤجر هنا أولاً") }}{% endif %}
+</ul></div>
+<div><h3>{{ "خلاف" if ar else "A dispute" }}</h3><ul class="jobs">
+{{ job("/should-i-sue", "Should I sue?", "هل أرفع دعوى؟", "Is it too late, what it costs, and who pays", "هل فات الوقت، وكم تكلف، ومن يدفع") }}
+{{ job("/chat-proof", "Chat to evidence", "من محادثة إلى دليل", "The WhatsApp messages that matter, in order", "رسائل واتساب المهمة بالترتيب") }}
+{{ job("/case", "Sum up a dispute", "لخص خلافاً", "The facts, the proof and the other side", "الوقائع والأدلة والطرف الآخر") }}
+{{ job("/rights", "Write a letter", "اكتب خطاباً", "Resign, get paid, get a refund, get your data deleted", "استقالة أو مطالبة براتب أو استرداد مبلغ أو إتلاف بياناتك") }}
+{% if library %}{{ job("/court", "Court papers", "أوراق المحكمة", "A claim, a reply or an objection, in court Arabic", "صحيفة دعوى أو رد أو اعتراض") }}{% endif %}
+{{ job("/deadlines", "How long do I have?", "كم بقي من الوقت؟", "Legal deadlines, saved to your calendar", "المهل النظامية محفوظة في تقويمك") }}
+</ul></div>
+<div><h3>{{ "البيت والسفر والأسرة" if ar else "Home, travel and family" }}</h3><ul class="jobs">
 {{ job("/rent", "Can they raise my rent?", "هل يحق له رفع الإيجار؟", "The Riyadh freeze, renewals and notice", "تثبيت الرياض والتجديد والإشعار") }}
 {{ job("/flight", "Flight compensation", "تعويض الرحلات", "Late, cancelled, or a lost bag", "تأخير أو إلغاء أو حقيبة ضائعة") }}
 {{ job("/inheritance", "Inheritance calculator", "حاسبة المواريث", "Who inherits, and each person's share", "من يرث ونصيب كل وارث") }}
 {{ job("/maintenance", "Family maintenance", "حساب النفقة", "What to ask for, and how far back", "كم تطلب وعن أي مدة") }}
 {{ job("/zakat", "Zakat calculator", "حاسبة الزكاة", "Money, gold, shares and goods", "النقد والذهب والأسهم والبضائع") }}
-{{ job("/case", "Sum up a dispute", "لخص خلافاً", "The facts, the proof and the other side", "الوقائع والأدلة والطرف الآخر") }}
-{% if library %}{{ job("/court", "Court papers", "أوراق المحكمة", "A claim, a reply or an objection, in court Arabic", "صحيفة دعوى أو رد أو اعتراض") }}
-{% endif %}{{ job("/compare", "Compare two contracts", "قارن بين عقدين", "Two offers, and which one is better for you", "عرضان، وأيهما أفضل لك") }}
-{{ job("/rights", "Write a letter", "اكتب خطاباً", "Resign, get paid, get a refund, get your data deleted", "استقالة أو مطالبة براتب أو استرداد مبلغ أو إتلاف بياناتك") }}
-{{ job("/deadlines", "How long do I have?", "كم بقي من الوقت؟", "Legal deadlines, saved to your calendar", "المهل النظامية محفوظة في تقويمك") }}
+</ul></div>
+<div><h3>{{ "بياناتك" if ar else "Your data" }}</h3><ul class="jobs">
 {{ job("/policy", "What a website does with my data", "ما يفعله موقع ببياناتي", "Trackers and promises, side by side", "أدوات التتبع مقابل الوعود") }}
 {{ job("/app", "Check an app", "فحص تطبيق", "What it told the store and what it told you", "ما قاله للمتجر وما قاله لك") }}
 {{ job("/changes", "What did they change?", "ماذا غيّروا؟", "A policy today and a year ago", "السياسة اليوم وقبل سنة") }}
-</ul></section>
-<section id="business"><h2>{{ w.g_business }}</h2><ul class="jobs">
+</ul></div></section>
+<section id="business"><div><h3>{{ "إدارة المنشأة" if ar else "Run the company" }}</h3><ul class="jobs">
 {{ job("/company-check", "Company health check", "فحص المنشأة", "What is missing, what it could cost, what to fix first", "ما ينقصك وما قد يكلفك وبماذا تبدأ") }}
-{{ job("/policy", "Check our privacy policy", "فحص سياسة الخصوصية", "Paste your website and see what is missing", "ضع موقعك وشاهد ما ينقص") }}
-{{ job("/contract", "Write a job contract", "اكتب عقد عمل", "In Arabic and English, checked as you type", "بالعربية والإنجليزية، ويُراجع أثناء الكتابة") }}
-{{ job("/fines", "City fines", "غرامات البلدية", "290 violations, and the amount in your city", "290 مخالفة ومبلغها في مدينتك") }}
-{{ job("/agreement", "Freelance contract or NDA", "عقد عمل حر أو اتفاقية سرية", "Who owns the work, when it is paid, what stays secret", "لمن العمل ومتى يُدفع وما يبقى سراً") }}
-{{ job("/sign", "Signing room", "غرفة التوقيع", "Two people sign one agreement, with one link", "طرفان يوقعان اتفاقاً واحداً برابط واحد") }}
-{{ job("/write", "Write a privacy policy", "كتابة سياسة خصوصية", "A few questions, in Arabic or English", "أسئلة قليلة، بالعربية أو الإنجليزية") }}
-{% if library %}{{ job("/check?kind=supplier", "Check a contract", "فحص عقد", "Suppliers, services and partners", "الموردون والخدمات والشركاء") }}{% endif %}
 {% if library %}{{ job("/start-a-business", "Start a business", "ابدأ مشروعاً", "What the law asks before you open", "ما يطلبه النظام قبل الافتتاح") }}{% endif %}
+{{ job("/fines", "City fines", "غرامات البلدية", "290 violations, and the amount in your city", "290 مخالفة ومبلغها في مدينتك") }}
+{% if library %}{{ job("/handbook", "Handbook bot", "مساعد لائحة العمل", "One link your whole team can ask", "رابط واحد يسأله فريقك كله") }}{% endif %}
+</ul></div>
+<div><h3>{{ "العقود" if ar else "Contracts" }}</h3><ul class="jobs">
+{% if library %}{{ job("/check?kind=supplier", "Check a contract", "فحص عقد", "Suppliers, services and partners", "الموردون والخدمات والشركاء") }}{% endif %}
+{% if library %}{{ job("/many", "Many contracts at once", "عقود كثيرة معاً", "Up to 50, the riskiest on top", "حتى 50 عقداً والأخطر في الأعلى") }}{% endif %}
+{{ job("/contract", "Write a job contract", "اكتب عقد عمل", "In Arabic and English, checked as you type", "بالعربية والإنجليزية، ويُراجع أثناء الكتابة") }}
+{{ job("/agreement", "Freelance contract or NDA", "عقد عمل حر أو اتفاقية سرية", "Who owns the work, when it is paid, what stays secret", "لمن العمل ومتى يُدفع وما يبقى سراً") }}
 {{ job("/translate", "Legal translation", "ترجمة قانونية", "Arabic and English, every number checked", "عربي وإنجليزي، وكل رقم مُراجع") }}
+</ul></div>
+<div><h3>{{ "بيانات العملاء" if ar else "Customers' data" }}</h3><ul class="jobs">
+{{ job("/policy", "Check our privacy policy", "فحص سياسة الخصوصية", "Paste your website and see what is missing", "ضع موقعك وشاهد ما ينقص") }}
+{{ job("/write", "Write a privacy policy", "كتابة سياسة خصوصية", "A few questions, in Arabic or English", "أسئلة قليلة، بالعربية أو الإنجليزية") }}
 {{ job("/breach", "Our data leaked", "تسربت بياناتنا", "A 72 hour clock and both notices", "مهلة 72 ساعة والإشعاران جاهزان") }}
 {{ job("/data-map", "Map our data", "خريطة بياناتنا", "The record the law asks every company to keep", "السجل الذي يوجبه النظام على كل شركة") }}
 {{ job("/risk", "Risk assessment", "تقييم الأثر", "Find out if you need one, and write it", "اعرف إن كنت تحتاجه واكتبه") }}
 {{ job("/watchlist", "All our websites", "كل مواقعنا", "Check them together and see what moved", "افحصها معاً وشاهد ما تغيّر") }}
-</ul></section>
-<section id="laws"><h2>{{ w.g_laws }}</h2><ul class="jobs">
-{% for field in industries %}{{ job("/industry/" ~ field.id, field.en, field.ar, field.say, field.say_ar) }}{% endfor %}
+</ul></div></section>
+<section id="laws"><div><h3>{{ "استكشف" if ar else "Explore" }}</h3><ul class="jobs">
+{% if library %}{{ job("/laws", "All the laws", "كل الأنظمة", "The whole library, free to read", "المكتبة كاملة، مجاناً") }}{% endif %}
+{% if library %}{{ job("/map", "Map of Saudi law", "خريطة الأنظمة", "Every law, and which ones lean on which", "كل نظام وما يستند إليه") }}{% endif %}
+{% if library %}{{ job("/time-machine", "Law time machine", "آلة الزمن للأنظمة", "Any law on any past date, and what changed since", "أي نظام في أي يوم مضى وما تغيّر بعده") }}{% endif %}
+{% if library %}{{ job("/affects-me", "What changed for you", "ما الذي تغيّر لك", "New laws that touch your life", "الأنظمة الجديدة التي تعنيك") }}{% endif %}
 {{ job("/law", "Data protection", "حماية البيانات", "The law and both regulations, article by article", "النظام واللائحتان، مادة مادة") }}
-{% if library %}{{ job("/time-machine", "Law time machine", "آلة الزمن للأنظمة", "Any law on any past date, and what changed since", "أي نظام في أي يوم مضى وما تغيّر بعده") }}
-{{ job("/map", "Map of Saudi law", "خريطة الأنظمة", "Every law, and which ones lean on which", "كل نظام وما يستند إليه") }}
-{{ job("/laws", "All the laws", "كل الأنظمة", "The whole library, free to read", "المكتبة كاملة، مجاناً") }}{% endif %}</ul>{% if not library %}<p class="quiet">{% if ar %}نضيف بقية الأنظمة الآن، قطاعاً بعد قطاع.{% else %}The other laws are being added now, one field at a time.{% endif %}</p>{% endif %}</section>
+</ul></div>
+<div class="wide-jobs"><h3>{{ "حسب القطاع" if ar else "By industry" }}</h3><ul class="jobs">{% for field in industries %}{{ job("/industry/" ~ field.id, field.en, field.ar, field.say, field.say_ar) }}{% endfor %}</ul>{% if not library %}<p class="quiet">{{ "نضيف بقية الأنظمة الآن." if ar else "The other laws are being added now." }}</p>{% endif %}</div></section>
 </section>
 
 <form class="unsure" id="unsure"><label for="anyFile">{% if ar %}لا تعرف أيها تختار؟ <b>أفلت ملفك هنا</b> وسنختار عنك.{% else %}Not sure which one? <b>Drop your file here</b> and we will pick for you.{% endif %}</label><input type="file" id="anyFile" accept=".pdf,.docx,.odt,.rtf,.html,.htm,.txt,.md,image/*"><p id="unsureSay" class="say" role="status"></p></form>

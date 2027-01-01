@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}{{ "ماذا ينقص؟" if ar else "What's missing?" }} | Sundew{% endblock %}
+{% block main %}<section class="page">
+<h1>{{ "ما الذي لا يقوله عقدك؟" if ar else "What does your contract not say?" }}</h1>
+<p class="lead" id="lead">{{ "تبدأ الخلافات مما لم يكتبه أحد. شاهد ما ينقص وخذ الجملة التي تضيفها." if ar else "The fights start over what nobody wrote down. See what is missing, and take the sentence to add." }}</p>
+<form id="f"><label for="text">{{ "الصق العقد أو أفلت ملفاً" if ar else "Paste the contract, or drop a file" }}</label><textarea id="text" rows="10" dir="auto"></textarea><p class="under"><button class="main" id="go">{{ "ابحث عما ينقص" if ar else "Find what is missing" }}</button><label class="file line"><input type="file" id="file" accept=".pdf,.docx,.odt,.rtf,.html,.htm,.txt,.md,image/*"><span>{{ w.file }}</span></label></p><p class="say" id="say" role="status"></p><p class="quiet">{{ w.short_privacy }}</p></form>
+<section class="result" id="out" hidden tabindex="-1" aria-live="polite"><h2 id="verdict"></h2><div id="keepIt"><div id="get"></div></div><ol class="records narrow" id="list"></ol><p class="quiet">{{ w.legal }}</p></section>
+</section>{% endblock %}
+{% block script %}{% for f in ("kit.js", "paper.js", "reader.js", "desk.js", "gaps.js", ) %}<script src="/static/{{ f }}" defer></script>{% endfor %}{% endblock %}
