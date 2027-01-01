@@ -37,6 +37,12 @@
       mark();
       button.onclick = () => { set(key, get(key) === value ? "" : value); show(); mark(); };
     }
+    // Facts already told to the assistant fill the boxes of the page it opened.
+    try {
+      const facts = JSON.parse(sessionStorage.getItem("facts") || "null");
+      sessionStorage.removeItem("facts");
+      if (facts) setTimeout(() => { for (const [id, value] of Object.entries(facts)) { const box = document.getElementById(id); if (box && !box.value) { box.value = value; box.dispatchEvent(new Event("input", { bubbles: true })); } } }, 0);
+    } catch { /* storage is off */ }
     // What was typed stays in this tab until it is closed, so a reload or a wrong click costs nothing.
     const main = document.querySelector("main"), key = `typed:${location.pathname}`;
     if (!main || /account|policy|^\/(ar)?$/.test(location.pathname)) return;

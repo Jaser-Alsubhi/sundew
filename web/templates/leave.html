@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}{{ "إجازاتك" if ar else "Your leave" }} | Sundew{% endblock %}
+{% block main %}<section class="page">
+<h1>{{ "كم يحق لك من الإجازة؟" if ar else "How much leave do you get?" }}</h1>
+<p class="lead">{{ "زواج أو مرض أو مولود أو حج أو اختبار. اختر السبب وترى الأيام والأجر والمادة." if ar else "A wedding, an illness, a baby, Hajj or an exam. Pick the reason and see the days, the pay and the article." }}</p>
+<div class="names leaves" role="group" aria-label="{{ "سبب الإجازة" if ar else "Reason for the leave" }}">{% for x in leave %}<button type="button" data-id="{{ x.id }}" aria-pressed="false"><b>{{ x.name_ar if ar else x.name }}</b><span>{{ x.days_ar if ar else x.days }}</span></button>{% endfor %}</div>
+<section id="out" class="result" hidden tabindex="-1" aria-live="polite"><p class="clock money" id="days"></p><p class="bigsay" id="pay"></p><p id="note"></p><p class="quiet" id="law"></p>
+<form id="f" class="narrow"><div id="sickBox" hidden><div class="pair dates"><div><label for="wage">{{ "أجرك الشهري بالريال" if ar else "Your monthly pay in riyals" }}</label><input id="wage" inputmode="decimal" dir="ltr" autocomplete="off"></div><div><label for="off">{{ "أيام المرض هذه السنة" if ar else "Sick days this year" }}</label><input id="off" inputmode="numeric" dir="ltr" autocomplete="off"></div></div><p class="bigsay" id="sick"></p></div><div id="dateBox"><label for="start">{{ "من أي يوم؟" if ar else "From which day?" }}</label><input id="start" type="date"><p class="bigsay" id="back"></p></div></form>
+<div class="letter-box"><h2>{{ "الطلب جاهز" if ar else "The request, ready to send" }}</h2><pre class="paper-sheet" id="letter" dir="auto"></pre><p class="under"><button type="button" class="main" id="copyIt">{{ w.r_copy }}</button></p></div></section>
+<p class="quiet">{{ "قد يمنحك عقدك أكثر من هذا، ولا يجوز أن يمنحك أقل." if ar else "Your contract may give you more than this. It may not give you less." }}</p>
+<script type="application/json" id="data">{{ leave | tojson }}</script>
+</section>{% endblock %}
+{% block script %}<script src="/static/kit.js" defer></script><script src="/static/leave.calc.js" defer></script><script src="/static/leave.js" defer></script>{% endblock %}

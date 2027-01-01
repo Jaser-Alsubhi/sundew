@@ -11,6 +11,10 @@
 <img src="/static/logo.svg" alt="" width="300" height="300">
 </section>
 
+<section class="what"><h2><label for="whatBox">{{ "ماذا حدث لك؟" if ar else "What happened to you?" }}</label></h2>
+<div class="whatin"><input id="whatBox" type="search" dir="auto" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="whatList" placeholder="{{ "اكتبها كما تقولها لصديق" if ar else "Say it the way you would tell a friend" }}"><ul id="whatList" class="finds" role="listbox" hidden></ul></div>
+<div class="chips small"><button type="button" data-what>{{ "راتبي متأخر" if ar else "My salary is late" }}</button><button type="button" data-what>{{ "فصلوني من العمل" if ar else "I was fired" }}</button><button type="button" data-what>{{ "يريدون رفع إيجاري" if ar else "They want to raise my rent" }}</button><button type="button" data-what>{{ "هل هذه الرسالة احتيال؟" if ar else "Is this message a scam?" }}</button></div></section>
+
 <dl class="tally">
 <div><dt>{% if library %}{{ "نظاماً ولائحة" if ar else "laws and regulations" }}{% else %}{{ "بنداً من نظام حماية البيانات ولائحتيه" if ar else "clauses of data protection law" }}{% endif %}</dt><dd dir="ltr">{{ numbers.laws // 50 * 50 if library else numbers.clauses }}{{ "+" if library }}</dd></div>
 {% if library %}<div><dt>{{ "مادة تُقرأ قبل كل جواب" if ar else "articles to answer from" }}</dt><dd dir="ltr">{{ numbers.clauses // 1000 }}K+</dd></div>{% endif %}
@@ -48,6 +52,9 @@
 </ul></div>
 <div><h3>{{ "عملك" if ar else "Your job" }}</h3><ul class="jobs">
 {{ job("/my-job", "My job, live", "عملي الآن", "What you have earned so far, and the best day to leave", "ما كسبته حتى اليوم، وأفضل يوم للمغادرة") }}
+{{ job("/fired", "Was I fired legally?", "هل كان فصلي نظامياً؟", "A few questions, and what you are owed", "بضعة أسئلة وما تستحقه") }}
+{{ job("/leaving", "I want to resign", "أريد ترك عملي", "Every date, from the letter to the last payment", "كل موعد من الطلب إلى آخر دفعة") }}
+{{ job("/leave", "My leave", "إجازاتي", "Sick, wedding, baby, Hajj, exams", "مرض أو زواج أو مولود أو حج أو اختبار") }}
 {{ job("/two-offers", "Two job offers", "عرضا عمل", "Which one is really worth more over the years", "أيهما أعلى قيمة فعلاً على مدى السنوات") }}
 {{ job("/end-of-service", "End of service calculator", "حاسبة نهاية الخدمة", "What you are owed when you leave a job", "ما تستحقه عند ترك العمل") }}
 {{ job("/pay", "Salary and insurance", "الراتب والتأمينات", "What you really take home", "ما يصلك فعلاً") }}

@@ -36,6 +36,7 @@
 {% if accounts %}<a href="{{ base }}/account" class="mine"{% if name == "account" %} aria-current="page"{% endif %}>{% if signed %}{{ "حسابي" if ar else "My account" }}{% else %}{{ "تسجيل الدخول" if ar else "Sign in" }}{% endif %}</a>
 {% endif %}</nav>
 {% set there = other if name != "missing" else ("/" if ar else "/ar") %}
+<button type="button" class="seek" id="findOpen" aria-label="{{ "ابحث" if ar else "Search" }}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M10.5 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13Zm5 11.500L21 21" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg></button>
 <div class="switch" dir="ltr">
 <a {% if ar %}href="{{ there }}"{% else %}aria-current="true"{% endif %} lang="en">EN</a>
 <a {% if ar %}aria-current="true"{% else %}href="{{ there }}"{% endif %} lang="ar" aria-label="العربية">عربي</a>
@@ -62,8 +63,10 @@
 <p class="say" id="chatSay" role="status"></p>
 <form id="chatForm"><label class="clip"><input type="file" id="chatFile" accept=".pdf,.docx,.odt,.rtf,.html,.htm,.txt,.md,image/*"><span>{{ "ملف" if ar else "File" }}</span></label><button type="button" class="mic" id="mic" aria-pressed="false" hidden><i></i><span>{{ "تحدث" if ar else "Talk" }}</span></button><textarea id="chatText" rows="1" dir="auto" maxlength="4000" aria-label="{{ 'رسالتك' if ar else 'Your message' }}" placeholder="{{ 'اكتب سؤالك' if ar else 'Ask anything' }}"></textarea><button class="main">{{ "أرسل" if ar else "Send" }}</button></form>
 </section>
+<dialog id="finder" aria-label="{{ "ابحث" if ar else "Search" }}"><input id="findBox" type="search" dir="auto" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="findList" placeholder="{{ "ماذا حدث؟ أو اسم نظام" if ar else "What happened? Or the name of a law" }}"><ul id="findList" class="finds" role="listbox" hidden></ul></dialog>
 <script src="/static/menu.js" defer></script>
 <script src="/static/chat.js" defer></script>
+<script src="/static/find.js" defer></script>
 {% block script %}{% endblock %}
 </body>
 </html>
