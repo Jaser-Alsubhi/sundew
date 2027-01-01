@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}{{ "قارن بين عقدين" if ar else "Compare two contracts" }} | Sundew{% endblock %}
+{% block main %}<section class="page">
+<h1>{{ "أيهما أفضل لك؟" if ar else "Which one is better for you?" }}</h1>
+<p class="lead">{{ "ضع عرضين أو عقدين، وشاهد الفرق نقطة بنقطة، بكلمات كل منهما." if ar else "Put in two offers or contracts and see the difference point by point, in the words each one uses." }}</p>
+<form id="f"><div class="sides">{% for n, en, arabic in (("first", "First", "الأول"), ("second", "Second", "الثاني")) %}
+<div class="side" data-side="{{ n }}"><label for="{{ n }}">{{ arabic if ar else en }}</label><textarea id="{{ n }}" dir="auto" rows="9" placeholder="{{ 'الصق النص أو أفلت ملفاً هنا' if ar else 'Paste the text, or drop a file here' }}"></textarea><label class="file line"><input type="file" data-into="{{ n }}" accept=".pdf,.docx,.odt,.rtf,.html,.htm,.txt,.md,image/*"><span>{{ w.file }}</span></label></div>{% endfor %}</div>
+<p class="under"><button class="main" id="go">{{ "قارن" if ar else "Compare them" }}</button></p><p class="say" id="say" role="status"></p><p class="quiet">{{ w.short_privacy }}</p></form>
+<section class="result" id="out" hidden tabindex="-1" aria-live="polite"><h2 id="verdict"></h2><div id="points"></div><p class="quiet">{{ w.legal }}</p></section>
+</section>{% endblock %}
+{% block script %}<script src="/static/kit.js" defer></script><script src="/static/compare.js" defer></script>{% endblock %}

@@ -15,8 +15,10 @@
 <p id="docSay" class="say" role="status"></p>
 <p class="quiet">{{ w.short_privacy }}</p>
 </form>
-<section id="docResult" class="result" hidden tabindex="-1" aria-live="polite"><h2 id="docSummary"></h2><p class="quiet" id="docLaws"></p><div id="docGroups"></div><p class="quiet">{{ w.legal }}</p></section>
+<section id="docResult" class="result" hidden tabindex="-1" aria-live="polite"><h2 id="docSummary"></h2><p class="quiet" id="docLaws"></p>
+<div id="fixBox" hidden><button type="button" class="main" id="fix">{% if ar %}أعد لي المستند مصححاً{% else %}Give me the document back, fixed{% endif %}</button><p class="say" id="fixSay" role="status"></p></div>
+<details class="group traps" id="traps" hidden open><summary><h3>{% if ar %}المستند مع ما يستوقفك{% else %}Your document, with the traps marked{% endif %}</h3></summary><p class="key"><span class="mark breaks">{% if ar %}يخالف النظام{% else %}Breaks the law{% endif %}</span> <span class="mark care">{% if ar %}انتبه{% else %}Watch out{% endif %}</span> <span class="mark good">{% if ar %}في صالحك{% else %}In your favour{% endif %}</span></p><div class="paper-sheet marked" id="marked" dir="auto"></div></details><div id="docGroups"></div><p class="quiet">{{ w.legal }}</p></section>
 </section>
 {% endblock %}
-{% block script %}<script type="application/json" id="data">{{ {"ar": ar, "base": base, "library": library, "copy": w.r_copy, "copied": w.r_copied} | tojson }}</script>
-<script src="/static/document.js" defer></script>{% endblock %}
+{% block script %}<script type="application/json" id="data">{{ {"library": library} | tojson }}</script>
+<script src="/static/kit.js" defer></script><script src="/static/document.js" defer></script>{% endblock %}

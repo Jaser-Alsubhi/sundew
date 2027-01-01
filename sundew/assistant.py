@@ -16,7 +16,12 @@ GUIDE = """Pages of the site, by address:
 /check: check a contract or any other document (upload, photo, link or pasted text)
 /policy: check a privacy policy or a website, and see trackers the policy never mentions
 /write: write a privacy policy from a few answers
-/rights: write a letter to a company to see, correct or delete personal data, or stop marketing
+/rights: write a letter: resign, ask for late salary or end of service pay, get a refund, or see, correct or delete personal data
+/end-of-service: work out the end of service reward and unused leave after leaving a job
+/what-now: steps to take after losing a job, late pay, a bad online purchase or a data problem
+/deadlines: legal deadlines counted from a date, saved to a calendar
+/contract: write a job contract in Arabic and English, checked against the Labour Law while typing
+/compare: two contracts or offers side by side, and which is better
 /breach: a 72 hour clock and the notices for a data leak
 /app: compare an app's store label with its policy
 /changes: see what changed between two versions of a policy

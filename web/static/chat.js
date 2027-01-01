@@ -2,11 +2,28 @@
 {
   const ar = document.documentElement.lang === "ar", base = ar ? "/ar" : "", $ = (id) => document.getElementById(id);
   const t = (en, arabic) => (ar ? arabic : en);
-  const NAMES = { "/check": t("Check a document", "افحص مستنداً"), "/policy": t("Privacy policy check", "فحص سياسة الخصوصية"), "/write": t("Write a policy", "اكتب سياسة"), "/rights": t("Write to a company", "خاطب شركة"), "/breach": t("Data leak helper", "تسرب البيانات"), "/app": t("Check an app", "فحص تطبيق"), "/changes": t("What did they change?", "ماذا غيّروا؟"), "/data-map": t("Map our data", "خريطة البيانات"), "/risk": t("Risk assessment", "تقييم الأثر"), "/watchlist": t("All our websites", "كل مواقعنا"), "/law": t("Read the law", "اقرأ النظام"), "/scores": t("Test results", "نتائج الاختبار"), "/how-it-works": t("How it works", "كيف يعمل"), "/anywhere": t("Use it anywhere", "استخدمه في أي مكان"), "/privacy": t("Privacy", "الخصوصية") };
+  const NAMES = { "/check": t("Check a document", "افحص مستنداً"), "/policy": t("Privacy policy check", "فحص سياسة الخصوصية"), "/write": t("Write a policy", "اكتب سياسة"), "/rights": t("Write a letter", "اكتب خطاباً"), "/end-of-service": t("End of service calculator", "حاسبة نهاية الخدمة"), "/what-now": t("What do I do now?", "ماذا أفعل الآن؟"), "/deadlines": t("Deadlines", "المواعيد"), "/contract": t("Write a job contract", "اكتب عقد عمل"), "/compare": t("Compare two contracts", "قارن بين عقدين"), "/start-a-business": t("Start a business", "ابدأ مشروعاً"), "/breach": t("Data leak helper", "تسرب البيانات"), "/app": t("Check an app", "فحص تطبيق"), "/changes": t("What did they change?", "ماذا غيّروا؟"), "/data-map": t("Map our data", "خريطة البيانات"), "/risk": t("Risk assessment", "تقييم الأثر"), "/watchlist": t("All our websites", "كل مواقعنا"), "/law": t("Read the law", "اقرأ النظام"), "/scores": t("Test results", "نتائج الاختبار"), "/how-it-works": t("How it works", "كيف يعمل"), "/anywhere": t("Use it anywhere", "استخدمه في أي مكان"), "/privacy": t("Privacy", "الخصوصية") };
   let said = [], busy = false;
   try { said = JSON.parse(sessionStorage.getItem("chat") || "[]"); } catch { /* storage is off */ }
   const keep = () => { try { sessionStorage.setItem("chat", JSON.stringify(said.slice(-30))); } catch { /* storage is off */ } };
   const make = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
+
+  // Reading an answer out loud, in the language it is written in. Pressing again stops it.
+  let speaking = null;
+  const quiet = () => { if ("speechSynthesis" in window) speechSynthesis.cancel(); if (speaking) speaking.textContent = t("Listen", "استمع"); speaking = null; };
+  function speak(text, button) {
+    const same = speaking === button;
+    quiet();
+    if (same) return;
+    const words = new SpeechSynthesisUtterance(text.replace(/\s*\[[\d,،\s]+\]/g, ""));
+    words.lang = /[\u0600-\u06ff]/.test(text) ? "ar-SA" : "en-GB";
+    const voice = speechSynthesis.getVoices().find((v) => v.lang.startsWith(words.lang.slice(0, 2)));
+    if (voice) words.voice = voice;
+    words.onend = words.onerror = () => { if (speaking === button) quiet(); };
+    speaking = button;
+    button.textContent = t("Stop", "إيقاف");
+    speechSynthesis.speak(words);
+  }
 
   function bubbleOf(m) {
     const box = make("div", "", m.role === "user" ? "me" : "it");
@@ -28,6 +45,12 @@
       d.append(head, text);
       if (s.link) { const a = make("a", t("Open the article", "افتح المادة")); a.href = base + s.link; d.append(a); }
       box.append(d);
+    }
+    if (m.role !== "user" && "speechSynthesis" in window && m.sources !== undefined) {
+      const hear = make("button", t("Listen", "استمع"), "hear");
+      hear.type = "button";
+      hear.onclick = () => speak(m.text, hear);
+      box.append(hear);
     }
     if (m.tool && NAMES[m.tool]) { const a = make("a", NAMES[m.tool], "line small"); a.href = base + m.tool; box.append(a); }
     return box;
@@ -56,6 +79,7 @@
   }
 
   function open(yes) {
+    if (!yes) { quiet(); hush(); }
     $("chat").hidden = !yes;
     $("bubble").hidden = yes;
     $("bubble").setAttribute("aria-expanded", yes);
@@ -63,15 +87,41 @@
     if (yes) { draw(); if (matchMedia("(min-width: 40rem)").matches) $("chatText").focus(); } else $("bubble").focus();
   }
 
+  // Talking instead of typing. The button only shows in browsers that can listen.
+  const Ears = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let ears = null;
+  const hush = () => { if (ears) ears.abort(); };
+  const trouble = (code) => ({ "not-allowed": t("Your browser is blocking the microphone. Allow it in the address bar, then try again.", "المتصفح يمنع الميكروفون. اسمح به من شريط العنوان ثم حاول مرة أخرى."), "no-speech": t("I did not hear anything. Try again.", "لم أسمع شيئاً. حاول مرة أخرى.") }[code] || t("The microphone did not work here. You can type instead.", "لم يعمل الميكروفون هنا. يمكنك الكتابة."));
+  if (Ears) {
+    $("mic").hidden = false;
+    $("mic").onclick = () => {
+      if (ears) { ears.stop(); return; }
+      quiet();
+      const before = $("chatText").value.trim();
+      ears = new Ears();
+      ears.lang = ar ? "ar-SA" : "en-US";
+      ears.interimResults = true;
+      ears.onresult = (event) => { $("chatText").value = `${before} ${[...event.results].map((r) => r[0].transcript).join("")}`.trim(); $("chatText").dispatchEvent(new Event("input")); };
+      ears.onerror = (event) => { if (event.error !== "aborted") $("chatSay").textContent = trouble(event.error); };
+      ears.onend = () => { ears = null; $("mic").setAttribute("aria-pressed", "false"); $("mic").lastElementChild.textContent = t("Talk", "تحدث"); if ($("chatText").value.trim()) $("chatText").focus(); };
+      $("chatSay").textContent = "";
+      $("mic").setAttribute("aria-pressed", "true");
+      $("mic").lastElementChild.textContent = t("Stop", "إيقاف");
+      try { ears.start(); } catch { ears.onend(); $("chatSay").textContent = trouble(""); }
+    };
+  }
+
   $("bubble").onclick = () => open(true);
   // Any button on the page can put a question to the assistant.
   for (const button of document.querySelectorAll("[data-ask]")) button.onclick = () => { open(true); if (!busy) send({ role: "user", text: button.dataset.ask }); };
   $("chatClose").onclick = () => open(false);
-  $("chatNew").onclick = () => { said = []; keep(); draw(); $("chatText").focus(); };
+  $("chatNew").onclick = () => { quiet(); said = []; keep(); draw(); $("chatText").focus(); };
   $("chatForm").onsubmit = (event) => {
     event.preventDefault();
     const text = $("chatText").value.trim();
     if (!text || busy) return;
+    hush();
+    $("chatSay").textContent = "";
     $("chatText").value = "";
     $("chatText").style.height = "";
     send({ role: "user", text });

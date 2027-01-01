@@ -39,3 +39,6 @@ function busy(button, yes, label) {
   if (yes) { button.dataset.label = button.textContent; button.textContent = label; } else button.textContent = button.dataset.label;
 }
 const today = () => new Date().toLocaleDateString(ar ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
+// Arabic counts change shape: one, two, three to ten, then eleven and up.
+const counted = (n, one, two, few, many) => (n === 1 ? one : n === 2 ? two : n % 100 >= 3 && n % 100 <= 10 ? `${n} ${few}` : `${n} ${many}`);
+const arDays = (n) => counted(n, "يوم واحد", "يومان", "أيام", "يوماً");

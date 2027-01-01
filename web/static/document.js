@@ -1,40 +1,78 @@
-const { ar, base, library, copy, copied } = JSON.parse(document.getElementById("data").textContent);
-const $ = (id) => document.getElementById(id);
-const t = (en, arabic) => (ar ? arabic : en);
+const { library } = JSON.parse($("data").textContent);
 const isLink = (text) => /^(https?:\/\/\S+|[\w-]+(\.[\w-]+)*\.[a-z]{2,}(\/\S*)?)$/i.test(text.trim());
 const TITLES = { job: t("Check a job contract", "افحص عقد عمل"), rent: t("Check a rental contract", "افحص عقد إيجار"), sale: t("Check a purchase or its terms", "افحص شراءً أو شروطه"), supplier: t("Check a business contract", "افحص عقداً تجارياً") };
 const kind = new URLSearchParams(location.search).get("kind");
 if (TITLES[kind]) $("checkTitle").textContent = TITLES[kind];
 
-function make(tag, text, cls) {
-  const node = document.createElement(tag);
-  if (text) node.textContent = text;
-  if (cls) node.className = cls;
-  return node;
-}
-
-function quote(label, text, cls) {
-  const box = make("div", "", "quote"), block = make("blockquote", text, cls);
-  block.dir = "auto";
-  box.append(make("span", label, "tag"), block);
-  return box;
-}
+let file = null, last = null;
 
 function card(point) {
   const item = make("li", "", "item");
+  item.id = `point-${last.points.indexOf(point)}`;
+  item.tabIndex = -1;
   item.append(make("h4", point.title), make("p", point.why), quote(t("The document says", "يقول المستند"), point.quote, point.kind === "breaks" ? "bad" : ""));
   if (point.law_quote) item.append(quote(`${point.law_title}${ar ? "،" : ","} ${point.article}`, point.law_quote, "law"));
   if (point.instead) {
-    const better = quote(t("It could say", "يمكن أن يقول"), point.instead, "add"), button = make("button", copy, "line small");
+    const better = quote(t("It could say", "يمكن أن يقول"), point.instead, "add"), button = make("button", t("Copy", "نسخ"), "line small");
     button.type = "button";
-    button.onclick = async () => { await navigator.clipboard.writeText(point.instead); button.textContent = copied; setTimeout(() => { button.textContent = copy; }, 1600); };
+    button.onclick = () => copyFrom(button, point.instead);
     better.append(button);
     item.append(better);
   }
   return item;
 }
 
-function show(data) {
+// The whole document, with every sentence worth stopping at marked. Pressing one opens its card.
+function trap(text) {
+  const spots = last.points.map((p, i) => ({ i, kind: p.kind, at: text.indexOf(p.quote), end: text.indexOf(p.quote) + p.quote.length })).filter((s) => s.at >= 0).sort((a, b) => a.at - b.at || "breaks care good".indexOf(a.kind) - "breaks care good".indexOf(b.kind));
+  const page = $("marked");
+  page.replaceChildren();
+  let from = 0;
+  for (const s of spots) {
+    if (s.at < from) continue;
+    const mark = make("button", text.slice(s.at, s.end), `mark ${s.kind}`);
+    mark.type = "button";
+    mark.title = last.points[s.i].title;
+    mark.onclick = () => { const item = $(`point-${s.i}`); item.closest("details").open = true; item.scrollIntoView({ block: "center" }); item.focus({ preventScroll: true }); };
+    page.append(text.slice(from, s.at), mark);
+    from = s.end;
+  }
+  page.append(text.slice(from));
+  $("traps").hidden = !spots.length;
+}
+
+// The reader's own Word file, with each fix as a tracked change. Any other kind of file gets a marked copy.
+async function fix() {
+  const changes = last.points.filter((p) => p.instead).map((p) => ({ old: p.quote, new: p.instead })), button = $("fix");
+  busy(button, true, t("Writing the changes", "نكتب التعديلات"));
+  $("fixSay").textContent = "";
+  try {
+    if (file && /\.docx$/i.test(file.name)) {
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      let raw = "";
+      for (let i = 0; i < bytes.length; i += 32768) raw += String.fromCharCode(...bytes.subarray(i, i + 32768));
+      const reply = await fetch("/api/redline", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ file: btoa(raw), changes }) });
+      const count = reply.ok ? Number(reply.headers.get("X-Changed")) : 0;
+      if (count) {
+        const link = make("a");
+        link.href = URL.createObjectURL(await reply.blob());
+        link.download = file.name.replace(/\.docx$/i, t(" fixed.docx", " معدّل.docx"));
+        link.click();
+        $("fixSay").textContent = count < changes.length ? t(`${count} of ${changes.length} changes are in the file. Copy the others from the cards below.`, `أضفنا ${count} من ${changes.length} تعديلات إلى الملف. انسخ الباقي من البطاقات أدناه.`) : t("Every change is marked in your file. Accept or reject each one in Word.", "كل التعديلات مؤشّرة في ملفك. اقبلها أو ارفضها في Word.");
+        busy(button, false);
+        return;
+      }
+    }
+    let body = safe(last.text);
+    for (const c of changes) body = body.replace(safe(c.old), () => `<del style="color:#b00020">${safe(c.old)}</del> <ins style="color:#1b6b2f">${safe(c.new)}</ins>`);
+    save(t("document fixed.doc", "المستند معدّلاً.doc"), "application/msword", `<html dir="${/[\u0600-\u06ff]/.test(last.text.slice(0, 300)) ? "rtl" : "ltr"}"><meta charset="utf-8"><body style="font-family:Arial">${body.split(/\n+/).map((p) => `<p>${p}</p>`).join("")}</body></html>`);
+    $("fixSay").textContent = t("Downloaded with the old words struck out and the new ones beside them.", "تم التنزيل، والكلمات القديمة مشطوبة والجديدة بجانبها.");
+  } catch { $("fixSay").textContent = t("Something went wrong. Try again.", "حدث خطأ. حاول مرة أخرى."); }
+  busy(button, false);
+}
+
+function show(data, text) {
+  last = { ...data, text };
   const groups = [["breaks", t("Breaks the law", "يخالف النظام"), "illegal"], ["care", t("Lawful, but know this before you sign", "نظامي، لكن انتبه قبل التوقيع"), "weak"], ["good", t("In your favour", "في صالحك"), "met"]];
   const count = (k) => data.points.filter((p) => p.kind === k).length;
   $("docSummary").textContent = data.points.length
@@ -49,17 +87,14 @@ function show(data) {
     box.append(head, list);
     return box;
   }));
+  const fixes = data.points.filter((p) => p.instead).length;
+  $("fixBox").hidden = !fixes;
+  $("fixSay").textContent = "";
+  trap(text);
   $("docResult").hidden = false;
   $("docResult").focus({ preventScroll: true });
   $("docResult").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
-
-const post = async (path, body) => {
-  const reply = await fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-  const data = await reply.json().catch(() => ({}));
-  if (!reply.ok) throw new Error(typeof data.detail === "string" ? data.detail : t("Something went wrong. Try again.", "حدث خطأ. حاول مرة أخرى."));
-  return data;
-};
 
 async function check() {
   const text = $("doc").value.trim();
@@ -78,24 +113,27 @@ async function check() {
     }
     if (!library) throw new Error(t("This does not look like a privacy policy, and contracts are not open yet. Ask Sundew can still read it with you.", "لا يبدو هذا سياسة خصوصية، وفحص العقود لم يُفتح بعد. يمكن لـ Ask Sundew أن يقرأه معك."));
     $("docSay").textContent = t("Comparing every sentence with the law. Usually under a minute.", "نقارن كل جملة بالنظام. أقل من دقيقة عادةً.");
-    show(await post("/api/library/review", { text }));
+    show(await post("/api/library/review", { text }), text);
     $("docSay").textContent = "";
   } catch (error) { $("docSay").textContent = error instanceof TypeError ? t("Something went wrong. Try again.", "حدث خطأ. حاول مرة أخرى.") : error.message; }
   $("docGo").disabled = false;
 }
 
-async function load(file) {
-  if (!file) return;
+async function load(chosen) {
+  if (!chosen) return;
   $("docSay").textContent = t("Reading the file", "نقرأ الملف");
   try {
-    const reply = await fetch("/api/extract", { method: "POST", body: file }), data = await reply.json();
+    const reply = await fetch("/api/extract", { method: "POST", body: chosen }), data = await reply.json();
     if (!reply.ok) throw new Error(data.detail);
     $("doc").value = data.text;
+    file = chosen;
     $("docSay").textContent = "";
     check();
   } catch (error) { $("docSay").textContent = error instanceof TypeError ? t("Something went wrong. Try again.", "حدث خطأ. حاول مرة أخرى.") : error.message; }
 }
 
+$("fix").onclick = fix;
+$("doc").addEventListener("input", () => { file = null; });
 $("docForm").onsubmit = (event) => { event.preventDefault(); check(); };
 $("docFile").onchange = () => { load($("docFile").files[0]); $("docFile").value = ""; };
 const carries = (event) => [...event.dataTransfer.types].includes("Files");

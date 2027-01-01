@@ -1,4 +1,5 @@
 """The website and its API. Policies are checked in memory and never stored."""
+import base64
 import json
 import logging
 import os
@@ -26,9 +27,11 @@ from sundew.brief import brief
 from sundew.corpus import DATA, load, sources
 from sundew.history import archived, changes, explain
 from sundew.page import Unreadable, picture, text_from, text_of
+from sundew.redline import mark
 from sundew.safety import LIMIT
 from sundew.search import Index, pack, saved_vectors
 from sundew.site import compare, visit
+from sundew.versus import versus
 from web import brand, mcp
 from web.words import WORDS
 
@@ -36,7 +39,7 @@ HERE = Path(__file__).parent
 SITE = os.environ.get("RENDER_EXTERNAL_URL", "http://localhost:8000")
 MAX_FILE = 5_000_000
 PER_MINUTE = 10
-PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "changes": "changes", "app": "app", "data-map": "datamap", "risk": "risk", "watchlist": "watchlist", "how-it-works": "how", "scores": "scores",
+PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "changes": "changes", "app": "app", "data-map": "datamap", "risk": "risk", "watchlist": "watchlist", "end-of-service": "reward", "deadlines": "deadlines", "what-now": "whatnow", "contract": "contract", "compare": "compare", "start-a-business": "business", "how-it-works": "how", "scores": "scores",
          "about": "about", "privacy": "privacy", "terms": "terms"}
 log = logging.getLogger("uvicorn.error")
 _recent = defaultdict(list)
@@ -133,6 +136,12 @@ def samples() -> list[dict]:
     return json.loads((DATA / "samples.json").read_text(encoding="utf-8"))
 
 
+def _data(name: str) -> dict:
+    """The data file behind a page, when it has one."""
+    path = DATA / f"{name}.json"
+    return {name: json.loads(path.read_text(encoding="utf-8"))} if name in ("deadlines", "whatnow") else {}
+
+
 def page(request: Request, name: str, language: str, status: int = 200, path: str | None = None, **more):
     word = {key: text[language == "ar"] for key, text in WORDS.items()}
     path = next((p for p, n in PAGES.items() if n == name), "") if path is None else path
@@ -142,7 +151,7 @@ def page(request: Request, name: str, language: str, status: int = 200, path: st
             "mark": brand.mark(), "laws": articles() if name in ("law", "how", "home") else [],
             "needs": requirements(), "scores": scores() if name in ("scores", "home", "how") else {},
             "samples": [{"id": s["id"], "name": s["name_ar" if language == "ar" else "name"], "text": s["text"]} for s in samples()],
-            "ai": llm.available(), "library": bool(library.load().laws), "industries": fields(), **more}
+            "ai": llm.available(), "library": bool(library.load().laws), "industries": fields(), **_data(name), **more}
     return templates.TemplateResponse(request, f"{name}.html", data, status_code=status)
 
 
@@ -429,6 +438,63 @@ def store(link: Link, request: Request):
     except Unreadable as error:
         raise HTTPException(400, str(error))
     return {**found, "text": found["text"][:LIMIT]}
+
+
+class Two(BaseModel):
+    first: str = Field(min_length=60, max_length=100_000)
+    second: str = Field(min_length=60, max_length=100_000)
+    language: str = Field("", pattern="^(en|ar|)$")
+
+
+class Change(BaseModel):
+    old: str = Field(min_length=3, max_length=5000)
+    new: str = Field(min_length=3, max_length=5000)
+
+
+class Fix(BaseModel):
+    file: str = Field(max_length=7_000_000, description="The Word file, in base64")
+    changes: list[Change] = Field(min_length=1, max_length=100)
+
+
+class Venture(BaseModel):
+    kind: str = Field(min_length=2, max_length=80)
+    foreign: bool = False
+
+
+@app.post("/api/compare-contracts")
+def two(what: Two, request: Request):
+    """Two contracts or offers side by side, with the words each one uses."""
+    limit(request)
+    try:
+        return versus(what.first, what.second, busy_ask(), what.language)
+    except llm.Busy:
+        raise HTTPException(503, "The AI is overloaded right now. Try again in a minute.")
+
+
+@app.post("/api/redline")
+def redline(what: Fix, request: Request):
+    """The same Word file, with sentences replaced as tracked changes."""
+    limit(request)
+    try:
+        made, count = mark(base64.b64decode(what.file, validate=True), [(c.old, c.new) for c in what.changes])
+    except ValueError:
+        raise HTTPException(400, "That file could not be read.")
+    except Unreadable as error:
+        raise HTTPException(400, str(error))
+    return Response(made, media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document", headers={"X-Changed": str(count)})
+
+
+@app.post("/api/library/start")
+def venture(what: Venture, request: Request):
+    """The legal steps to open a business, each answered from the law."""
+    limit(request)
+    laws = library.load()
+    if not laws.laws:
+        raise HTTPException(503, "The wider laws are not loaded yet.")
+    try:
+        return {"steps": library.start(what.kind, what.foreign, laws, busy_ask())}
+    except llm.Busy:
+        raise HTTPException(503, "The AI is overloaded right now. Try again in a minute.")
 
 
 class Message(BaseModel):

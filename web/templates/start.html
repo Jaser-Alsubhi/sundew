@@ -18,15 +18,21 @@
 {{ job("/check?kind=rent", "My rental contract", "عقد إيجاري", "What the owner may and may not ask for", "ما يحق للمؤجر وما لا يحق له") }}
 {{ job("/check?kind=sale", "Something I bought", "شيء اشتريته", "Returns, refunds and warranties", "الاسترجاع والضمان") }}
 {% endif %}
-{{ job("/rights", "Write to a company", "خاطب شركة", "See, correct or delete what they have on you", "اطلب بياناتك أو تصحيحها أو إتلافها") }}
+{{ job("/what-now", "Something happened", "حدث لي شيء", "Lost your job, late pay, a bad purchase: what to do, in order", "فقدت عملك أو تأخر راتبك أو ساء شراؤك: ماذا تفعل بالترتيب") }}
+{{ job("/end-of-service", "End of service calculator", "حاسبة نهاية الخدمة", "What you are owed when you leave a job", "ما تستحقه عند ترك العمل") }}
+{{ job("/compare", "Compare two contracts", "قارن بين عقدين", "Two offers, and which one is better for you", "عرضان، وأيهما أفضل لك") }}
+{{ job("/rights", "Write a letter", "اكتب خطاباً", "Resign, get paid, get a refund, get your data deleted", "استقالة أو مطالبة براتب أو استرداد مبلغ أو إتلاف بياناتك") }}
+{{ job("/deadlines", "How long do I have?", "كم بقي من الوقت؟", "Legal deadlines, saved to your calendar", "المهل النظامية محفوظة في تقويمك") }}
 {{ job("/policy", "What a website does with my data", "ما يفعله موقع ببياناتي", "Trackers and promises, side by side", "أدوات التتبع مقابل الوعود") }}
 {{ job("/app", "Check an app", "فحص تطبيق", "What it told the store and what it told you", "ما قاله للمتجر وما قاله لك") }}
 {{ job("/changes", "What did they change?", "ماذا غيّروا؟", "A policy today and a year ago", "السياسة اليوم وقبل سنة") }}
 </ul></section>
 <section id="business"><h2>{{ w.g_business }}</h2><ul class="jobs">
 {{ job("/policy", "Check our privacy policy", "فحص سياسة الخصوصية", "Paste your website and see what is missing", "ضع موقعك وشاهد ما ينقص") }}
+{{ job("/contract", "Write a job contract", "اكتب عقد عمل", "In Arabic and English, checked as you type", "بالعربية والإنجليزية، ويُراجع أثناء الكتابة") }}
 {{ job("/write", "Write a privacy policy", "كتابة سياسة خصوصية", "A few questions, in Arabic or English", "أسئلة قليلة، بالعربية أو الإنجليزية") }}
 {% if library %}{{ job("/check?kind=supplier", "Check a contract", "فحص عقد", "Suppliers, services and partners", "الموردون والخدمات والشركاء") }}{% endif %}
+{% if library %}{{ job("/start-a-business", "Start a business", "ابدأ مشروعاً", "What the law asks before you open", "ما يطلبه النظام قبل الافتتاح") }}{% endif %}
 {{ job("/breach", "Our data leaked", "تسربت بياناتنا", "A 72 hour clock and both notices", "مهلة 72 ساعة والإشعاران جاهزان") }}
 {{ job("/data-map", "Map our data", "خريطة بياناتنا", "The record the law asks every company to keep", "السجل الذي يوجبه النظام على كل شركة") }}
 {{ job("/risk", "Risk assessment", "تقييم الأثر", "Find out if you need one, and write it", "اعرف إن كنت تحتاجه واكتبه") }}

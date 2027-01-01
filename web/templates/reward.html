@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}{{ "حاسبة نهاية الخدمة" if ar else "End of service calculator" }} | Sundew{% endblock %}
+{% block main %}<section class="page">
+<h1>{% if ar %}كم تستحق عند ترك العمل؟{% else %}What are you owed when you leave?{% endif %}</h1>
+<p class="lead">{% if ar %}مكافأة نهاية الخدمة والإجازات المتبقية، مع الحساب خطوة بخطوة والمادة وراء كل رقم.{% else %}Your end of service reward and unused leave, worked out step by step, with the article behind each number.{% endif %}</p>
+<div class="letter"><form id="f">
+<label for="wage" style="margin-top:0">{{ "آخر أجر شهري بالريال، مع البدلات الثابتة" if ar else "Last monthly pay in riyals, with fixed allowances" }}</label><input id="wage" inputmode="decimal" autocomplete="off" dir="ltr">
+<div class="pair dates"><div><label for="from">{{ "بداية العمل" if ar else "First day" }}</label><input id="from" type="date"></div><div><label for="to">{{ "آخر يوم" if ar else "Last day" }}</label><input id="to" type="date"></div></div>
+<label for="how">{{ "كيف انتهى؟" if ar else "How did it end?" }}</label><select id="how">
+{% for k, en, a in (("employer", "The employer ended it", "أنهاه صاحب العمل"), ("resigned", "I resigned", "استقلت"), ("expired", "The contract ran out", "انتهت مدة العقد"), ("forced", "I had to leave for a reason the law accepts", "اضطررت لتركه لسبب يقبله النظام"), ("wife", "I married or had a baby, and I am a woman", "تركته بعد زواجي أو ولادتي (للعاملة)"), ("misconduct", "I was dismissed for misconduct", "فُصلت لمخالفة جسيمة")) %}<option value="{{ k }}">{{ a if ar else en }}</option>{% endfor %}</select>
+<p class="quiet" id="why"></p>
+<fieldset id="fairness"><label class="tick"><input type="checkbox" id="unfair">{{ "أنهاه دون سبب مشروع" if ar else "They had no valid reason" }}</label>
+<div id="kindBox" hidden><label for="kind">{{ "نوع العقد" if ar else "Kind of contract" }}</label><select id="kind"><option value="open">{{ "غير محدد المدة" if ar else "Open, no end date" }}</option><option value="fixed">{{ "محدد المدة" if ar else "Fixed, with an end date" }}</option></select><div id="leftBox" hidden><label for="left">{{ "كم شهراً بقي فيه؟" if ar else "How many months were left?" }}</label><input id="left" inputmode="decimal" dir="ltr"></div></div></fieldset>
+<label for="leave">{{ "أيام إجازة لم تأخذها" if ar else "Leave days you never took" }}</label><input id="leave" inputmode="numeric" dir="ltr" autocomplete="off">
+<p class="quiet">{{ "يجري الحساب في متصفحك، ولا يصلنا شيء." if ar else "Worked out in your own browser. Nothing is sent to us." }}</p></form>
+<div class="stay"><p class="quiet" id="ask">{{ "املأ الأجر والتاريخين لترى النتيجة." if ar else "Fill in your pay and the two dates to see the result." }}</p>
+<div id="out" hidden aria-live="polite"><p class="clock money" id="total"></p><p id="pay" class="bigsay"></p><div class="acts"><a class="main" href="{{ base }}/rights?want=settle">{{ "اكتب المطالبة" if ar else "Write the letter to ask for it" }}</a><button type="button" class="line" id="copyIt">{{ w.r_copy }}</button></div><ol id="steps" class="records"></ol></div></div></div>
+<p class="quiet">{% if ar %}تقدير وفق نظام العمل. قد يتفق العقد على ما هو أفضل لك، وقد يستثني العمولات المتغيرة من الأجر (المادة 86). ليس استشارة قانونية.{% else %}An estimate under the Labour Law. A contract can agree on something better for you, and it may leave changing commissions out of the pay that counts (Article 86). Not legal advice.{% endif %}</p>
+</section>{% endblock %}
+{% block script %}<script src="/static/kit.js" defer></script><script src="/static/reward.calc.js" defer></script><script src="/static/reward.js" defer></script>{% endblock %}

@@ -45,17 +45,19 @@
 <footer>
 <div class="foot">
 <div class="foot-brand"><a class="brand" href="{{ base or '/' }}"><img src="/static/logo.svg" alt="" width="38" height="38">Sundew</a><p>{{ w.foot }}</p></div>
-<div><h2>{{ w.f_tool }}</h2><a href="{{ base }}/check">{{ w.n_check }}</a><a href="{{ base }}/policy">{{ w.n_home }}</a><a href="{{ base }}/ask">{{ w.n_ask }}</a><a href="{{ base }}/write">{{ w.n_write }}</a><a href="{{ base }}/rights">{{ w.n_rights }}</a><a href="{{ base }}/breach">{{ w.n_breach }}</a><a href="{{ base }}/law">{{ w.n_law }}</a><a href="{{ base }}/anywhere">{{ w.n_anywhere }}</a></div>
-<div><h2>{{ w.f_trust }}</h2><a href="{{ base }}/how-it-works">{{ w.n_how }}</a><a href="{{ base }}/scores">{{ w.n_scores }}</a><a href="/api/docs">{{ w.f_api }}</a><a href="https://github.com/Jaser-Alsubhi/sundew" rel="noopener">{{ w.f_code }}</a></div>
+<div><h2>{{ w.f_tool }}</h2><a href="{{ base }}/check">{{ w.n_check }}</a><a href="{{ base }}/policy">{{ w.n_home }}</a><a href="{{ base }}/ask">{{ w.n_ask }}</a><a href="{{ base }}/write">{{ w.n_write }}</a><a href="{{ base }}/rights">{{ w.n_rights }}</a><a href="{{ base }}/breach">{{ w.n_breach }}</a></div>
+<div><h2>{{ "العمل" if ar else "Work" }}</h2><a href="{{ base }}/end-of-service">{{ "حاسبة نهاية الخدمة" if ar else "End of service" }}</a><a href="{{ base }}/contract">{{ "اكتب عقد عمل" if ar else "Write a job contract" }}</a><a href="{{ base }}/compare">{{ "قارن بين عقدين" if ar else "Compare two contracts" }}</a><a href="{{ base }}/deadlines">{{ "المواعيد" if ar else "Deadlines" }}</a><a href="{{ base }}/what-now">{{ "ماذا أفعل الآن؟" if ar else "What do I do now?" }}</a></div>
+<div><h2>{{ w.f_trust }}</h2><a href="{{ base }}/law">{{ w.n_law }}</a><a href="{{ base }}/anywhere">{{ w.n_anywhere }}</a><a href="{{ base }}/how-it-works">{{ w.n_how }}</a><a href="{{ base }}/scores">{{ w.n_scores }}</a><a href="/api/docs">{{ w.f_api }}</a><a href="https://github.com/Jaser-Alsubhi/sundew" rel="noopener">{{ w.f_code }}</a></div>
 <div><h2>{{ w.f_rules }}</h2><a href="{{ base }}/about">{{ w.n_about }}</a><a href="{{ base }}/privacy">{{ w.n_privacy }}</a><a href="{{ base }}/terms">{{ w.n_terms }}</a></div>
 <div><h2>{{ w.f_contact }}</h2><a href="mailto:JaserAlsubhi0@gmail.com">{{ w.f_email }}</a><a href="https://github.com/Jaser-Alsubhi" rel="noopener">GitHub</a><a href="https://jaser-alsubhi.vercel.app" rel="noopener">{{ w.f_site }}</a></div>
 </div>
 </footer>
-<button type="button" class="bubble" id="bubble" aria-expanded="false" aria-controls="chat"><img src="/static/logo.svg" alt="">{{ "اسأل Sundew" if ar else "Ask Sundew" }}</button>
+<button type="button" class="bubble" id="bubble" aria-label="{{ "اسأل Sundew" if ar else "Ask Sundew" }}" aria-expanded="false" aria-controls="chat"><img src="/static/logo.svg" alt=""><span>{{ "اسأل Sundew" if ar else "Ask Sundew" }}</span></button>
 <section class="chat" id="chat" hidden aria-label="Ask Sundew">
 <header><img src="/static/logo.svg" alt="">Ask Sundew<button type="button" id="chatNew">{{ "محادثة جديدة" if ar else "New chat" }}</button><button type="button" id="chatClose">{{ "إغلاق" if ar else "Close" }}</button></header>
 <div class="log" id="log" aria-live="polite"></div>
-<form id="chatForm"><label class="clip"><input type="file" id="chatFile" accept=".pdf,.docx,.odt,.rtf,.html,.htm,.txt,.md,image/*"><span>{{ "ملف" if ar else "File" }}</span></label><textarea id="chatText" rows="1" dir="auto" maxlength="4000" aria-label="{{ 'رسالتك' if ar else 'Your message' }}" placeholder="{{ 'اكتب سؤالك' if ar else 'Ask anything' }}"></textarea><button class="main">{{ "أرسل" if ar else "Send" }}</button></form>
+<p class="say" id="chatSay" role="status"></p>
+<form id="chatForm"><label class="clip"><input type="file" id="chatFile" accept=".pdf,.docx,.odt,.rtf,.html,.htm,.txt,.md,image/*"><span>{{ "ملف" if ar else "File" }}</span></label><button type="button" class="mic" id="mic" aria-pressed="false" hidden><i></i><span>{{ "تحدث" if ar else "Talk" }}</span></button><textarea id="chatText" rows="1" dir="auto" maxlength="4000" aria-label="{{ 'رسالتك' if ar else 'Your message' }}" placeholder="{{ 'اكتب سؤالك' if ar else 'Ask anything' }}"></textarea><button class="main">{{ "أرسل" if ar else "Send" }}</button></form>
 </section>
 <script src="/static/menu.js" defer></script>
 <script src="/static/chat.js" defer></script>
