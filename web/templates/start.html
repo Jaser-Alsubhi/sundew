@@ -12,8 +12,8 @@
 </section>
 
 <dl class="tally">
-<div><dt>{% if library %}{{ "نظاماً ولائحة" if ar else "laws and regulations" }}{% else %}{{ "بنداً من نظام حماية البيانات ولائحتيه" if ar else "clauses of data protection law" }}{% endif %}</dt><dd>{{ "{:,}".format(numbers.laws if library else numbers.clauses) }}</dd></div>
-{% if library %}<div><dt>{{ "مادة تُقرأ قبل كل جواب" if ar else "articles to answer from" }}</dt><dd>{{ "{:,}".format(numbers.clauses) }}</dd></div>{% endif %}
+<div><dt>{% if library %}{{ "نظاماً ولائحة" if ar else "laws and regulations" }}{% else %}{{ "بنداً من نظام حماية البيانات ولائحتيه" if ar else "clauses of data protection law" }}{% endif %}</dt><dd dir="ltr">{{ numbers.laws // 50 * 50 if library else numbers.clauses }}{{ "+" if library }}</dd></div>
+{% if library %}<div><dt>{{ "مادة تُقرأ قبل كل جواب" if ar else "articles to answer from" }}</dt><dd dir="ltr">{{ numbers.clauses // 1000 }}K+</dd></div>{% endif %}
 <div><dt>{{ "أداة في مكان واحد" if ar else "tools in one place" }}</dt><dd>{{ numbers.tools }}</dd></div>
 <div><dt>{{ "ريال، ولا حساب تفتحه" if ar else "riyals, and no account" }}</dt><dd>0</dd></div>
 <div><dt>{{ "من مستنداتك نحتفظ به" if ar else "of your documents kept" }}</dt><dd>0</dd></div>

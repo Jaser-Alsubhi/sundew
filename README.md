@@ -11,7 +11,7 @@
 
 ![A checked policy: the logo turns into the result](docs/result.png)
 
-It reads 568 laws and regulations in force, 18,284 articles, with every amendment. Nobody needs an account and no document is kept.
+It reads 550+ laws and regulations in force, 18K+ articles, with every amendment. Nobody needs an account and no document is kept.
 
 | | |
 |---|---|
@@ -41,7 +41,7 @@ The name comes from a plant that ignores rain and curls around real food.
 flowchart LR
   D[Contract or question] --> H[Hide personal details]
   H --> P[Pick the laws,<br>write Arabic searches]
-  P --> S[(568 laws<br>18,284 articles)]
+  P --> S[(550+ laws<br>18K+ articles)]
   S --> J[Judge every sentence]
   J --> A[Second reader<br>argues back]
   A --> Q[Check every quote<br>and number by code]
