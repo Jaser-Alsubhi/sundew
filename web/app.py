@@ -16,6 +16,7 @@ from typing import Annotated
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
@@ -337,6 +338,12 @@ def past(law: str):
     if not found:
         raise HTTPException(404, "No such law.")
     return wordings.of(found)
+
+
+@app.exception_handler(RequestValidationError)
+def unfit(request: Request, error: RequestValidationError):
+    """Names the field and the reason. What was sent is not repeated: infinity, for one, cannot be written back as JSON."""
+    return JSONResponse({"detail": [{"loc": list(e["loc"]), "msg": e["msg"], "type": e["type"]} for e in error.errors()][:5]}, 422)
 
 
 @app.exception_handler(StarletteHTTPException)
