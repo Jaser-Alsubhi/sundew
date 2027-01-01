@@ -71,3 +71,11 @@ def test_every_helper_opens_in_both_languages(path):
 def test_a_wrong_passage_number_is_put_right():
     plan = desk.solve("They keep me on trial for a whole year", LAWS, model(lambda n: {"short": "s", "rights": [{"say": "At most 180 days", "passage": n + 1, "law_quote": QUOTE}], "steps": []}))
     assert plan["rights"][0]["article"] == "المادة الثالثة والخمسون" and "now" not in plan["rights"][0]
+
+
+def test_a_long_odd_message_does_not_slow_the_link_search():
+    import time
+    began = time.time()
+    assert desk.links("-" * 40_000 + "a." * 40_000 + "!") == [] and time.time() - began < .5
+    assert [x["kind"] for x in desk.links("أبشر: ادفع الآنabsher-sa.info/pay. أو https://www.bit.ly/x1")] == ["name", "short"]
+    assert desk.links("Your order is ready at 5.30, room 2.1") == []
