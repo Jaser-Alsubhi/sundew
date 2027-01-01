@@ -1,0 +1,31 @@
+# Opens the live site every quarter of an hour. If it is down or throwing errors, an issue is opened, and GitHub emails Jaser.
+# The issue closes itself once the site is well again.
+name: alert
+on:
+  schedule: [{ cron: "7,22,37,52 * * * *" }]
+  workflow_dispatch:
+permissions:
+  issues: write
+concurrency: alert
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      SITE: https://sundew.onrender.com
+    steps:
+      - name: Look
+        run: |
+          # The free server sleeps, so it gets three minutes to wake up before anyone is told.
+          state=$(curl -s --max-time 90 --retry 3 --retry-delay 20 --retry-all-errors --fail "$SITE/health") || state='{"ok": false}'
+          echo "$state"
+          bad=$(echo "$state" | jq -r 'if .ok != true then "The site does not answer." elif .accounts == false then "The accounts database does not answer." elif (.faults // 0) > 0 then "\(.faults) errors in the last hour: \(.where | join(", "))" else "" end')
+          open=$(gh issue list --label alert --state open --json number -q '.[0].number')
+          if [ -n "$bad" ] && [ -z "$open" ]; then
+            gh label create alert --color FF4D6D 2>/dev/null || true
+            gh issue create --label alert --assignee "${{ github.repository_owner }}" --title "$bad" --body "Seen at $(date -u +'%H:%M UTC'). To go back to the last version that worked, run the **go back** workflow."
+          elif [ -z "$bad" ] && [ -n "$open" ]; then
+            gh issue close "$open" --comment "The site is well again."
+          fi

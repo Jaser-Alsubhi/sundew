@@ -1,4 +1,5 @@
 """Read the official documents from data/raw and cut them into article and clause chunks."""
+import hashlib
 import json
 import logging
 import re
@@ -48,6 +49,11 @@ class Chunk:
 
 def read(path: Path) -> str:
     if path.suffix == ".pdf":
+        # The text as it was read and checked once. PDF libraries change how they read, and the tests and embeddings rest
+        # on these exact words. A new PDF has another hash, so it is read again.
+        kept, mark = path.with_suffix(".pdf.txt"), hashlib.sha256(path.read_bytes()).hexdigest()
+        if kept.exists() and kept.read_text(encoding="utf-8").startswith(mark):
+            return clean(kept.read_text(encoding="utf-8")[len(mark) + 1:])
         from pypdf import PdfReader
         return clean("\n".join(page.extract_text() or "" for page in PdfReader(path).pages))
     return path.read_text(encoding="utf-8")
