@@ -506,8 +506,12 @@ def export(user=Depends(who)):
         items = run("SELECT kind, title, body, made FROM items WHERE owner = ? ORDER BY made", user["id"])
         events = run("SELECT what, device, at FROM events WHERE owner = ? ORDER BY at", user["id"])
         sessions = run("SELECT device, made, seen FROM sessions WHERE owner = ?", user["id"])
+        teams = run("SELECT t.name, m.role, m.made FROM members m JOIN teams t ON t.id = m.team WHERE m.person = ?", user["id"])
+        given = run("SELECT kind, body, made FROM shared WHERE person = ?", user["id"])
     data = {"email": user["mail"], "language": user["language"], "opened": user["made"], "two_step": bool(user["second"]), "google": bool(user["google"]),
             "saved": [{"kind": k, "title": vault().open(t), "content": json.loads(vault().open(b)), "saved": m} for k, t, b, m in items],
+            "teams": [{"name": vault().open(n), "role": r, "since": m} for n, r, m in teams],
+            "shared": [{"kind": k, "content": json.loads(vault().open(b)), "at": m} for k, b, m in given],
             "activity": [{"what": w, "device": d, "at": a} for w, d, a in events], "devices": [{"device": d, "since": m, "last": s} for d, m, s in sessions]}
     return Response(json.dumps(data, ensure_ascii=False, indent=1), media_type="application/json",
                     headers={"Content-Disposition": 'attachment; filename="my-sundew-data.json"', "Cache-Control": "no-store"})
@@ -516,7 +520,9 @@ def export(user=Depends(who)):
 @router.post("/delete")
 def destroy(what: Secret, reply: Response, user=Depends(who)):
     sure(user, what.password)
+    from web import teams  # it stands on this file, so it is fetched only here
     with db().work() as run:
+        teams.forget(run, user["id"])
         for table in ("items", "sessions", "tokens", "events"):
             run(f"DELETE FROM {table} WHERE owner = ?", user["id"])
         run("DELETE FROM users WHERE id = ?", user["id"])

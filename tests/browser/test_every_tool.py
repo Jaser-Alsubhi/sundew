@@ -15,7 +15,7 @@ from web.app import PAGES  # noqa: E402
 
 TEXT = ("Employment contract. The employee joins as an accountant in Riyadh on a salary of 8,000 riyals a month. The trial period is 12 months. "
         "The employee works ten hours a day, six days a week, with no overtime pay. Annual leave is 15 days. An employee who resigns gets no award.")
-ONLY_READ = {"about", "privacy", "terms", "how", "scores", "study", "anywhere", "law", "prove", "start", "demo", "account", "answers", "status", "mycontracts",
+ONLY_READ = {"about", "privacy", "terms", "how", "scores", "study", "anywhere", "law", "prove", "start", "demo", "account", "answers", "status", "mycontracts", "team",
              "talk", "many", "leaving"}  # a microphone, files, and one that answers before it is asked
 
 

@@ -232,5 +232,12 @@
    "Service agreement. The customer pays each invoice within 15 days. The agreement lasts one year and renews by itself unless one side objects. Disputes go to the courts in Riyadh.",
    "اتفاقية خدمات. يدفع العميل كل فاتورة خلال 15 يوماً. مدة الاتفاقية سنة وتتجدد تلقائياً ما لم يعترض أحد الطرفين. تختص محاكم الرياض بالنزاعات."
   ]
+ },
+ "homeworker": {
+  "wage": "2000",
+  "start": "2022-02-01",
+  "end": "2026-12-31",
+  "by": "employer",
+  "leave": "30"
  }
 }

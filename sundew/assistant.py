@@ -53,6 +53,8 @@ GUIDE = """Pages of the site, by address:
 /versions: two versions of one contract and every word that moved
 /my-contracts: every contract the visitor checked and kept, what ends soon, which laws changed, a report for the manager, and the company logo on reports
 /our-rules: hold a contract against the company's own rules and approved wording
+/home-worker: domestic workers such as a maid, driver or nanny: what is owed at the end, hours, leave, passport, the 2023 rules and the new ones of 2026
+/team: a team that shares its list of contracts and its rules, with roles
 /status: whether the site and the AI are working now
 /flight: what an airline owes for a late or cancelled flight or a lost bag
 /inheritance: who inherits and each share, by the Personal Status Law

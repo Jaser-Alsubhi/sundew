@@ -26,7 +26,7 @@ def site(request, monkeypatch, tmp_path):
     accounts.db.cache_clear()
     accounts.vault.cache_clear()
     with accounts.db().work() as run:
-        for table in ("users", "sessions", "tokens", "items", "events", "tries"):
+        for table in ("users", "sessions", "tokens", "items", "events", "tries", "teams", "members", "shared"):
             run(f"DELETE FROM {table}")
     post = []
     monkeypatch.setattr(accounts, "send", lambda kind, to, language, token="": post.append((kind, to, token)) or True)
@@ -183,3 +183,32 @@ def test_google_alone_is_enough(site, monkeypatch):
     assert 'data-letters="0"' in page and "Continue with Google" in page and '<div hidden><form id="doorForm"' in page
     assert "Neon" in policy and "Brevo" not in policy and "a password we store" not in policy
     assert "/account" in client.get("/").text.split("<main")[0]
+
+
+def test_a_team_shares_and_keeps_strangers_out(site):
+    sara, omar, eve = opened(site), opened(site, "omar@example.com"), opened(site, "eve@example.com")
+    team = sara.post("/api/team/open", json={"name": "Olaya office"}).json()["id"]
+    add = {"team": team, "kind": "contract", "body": json.dumps({"id": 1, "name": "Office rent", "dates": []})}
+    for path, body in (("share", add), ("invite", {"team": team, "role": "owner"}), ("close", {"team": team}), ("drop", {"team": team, "id": "x"})):
+        assert eve.post(f"/api/team/{path}", json=body).status_code == 404, path
+    token = sara.post("/api/team/invite", json={"team": team, "role": "reader"}).json()["token"]
+    assert omar.post("/api/team/join", json={"token": token}).json() == {"id": team}
+    assert eve.post("/api/team/join", json={"token": token}).status_code == 400  # it works once
+    assert omar.post("/api/team/share", json=add).status_code == 403 and omar.post("/api/team/invite", json={"team": team, "role": "owner"}).status_code == 403
+    assert sara.post("/api/team/share", json=add).status_code == 200
+    seen = omar.get("/api/team").json()["teams"][0]
+    assert seen["things"][0]["body"]["name"] == "Office rent" and seen["role"] == "reader" and len(seen["people"]) == 2
+    assert eve.get("/api/team").json() == {"teams": []}
+    with accounts.db().work() as run:
+        assert "Office" not in str(run("SELECT * FROM shared")) + str(run("SELECT * FROM teams"))
+    me = next(p["id"] for p in seen["people"] if p["me"])
+    owner = next(p["id"] for p in seen["people"] if not p["me"])
+    assert omar.post("/api/team/role", json={"team": team, "person": owner}).status_code == 403
+    assert omar.post("/api/team/role", json={"team": team, "person": me, "role": "owner"}).status_code == 403
+    assert sara.post("/api/team/role", json={"team": team, "person": owner}).status_code == 409  # someone has to own it
+    assert sara.post("/api/team/role", json={"team": team, "person": me, "role": "editor"}).status_code == 200
+    assert omar.post("/api/team/share", json=add).status_code == 200
+    assert sara.post("/api/account/delete", json={"password": GOOD}).status_code == 200
+    assert omar.get("/api/team").json() == {"teams": []}
+    with accounts.db().work() as run:
+        assert not run("SELECT * FROM shared") and not run("SELECT * FROM members")

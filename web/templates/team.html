@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}{{ "فريقي" if ar else "My team" }} | Sundew{% endblock %}
+{% block main %}<section class="page">
+<h1>{{ "عقود الفريق في مكان واحد" if ar else "Your team's contracts in one place" }}</h1>
+<p class="lead">{{ "قائمة عقود واحدة وقواعد واحدة للجميع، ولكل شخص دوره." if ar else "One list of contracts and one set of rules for everybody, with a role for each person." }}</p>
+<div id="guest" hidden><p>{{ "يحتاج الفريق إلى حساب، حتى يعرف كل عضو من الآخرون." if ar else "A team needs accounts, so that everyone knows who else is in it." }}</p><p class="under"><a class="main" href="{{ base }}/account">{{ "تسجيل الدخول" if ar else "Sign in" }}</a></p></div>
+<div id="invited" class="note" hidden><p>{{ "دُعيت إلى فريق. إذا انضممت فسيرى أعضاؤه بريدك، وسترى بريدهم." if ar else "You have been invited to a team. If you join, its members see your email address, and you see theirs." }}</p><p class="under"><button type="button" class="main" id="accept">{{ "انضم" if ar else "Join" }}</button></p></div>
+<p class="say" id="say" role="status"></p>
+<div id="teams" aria-live="polite"></div>
+<form id="openTeam" class="narrow-form" hidden><label for="name">{{ "اسم الفريق" if ar else "Name of the team" }}</label><input id="name" maxlength="80" dir="auto" autocomplete="off"><p class="under"><button class="main">{{ "أنشئ الفريق" if ar else "Open the team" }}</button></p></form>
+<p class="quiet">{{ "تُحفظ أسماء العقود ومواعيدها ونتائجها مشفرة، ولا يُحفظ نصها." if ar else "We keep the names, dates and results of contracts, encrypted. The text is never kept." }}</p>
+</section>{% endblock %}
+{% block script %}<script src="/static/kit.js" defer></script><script src="/static/team.js" defer></script>{% endblock %}

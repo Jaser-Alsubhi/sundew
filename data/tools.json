@@ -478,5 +478,21 @@
   "say": "Your company's rules against any contract",
   "say_ar": "قواعد شركتك أمام أي عقد",
   "words": "playbook policy company rules approved wording clause bank دليل سياسة بنود معتمدة"
+ },
+ {
+  "link": "/home-worker",
+  "name": "Domestic workers",
+  "name_ar": "العمالة المنزلية",
+  "say": "What is owed, for both sides, old and new rules",
+  "say_ar": "المستحقات لكلا الطرفين في اللائحتين",
+  "words": "maid driver nanny housekeeper guard domestic musaned عاملة شغالة خادمة سائق حارس مربية مساند"
+ },
+ {
+  "link": "/team",
+  "name": "My team",
+  "name_ar": "فريقي",
+  "say": "One list of contracts for everybody, with roles",
+  "say_ar": "قائمة عقود واحدة للجميع، ولكلٍ دوره",
+  "words": "workspace company colleagues share roles members فريق زملاء أعضاء صلاحيات"
  }
 ]

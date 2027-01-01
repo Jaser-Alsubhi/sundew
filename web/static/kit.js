@@ -59,6 +59,10 @@ function save(name, type, text) {
 }
 const safe = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 function busy(button, yes, label) {
+  // Grey lines where the answer is going to be, so the page does not look empty while it is read.
+  const form = button.form;
+  document.querySelector(".ghost")?.remove();
+  if (yes && form && !document.querySelector(".live:not([hidden])")) { const ghost = make("div", "", "ghost"); ghost.setAttribute("aria-hidden", "true"); ghost.append(...[38, 92, 84, 60].map((w) => { const bar = make("i"); bar.style.width = `${w}%`; return bar; })); setTimeout(() => { if (button.disabled && !document.querySelector(".ghost")) form.after(ghost); }, 400); }
   button.disabled = yes;
   if (yes) { button.dataset.label = button.textContent; button.textContent = label; } else button.textContent = button.dataset.label;
 }
