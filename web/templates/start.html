@@ -20,12 +20,17 @@
 {% endif %}
 {{ job("/rights", "Write to a company", "خاطب شركة", "See, correct or delete what they have on you", "اطلب بياناتك أو تصحيحها أو إتلافها") }}
 {{ job("/policy", "What a website does with my data", "ما يفعله موقع ببياناتي", "Trackers and promises, side by side", "أدوات التتبع مقابل الوعود") }}
+{{ job("/app", "Check an app", "فحص تطبيق", "What it told the store and what it told you", "ما قاله للمتجر وما قاله لك") }}
+{{ job("/changes", "What did they change?", "ماذا غيّروا؟", "A policy today and a year ago", "السياسة اليوم وقبل سنة") }}
 </ul></section>
 <section id="business"><h2>{{ w.g_business }}</h2><ul class="jobs">
 {{ job("/policy", "Check our privacy policy", "فحص سياسة الخصوصية", "Paste your website and see what is missing", "ضع موقعك وشاهد ما ينقص") }}
 {{ job("/write", "Write a privacy policy", "كتابة سياسة خصوصية", "A few questions, in Arabic or English", "أسئلة قليلة، بالعربية أو الإنجليزية") }}
 {% if library %}{{ job("/check?kind=supplier", "Check a contract", "فحص عقد", "Suppliers, services and partners", "الموردون والخدمات والشركاء") }}{% endif %}
 {{ job("/breach", "Our data leaked", "تسربت بياناتنا", "A 72 hour clock and both notices", "مهلة 72 ساعة والإشعاران جاهزان") }}
+{{ job("/data-map", "Map our data", "خريطة بياناتنا", "The record the law asks every company to keep", "السجل الذي يوجبه النظام على كل شركة") }}
+{{ job("/risk", "Risk assessment", "تقييم الأثر", "Find out if you need one, and write it", "اعرف إن كنت تحتاجه واكتبه") }}
+{{ job("/watchlist", "All our websites", "كل مواقعنا", "Check them together and see what moved", "افحصها معاً وشاهد ما تغيّر") }}
 </ul></section>
 <section id="laws"><h2>{{ w.g_laws }}</h2><ul class="jobs">
 {% for field in industries %}{{ job("/industry/" ~ field.id, field.en, field.ar, field.say, field.say_ar) }}{% endfor %}

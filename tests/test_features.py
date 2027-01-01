@@ -1,0 +1,50 @@
+import json
+
+import httpx
+import pytest
+
+from sundew import page
+from sundew.appstore import app
+from sundew.brief import brief
+from sundew.history import archived, changes, explain
+from sundew.page import Unreadable
+
+OLD = "We keep your data for one year. We never sell your data to anyone. You can write to us at any time."
+NEW = "You can write to us at any time. We keep your data for seven years. We may record your voice calls for training."
+
+
+def test_a_short_version_rests_on_real_sentences():
+    reply = json.dumps({"points": [{"say": "They keep it a year.", "mood": "bad", "quote": "keep your data for one year"}, {"say": "They sell it.", "mood": "bad", "quote": "we sell all of it"}]})
+    assert [p["say"] for p in brief(OLD, lambda _: reply)] == ["They keep it a year."] and brief(OLD, lambda _: "no") == []
+
+
+def test_changes_are_found_by_code():
+    found = changes(OLD, NEW)
+    assert sorted(c["kind"] for c in found) == ["added", "changed", "removed"] and changes(OLD, OLD) == []
+    assert next(c for c in found if c["kind"] == "changed")["new"] == "We keep your data for seven years."
+    said = explain(found, lambda _: json.dumps([{"n": i, "side": "better" if i == 1 else "worse", "say": "x"} for i in (1, 2, 3)]))
+    assert [c["side"] for c in said] == ["worse", "worse", "better"] and explain(found, lambda _: "?")[0]["side"] == "unsure"
+
+
+def test_the_archive(monkeypatch):
+    monkeypatch.setattr(page, "safe_address", lambda host, port: "93.184.216.34")
+
+    def site(request):
+        if "id_/https://shop.sa/p" in str(request.url) and "/20240101" not in str(request.url):
+            return httpx.Response(302, headers={"location": "/web/20240101000000id_/https://shop.sa/p"})
+        return httpx.Response(200, html="<p>" + OLD * 5 + "</p>")
+    text, when = archived("https://shop.sa/p", transport=httpx.MockTransport(site))
+    assert when == "2024-01-01" and "one year" in text
+
+
+def test_an_app_label(monkeypatch):
+    monkeypatch.setattr(page, "safe_address", lambda host, port: "93.184.216.34")
+
+    def site(request):
+        if request.headers["host"] == "play.google.com":
+            return httpx.Response(200, html="<title>Nakhla - Apps on Google Play</title><p>Approximate location</p><p>Email address</p><a href='https://nakhla.sa/privacy'>privacy policy</a>")
+        return httpx.Response(200, html="<p>" + "We use your e-mail to contact you about orders. " * 12 + "</p>")
+    found = app("https://play.google.com/store/apps/details?id=sa.nakhla", httpx.MockTransport(site))
+    assert found["app"] == "Nakhla" and {k["name"]: k["status"] for k in found["kinds"]} == {"Location": "silent", "Contact details": "named"}
+    with pytest.raises(Unreadable):
+        app("https://example.com/app")

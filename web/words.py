@@ -126,7 +126,7 @@ WORDS = {
     "t_ok": ("Found no fault", "لم يجد خطأ"),
     "t_fixed": ("Sent it back once:", "أعاد الإجابة مرة واحدة:"),
 
-    "foot": ("A free tool by Jaser Alsubhi. Not legal advice, and not connected to SDAIA.", "أداة مجانية من جاسر الصبحي. ليست استشارة قانونية ولا صلة لها بسدايا."),
+    "foot": ("A free tool by Jaser Alsubhi. Not legal advice, and not connected to any authority.", "أداة مجانية من جاسر الصبحي. ليست استشارة قانونية ولا صلة لها بأي جهة حكومية."),
     "f_tool": ("Tool", "الأداة"),
     "f_trust": ("Behind it", "خلف الأداة"),
     "f_rules": ("Rules", "الأحكام"),

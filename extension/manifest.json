@@ -1,11 +1,14 @@
 {
   "manifest_version": 3,
   "name": "Sundew",
-  "version": "1.0.0",
-  "description": "Compare any website with its own privacy policy, and check that policy against Saudi data protection law.",
+  "version": "2.0.0",
+  "description": "See what a website does with your data, whether its policy admits it, and whether \"reject\" really means reject.",
   "homepage_url": "https://sundew.onrender.com",
-  "permissions": ["activeTab", "contextMenus"],
+  "permissions": ["activeTab", "scripting", "sidePanel", "webRequest", "contextMenus"],
+  "host_permissions": ["https://sundew.onrender.com/*"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
   "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "panel.html" },
   "action": { "default_title": "Check this website with Sundew" },
   "icons": { "16": "icon-16.png", "48": "icon-48.png", "128": "icon-128.png" }
 }

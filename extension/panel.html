@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Sundew</title>
+<link rel="stylesheet" href="panel.css">
+<header><img src="icon-128.png" alt="" width="36" height="36"><b>Sundew</b></header>
+<main>
+  <h1 id="site">This website</h1>
+  <p id="say" role="status">Reading the page</p>
+  <section id="found" hidden>
+    <h2>What it does, and what it admits</h2>
+    <ul id="does"></ul>
+    <p id="policy"></p>
+    <button id="law" hidden>Check its policy against Saudi law</button>
+    <div id="result" aria-live="polite"></div>
+  </section>
+  <section id="banner">
+    <h2>Does “reject” mean reject?</h2>
+    <p>Sundew reloads the page and watches which trackers it calls. Use a private window if you have answered this site's banner before.</p>
+    <button id="start">Test the cookie banner</button>
+    <div id="test" hidden>
+      <p class="step" id="step"></p>
+      <button id="rejected">I pressed reject</button>
+      <button id="none" class="plain">There is no reject button</button>
+      <div id="calls"></div>
+    </div>
+  </section>
+</main>
+<script src="trackers.js"></script>
+<script src="panel.js"></script>
+</html>

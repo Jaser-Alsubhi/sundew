@@ -27,8 +27,9 @@
 
 <section id="result" class="result" hidden aria-live="polite" tabindex="-1">
 <div class="result-head"><h2 id="summary"></h2>
-<div class="acts"><button type="button" id="fix" class="main">{{ w.r_fix }}</button><button type="button" id="copyAll" class="line">{{ w.r_all }}</button><button type="button" id="save" class="line">{{ w.r_save }}</button><button type="button" id="share" class="line" hidden>{{ w.r_share }}</button><button type="button" id="again" class="line">{{ w.r_again }}</button></div></div>
+<div class="acts"><button type="button" id="fix" class="main">{{ w.r_fix }}</button><button type="button" id="short" class="line">{{ "في 30 ثانية" if ar else "In 30 seconds" }}</button><button type="button" id="copyAll" class="line">{{ w.r_all }}</button><button type="button" id="save" class="line">{{ w.r_save }}</button><button type="button" id="share" class="line" hidden>{{ w.r_share }}</button><button type="button" id="again" class="line">{{ w.r_again }}</button></div></div>
 <p id="note" class="note" hidden></p>
+<div class="brief" id="brief" hidden aria-live="polite"><ul id="briefList"></ul><button type="button" class="line small" id="hear">{{ "استمع" if ar else "Read it to me" }}</button></div>
 <div id="groups"></div>
 <p class="quiet">{{ w.legal }} <a href="https://github.com/Jaser-Alsubhi/sundew/issues/new?template=wrong-result.md" rel="noopener">{{ w.r_wrong }}</a></p>
 </section>

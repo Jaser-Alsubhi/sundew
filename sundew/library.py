@@ -206,7 +206,7 @@ def answer(question: str, library: Library, ask=None) -> dict:
     if not ask or not passages:
         return result
     listing = "\n".join(f"[{p['n']}] {p['title']}، {p['article']}. {p['text']}" for p in passages)
-    language = f"Arabic. For personal data use: {TERMS}" if arabic(question) else "English"
+    language = f"natural, simple Arabic, the way a helpful person explains it, with correct grammar. Legal words for personal data: {TERMS}" if arabic(question) else "English"
     prompt = ANSWER.format(passages=listing, question=question, language=language)
     text = _read(ask(prompt))
     fault, wrong = check(text, question, passages, ask) if text else ("", False)
