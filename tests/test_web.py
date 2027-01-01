@@ -98,3 +98,9 @@ def test_articles_and_scores(client):
     assert "purpose" in client.get("/api/article/law/12").json()["text"].lower()
     assert "Checking a policy" in client.get("/api/scores").json()
     assert json.loads(client.get("/api/openapi.json").text)["info"]["title"] == "Sundew"
+
+
+def test_a_forged_address_does_not_dodge_the_limit(client):
+    codes = [client.post("/api/compare", json={"page": "https://a.com/x.js", "policy": "We collect names."},
+                         headers={"cf-connecting-ip": "5.5.5.5", "x-forwarded-for": f"1.2.3.{n}"}).status_code for n in range(12)]
+    assert codes == [200] * 10 + [429] * 2

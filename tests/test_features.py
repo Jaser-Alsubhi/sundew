@@ -48,3 +48,16 @@ def test_an_app_label(monkeypatch):
     assert found["app"] == "Nakhla" and {k["name"]: k["status"] for k in found["kinds"]} == {"Location": "silent", "Contact details": "named"}
     with pytest.raises(Unreadable):
         app("https://example.com/app")
+
+
+def test_the_word_panel_may_be_framed_by_office_and_nothing_else_may():
+    from xml.etree import ElementTree
+
+    from fastapi.testclient import TestClient
+
+    from web.app import app
+    site = TestClient(app)
+    panel, front = site.get("/word"), site.get("/")
+    assert "x-frame-options" not in panel.headers and "officeapps.live.com" in panel.headers["content-security-policy"]
+    assert front.headers["x-frame-options"] == "DENY" and "frame-ancestors 'none'" in front.headers["content-security-policy"]
+    assert ElementTree.fromstring(site.get("/word.xml").text).tag.endswith("OfficeApp") and 'dir="rtl"' in site.get("/ar/word").text
