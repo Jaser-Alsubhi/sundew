@@ -660,3 +660,20 @@ textarea.drop { border-color: var(--leaf); outline: 2px dashed var(--leaf); outl
 #card .main { display: inline-block; margin-top: 1rem; }
 @media (max-width: 60rem) { .atlas { grid-template-columns: minmax(0, 1fr); } .sky canvas { height: 58vh; } #card { max-height: none; } }
 @media (max-width: 40rem) { .finder-map { grid-template-columns: minmax(0, 1fr); gap: .8rem; } }
+/* Company health check */
+.about { border: 0; padding: 0; margin: 0; }
+.ask-group h2 { font-size: 1.45rem; margin: 2.4rem 0 .4rem; }
+.yesno { border: 0; border-top: 1px solid var(--edge); padding: 1rem 0; margin: 0; }
+.yesno legend { float: left; width: 100%; font-weight: 400; margin: 0 0 .7rem; }
+[dir="rtl"] .yesno legend { float: right; }
+.yesno div { clear: both; display: flex; flex-wrap: wrap; gap: .5rem; }
+.yesno label { margin: 0; border: 1px solid var(--edge); border-radius: 999px; padding: .45rem 1.1rem; font-weight: 400; cursor: pointer; }
+.yesno input { position: absolute; opacity: 0; width: 1px; }
+.yesno label:has(:checked) { background: var(--leaf); border-color: var(--leaf); color: var(--ground); font-weight: 600; }
+.yesno label:has([value="no"]:checked) { background: var(--dew); border-color: var(--dew); }
+.yesno label:has([value="unsure"]:checked) { background: var(--amber); border-color: var(--amber); }
+.yesno label:focus-within { outline: 3px solid var(--leaf); outline-offset: 2px; }
+.records .cost { color: var(--dew-text); }
+.about .tick { margin-top: .9rem; }
+.sofar { display: none; }
+@media (max-width: 70rem) { .sofar:not(:empty) { display: block; position: sticky; top: 0; z-index: 3; margin: 0 calc(var(--side) * -1) 1rem; padding: .7rem var(--side); background: var(--ground); border-bottom: 1px solid var(--edge); color: var(--leaf); font-weight: 600; } }
