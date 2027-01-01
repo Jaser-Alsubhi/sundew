@@ -2,8 +2,8 @@
 
 A clause is small enough to find and too small to answer from: "a) In any of the following cases" needs the cases.
 
-Rewriting the question and re-ranking the results are here too. Each adds a model call, so they are off by default,
-and the evaluation measures what they would bring."""
+Rewriting the question is used for Arabic and when meaning search is not available. Re-ranking is off by default. The
+evaluation measures what each of them brings."""
 import json
 import re
 
@@ -130,7 +130,10 @@ def supported(text: str, passages: list[dict]) -> bool:
 def answer(question: str, index, ask=None) -> dict:
     question = redact(tidy(question))
     steps = {}
-    found = retrieve(question, index, ask, steps=steps)
+    # Everyday Arabic shares few words with the English law, so it is put into legal wording first.
+    found = retrieve(question, index, ask, rewrite=bool(ask) and arabic(question), steps=steps)
+    if ask and "meaning" not in steps and not arabic(question):  # no meaning search right now, so the words must carry it
+        found = retrieve(question, index, ask, rewrite=True, steps=steps)
     if ask:
         found = whole(found, index)
     passages = [{"n": n, "source": c.source, "article": c.article, "title": c.title, "lead": c.lead, "text": c.text,
