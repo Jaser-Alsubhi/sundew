@@ -237,6 +237,8 @@ async def headers(request: Request, call_next):
     reply.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
     reply.headers["Permissions-Policy"] = "camera=(), geolocation=(), payment=(), usb=(), microphone=(self)"
     reply.headers["Cross-Origin-Opener-Policy"] = "same-origin"
+    if os.environ.get("TEST_SITE"):  # the copy we try changes on stays out of search engines
+        reply.headers["X-Robots-Tag"] = "noindex"
     if "/account" in request.url.path:
         reply.headers["Cache-Control"] = "no-store"
     if request.url.path.startswith("/static/fonts"):

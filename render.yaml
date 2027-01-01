@@ -7,3 +7,13 @@ services:
     envVars:
       - key: LLM_API_KEY
         sync: false
+  # Where a change is tried before visitors see it: push to the test branch first. It sleeps when nobody uses it, and keeps no accounts.
+  - type: web
+    name: sundew-test
+    runtime: docker
+    plan: free
+    branch: test
+    healthCheckPath: /health
+    envVars:
+      - key: TEST_SITE
+        value: "1"
