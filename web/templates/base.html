@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}{{ w.title }}{% endblock %}</title>
 <meta name="description" content="{% block description %}{{ w.description }}{% endblock %}">
-<meta name="theme-color" content="#131112">
+<meta name="theme-color" content="#210a14">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sundew">
 <meta property="og:title" content="{{ self.title() }}">
@@ -29,8 +29,12 @@
 {% for link, key in (("", "home"), ("ask", "ask"), ("law", "law"), ("how-it-works", "how"), ("scores", "scores")) %}
 <a href="{{ base }}/{{ link }}"{% if name == key %} aria-current="page"{% endif %}>{{ w["n_" ~ key] }}</a>
 {% endfor %}
-<a class="lang" href="{{ other if name != 'missing' else ('/' if ar else '/ar') }}" lang="{{ 'en' if ar else 'ar' }}">{{ w.other }}</a>
 </nav>
+{% set there = other if name != "missing" else ("/" if ar else "/ar") %}
+<div class="switch" dir="ltr">
+<a {% if ar %}href="{{ there }}"{% else %}aria-current="true"{% endif %} lang="en">EN</a>
+<a {% if ar %}aria-current="true"{% else %}href="{{ there }}"{% endif %} lang="ar" aria-label="العربية">عربي</a>
+</div>
 </header>
 <main id="main">
 {% block main %}{% endblock %}

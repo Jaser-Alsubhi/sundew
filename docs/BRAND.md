@@ -8,15 +8,13 @@ On the front page the mark becomes the result, with one hair for each requiremen
 
 | Colour | Hex | Use |
 |---|---|---|
-| Night | `#131112` | Background, nearly black and neutral |
-| Peat | `#1F1C1D` | Cards |
-| Bog | `#3A0F22` | The plant's panel and broken promises, nowhere else |
+| Bog | `#210A14` | Background |
+| Night | `#15050C` | Cards, fields, footer. Darker than the background, never a second purple |
+| Wine | `#571532` | Broken promises only |
 | Leaf | `#C5DC5C` | Main actions, covered, the law's words |
 | Dew | `#FF4F74` | Gaps and broken promises only |
 | Amber | `#FFB872` | Vague |
-| Petal | `#F7F2EF` | Text |
-
-Burgundy was once the whole background. Everything then looked the same, so now it only marks what matters.
+| Petal | `#FBF3EC` | Text |
 
 **Type.** Bricolage Grotesque for headings, IBM Plex Sans and IBM Plex Sans Arabic for text. All served from the site itself.
 
