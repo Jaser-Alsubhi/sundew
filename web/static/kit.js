@@ -15,7 +15,10 @@ function quote(label, text, cls) {
   return box;
 }
 async function post(path, body) {
-  const reply = await fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  const send = () => fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  let reply = await send();
+  // While the site is being updated the host answers for it with a page of its own. Wait a moment and ask again.
+  for (let n = 0; n < 3 && reply.status >= 502 && !/json/.test(reply.headers.get("content-type") || ""); n++) { await new Promise((go) => setTimeout(go, 4000)); reply = await send(); }
   const data = await reply.json().catch(() => ({}));
   if (!reply.ok) throw new Error(reply.status === 429 && /today/.test(data.detail) ? t("You have reached today's limit. Come back tomorrow.", "بلغت حد اليوم. عد غداً.") : reply.status === 429 ? t("That was a lot at once. Wait a minute.", "طلبات كثيرة دفعة واحدة. انتظر دقيقة.") : /free AI for today/.test(data.detail) ? t(data.detail, "استهلك Sundew حصة اليوم من الذكاء الاصطناعي المجاني. يعود قبل الساعة 11 صباحاً بتوقيت الرياض، والأدوات التي لا تحتاج إليه تعمل الآن.") : /overloaded/.test(data.detail) ? t(data.detail, "الذكاء الاصطناعي مزدحم الآن. حاول بعد دقيقة.") : typeof data.detail === "string" ? data.detail : t("Something went wrong. Try again.", "حدث خطأ. حاول مرة أخرى."));
   return data;
