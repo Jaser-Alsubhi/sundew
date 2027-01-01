@@ -38,6 +38,13 @@ def test_quotes_may_differ_in_layout_but_not_in_words():
     assert not quoted("deliver many orders", POLICY) and not quoted("", POLICY) and not quoted("answer request", POLICY)
 
 
+def test_quotes_from_an_untidy_pdf():
+    text = "The Ministry stores it for the peri od set by law.\nOther words here.\nThen it destroys all of the data."
+    assert quoted("The Ministry stores it for the period set by law", text)
+    assert quoted("The Ministry stores it ... Then it destroys all", text)
+    assert not quoted("The Ministry stores it ... and sells all the data", text) and not quoted("the ... all", text)
+
+
 def test_the_second_reader_works_in_both_directions():
     first = json.dumps([{"id": "purpose", "status": "met", "evidence": "deliver orders"},
                         {"id": "data", "status": "met", "evidence": "your name"},
@@ -79,6 +86,8 @@ def test_written_rules_know_limits_and_refusals():
     assert ids("نرد على طلبك خلال 60 يوماً") == ["slow-reply"]
     assert ids("We may sell your data.") == ["sale"] and not ids("We never sell your data.")
     assert ids("We never delete your data.") == ["forever"]
+    assert ids("We keep a copy of your passport.") == ["id-copy"]
+    assert not ids("Data we collect: source of income; copy of the passport; fund name.")
     assert not ids("We report a harmful breach within 72 hours.")
 
 
