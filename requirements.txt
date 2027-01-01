@@ -2,10 +2,10 @@ fastapi==0.170.9
 starlette==1.11.2
 uvicorn==0.58.0
 jinja2==3.1.6
-numpy==2.2.1
+numpy==2.6.0
 httpx==0.29.0
 pypdf==7.4.2
 pytest==9.2.0
-psycopg[binary]==3.2.13
+psycopg[binary]==3.3.11
 cryptography==51.0.1
 segno==1.6.6
