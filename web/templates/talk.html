@@ -1,8 +1,14 @@
 {% extends "base.html" %}{% block title %}{{ "تحدث معه" if ar else "Talk to it" }} | Sundew{% endblock %}
-{% block main %}<section class="page">
-<h1>{{ "تحدث فقط" if ar else "Just talk" }}</h1>
-<p class="lead" id="lead">{{ "اضغط مرة واسأل بصوتك، بالعربية أو الإنجليزية. يجيبك بصوته ويريك المادة." if ar else "Press once and ask out loud, in Arabic or English. It answers out loud, and shows you the article." }}</p>
-<div class="voice"><button type="button" id="orb" aria-pressed="false"><img src="/static/logo.svg" alt=""><span id="orbSay">{{ "اضغط واسأل" if ar else "Press and ask" }}</span></button><p class="bigsay" id="heard" aria-live="polite"></p><p class="answer" id="answer" aria-live="polite"></p><div id="sources" class="narrow"></div><p class="under" id="after" hidden><button type="button" class="line" id="hush">{{ "توقف عن الكلام" if ar else "Stop talking" }}</button></p><p class="say" id="say" role="status"></p></div>
-<p class="quiet">{{ "يحوّل متصفحك صوتك إلى كلمات، وقد يستخدم خدمة الشركة المصنعة لذلك. لا يصلنا إلا الكلمات ولا نحتفظ بشيء." if ar else "Your browser turns your voice into words, and may use its maker's service for it. We get the words only, and keep nothing." }}</p><p class="quiet">{{ w.legal }}</p>
-</section>{% endblock %}
+{% block main %}<section class="t-page" id="talk" data-state="rest">
+<div class="t-stage">
+<button type="button" id="orb" aria-pressed="false" aria-describedby="orbSay"><i></i><i></i><i></i><svg viewBox="-12 -12 124 124" aria-hidden="true"><defs><linearGradient id="petal" x1="0" y1="1" x2="0" y2="0"><stop offset=".45" stop-color="#c5dc5c"/><stop offset=".82" stop-color="#ff4f74"/></linearGradient></defs><g fill="url(#petal)" id="petals">{{ mark | safe }}</g></svg></button>
+<h1 id="orbSay" aria-live="polite">{{ "اضغط واسأل" if ar else "Press and ask" }}</h1>
+<p class="lead" id="lead">{{ "اسأل بصوتك كما تسأل صديقاً. تسمع الجواب وترى المادة." if ar else "Ask out loud, the way you would ask a friend. Hear the answer and see the article." }}</p>
+<div class="t-tries" id="tries">{% for q in (("كم يوماً إجازة الزواج؟", "هل يحق لهم خصم راتبي إذا تأخرت؟", "ما معنى المادة 77؟") if ar else ("How many days off do I get for my wedding?", "Can they cut my pay for being late?", "What does Article 77 mean?")) %}<button type="button" data-try="{{ q }}">{{ q }}</button>{% endfor %}</div>
+<button type="button" class="line" id="hush" hidden>{{ "توقف عن الكلام" if ar else "Stop talking" }}</button>
+<p class="t-note" id="say" role="status" hidden></p>
+</div>
+<ol class="talklog" id="said" aria-live="polite"></ol>
+</section>
+<p class="quiet talkfoot">{{ "يحوّل متصفحك صوتك إلى كلمات، وقد يستخدم خدمة الشركة المصنعة لذلك. لا يصلنا إلا الكلمات ولا نحتفظ بشيء." if ar else "Your browser turns your voice into words, and may use its maker's service for it. We get the words only, and keep nothing." }} {{ w.legal }}</p>{% endblock %}
 {% block script %}{% for f in ("kit.js", "reader.js", "desk.js", "talk.js", ) %}<script src="/static/{{ f }}" defer></script>{% endfor %}{% endblock %}
