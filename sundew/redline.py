@@ -20,6 +20,8 @@ def mark(data: bytes, changes: list[tuple[str, str]]) -> tuple[bytes, int]:
     """Replace sentences as tracked changes. Returns the file and how many sentences were found in it."""
     try:
         box = zipfile.ZipFile(io.BytesIO(data))
+        if sum(item.file_size for item in box.infolist()) > LARGEST * 20:  # a small file can unpack into a huge one
+            raise Unreadable("That file is too large.")
         with box.open("word/document.xml") as body:
             xml = body.read(LARGEST * 4 + 1)
     except (zipfile.BadZipFile, KeyError):

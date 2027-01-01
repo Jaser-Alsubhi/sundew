@@ -36,17 +36,18 @@ from sundew.search import Index, pack, saved_vectors
 from sundew.site import compare, visit
 from sundew.translate import translate
 from sundew.versus import versus
-from web import accounts, brand, mcp
+from web import accounts, brand, mcp, visitor
 from web.words import WORDS
 
 HERE = Path(__file__).parent
 SITE = os.environ.get("RENDER_EXTERNAL_URL", "http://localhost:8000")
 MAX_FILE = 5_000_000
-PER_MINUTE = 10
+PER_MINUTE, PER_DAY = 10, 200
 PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "changes": "changes", "app": "app", "data-map": "datamap", "risk": "risk", "watchlist": "watchlist", "end-of-service": "reward", "deadlines": "deadlines", "what-now": "whatnow", "contract": "contract", "compare": "compare", "start-a-business": "business", "laws": "laws", "translate": "translate", "case": "case", "pay": "pay", "inheritance": "inheritance", "zakat": "zakat", "court": "court", "rent": "rent", "agreement": "agreement", "flight": "flight", "account": "account", "maintenance": "maintenance", "how-it-works": "how", "scores": "scores",
          "about": "about", "privacy": "privacy", "terms": "terms"}
 log = logging.getLogger("uvicorn.error")
 _recent = defaultdict(list)
+_today: dict = {}
 faults: deque = deque(maxlen=100)  # what broke lately: when, where and the kind of error, never what a visitor wrote
 _building = threading.Lock()
 _ready: dict = {}
@@ -103,14 +104,21 @@ def prepare() -> None:
 
 
 def limit(request: Request) -> None:
-    """Ten checks a minute each. The host puts a proxy in front, so the visitor is the first forwarded address."""
-    who = request.headers.get("x-forwarded-for", request.client.host).split(",")[0].strip()
+    """Ten checks a minute and two hundred a day each, so that one visitor cannot use up the AI for everyone."""
+    who = visitor.address(request)
     now = time.time()
+    today = int(now // 86400)
+    if _today.get("day") != today:
+        _today.clear()
+        _today["day"] = today
+    if _today.get(who, 0) >= PER_DAY:
+        raise HTTPException(429, "You have reached today's limit. Come back tomorrow.")
     for key in [k for k, times in _recent.items() if now - times[-1] > 60]:
         del _recent[key]
     if len([t for t in _recent[who] if now - t < 60]) >= PER_MINUTE:
         raise HTTPException(429, "Too many requests. Wait a minute.")
     _recent[who] = [t for t in _recent[who] if now - t < 60] + [now]
+    _today[who] = _today.get(who, 0) + 1
 
 
 # Pages
@@ -233,7 +241,27 @@ async def headers(request: Request, call_next):
         reply.headers["Cache-Control"] = "no-store"
     if request.url.path.startswith("/static/fonts"):
         reply.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+    if request.url.path in ("/word", "/ar/word"):  # Word on the web shows the panel in a frame, and Microsoft's own script runs in it
+        del reply.headers["X-Frame-Options"], reply.headers["Cross-Origin-Opener-Policy"]
+        reply.headers["Content-Security-Policy"] = (
+            "default-src 'self'; script-src 'self' https://appsforoffice.microsoft.com; connect-src 'self' https://appsforoffice.microsoft.com; "
+            "style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors https://*.officeapps.live.com "
+            "https://*.office.com https://*.microsoft365.com https://*.cloud.microsoft https://*.sharepoint.com https://*.live.com")
     return reply
+
+
+@app.get("/word", include_in_schema=False)
+@app.get("/ar/word", include_in_schema=False)
+def word_panel(request: Request):
+    """The panel that opens inside Microsoft Word."""
+    return page(request, "word", "ar" if request.url.path.startswith("/ar") else "en", path="word")
+
+
+@app.get("/word.xml", include_in_schema=False)
+def word_manifest():
+    """The small file that tells Word where the panel lives."""
+    made = templates.env.get_template("word.xml").render(site=SITE)
+    return Response(made, media_type="application/xml", headers={"Content-Disposition": 'attachment; filename="sundew-word.xml"'})
 
 
 @app.get("/manifest.webmanifest", include_in_schema=False)
