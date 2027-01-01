@@ -27,6 +27,7 @@ from sundew.audit import audit, requirements
 from sundew.brief import brief
 from sundew.case import case
 from sundew.claim import judge, twins
+from sundew import desk
 from sundew.court import draft
 from sundew.corpus import DATA, load, sources
 from sundew import past as wordings
@@ -45,7 +46,7 @@ HERE = Path(__file__).parent
 SITE = os.environ.get("RENDER_EXTERNAL_URL", "http://localhost:8000")
 MAX_FILE = 5_000_000
 PER_MINUTE, PER_DAY = 10, 200
-PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "changes": "changes", "app": "app", "data-map": "datamap", "risk": "risk", "watchlist": "watchlist", "end-of-service": "reward", "deadlines": "deadlines", "what-now": "whatnow", "contract": "contract", "compare": "compare", "start-a-business": "business", "laws": "laws", "time-machine": "history", "map": "map", "my-job": "myjob", "is-it-true": "istrue", "two-languages": "twins", "prove-us-wrong": "prove", "sign": "sign", "company-check": "checkup", "should-i-sue": "sue", "two-offers": "twojobs", "translate": "translate", "case": "case", "pay": "pay", "inheritance": "inheritance", "zakat": "zakat", "court": "court", "rent": "rent", "fines": "fines", "agreement": "agreement", "flight": "flight", "account": "account", "maintenance": "maintenance", "how-it-works": "how", "scores": "scores",
+PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "changes": "changes", "app": "app", "data-map": "datamap", "risk": "risk", "watchlist": "watchlist", "end-of-service": "reward", "deadlines": "deadlines", "what-now": "whatnow", "contract": "contract", "compare": "compare", "start-a-business": "business", "laws": "laws", "time-machine": "history", "map": "map", "my-job": "myjob", "solve": "solve", "what-if": "whatif", "whats-missing": "gaps", "clause": "clause", "chat-proof": "proof", "scam": "scam", "practise": "practise", "talk": "talk", "handbook": "handbook", "many": "many", "affects-me": "affects", "is-it-true": "istrue", "two-languages": "twins", "prove-us-wrong": "prove", "sign": "sign", "company-check": "checkup", "should-i-sue": "sue", "two-offers": "twojobs", "translate": "translate", "case": "case", "pay": "pay", "inheritance": "inheritance", "zakat": "zakat", "court": "court", "rent": "rent", "fines": "fines", "agreement": "agreement", "flight": "flight", "account": "account", "maintenance": "maintenance", "how-it-works": "how", "scores": "scores",
          "about": "about", "privacy": "privacy", "terms": "terms"}
 log = logging.getLogger("uvicorn.error")
 SPENT = "Sundew has used up its free AI for today. It is back by 11 in the morning, Riyadh time. The tools that need no AI still work."
@@ -171,7 +172,7 @@ def _data(name: str) -> dict:
     if name == "prove":
         asked = json.loads((DATA / "library" / "questions.json").read_text(encoding="utf-8"))
         return {"caught": json.loads((DATA / "caught.json").read_text(encoding="utf-8")), "questions": asked, "exam": {**json.loads((DATA / "library" / "exam.json").read_text(encoding="utf-8")), "of": len(asked), "law": sum(bool(q["law"]) for q in asked)}}
-    return {name: json.loads(path.read_text(encoding="utf-8"))} if name in ("deadlines", "whatnow", "fines", "checkup") else {"offers": json.loads((DATA / "offers.json").read_text(encoding="utf-8"))} if name == "start" else {"moments": json.loads((DATA / "moments.json").read_text(encoding="utf-8"))} if name == "history" else {}
+    return {name: json.loads(path.read_text(encoding="utf-8"))} if name in ("deadlines", "whatnow", "fines", "checkup", "affects") else {"offers": json.loads((DATA / "offers.json").read_text(encoding="utf-8"))} if name == "start" else {"moments": json.loads((DATA / "moments.json").read_text(encoding="utf-8"))} if name == "history" else {}
 
 
 def page(request: Request, name: str, language: str, status: int = 200, path: str | None = None, **more):
@@ -183,7 +184,7 @@ def page(request: Request, name: str, language: str, status: int = 200, path: st
             "mark": brand.mark(), "laws": articles() if name in ("law", "how", "home") else [],
             "needs": requirements(), "scores": scores() if name in ("scores", "home", "how") else {},
             "samples": [{"id": s["id"], "name": s["name_ar" if language == "ar" else "name"], "text": s["text"]} for s in samples()],
-            "ai": llm.available(), "accounts": accounts.letters() or accounts.google(), "google": accounts.google(), "letters": accounts.letters(), "signed": accounts.HINT in request.cookies, "library": bool(library.shown().laws), "industries": fields(), "every": library.shown().laws if name == "laws" else [], "amended": wordings.shelf(library.shown().laws) if name == "history" else [], "numbers_all": len(library.shown().laws), "numbers": numbers() if name == "start" else {}, **_data(name), **more}
+            "ai": llm.available(), "accounts": accounts.letters() or accounts.google(), "google": accounts.google(), "letters": accounts.letters(), "signed": accounts.HINT in request.cookies, "library": bool(library.shown().laws), "industries": fields(), "every": library.shown().laws if name == "laws" else [], "every_law": {law["title"].strip(): law["id"] for law in library.shown().laws} if name == "affects" else {}, "amended": wordings.shelf(library.shown().laws) if name == "history" else [], "numbers_all": len(library.shown().laws), "numbers": numbers() if name == "start" else {}, **_data(name), **more}
     return templates.TemplateResponse(request, f"{name}.html", data, status_code=status)
 
 
@@ -634,6 +635,106 @@ def two_languages(what: Twins, request: Request):
     return twins(what.first, what.second, busy_ask(), what.language)
 
 
+TONGUE = Field("", pattern="^(en|ar|)$")
+
+
+class Story(BaseModel):
+    text: str = Field(min_length=20, max_length=20_000)
+    language: str = TONGUE
+
+
+class OwnPaper(BaseModel):
+    text: str = Field(min_length=40, max_length=60_000)
+    question: str = Field(min_length=3, max_length=500)
+    kind: str = Field("contract", pattern="^(contract|staff handbook)$")
+    language: str = TONGUE
+
+
+class Paperwork(BaseModel):
+    text: str = Field(min_length=40, max_length=60_000)
+    language: str = TONGUE
+
+
+class Wish(BaseModel):
+    text: str = Field(min_length=8, max_length=2_000)
+    kind: str = Field("contract", max_length=80)
+    language: str = TONGUE
+
+
+class Talk(BaseModel):
+    text: str = Field(min_length=20, max_length=600_000)
+    about: str = Field("", max_length=800)
+    language: str = TONGUE
+
+
+class Message(BaseModel):
+    role: str = Field(pattern="^(user|sundew)$")
+    text: str = Field(min_length=1, max_length=20_000)
+
+
+class Practice(BaseModel):
+    scene: str = Field(pattern=f"^({'|'.join(desk.SCENES)})$")
+    messages: list[Message] = Field([], max_length=40)
+    done: bool = False
+    language: str = TONGUE
+
+
+def shelves():
+    laws = library.load()
+    if not laws.laws:
+        raise HTTPException(503, "The wider laws are not loaded yet.")
+    return laws
+
+
+@app.post("/api/solve")
+def solve(what: Story, request: Request):
+    """A plan for someone's problem: where they stand, what the law gives them, and what to do in order."""
+    limit(request)
+    return desk.solve(what.text, shelves(), busy_ask(), what.language)
+
+
+@app.post("/api/paper")
+def own_paper(what: OwnPaper, request: Request):
+    """A question about one's own contract or handbook, answered from its words and held against the law."""
+    limit(request)
+    return desk.paper(what.text, what.question, shelves(), busy_ask(), what.language, what.kind)
+
+
+@app.post("/api/gaps")
+def missing(what: Paperwork, request: Request):
+    """What a contract does not say and should."""
+    limit(request)
+    return desk.gaps(what.text, shelves(), busy_ask(), what.language)
+
+
+@app.post("/api/clause")
+def one_clause(what: Wish, request: Request):
+    """One clause in Arabic and English, on the lawful side of what was asked."""
+    limit(request)
+    return desk.clause(what.text, what.kind, shelves(), busy_ask(), what.language)
+
+
+@app.post("/api/proof")
+def chat_proof(what: Talk, request: Request):
+    """The messages of a chat that matter in a dispute, each exactly as it was sent."""
+    limit(request)
+    return desk.proof(what.text, what.about, busy_ask(), what.language)
+
+
+@app.post("/api/scam")
+def scam_signs(what: Story, request: Request):
+    """Warning signs in a message, an offer or a link."""
+    limit(request)
+    return desk.scam(what.text, busy_ask(), what.language)
+
+
+@app.post("/api/practise")
+def practise(what: Practice, request: Request):
+    """A hard talk, practised with an actor, and then an honest word on how it went."""
+    limit(request)
+    return desk.practise(what.scene, [m.model_dump() for m in what.messages], what.done, shelves(), busy_ask(), what.language)
+
+
 @app.post("/api/library/start")
 def venture(what: Venture, request: Request):
     """The legal steps to open a business, each answered from the law."""
@@ -642,11 +743,6 @@ def venture(what: Venture, request: Request):
     if not laws.laws:
         raise HTTPException(503, "The wider laws are not loaded yet.")
     return {"steps": library.start(what.kind, what.foreign, laws, busy_ask())}
-
-
-class Message(BaseModel):
-    role: str = Field(pattern="^(user|sundew)$")
-    text: str = Field(min_length=1, max_length=20_000)
 
 
 class Chat(BaseModel):
