@@ -9,6 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
+      GH_TOKEN: ${{ github.token }}
       LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
     steps:
       - uses: actions/checkout@v7
@@ -23,7 +24,5 @@ jobs:
           restore-keys: duel-
       - run: python -m sundew.duel || [ $? -eq 4 ]
       - run: |
-          git config user.name "Jaser Alsubhi"
-          git config user.email "145990967+Jaser-Alsubhi@users.noreply.github.com"
           git add data/duel.json
-          git diff --cached --quiet || { git commit -m "test: Sundew against a normal chatbot" && git pull --rebase && git push; }
+          python .github/commit.py "test: Sundew against a normal chatbot"
