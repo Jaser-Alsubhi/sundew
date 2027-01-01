@@ -31,7 +31,18 @@ names.forEach((name, i) => { name.onclick = () => names.forEach((other, n) => { 
 
 // On a phone one group of tools shows at a time.
 const groups = document.querySelector(".groups"), picks = [...document.querySelectorAll(".pickgroup button")];
-const showGroup = (id) => { groups.dataset.show = id; picks.forEach((b) => b.setAttribute("aria-pressed", b.dataset.group === id)); };
+const pill = document.createElement("i");
+pill.className = "pill";
+picks[0].parentElement.prepend(pill);
+picks[0].parentElement.classList.add("slides");
+function slide() {
+  const on = picks.find((b) => b.getAttribute("aria-pressed") === "true");
+  pill.style.width = `${on.offsetWidth}px`;
+  pill.style.transform = `translateX(${on.offsetLeft}px)`;
+}
+const showGroup = (id) => { groups.dataset.show = id; picks.forEach((b) => b.setAttribute("aria-pressed", b.dataset.group === id)); slide(); };
+new ResizeObserver(slide).observe(picks[0].parentElement);
+document.fonts.ready.then(() => { slide(); requestAnimationFrame(() => pill.classList.add("go")); });
 picks.forEach((b) => { b.onclick = () => showGroup(b.dataset.group); });
 function follow() {
   const button = picks.find((b) => b.dataset.group === location.hash.slice(1));

@@ -163,7 +163,8 @@ def numbers() -> dict:
     laws = library.shown()
     tools = [p for p, n in PAGES.items() if n not in ("start", "how", "scores", "about", "privacy", "terms", "account", "anywhere", "law", "laws", "prove", "study") and (laws.laws or n not in ("business", "history"))]
     clauses = sum(len(law["articles"]) for law in laws.laws) if laws.laws else len(load())
-    return {"tools": len(tools), "laws": len(laws.laws) or 3, "clauses": clauses}
+    test = json.loads((DATA / "duel.json").read_text(encoding="utf-8"))
+    return {"tools": len(tools), "laws": len(laws.laws) or 3, "clauses": clauses, "exact": round(100 * test["rows"]["Sundew"]["right with the article"] / test["questions"])}
 
 
 def _data(name: str) -> dict:
@@ -213,6 +214,13 @@ def industry(field: str, request: Request):
     if not found:
         raise HTTPException(404)
     return page(request, "industry", "ar" if request.url.path.startswith("/ar/") else "en", path=f"industry/{field}", field=found)
+
+
+@app.get("/ahead", include_in_schema=False)
+def ahead():
+    """Tells the browser to fetch a page when the pointer rests on its link, so the click feels instant."""
+    links = {"and": [{"href_matches": "/*"}, {"not": {"href_matches": ["/api/*", "/static/*", "/account*", "/ar/account*"]}}]}
+    return Response(json.dumps({"prefetch": [{"where": links, "eagerness": "moderate"}]}), media_type="application/speculationrules+json", headers={"Cache-Control": "public, max-age=86400"})
 
 
 @app.get("/map", include_in_schema=False)
@@ -267,6 +275,8 @@ async def headers(request: Request, call_next):
     reply.headers["X-Frame-Options"] = "DENY"
     if not request.url.path.startswith("/api/docs"):
         reply.headers["Content-Security-Policy"] = "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    if reply.headers.get("content-type", "").startswith("text/html"):
+        reply.headers["Speculation-Rules"] = '"/ahead"'
     reply.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
     reply.headers["Permissions-Policy"] = "camera=(), geolocation=(), payment=(), usb=(), microphone=(self)"
     reply.headers["Cross-Origin-Opener-Policy"] = "same-origin"
