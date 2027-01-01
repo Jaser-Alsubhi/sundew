@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}{{ field.ar if ar else field.en }} | Sundew{% endblock %}
+{% block main %}<section class="page">
+<h1>{{ field.ar if ar else field.en }}</h1>
+<p class="lead">{% if ar %}{{ field.laws | length }} من الأنظمة واللوائح. اسأل بكلماتك، أو افتح النظام نفسه.{% else %}{{ field.laws | length }} laws and regulations. Ask in your own words, or open the law itself.{% endif %}</p>
+<h2>{{ "اسأل" if ar else "Ask about it" }}</h2>
+<ul class="asks">{% for q in (field.ask_ar if ar else field.ask) %}<li><button type="button" data-ask="{{ q }}">{{ q }}</button></li>{% endfor %}</ul>
+<h2>{{ "الأنظمة" if ar else "The laws" }}</h2>
+<ul class="shelf">{% for law in field.laws %}<li><a href="{{ base }}/laws/{{ law.id }}" lang="ar" dir="rtl">{{ law.title }}</a></li>{% endfor %}</ul>
+<p class="quiet">{% if ar %}المصدر: هيئة الخبراء بمجلس الوزراء. لا تشمل كل قواعد الوزارات والهيئات.{% else %}Source: the Bureau of Experts at the Council of Ministers, in Arabic. Ministry and authority rules are not all included.{% endif %}</p>
+</section>{% endblock %}

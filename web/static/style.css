@@ -313,6 +313,23 @@ legend { font-weight: 600; padding: 0; margin-bottom: .5rem; }
 .brief .bad { border-color: var(--dew); }
 .brief .good { border-color: var(--leaf); }
 
+#laws .jobs span { display: none; }
+#laws .jobs a { padding: .62rem 0; }
+.asks { list-style: none; margin: 0 0 3rem; padding: 0; display: flex; flex-wrap: wrap; gap: .7rem; }
+.asks button { background: var(--panel); color: var(--text); border: 1px solid var(--edge); border-radius: 12px; padding: .9rem 1.2rem; font-weight: 400; text-align: start; }
+.asks button:hover { border-color: var(--leaf); }
+.shelf { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 3rem; }
+.shelf li { break-inside: avoid; border-bottom: 1px solid var(--edge); }
+.shelf a { display: block; padding: .8rem 0; text-decoration: none; font-size: 1.08rem; }
+.shelf a:hover { color: var(--leaf); }
+.lawtext { max-width: 48rem; }
+.lawtext h2 { font-size: 1.35rem; margin: 2.6rem 0 .4rem; }
+.lawtext article { border-bottom: 1px solid var(--edge); padding: 1.1rem 0; scroll-margin-top: 1rem; }
+.lawtext h3 { font: 600 1.1rem/1.4 var(--body); margin: 0 0 .4rem; }
+.lawtext p { white-space: pre-line; margin: 0; }
+.lawtext .change { border-inline-start: 4px solid var(--amber); padding-inline-start: 1rem; margin-bottom: .8rem; }
+.lawtext .was { color: var(--soft); }
+
 /* Ask Sundew */
 .bubble { position: fixed; inset-inline-end: 1.5rem; bottom: 1.5rem; z-index: 8; display: flex; align-items: center; gap: .6rem; background: var(--text); color: var(--ground); border: 0; border-radius: 999px; padding: .5rem 1.3rem .5rem .55rem; box-shadow: 0 6px 24px rgba(0, 0, 0, .5); }
 [dir="rtl"] .bubble { padding: .5rem .55rem .5rem 1.3rem; }
@@ -348,6 +365,7 @@ legend { font-weight: 600; padding: 0; margin-bottom: .5rem; }
   .start { grid-template-columns: minmax(0, 1fr); padding-top: .8rem; }
   .start img { display: none; }
   .groups { grid-template-columns: minmax(0, 1fr); gap: 2.4rem; margin-top: 2.6rem; }
+  .shelf { columns: 1; }
 }
 @media (max-width: 40rem) {
   .main.big { display: block; text-align: center; }

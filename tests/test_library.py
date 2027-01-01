@@ -42,3 +42,19 @@ def test_a_contract_is_checked_and_invented_law_is_dropped():
         return json.dumps([real, {**real, "law_quote": "لا يوجد هذا النص"}, {"sentence": 2, "kind": "care", "title": "t", "why": "w"}, {"sentence": 99, "kind": "care"}], ensure_ascii=False)
     points = review("يعمل العامل اثنتي عشرة ساعة يومياً.\nيلتزم العامل بالسرية بعد انتهاء العقد.", LIB, ask)["points"]
     assert [p["kind"] for p in points] == ["breaks", "care"] and points[0]["article"] == "المادة الثامنة والتسعون"
+
+
+def test_fields_and_law_pages(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from web import app as site
+    from sundew.library import industries
+    assert {f["id"] for f in industries(LIB)} == {"work", "transport"}
+    monkeypatch.setattr(site.library, "load", lambda: LIB)
+    site.fields.cache_clear()
+    with TestClient(site.app) as client:
+        assert "نظام العمل" in client.get("/industry/work").text and "My job contract" in client.get("/").text
+        assert client.get("/industry/health").status_code == 404
+        text = client.get("/ar/laws/w").text
+        assert text.index("مائة وثمانين") < text.index("تسعين يوماً")
+    site.fields.cache_clear()
