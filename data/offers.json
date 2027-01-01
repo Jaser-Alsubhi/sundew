@@ -1,0 +1,378 @@
+[
+ {
+  "id": "contract-check",
+  "link": "/check",
+  "name": "Contract check",
+  "name_ar": "فحص العقود",
+  "say": "Every sentence of your contract, held up against the law.",
+  "say_ar": "كل جملة في عقدك أمام نص النظام.",
+  "points": [
+   "What breaks the law, with the article",
+   "What is legal but could cost you",
+   "Your own file back, with the fixes marked"
+  ],
+  "points_ar": [
+   "ما يخالف النظام مع المادة",
+   "ما هو نظامي لكنه قد يكلفك",
+   "ملفك نفسه وعليه التعديلات"
+  ],
+  "go": "Check a contract",
+  "go_ar": "افحص عقداً",
+  "tag": "From a job contract",
+  "tag_ar": "من عقد عمل",
+  "sample": [
+   [
+    "bad",
+    "The worker works sixty hours a week."
+   ],
+   [
+    "law",
+    "Labour Law, Article 98: no more than 48 hours a week."
+   ],
+   [
+    "add",
+    "The worker works forty-eight hours a week."
+   ]
+  ],
+  "sample_ar": [
+   [
+    "bad",
+    "يعمل العامل ستين ساعة في الأسبوع."
+   ],
+   [
+    "law",
+    "نظام العمل، المادة 98: لا تزيد على 48 ساعة في الأسبوع."
+   ],
+   [
+    "add",
+    "يعمل العامل ثمانياً وأربعين ساعة في الأسبوع."
+   ]
+  ],
+  "library": true
+ },
+ {
+  "id": "compare",
+  "link": "/compare",
+  "name": "Offer against offer",
+  "name_ar": "عرض مقابل عرض",
+  "say": "Two contracts side by side, and a straight answer on which is better.",
+  "say_ar": "عقدان جنباً إلى جنب، وجواب صريح: أيهما أفضل.",
+  "points": [
+   "Pay, leave, exit and penalties, point by point",
+   "The exact words each one uses",
+   "What to ask for before you sign"
+  ],
+  "points_ar": [
+   "الراتب والإجازة والخروج والغرامات نقطة بنقطة",
+   "الكلمات نفسها في كل عرض",
+   "ما تطلبه قبل أن توقع"
+  ],
+  "go": "Compare two offers",
+  "go_ar": "قارن بين عرضين",
+  "tag": "Two job offers",
+  "tag_ar": "عرضا عمل",
+  "sample": [
+   [
+    "",
+    "First: 9,000 riyals a month, no housing."
+   ],
+   [
+    "add",
+    "Second: 7,500, plus 1,875 for housing and 700 for transport."
+   ],
+   [
+    "",
+    "The second pays 1,075 riyals more in total."
+   ]
+  ],
+  "sample_ar": [
+   [
+    "",
+    "الأول: 9,000 ريال شهرياً دون سكن."
+   ],
+   [
+    "add",
+    "الثاني: 7,500 مع 1,875 للسكن و700 للنقل."
+   ],
+   [
+    "",
+    "مجموع الثاني أعلى بـ 1,075 ريالاً."
+   ]
+  ],
+  "library": false
+ },
+ {
+  "id": "job-contract",
+  "link": "/contract",
+  "name": "Contract writer",
+  "name_ar": "كاتب العقود",
+  "say": "A fair job contract in Arabic and English, in a few minutes.",
+  "say_ar": "عقد عمل عادل بالعربية والإنجليزية في دقائق.",
+  "points": [
+   "Warns you the moment a term breaks the law",
+   "Every clause carries its article",
+   "Word, PDF or print"
+  ],
+  "points_ar": [
+   "ينبهك فور مخالفة أي بند للنظام",
+   "كل بند معه مادته",
+   "Word أو PDF أو طباعة"
+  ],
+  "go": "Write a contract",
+  "go_ar": "اكتب عقداً",
+  "tag": "While you type",
+  "tag_ar": "أثناء الكتابة",
+  "sample": [
+   [
+    "",
+    "Yearly leave: 14 days"
+   ],
+   [
+    "bad",
+    "At least 21 days a year, and 30 after five years. Article 109."
+   ]
+  ],
+  "sample_ar": [
+   [
+    "",
+    "الإجازة السنوية: 14 يوماً"
+   ],
+   [
+    "bad",
+    "لا تقل عن 21 يوماً في السنة، و30 بعد خمس سنوات. المادة 109."
+   ]
+  ],
+  "library": false
+ },
+ {
+  "id": "end-of-service",
+  "link": "/end-of-service",
+  "name": "End of service calculator",
+  "name_ar": "حاسبة نهاية الخدمة",
+  "say": "What you are owed when you leave, to the riyal.",
+  "say_ar": "ما تستحقه عند ترك العمل، بالريال.",
+  "points": [
+   "Resigned, dismissed or contract ended",
+   "Each step with its article",
+   "The date they must pay you by"
+  ],
+  "points_ar": [
+   "استقالة أو فصل أو انتهاء عقد",
+   "كل خطوة ومادتها",
+   "آخر يوم للدفع"
+  ],
+  "go": "Work mine out",
+  "go_ar": "احسب مستحقاتي",
+  "tag": "Resigned after eight years on 6,000",
+  "tag_ar": "استقالة بعد ثماني سنوات براتب 6,000",
+  "sample": [
+   [
+    "",
+    "First five years: 15,000"
+   ],
+   [
+    "",
+    "Next three: 18,000"
+   ],
+   [
+    "add",
+    "Two thirds of it: 22,000 riyals"
+   ]
+  ],
+  "sample_ar": [
+   [
+    "",
+    "أول خمس سنوات: 15,000"
+   ],
+   [
+    "",
+    "الثلاث التالية: 18,000"
+   ],
+   [
+    "add",
+    "ثلثا المجموع: 22,000 ريال"
+   ]
+  ],
+  "library": false
+ },
+ {
+  "id": "letters",
+  "link": "/rights",
+  "name": "Letters that get answers",
+  "name_ar": "خطابات لا تُهمل",
+  "say": "Late salary, refund, resignation or your data, written for you.",
+  "say_ar": "راتب متأخر أو استرداد أو استقالة أو بياناتك، مكتوبة لك.",
+  "points": [
+   "Eleven letters, in Arabic or English",
+   "The article that backs you, in every one",
+   "Copy, email or download"
+  ],
+  "points_ar": [
+   "أحد عشر خطاباً بالعربية أو الإنجليزية",
+   "المادة التي تسندك في كل خطاب",
+   "انسخ أو أرسل أو نزّل"
+  ],
+  "go": "Write a letter",
+  "go_ar": "اكتب خطاباً",
+  "tag": "Request to pay a late salary",
+  "tag_ar": "مطالبة بأجر متأخر",
+  "sample": [
+   [
+    "",
+    "My salary for November has not been paid. Please transfer it by 8 January."
+   ],
+   [
+    "law",
+    "This letter is based on Article 90 of the Labour Law."
+   ]
+  ],
+  "sample_ar": [
+   [
+    "",
+    "لم يُدفع أجري عن شهر نوفمبر. أرجو تحويله قبل 8 يناير."
+   ],
+   [
+    "law",
+    "يستند هذا الخطاب إلى المادة التسعين من نظام العمل."
+   ]
+  ],
+  "library": false
+ },
+ {
+  "id": "dispute",
+  "link": "/case",
+  "name": "Dispute in three sides",
+  "name_ar": "الخلاف من ثلاث زوايا",
+  "say": "The story, the proof behind it, and what the other side will say.",
+  "say_ar": "القصة، وما يثبتها، وما سيقوله الطرف الآخر.",
+  "points": [
+   "Every fact tied to your own papers",
+   "Strong proof told apart from mere claims",
+   "What is missing before you complain"
+  ],
+  "points_ar": [
+   "كل واقعة مربوطة بأوراقك",
+   "الدليل القوي مفصول عن مجرد القول",
+   "ما ينقصك قبل أن تشتكي"
+  ],
+  "go": "Sum up a dispute",
+  "go_ar": "لخص خلافاً",
+  "tag": "A tenant and an owner",
+  "tag_ar": "مستأجر ومؤجر",
+  "sample": [
+   [
+    "add",
+    "Strong proof: the owner wrote that he received the full rent."
+   ],
+   [
+    "bad",
+    "Missing: the bank transfer."
+   ],
+   [
+    "",
+    "They will say: it was for last year."
+   ]
+  ],
+  "sample_ar": [
+   [
+    "add",
+    "دليل قوي: كتب المؤجر أنه استلم الإيجار كاملاً."
+   ],
+   [
+    "bad",
+    "ينقصك: إيصال التحويل."
+   ],
+   [
+    "",
+    "سيقولون: كان عن السنة الماضية."
+   ]
+  ],
+  "library": false
+ },
+ {
+  "id": "translation",
+  "link": "/translate",
+  "name": "Translation that loses nothing",
+  "name_ar": "ترجمة لا تضيّع شيئاً",
+  "say": "Arabic and English, paragraph beside paragraph.",
+  "say_ar": "بين العربية والإنجليزية، فقرة أمام فقرة.",
+  "points": [
+   "Every number and date is checked",
+   "IDs, mobiles and emails are hidden from the AI",
+   "Download both languages in one file"
+  ],
+  "points_ar": [
+   "كل رقم وتاريخ يُراجع",
+   "الهويات والجوالات والبريد مخفية عن الذكاء الاصطناعي",
+   "اللغتان في ملف واحد"
+  ],
+  "go": "Translate something",
+  "go_ar": "ترجم نصاً",
+  "tag": "One clause",
+  "tag_ar": "بند واحد",
+  "sample": [
+   [
+    "",
+    "يدفع الطرف الأول 9,000 ريال خلال 30 يوماً."
+   ],
+   [
+    "add",
+    "The first party shall pay 9,000 riyals within 30 days."
+   ]
+  ],
+  "sample_ar": [
+   [
+    "",
+    "The first party shall pay 9,000 riyals within 30 days."
+   ],
+   [
+    "add",
+    "يدفع الطرف الأول 9,000 ريال خلال 30 يوماً."
+   ]
+  ],
+  "library": false
+ },
+ {
+  "id": "privacy",
+  "link": "/policy",
+  "name": "Website lie detector",
+  "name_ar": "كاشف وعود المواقع",
+  "say": "What a website does with your data, next to what it promised.",
+  "say_ar": "ما يفعله الموقع ببياناتك أمام ما وعد به.",
+  "points": [
+   "Trackers the policy never mentions",
+   "The sixteen things the law asks for",
+   "A corrected policy, ready to paste"
+  ],
+  "points_ar": [
+   "أدوات تتبع لا تذكرها السياسة",
+   "ستة عشر أمراً يطلبها النظام",
+   "سياسة مصححة جاهزة"
+  ],
+  "go": "Check a website",
+  "go_ar": "افحص موقعاً",
+  "tag": "From a shop's policy",
+  "tag_ar": "من سياسة متجر",
+  "sample": [
+   [
+    "bad",
+    "We reply to requests within 90 days."
+   ],
+   [
+    "law",
+    "Implementing Regulation, Article 3: within 30 days."
+   ]
+  ],
+  "sample_ar": [
+   [
+    "bad",
+    "نرد على الطلبات خلال 90 يوماً."
+   ],
+   [
+    "law",
+    "اللائحة التنفيذية، المادة 3: خلال 30 يوماً."
+   ]
+  ],
+  "library": false
+ }
+]

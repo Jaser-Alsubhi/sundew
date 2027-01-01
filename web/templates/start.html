@@ -11,6 +11,19 @@
 <img src="/static/logo.svg" alt="" width="300" height="300">
 </section>
 
+<dl class="tally">
+<div><dt>{% if library %}{{ "نظاماً ولائحة" if ar else "laws and regulations" }}{% else %}{{ "بنداً من نظام حماية البيانات ولائحتيه" if ar else "clauses of data protection law" }}{% endif %}</dt><dd>{{ "{:,}".format(numbers.laws if library else numbers.clauses) }}</dd></div>
+{% if library %}<div><dt>{{ "مادة تُقرأ قبل كل جواب" if ar else "articles to answer from" }}</dt><dd>{{ "{:,}".format(numbers.clauses) }}</dd></div>{% endif %}
+<div><dt>{{ "أداة في مكان واحد" if ar else "tools in one place" }}</dt><dd>{{ numbers.tools }}</dd></div>
+<div><dt>{{ "ريال، ولا حساب تفتحه" if ar else "riyals, and no account" }}</dt><dd>0</dd></div>
+<div><dt>{{ "من مستنداتك نحتفظ به" if ar else "of your documents kept" }}</dt><dd>0</dd></div>
+</dl>
+
+<section class="offers"><h2>{{ "ماذا ستأخذ معك؟" if ar else "What you walk away with" }}</h2>
+{% set shown = offers | rejectattr("library") | list if not library else offers %}{% for o in shown %}<details name="offer"{% if loop.first %} open{% endif %}><summary><h3>{{ o.name_ar if ar else o.name }}</h3><p>{{ o.say_ar if ar else o.say }}</p></summary>
+<div class="offer"><div><ul>{% for p in (o.points_ar if ar else o.points) %}<li>{{ p }}</li>{% endfor %}</ul><a class="main" href="{{ base }}{{ o.link }}">{{ o.go_ar if ar else o.go }}</a></div>
+<figure class="paper-sheet"><figcaption>{{ o.tag_ar if ar else o.tag }}</figcaption>{% for kind, line in (o.sample_ar if ar else o.sample) %}<p class="{{ kind }}" dir="auto">{{ line }}</p>{% endfor %}</figure></div></details>{% endfor %}</section>
+
 <section class="groups">
 <section id="rights"><h2>{{ w.g_rights }}</h2><ul class="jobs">
 {% if library %}
@@ -20,6 +33,8 @@
 {% endif %}
 {{ job("/what-now", "Something happened", "حدث لي شيء", "Lost your job, late pay, a bad purchase: what to do, in order", "فقدت عملك أو تأخر راتبك أو ساء شراؤك: ماذا تفعل بالترتيب") }}
 {{ job("/end-of-service", "End of service calculator", "حاسبة نهاية الخدمة", "What you are owed when you leave a job", "ما تستحقه عند ترك العمل") }}
+{{ job("/pay", "Salary and insurance", "الراتب والتأمينات", "What you really take home", "ما يصلك فعلاً") }}
+{{ job("/case", "Sum up a dispute", "لخص خلافاً", "The facts, the proof and the other side", "الوقائع والأدلة والطرف الآخر") }}
 {{ job("/compare", "Compare two contracts", "قارن بين عقدين", "Two offers, and which one is better for you", "عرضان، وأيهما أفضل لك") }}
 {{ job("/rights", "Write a letter", "اكتب خطاباً", "Resign, get paid, get a refund, get your data deleted", "استقالة أو مطالبة براتب أو استرداد مبلغ أو إتلاف بياناتك") }}
 {{ job("/deadlines", "How long do I have?", "كم بقي من الوقت؟", "Legal deadlines, saved to your calendar", "المهل النظامية محفوظة في تقويمك") }}
@@ -33,6 +48,7 @@
 {{ job("/write", "Write a privacy policy", "كتابة سياسة خصوصية", "A few questions, in Arabic or English", "أسئلة قليلة، بالعربية أو الإنجليزية") }}
 {% if library %}{{ job("/check?kind=supplier", "Check a contract", "فحص عقد", "Suppliers, services and partners", "الموردون والخدمات والشركاء") }}{% endif %}
 {% if library %}{{ job("/start-a-business", "Start a business", "ابدأ مشروعاً", "What the law asks before you open", "ما يطلبه النظام قبل الافتتاح") }}{% endif %}
+{{ job("/translate", "Legal translation", "ترجمة قانونية", "Arabic and English, every number checked", "عربي وإنجليزي، وكل رقم مُراجع") }}
 {{ job("/breach", "Our data leaked", "تسربت بياناتنا", "A 72 hour clock and both notices", "مهلة 72 ساعة والإشعاران جاهزان") }}
 {{ job("/data-map", "Map our data", "خريطة بياناتنا", "The record the law asks every company to keep", "السجل الذي يوجبه النظام على كل شركة") }}
 {{ job("/risk", "Risk assessment", "تقييم الأثر", "Find out if you need one, and write it", "اعرف إن كنت تحتاجه واكتبه") }}

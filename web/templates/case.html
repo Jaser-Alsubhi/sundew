@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}{{ "لخص خلافاً" if ar else "Sum up a dispute" }} | Sundew{% endblock %}
+{% block main %}<section class="page">
+<h1>{{ "خلافك من ثلاث زوايا" if ar else "Your dispute, from three sides" }}</h1>
+<p class="lead">{{ "ضع الرسائل والعقد والأوراق. ترى الموضوع باختصار، والدليل وراء كل واقعة، وما سيقوله الطرف الآخر." if ar else "Put in the messages, the contract and the papers. See what it comes down to, the proof behind each fact, and what the other side will say." }}</p>
+<form id="f"><label for="text">{{ "الصق كل ما لديك أو أفلت ملفاً" if ar else "Paste everything you have, or drop a file" }}</label><textarea id="text" rows="10" dir="auto"></textarea>
+<p class="under"><button class="main" id="go">{{ "لخصه" if ar else "Sum it up" }}</button><label class="file line"><input type="file" id="file" accept=".pdf,.docx,.odt,.rtf,.html,.htm,.txt,.md,image/*"><span>{{ w.file }}</span></label></p><p class="say" id="say" role="status"></p><p class="quiet">{{ w.short_privacy }}</p></form>
+<section class="result" id="out" hidden tabindex="-1" aria-live="polite"><div class="result-head"><h2>{{ "باختصار" if ar else "In short" }}</h2><div class="acts"><span id="get"></span></div></div><p class="lead" id="about"></p>
+<h2>{{ "الوقائع وأدلتها" if ar else "The facts, and what proves them" }}</h2><ol class="records narrow" id="facts"></ol>
+<div id="gapBox"><h2>{{ "ما ينقصك" if ar else "What you are missing" }}</h2><ul class="text" id="gaps"></ul></div>
+<div id="againstBox"><h2>{{ "ما سيقوله الطرف الآخر" if ar else "What the other side will say" }}</h2><ol class="records narrow" id="against"></ol></div><p class="quiet">{{ w.legal }}</p></section>
+</section>{% endblock %}
+{% block script %}<script src="/static/kit.js" defer></script><script src="/static/paper.js" defer></script><script src="/static/reader.js" defer></script><script src="/static/case.js" defer></script>{% endblock %}

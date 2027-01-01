@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}{{ "حاسبة الراتب والتأمينات" if ar else "Salary and insurance" }} | Sundew{% endblock %}
+{% block main %}<section class="page">
+<h1>{{ "كم يصلك فعلاً؟" if ar else "What do you actually take home?" }}</h1>
+<p class="lead">{{ "راتبك بعد التأمينات الاجتماعية، وما تدفعه الشركة عنك." if ar else "Your salary after social insurance, and what it really costs the company." }}</p>
+<div class="letter"><form id="f">
+{% for id, en, arabic in (("basic", "Basic pay a month", "الراتب الأساسي الشهري"), ("housing", "Housing allowance", "بدل السكن"), ("other", "Other allowances", "بدلات أخرى")) %}<label for="{{ id }}"{% if loop.first %} style="margin-top:0"{% endif %}>{{ arabic if ar else en }}</label><input id="{{ id }}" inputmode="decimal" dir="ltr" autocomplete="off">{% endfor %}
+<label for="who">{{ "من أنت؟" if ar else "Who are you?" }}</label><select id="who"><option value="old">{{ "سعودي، سُجلت في التأمينات قبل 3 يوليو 2024" if ar else "Saudi, first insured before 3 July 2024" }}</option><option value="new">{{ "سعودي، أول تسجيل لي بعدها" if ar else "Saudi, first insured after that" }}</option><option value="other">{{ "غير سعودي" if ar else "Not Saudi" }}</option></select>
+<p class="quiet">{{ "يجري الحساب في متصفحك، ولا يصلنا شيء." if ar else "Worked out in your own browser. Nothing is sent to us." }}</p></form>
+<div class="stay"><p class="quiet" id="ask">{{ "اكتب الراتب الأساسي لترى النتيجة." if ar else "Type your basic pay to see the result." }}</p><div id="out" hidden aria-live="polite"><p class="clock money" id="net"></p><ol id="steps" class="records"></ol></div></div></div>
+<p class="quiet">{{ "النسب من التأمينات الاجتماعية. تُحسب من الأساسي وبدل السكن بحد أعلى 45,000 ريال. ولا يشمل ذلك خصومات أخرى مثل الغياب أو القروض." if ar else "Rates from GOSI, the social insurance authority. They apply to basic pay and housing, up to 45,000 riyals. Other deductions, such as absence or loans, are not included." }}</p>
+</section>{% endblock %}
+{% block script %}<script src="/static/kit.js" defer></script><script src="/static/pay.calc.js" defer></script><script src="/static/pay.js" defer></script>{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}{{ "ترجمة قانونية" if ar else "Legal translation" }} | Sundew{% endblock %}
+{% block main %}<section class="page">
+<h1>{{ "ترجمة لا تضيّع رقماً" if ar else "A translation that loses nothing" }}</h1>
+<p class="lead">{{ "بين العربية والإنجليزية، فقرة أمام فقرة. ونتحقق من كل رقم وتاريخ وننبهك إن ضاع أحدها." if ar else "Arabic and English, paragraph beside paragraph. Every number and date is checked, and you are told if one went missing." }}</p>
+<form id="f"><label for="text">{{ "الصق النص أو أفلت ملفاً" if ar else "Paste the text, or drop a file" }}</label><textarea id="text" rows="9" dir="auto" maxlength="20000"></textarea>
+<p class="under"><button class="main" id="go">{{ "ترجم" if ar else "Translate it" }}</button><label class="file line"><input type="file" id="file" accept=".pdf,.docx,.odt,.rtf,.html,.htm,.txt,.md,image/*"><span>{{ w.file }}</span></label></p><p class="say" id="say" role="status"></p><p class="quiet">{{ "لا نحفظ نصك. ونخفي أرقام الهوية والجوال والبريد عن الذكاء الاصطناعي ثم نعيدها إلى مكانها." if ar else "Your text is not saved. ID numbers, mobiles and emails are hidden from the AI, then put back in place." }}</p></form>
+<section class="result" id="out" hidden tabindex="-1" aria-live="polite"><div class="result-head"><h2 id="sum"></h2><div class="acts"><span id="get"></span></div></div><article class="paper-sheet" id="sheet"></article><p class="quiet">{{ "مسودة للفهم والعمل. الجهات الرسمية تطلب ترجمة من مكتب معتمد." if ar else "A working draft. Courts and government offices ask for a translation from a licensed office." }}</p></section>
+</section>{% endblock %}
+{% block script %}<script src="/static/kit.js" defer></script><script src="/static/paper.js" defer></script><script src="/static/reader.js" defer></script><script src="/static/translate.js" defer></script>{% endblock %}

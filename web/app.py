@@ -24,6 +24,7 @@ from sundew.appstore import app as app_label
 from sundew.ask import answer
 from sundew.audit import audit, requirements
 from sundew.brief import brief
+from sundew.case import case
 from sundew.corpus import DATA, load, sources
 from sundew.history import archived, changes, explain
 from sundew.page import Unreadable, picture, text_from, text_of
@@ -31,6 +32,7 @@ from sundew.redline import mark
 from sundew.safety import LIMIT
 from sundew.search import Index, pack, saved_vectors
 from sundew.site import compare, visit
+from sundew.translate import translate
 from sundew.versus import versus
 from web import brand, mcp
 from web.words import WORDS
@@ -39,7 +41,7 @@ HERE = Path(__file__).parent
 SITE = os.environ.get("RENDER_EXTERNAL_URL", "http://localhost:8000")
 MAX_FILE = 5_000_000
 PER_MINUTE = 10
-PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "changes": "changes", "app": "app", "data-map": "datamap", "risk": "risk", "watchlist": "watchlist", "end-of-service": "reward", "deadlines": "deadlines", "what-now": "whatnow", "contract": "contract", "compare": "compare", "start-a-business": "business", "how-it-works": "how", "scores": "scores",
+PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "changes": "changes", "app": "app", "data-map": "datamap", "risk": "risk", "watchlist": "watchlist", "end-of-service": "reward", "deadlines": "deadlines", "what-now": "whatnow", "contract": "contract", "compare": "compare", "start-a-business": "business", "translate": "translate", "case": "case", "pay": "pay", "how-it-works": "how", "scores": "scores",
          "about": "about", "privacy": "privacy", "terms": "terms"}
 log = logging.getLogger("uvicorn.error")
 _recent = defaultdict(list)
@@ -136,10 +138,19 @@ def samples() -> list[dict]:
     return json.loads((DATA / "samples.json").read_text(encoding="utf-8"))
 
 
+@lru_cache
+def numbers() -> dict:
+    """What the front page boasts about. Counted here, never typed in, so it cannot drift from the truth."""
+    laws = library.load()
+    tools = [p for p, n in PAGES.items() if n not in ("start", "how", "scores", "about", "privacy", "terms", "anywhere", "law") and (laws.laws or n not in ("business",))]
+    clauses = sum(len(law["articles"]) for law in laws.laws) if laws.laws else len(load())
+    return {"tools": len(tools), "laws": len(laws.laws) or 3, "clauses": clauses}
+
+
 def _data(name: str) -> dict:
     """The data file behind a page, when it has one."""
     path = DATA / f"{name}.json"
-    return {name: json.loads(path.read_text(encoding="utf-8"))} if name in ("deadlines", "whatnow") else {}
+    return {name: json.loads(path.read_text(encoding="utf-8"))} if name in ("deadlines", "whatnow") else {"offers": json.loads((DATA / "offers.json").read_text(encoding="utf-8"))} if name == "start" else {}
 
 
 def page(request: Request, name: str, language: str, status: int = 200, path: str | None = None, **more):
@@ -151,7 +162,7 @@ def page(request: Request, name: str, language: str, status: int = 200, path: st
             "mark": brand.mark(), "laws": articles() if name in ("law", "how", "home") else [],
             "needs": requirements(), "scores": scores() if name in ("scores", "home", "how") else {},
             "samples": [{"id": s["id"], "name": s["name_ar" if language == "ar" else "name"], "text": s["text"]} for s in samples()],
-            "ai": llm.available(), "library": bool(library.load().laws), "industries": fields(), **_data(name), **more}
+            "ai": llm.available(), "library": bool(library.load().laws), "industries": fields(), "numbers": numbers() if name == "start" else {}, **_data(name), **more}
     return templates.TemplateResponse(request, f"{name}.html", data, status_code=status)
 
 
@@ -467,6 +478,31 @@ def two(what: Two, request: Request):
     limit(request)
     try:
         return versus(what.first, what.second, busy_ask(), what.language)
+    except llm.Busy:
+        raise HTTPException(503, "The AI is overloaded right now. Try again in a minute.")
+
+
+class Words(BaseModel):
+    text: str = Field(min_length=2, max_length=20_000)
+    to: str = Field("", pattern="^(en|ar|)$")
+
+
+@app.post("/api/translate")
+def translation(what: Words, request: Request):
+    """Legal translation between Arabic and English, paragraph by paragraph, with lost numbers pointed out."""
+    limit(request)
+    try:
+        return translate(what.text, busy_ask(), what.to)
+    except llm.Busy:
+        raise HTTPException(503, "The AI is overloaded right now. Try again in a minute.")
+
+
+@app.post("/api/case")
+def papers(what: Brief, request: Request):
+    """A dispute in short, the proof behind each fact, and what the other side will say."""
+    limit(request)
+    try:
+        return case(what.text, busy_ask(), what.language)
     except llm.Busy:
         raise HTTPException(503, "The AI is overloaded right now. Try again in a minute.")
 

@@ -21,6 +21,9 @@ GUIDE = """Pages of the site, by address:
 /what-now: steps to take after losing a job, late pay, a bad online purchase or a data problem
 /deadlines: legal deadlines counted from a date, saved to a calendar
 /contract: write a job contract in Arabic and English, checked against the Labour Law while typing
+/pay: take-home salary after social insurance, and what an employee costs the company
+/case: sum up a dispute: the facts, the proof and what the other side will say
+/translate: legal translation between Arabic and English
 /compare: two contracts or offers side by side, and which is better
 /breach: a 72 hour clock and the notices for a data leak
 /app: compare an app's store label with its policy
