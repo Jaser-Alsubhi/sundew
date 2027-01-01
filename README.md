@@ -1,4 +1,4 @@
-<p align="center"><a href="docs/demo.mp4"><img src="docs/demo.webp" alt="Sundew reads a contract, marks five illegal lines and fixes them" width="100%"></a><br><a href="docs/demo.mp4"><b>Watch the demo</b></a> (80 seconds, with sound)</p>
+<p align="center"><a href="https://sundew.onrender.com/demo"><img src="docs/demo.webp" alt="Sundew reads a contract, marks five illegal lines and fixes them" width="100%"></a><br><a href="https://sundew.onrender.com/demo"><b>Watch the demo</b></a> (80 seconds, with sound)</p>
 
 <p align="center">
 <a href="https://github.com/Jaser-Alsubhi/sundew/actions/workflows/ci.yml"><img src="https://github.com/Jaser-Alsubhi/sundew/actions/workflows/ci.yml/badge.svg" alt="Tests"></a>
@@ -9,17 +9,20 @@
 
 **[Try it](https://sundew.onrender.com)** · [Case study](docs/CASE_STUDY.md) · [How it works](docs/HOW_IT_WORKS.md) · [Test results](docs/RESULTS.md) · [Its mistakes](https://sundew.onrender.com/prove-us-wrong)
 
-![A checked policy: the logo turns into the result](docs/result.png)
+<table><tr>
+<td width="50%"><img src="docs/contract.png" alt="A job contract with its unlawful lines marked"></td>
+<td width="50%"><img src="docs/talk.png" alt="A question asked aloud in Arabic, answered with its article"></td>
+</tr><tr><td align="center">A contract, with the traps marked</td><td align="center">A question asked aloud, in Arabic</td></tr></table>
 
 It reads 550+ laws and regulations in force, 18K+ articles, with every amendment. Nobody needs an account and no document is kept.
 
 | | |
 |---|---|
 | **Before you sign** | Contract check with a corrected copy back, Arabic against English, what if, what is missing, a clause writer, a signing room |
-| **When something happens** | A plan from your own words, is this true, scam check, chat to evidence, court papers, should I sue, deadlines, letters, practice for a hard talk |
+| **When something happens** | Talk to it out loud, a plan from your own words, is this true, scam check, chat to evidence, court papers, should I sue, deadlines, letters, practice for a hard talk |
 | **Your job** | What you have earned so far, two job offers compared, end of service, take-home pay |
 | **Running a company** | Health check, business guide, 50 contracts at once, a handbook people can ask, city fines, privacy policy tools |
-| **The laws** | A map of which laws lean on which, any law on any past date, what changed for you, the whole library |
+| **The laws** | The whole library, any law on any past date, what changed for you |
 | **Anywhere** | Word add-in, Chrome extension, phone app, AI assistants through MCP, API, command line and a [GitHub Action](action.yml) |
 
 About half of it uses no AI at all. Dates, money and deadlines are worked out by ordinary code, in the browser, and tested against cases done by hand.
@@ -93,7 +96,7 @@ make run        # http://localhost:8000
 make test       # no key needed
 ```
 
-Everything without AI works at once. For the rest, get a free [Gemini key](https://aistudio.google.com/apikey) and set it as `LLM_API_KEY`. With Docker: `docker build -t sundew . && docker run -p 8000:8000 -e LLM_API_KEY sundew`. The API is described at `/api/docs`.
+Everything without AI works at once. For the rest, get a [Gemini key](https://aistudio.google.com/apikey) and set it as `LLM_API_KEY`. With Docker: `docker build -t sundew . && docker run -p 8000:8000 -e LLM_API_KEY sundew`. The API is described at `/api/docs`.
 
 ## Limits
 
