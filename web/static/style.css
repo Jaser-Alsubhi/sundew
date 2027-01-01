@@ -852,3 +852,10 @@ blockquote ins { background: #c5dc5c; color: #210a14; text-decoration: none; bor
 .after { display: flex; flex-wrap: wrap; gap: .2rem 1rem; align-items: center; margin-top: .6rem; } .after .hear { margin: 0; } .after .hear:disabled { opacity: .7; } .thanks { color: var(--soft); font-size: .9rem; }
 .wrong { display: grid; gap: .6rem; margin-top: .7rem; } .wrong textarea { min-height: 0; padding: .7rem .8rem; } .wrong .tick { font-weight: 400; font-size: .92rem; margin: 0; } .wrong .main { justify-self: start; padding: .5rem 1.1rem; }
 .log .next { background: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; align-self: stretch; max-width: none; } .next button { background: none; color: var(--text); border: 1px solid var(--edge); border-radius: 14px; padding: .5rem .9rem; font-size: .95rem; text-align: start; } .next button:hover { border-color: var(--leaf); }
+
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.sample { margin: -.9rem 0 1.6rem; } .page .under + label, .narrow + .narrow, .under + .narrow { margin-top: 1.5rem; } .narrow > label:not(:first-child) { margin-top: 1.3rem; }
+
+.answers a { padding-block: .9rem; } article .quote { margin: 1.6rem 0; }
+.text a.line, .text a.main { text-decoration: none; } .text .answers { padding: 0; }

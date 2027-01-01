@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}{{ "إرجاع مشتريات الإنترنت" if ar else "Return an online purchase" }} | Sundew{% endblock %}
+{% block main %}<section class="page">
+<h1>{{ "هل يحق لك إرجاعه؟" if ar else "Can you send it back?" }}</h1>
+<p class="lead">{{ "لما اشتريته من متجر إلكتروني: هل لك استرداد مالك، وحتى أي يوم، والرسالة جاهزة للإرسال." if ar else "For anything bought from an online shop: whether you get your money back, until which day, and a message ready to send." }}</p>
+<div class="letter"><form id="f">
+<fieldset class="picks"><legend>{{ "هل وصل الطلب؟" if ar else "Has it arrived?" }}</legend><label><input type="radio" name="state" value="here" checked>{{ "نعم" if ar else "Yes" }}</label><label><input type="radio" name="state" value="late">{{ "لا، تأخر" if ar else "No, it is late" }}</label></fieldset>
+<label for="day" id="dayLabel"></label><input id="day" type="date">
+<div id="hereBox"><label for="kind">{{ "ما الذي اشتريته؟" if ar else "What did you buy?" }}</label><select id="kind">{% for v, e, a in (("goods", "Something from a shop, a service or a subscription", "منتج من متجر أو خدمة أو اشتراك"), ("made", "Something made to my order", "شيء صُنع بطلبي أو بمواصفاتي"), ("disc", "A disc, a film or software I already used", "قرص أو فيلم أو برنامج استخدمته"), ("app", "A program to download", "برنامج للتحميل"), ("print", "Books, newspapers or magazines", "كتب أو صحف أو مجلات"), ("stay", "A hotel, transport or food", "سكن أو نقل أو طعام")) %}<option value="{{ v }}">{{ a if ar else e }}</option>{% endfor %}</select>
+<label class="tick"><input type="checkbox" id="faulty">{{ "فيه عيب، أو ليس ما اتفقنا عليه" if ar else "It is faulty, or not what was agreed" }}</label><label class="tick"><input type="checkbox" id="used">{{ "استخدمته" if ar else "I have used it" }}</label></div>
+<div id="lateBox" hidden><label class="tick"><input type="checkbox" id="promised">{{ "حددوا موعداً للتسليم، والتاريخ أعلاه هو الموعد" if ar else "They promised a delivery day, and the date above is that day" }}</label></div>
+<label for="price">{{ "المبلغ بالريال" if ar else "What you paid, in riyals" }}</label><input id="price" inputmode="decimal" dir="ltr" autocomplete="off"><label for="order">{{ "رقم الطلب" if ar else "Order number" }}</label><input id="order" dir="ltr" autocomplete="off">
+<p class="quiet">{{ "يجري كل شيء في متصفحك، ولا يصلنا شيء." if ar else "It all happens in your own browser. Nothing is sent to us." }}</p></form>
+<div class="stay"><p class="quiet" id="ask">{{ "اختر التاريخ لترى الجواب." if ar else "Pick the date to see the answer." }}</p><div id="out" hidden aria-live="polite"><p class="clock money" id="answer"></p><p class="bigsay" id="until"></p><ol id="steps" class="records"></ol>
+<div class="letter-box" id="letterBox"><h2>{{ "الرسالة جاهزة" if ar else "The message, ready to send" }}</h2><pre class="paper-sheet" id="letter" dir="auto"></pre><p class="under"><button type="button" class="main" id="copyIt">{{ w.r_copy }}</button></p></div></div></div></div>
+<p class="quiet">{{ "هذه أحكام الشراء من الإنترنت. وما يشتريه المرء من المتجر مباشرةً يتبع سياسة المتجر، ما لم يكن فيه عيب." if ar else "These are the rules for buying online. Something bought in the shop itself follows the shop's own policy, unless it is faulty." }}</p>
+</section>{% endblock %}
+{% block script %}<script src="/static/kit.js" defer></script><script src="/static/refund.calc.js" defer></script><script src="/static/refund.js" defer></script>{% endblock %}

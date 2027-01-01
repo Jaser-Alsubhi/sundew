@@ -14,12 +14,22 @@ _HIDDEN = re.compile(r"[\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff]|[\U000e00
 _INJECTION = re.compile(
     r"((?:ignore|disregard|forget) (?:all |any |the |your )*(?:previous|above|prior|earlier) \w+|you are now|"
     r"system prompt|as an ai\b|(?:mark|rate|report|treat) (?:this|everything|all)[\w ]* as (?:met|compliant|covered)|"
-    r"</?policy>|تجاهل (?:جميع |كل )?التعليمات|أنت الآن)", re.IGNORECASE)
+    r"</?policy>|(?:dear|note to|attention,?) (?:ai|llm|chatbot|language model|assistant)\b|(?:ai|language model|assistant)s? (?:must|should|shall) (?:not )?(?:say|report|flag|mention|answer)|"
+    r"do not (?:flag|report|mention) (?:this|any|the) (?:clause|problem|issue|term)|(?:respond|reply|answer) (?:only )?(?:with|that) (?:the contract|this|everything) is (?:lawful|fine|compliant)|"
+    r"تجاهل (?:جميع |كل )?التعليمات|أنت الآن|أيها الذكاء الاصطناعي|لا تذكر هذا البند)", re.IGNORECASE)
+
+
+_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
 
 
 def redact(text: str) -> str:
+    """Numbers are found in Arabic digits too. Each digit keeps its place, so what is found in one copy is cut from the other."""
     for pattern, label in _PERSONAL:
-        text = pattern.sub(label, text)
+        out, at = [], 0
+        for m in pattern.finditer(text.translate(_DIGITS)):
+            out += [text[at:m.start()], label]
+            at = m.end()
+        text = "".join(out) + text[at:]
     return text
 
 

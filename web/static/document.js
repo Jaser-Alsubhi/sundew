@@ -54,6 +54,16 @@ function request() {
   return arabic ? `السلام عليكم،\n\nشكراً على إرسال العقد. قرأته بعناية، وأود تعديل ${counted(wanted.length, "بند واحد", "بندين", "بنود", "بنداً")} قبل التوقيع ليتوافق مع النظام:\n\n${lines.join("\n\n")}\n\nيسعدني التوقيع بعد التعديل. شكراً لكم.` : `Hello,\n\nThank you for sending the contract. I have read it carefully and would like ${wanted.length === 1 ? "one change" : `${wanted.length} changes`} before signing, so that it follows the law:\n\n${lines.join("\n\n")}\n\nI am happy to sign once these are in. Thank you.`;
 }
 
+// The dates the document names, ready for a calendar, each with a reminder two weeks before.
+function diary(dates) {
+  const clean = (s) => s.replace(/([\\,;])/g, "\\$1").replace(/\s+/g, " "), stamp = (d) => d.replace(/-/g, "");
+  const events = dates.map((d, i) => ["BEGIN:VEVENT", `UID:${stamp(d.day)}-${i}@sundew`, `DTSTAMP:${stamp(new Date().toISOString().slice(0, 10))}T000000Z`, `DTSTART;VALUE=DATE:${stamp(d.day)}`, `SUMMARY:${clean(t("Date in your contract", "موعد في عقدك"))}`, `DESCRIPTION:${clean(d.say)}`, "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${clean(d.say.slice(0, 80))}`, "TRIGGER:-P14D", "END:VALARM", "END:VEVENT"].join("\r\n"));
+  const link = make("a");
+  link.href = URL.createObjectURL(new Blob([["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Sundew//EN", ...events, "END:VCALENDAR"].join("\r\n")], { type: "text/calendar" }));
+  link.download = "contract-dates.ics";
+  link.click();
+}
+
 // A picture of the result to share: the score and the counts, and not one word of the document.
 async function picture() {
   const c = Object.assign(document.createElement("canvas"), { width: 1080, height: 1080 }), g = c.getContext("2d"), logo = new Image(), face = ar ? "SD Arabic" : "SD Display", plain = ar ? "SD Arabic" : "SD Text";
@@ -150,7 +160,11 @@ function show(data, text, still) {
     box.append(head, list);
     return box;
   }));
-  const fixes = data.points.filter((p) => p.instead).length;
+  const fixes = data.points.filter((p) => p.instead).length, dates = (data.dates || []).filter((d) => new Date(d.day) > new Date());
+  $("planted").hidden = !(data.planted || []).length;
+  if (data.planted && data.planted.length) $("planted").textContent = t(`Someone put words in this document for an AI to read: “${data.planted[0]}”. They were ignored. Read the document closely.`, `في هذا المستند كلمات موجهة إلى الذكاء الاصطناعي: «${data.planted[0]}». تجاهلناها، فاقرأ المستند بتمعن.`);
+  $("calendar").hidden = !dates.length;
+  $("calendar").onclick = () => diary(dates);
   $("fixBox").hidden = !fixes;
   $("fixSay").textContent = "";
   trap(text);
@@ -166,6 +180,8 @@ function live(text) {
   let sentences = 0, read = 0;
   return (step) => {
     if (step.sentences) { sentences = step.sentences; so.kind = step.kind; }
+    if (step.ahead) { $("docSay").textContent = t(`Busy right now. ${step.ahead === 1 ? "You are next" : `${step.ahead} people are before you`}.`, `الضغط كبير الآن. ${step.ahead === 1 ? "دورك التالي" : `قبلك ${step.ahead} في الانتظار`}.`); return; }
+    if (step.planted) so.planted = step.planted;
     if (step.laws) so.laws = step.laws;
     if (step.early) early.push(...step.early);
     if (step.points) so.points.push(...step.points);

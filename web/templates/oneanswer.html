@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}{{ one.q_ar if ar else one.q }} | Sundew{% endblock %}
+{% block main %}<article class="page text">
+<h1>{{ one.q_ar if ar else one.q }}</h1>
+<p class="lead">{{ one.a_ar if ar else one.a }}</p>
+<div class="quote"><span class="tag">{{ one.law }}، {{ label }}</span><blockquote class="law" dir="rtl" lang="ar">{{ words }}</blockquote></div>
+<p class="under"><a class="main" href="{{ base }}{{ one.tool }}">{{ tool.name_ar if ar else tool.name }}</a><a class="line" href="{{ base }}/laws/{{ law }}#a{{ place }}">{{ "اقرأ المادة في النظام" if ar else "Read the article in the law" }}</a><button type="button" class="line" data-ask="{{ one.q_ar if ar else one.q }}">{{ "اسأل عن حالتي" if ar else "Ask about my own case" }}</button></p>
+<p class="quiet">{{ "قورن هذا الجواب بنص المادة في " ~ checked_ar if ar else "This answer was held against the article on " ~ checked }}. {{ w.legal }}</p>
+<h2>{{ "أسئلة قريبة" if ar else "People also ask" }}</h2><ul class="shelf answers">{% for x in near %}<li><a href="{{ base }}/answers/{{ x.slug }}">{{ x.q_ar if ar else x.q }}</a></li>{% endfor %}</ul>
+<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": one.q_ar if ar else one.q, "acceptedAnswer": {"@type": "Answer", "text": (one.a_ar if ar else one.a) ~ " (" ~ one.law ~ "، " ~ label ~ ")"}}]} | tojson }}</script>
+</article>{% endblock %}

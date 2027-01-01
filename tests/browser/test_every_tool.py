@@ -15,7 +15,7 @@ from web.app import PAGES  # noqa: E402
 
 TEXT = ("Employment contract. The employee joins as an accountant in Riyadh on a salary of 8,000 riyals a month. The trial period is 12 months. "
         "The employee works ten hours a day, six days a week, with no overtime pay. Annual leave is 15 days. An employee who resigns gets no award.")
-ONLY_READ = {"about", "privacy", "terms", "how", "scores", "study", "anywhere", "law", "prove", "start", "demo", "account",
+ONLY_READ = {"about", "privacy", "terms", "how", "scores", "study", "anywhere", "law", "prove", "start", "demo", "account", "answers",
              "talk", "many", "leaving"}  # a microphone, files, and one that answers before it is asked
 
 
@@ -104,3 +104,20 @@ def test_every_tool_answers_when_used(site, browser, language):
         if page.faults or before == after:
             wrong[path] = page.faults[:2] or "nothing happened"
     assert not wrong, wrong
+
+
+@pytest.mark.skipif(not os.environ.get("AXE"), reason="AXE must point at axe.min.js from the axe-core package")
+@pytest.mark.parametrize("look", ["dark", "light"])
+def test_everyone_can_use_it(site, browser, look):
+    """The axe checker on every page: contrast, names for screen readers, labels, order."""
+    page = browser.new_context(viewport={"width": 1280, "height": 900}, reduced_motion="reduce", bypass_csp=True).new_page()
+    page.add_init_script(f"localStorage.setItem('look', '{look}')")
+    axe, wrong = open(os.environ["AXE"], encoding="utf-8").read(), {}
+    for language in ("", "/ar"):
+        for path in [*(p for p, name in PAGES.items() if name != "account"), "answers/trial-period"]:
+            page.goto(f"{site}{language}/{path}")
+            page.evaluate(axe)
+            found = page.evaluate("axe.run(document, {runOnly: ['wcag2a', 'wcag2aa']}).then((r) => r.violations.map((v) => `${v.id}: ${v.nodes[0].html.slice(0, 120)}`))")
+            if found:
+                wrong[f"{language}/{path}"] = found
+    assert not wrong
