@@ -18,11 +18,12 @@ OUT = DATA / "library" / "harder_scores.json"
 def main() -> int:
     laws, ask = library.load(), remembered(lambda prompt: llm.ask(prompt, tries=6))
     asked = json.loads((DATA / "library" / "harder.json").read_text(encoding="utf-8"))
+    asked += json.loads((DATA / "library" / "reported.json").read_text(encoding="utf-8"))  # mistakes visitors reported, with the right answer filled in
     fair = json.loads((DATA / "eval" / "fair.json").read_text(encoding="utf-8"))["contracts"]
     score = {"date": time.strftime("%Y-%m-%d"), "questions": {}, "missed": [], "fair contracts": {"done": 0, "clean": 0, "false alarms": []}, "finished": False}
     done = 0
     try:
-        for q in sorted(asked, key=lambda q: ("false", "dialect", "mixed").index(q["how"])):  # the riskiest first
+        for q in sorted(asked, key=lambda q: ("reported", "false", "dialect", "mixed").index(q["how"])):  # the riskiest first
             reply = library.answer(q["ask"], laws, ask)
             cited = {int(n) for group in re.findall(r"\[([\d,،\s]+)\]", reply["answer"]) for n in re.findall(r"\d+", group)}
             right = bool(re.search(q["must"], reply["answer"], re.IGNORECASE))

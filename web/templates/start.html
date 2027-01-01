@@ -72,6 +72,7 @@
 <div><h3>{{ "البيت والسفر والأسرة" if ar else "Home, travel and family" }}</h3><ul class="jobs">
 {{ job("/rent", "Can they raise my rent?", "هل يحق له رفع الإيجار؟", "The Riyadh freeze, renewals and notice", "تثبيت الرياض والتجديد والإشعار") }}
 {{ job("/refund", "Return an online purchase", "إرجاع مشتريات الإنترنت", "Seven days, the exceptions, and the message to send", "سبعة أيام والاستثناءات والرسالة الجاهزة") }}
+{{ job("/home-worker", "Domestic workers", "العمالة المنزلية", "What is owed, for both sides, old and new rules", "المستحقات لكلا الطرفين في اللائحتين") }}
 {{ job("/faulty", "A faulty car or a bad repair", "سيارة معيبة أو إصلاح سيئ", "What you can ask for, and until when", "ما يحق لك وحتى متى") }}
 {{ job("/flight", "Flight compensation", "تعويض الرحلات", "Late, cancelled, or a lost bag", "تأخير أو إلغاء أو حقيبة ضائعة") }}
 {{ job("/inheritance", "Inheritance calculator", "حاسبة المواريث", "Who inherits, and each person's share", "من يرث ونصيب كل وارث") }}
@@ -93,6 +94,7 @@
 {% if library %}{{ job("/check?kind=supplier", "Check a contract", "فحص عقد", "Suppliers, services and partners", "الموردون والخدمات والشركاء") }}{% endif %}
 {% if library %}{{ job("/many", "Many contracts at once", "عقود كثيرة معاً", "Up to 50, the riskiest on top", "حتى 50 عقداً والأخطر في الأعلى") }}{% endif %}
 {% if library %}{{ job("/our-rules", "Our own rules", "قواعد شركتنا", "Your company's rules against any contract", "قواعد شركتك أمام أي عقد") }}{% endif %}
+{% if accounts %}{{ job("/team", "My team", "فريقي", "One list of contracts for everybody, with roles", "قائمة عقود واحدة للجميع، ولكلٍ دوره") }}{% endif %}
 {{ job("/my-contracts", "My contracts", "عقودي", "What ends soon, and which laws have changed", "ما ينتهي قريباً وما تغيّر من أنظمة") }}
 {{ job("/contract", "Write a job contract", "اكتب عقد عمل", "In Arabic and English, checked as you type", "بالعربية والإنجليزية، ويُراجع أثناء الكتابة") }}
 {{ job("/agreement", "Freelance contract or NDA", "عقد عمل حر أو اتفاقية سرية", "Who owns the work, when it is paid, what stays secret", "لمن العمل ومتى يُدفع وما يبقى سراً") }}

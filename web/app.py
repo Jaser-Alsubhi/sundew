@@ -43,7 +43,7 @@ from sundew.search import Index, pack, saved_vectors
 from sundew.site import compare, visit
 from sundew.translate import translate
 from sundew.versus import versus
-from web import accounts, brand, mcp, tally, visitor
+from web import accounts, brand, mcp, tally, teams, visitor
 from web.recall import Recall
 from web.guard import Guard
 from web.squeeze import Squeeze
@@ -53,7 +53,7 @@ HERE = Path(__file__).parent
 SITE = os.environ.get("RENDER_EXTERNAL_URL", "http://localhost:8000")
 MAX_FILE = 5_000_000
 PER_MINUTE, PER_DAY = 10, 200
-PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "changes": "changes", "app": "app", "data-map": "datamap", "risk": "risk", "watchlist": "watchlist", "end-of-service": "reward", "deadlines": "deadlines", "what-now": "whatnow", "contract": "contract", "compare": "compare", "start-a-business": "business", "laws": "laws", "time-machine": "history", "my-job": "myjob", "fired": "fired", "leaving": "leaving", "leave": "leave", "refund": "refund", "faulty": "faulty", "versions": "versions", "my-contracts": "mycontracts", "our-rules": "house", "status": "status", "answers": "answers", "study": "study", "solve": "solve", "what-if": "whatif", "whats-missing": "gaps", "clause": "clause", "chat-proof": "proof", "scam": "scam", "practise": "practise", "talk": "talk", "handbook": "handbook", "many": "many", "affects-me": "affects", "is-it-true": "istrue", "two-languages": "twins", "prove-us-wrong": "prove", "sign": "sign", "company-check": "checkup", "should-i-sue": "sue", "two-offers": "twojobs", "translate": "translate", "case": "case", "pay": "pay", "inheritance": "inheritance", "zakat": "zakat", "court": "court", "rent": "rent", "fines": "fines", "agreement": "agreement", "flight": "flight", "account": "account", "maintenance": "maintenance", "how-it-works": "how", "scores": "scores",
+PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "changes": "changes", "app": "app", "data-map": "datamap", "risk": "risk", "watchlist": "watchlist", "end-of-service": "reward", "deadlines": "deadlines", "what-now": "whatnow", "contract": "contract", "compare": "compare", "start-a-business": "business", "laws": "laws", "time-machine": "history", "my-job": "myjob", "fired": "fired", "leaving": "leaving", "leave": "leave", "refund": "refund", "faulty": "faulty", "versions": "versions", "my-contracts": "mycontracts", "team": "team", "home-worker": "homeworker", "our-rules": "house", "status": "status", "answers": "answers", "study": "study", "solve": "solve", "what-if": "whatif", "whats-missing": "gaps", "clause": "clause", "chat-proof": "proof", "scam": "scam", "practise": "practise", "talk": "talk", "handbook": "handbook", "many": "many", "affects-me": "affects", "is-it-true": "istrue", "two-languages": "twins", "prove-us-wrong": "prove", "sign": "sign", "company-check": "checkup", "should-i-sue": "sue", "two-offers": "twojobs", "translate": "translate", "case": "case", "pay": "pay", "inheritance": "inheritance", "zakat": "zakat", "court": "court", "rent": "rent", "fines": "fines", "agreement": "agreement", "flight": "flight", "account": "account", "maintenance": "maintenance", "how-it-works": "how", "scores": "scores",
          "about": "about", "privacy": "privacy", "terms": "terms", "demo": "demo"}
 log = logging.getLogger("uvicorn.error")
 SPENT = "Sundew has reached today's AI limit. It is back by 11 in the morning, Riyadh time. The tools that need no AI still work."
@@ -84,6 +84,7 @@ async def start(_):
 app = FastAPI(title="Sundew", description="Checks contracts, policies and messages against Saudi law and answers questions, in Arabic and English, with the exact words of the law.",
               docs_url="/api/docs", redoc_url=None, openapi_url="/api/openapi.json", lifespan=start)
 app.include_router(accounts.router)
+app.include_router(teams.router)
 app.include_router(tally.router)
 app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
 templates = Jinja2Templates(env=Environment(loader=FileSystemLoader(HERE / "templates"), autoescape=select_autoescape(), trim_blocks=True, lstrip_blocks=True))
@@ -223,13 +224,13 @@ def _route(path: str, name: str, language: str):
 
     @app.get(address, include_in_schema=False, name=f"{language}-{name}")
     def show(request: Request):
-        if name == "account" and not accounts.ready():
+        if name in ("account", "team") and not accounts.ready():
             raise HTTPException(404)
         if not path and {"check", "shared"} & set(request.query_params):  # links made before the front page changed
             return RedirectResponse(f"{prefix}/policy?{request.url.query}", 307)
         if not re.search(r"bot|crawl|spider|preview|monitor|curl|python", request.headers.get("user-agent", "bot"), re.IGNORECASE) and "prefetch" not in request.headers.get("sec-purpose", ""):
             tally.count(f"open {name}")
-        if not os.environ.get("RENDER") or name == "account":
+        if not os.environ.get("RENDER") or name in ("account", "team"):
             return page(request, name, language)
         key = (name, language, accounts.HINT in request.cookies)
         if key not in _pages:  # the same for every visitor, so the slow server writes it once

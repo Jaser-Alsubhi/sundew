@@ -78,3 +78,11 @@ def test_a_spent_model_is_not_asked_again_today(monkeypatch):
         with pytest.raises(llm.Spent):
             llm.ask_any("hello", 0.01)
     assert len(asked) == 3 and llm.resting()
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="Node is not installed")
+def test_domestic_work():
+    r = run("homeworker.calc.js", "c.owed({wage:2000,start:new Date(2018,1,1),end:new Date(2026,1,1),by:'employer',fair:false,leave:30})")
+    assert (r["years"], r["award"], r["rest"], r["harm"], r["total"]) == (8, 4000, 2000, 4000, 10000)
+    r = run("homeworker.calc.js", "c.owed({wage:2000,start:new Date(2023,0,1),end:new Date(2026,11,31),by:'worker'})")
+    assert r["years"] == 3 and r["award"] == 0
