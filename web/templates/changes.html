@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}{{ "ماذا غيّروا؟" if ar else "What did they change?" }} | Sundew{% endblock %}
+{% block main %}<section class="page">
+<h1>{% if ar %}ماذا غيّروا في السياسة؟{% else %}What did they quietly change?{% endif %}</h1>
+<p class="lead">{% if ar %}ضع موقعاً ليقارن Sundew سياسته اليوم بنسختها قبل سنة من أرشيف الإنترنت، أو الصق النسختين بنفسك.{% else %}Enter a website. Sundew compares its policy today with the one the Internet Archive saved about a year ago. Or paste both versions yourself.{% endif %}</p>
+<form id="f" class="narrow"><label for="url">{{ "الموقع" if ar else "Website" }}</label><div class="row"><input id="url" dir="ltr" autocomplete="off" placeholder="shop.sa"><button class="main" id="go">{{ "قارن" if ar else "Compare" }}</button></div>
+<details class="more"><summary>{{ "لديّ النسختان" if ar else "I have both versions" }}</summary><label for="old">{{ "النسخة القديمة" if ar else "The old one" }}</label><textarea id="old" dir="auto" rows="5"></textarea><label for="new">{{ "النسخة الجديدة" if ar else "The new one" }}</label><textarea id="new" dir="auto" rows="5"></textarea></details>
+<p id="say" class="say" role="status"></p></form>
+<section id="out" class="result" hidden aria-live="polite"><h2 id="sum"></h2><p class="quiet" id="since"></p><div class="group"><ol id="list"></ol></div><p class="quiet">{{ w.legal }}</p></section>
+</section>{% endblock %}
+{% block script %}<script src="/static/kit.js" defer></script><script src="/static/changes.js" defer></script>{% endblock %}

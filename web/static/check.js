@@ -179,7 +179,7 @@ function noPolicy() {
   $("note").textContent = w.s_nopolicy;
   $("note").hidden = false;
   $("groups").replaceChildren(deeds());
-  $("copyAll").hidden = $("fix").hidden = true;
+  $("short").hidden = $("brief").hidden = $("copyAll").hidden = $("fix").hidden = true;
   draw(Object.fromEntries(needs.map((n) => [n.id, "unsure"])));
   $("caption").textContent = w.s_nopolicy;
   reveal();
@@ -224,6 +224,8 @@ function show(data) {
     data.warnings.length ? `${w.w_inject} “${data.warnings.join("”, “")}”` : ""].filter(Boolean);
   $("note").hidden = !notes.length;
   $("note").textContent = notes.join(" ");
+  $("brief").hidden = true;
+  $("short").hidden = $("text").value.length < 100;
   $("copyAll").hidden = !missing.length;
   $("fix").hidden = !(missing.length || data.conflicts.length || by("weak").length);
   draw(Object.fromEntries(data.findings.map((f) => [f.id, f.status])));
@@ -359,6 +361,27 @@ $("copyAll").onclick = async () => {
   await navigator.clipboard.writeText(last.findings.filter((f) => f.status === "missing").map(clause).join("\n\n"));
   $("copyAll").textContent = w.r_copied;
   setTimeout(() => { $("copyAll").textContent = w.r_all; }, 1600);
+};
+// The whole policy in a few sentences, and a voice to read them.
+$("short").onclick = async () => {
+  $("short").disabled = true;
+  $("short").textContent = w.busy;
+  try {
+    const reply = await fetch("/api/brief", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: $("text").value, language: ar ? "ar" : "en" }) });
+    const data = await reply.json();
+    if (!reply.ok || !data.points.length) throw new Error(typeof data.detail === "string" ? data.detail : w.error);
+    $("briefList").replaceChildren(...data.points.map((p) => { const item = make("li", p.say, p.mood); item.title = p.quote; return item; }));
+    $("brief").hidden = false;
+  } catch (error) { $("note").textContent = error instanceof TypeError ? w.error : error.message; $("note").hidden = false; }
+  $("short").disabled = false;
+  $("short").textContent = ar ? "في 30 ثانية" : "In 30 seconds";
+};
+if (!("speechSynthesis" in window)) $("hear").hidden = true;
+$("hear").onclick = () => {
+  if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
+  const voice = new SpeechSynthesisUtterance([...$("briefList").children].map((li) => li.textContent).join(". "));
+  voice.lang = ar ? "ar-SA" : "en-GB";
+  speechSynthesis.speak(voice);
 };
 $("save").onclick = () => {
   for (const box of document.querySelectorAll("details.group")) box.open = true;

@@ -1,0 +1,41 @@
+// Small things several pages share.
+const ar = document.documentElement.lang === "ar", base = ar ? "/ar" : "";
+const $ = (id) => document.getElementById(id);
+const t = (en, arabic) => (ar ? arabic : en);
+function make(tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+}
+function quote(label, text, cls) {
+  const box = make("div", "", "quote"), block = make("blockquote", text, cls);
+  block.dir = "auto";
+  box.append(make("span", label, "tag"), block);
+  return box;
+}
+async function post(path, body) {
+  const reply = await fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  const data = await reply.json().catch(() => ({}));
+  if (!reply.ok) throw new Error(reply.status === 429 ? t("That was a lot at once. Wait a minute.", "طلبات كثيرة دفعة واحدة. انتظر دقيقة.") : typeof data.detail === "string" ? data.detail : t("Something went wrong. Try again.", "حدث خطأ. حاول مرة أخرى."));
+  return data;
+}
+async function copyFrom(button, text) {
+  const label = button.textContent;
+  await navigator.clipboard.writeText(text);
+  button.textContent = t("Copied", "تم النسخ");
+  setTimeout(() => { button.textContent = label; }, 1600);
+}
+function save(name, type, text) {
+  const link = make("a");
+  link.href = URL.createObjectURL(new Blob(["\ufeff", text], { type }));
+  link.download = name;
+  link.click();
+}
+const safe = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const wordPage = (body) => `<html dir="${ar ? "rtl" : "ltr"}"><meta charset="utf-8"><body style="font-family:Arial">${body}</body></html>`;
+function busy(button, yes, label) {
+  button.disabled = yes;
+  if (yes) { button.dataset.label = button.textContent; button.textContent = label; } else button.textContent = button.dataset.label;
+}
+const today = () => new Date().toLocaleDateString(ar ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
