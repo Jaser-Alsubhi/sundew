@@ -64,6 +64,8 @@
   }
 
   $("bubble").onclick = () => open(true);
+  // Any button on the page can put a question to the assistant.
+  for (const button of document.querySelectorAll("[data-ask]")) button.onclick = () => { open(true); if (!busy) send({ role: "user", text: button.dataset.ask }); };
   $("chatClose").onclick = () => open(false);
   $("chatNew").onclick = () => { said = []; keep(); draw(); $("chatText").focus(); };
   $("chatForm").onsubmit = (event) => {

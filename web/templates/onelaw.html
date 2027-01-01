@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}{{ law.title }} | Sundew{% endblock %}
+{% block main %}<section class="page lawtext" dir="rtl" lang="ar">
+<h1>{{ law.title }}</h1><p class="quiet">{{ law.issued }}. <a href="https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/{{ law.id }}/1" rel="noopener" target="_blank">النص الرسمي في هيئة الخبراء</a></p>
+{% for a in law.articles %}{% if a.chapter and (loop.first or a.chapter != loop.previtem.chapter) %}<h2>{{ a.chapter }}</h2>{% endif %}
+<article id="a{{ loop.index }}"><h3>{{ a.label }}</h3>{% for c in a.changes %}<p class="change">{{ c }}</p>{% endfor %}<p{% if a.changes %} class="was"{% endif %}>{{ a.text }}</p></article>{% endfor %}
+</section>{% endblock %}
