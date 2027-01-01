@@ -37,6 +37,8 @@ def test_a_contract_is_checked_and_invented_law_is_dropped():
     def ask(prompt):
         if prompt.startswith("You help search"):
             return '{"search": ["ساعات العمل"], "laws": [1]}'
+        if "search phrases that would find" in prompt:
+            return '{"1": ["ساعات العمل الفعلية في اليوم"]}'
         n = next(i for i in range(1, 9) if f"[{i}] نظام العمل، المادة الثامنة" in prompt)
         real = {"sentence": 1, "kind": "breaks", "passage": n, "law_quote": "أكثر من ثماني ساعات في اليوم", "title": "ساعات طويلة", "why": "w", "instead": "يعمل العامل ثماني ساعات"}
         return json.dumps([real, {**real, "law_quote": "لا يوجد هذا النص"}, {"sentence": 2, "kind": "care", "title": "t", "why": "w"}, {"sentence": 99, "kind": "care"}], ensure_ascii=False)
