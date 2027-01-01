@@ -1,4 +1,4 @@
-"""Gemini calls for answering and for embeddings. Without a key the app runs without AI."""
+"""Gemini calls for answering and for embeddings, with room for a second company behind it. Without a key the app runs without AI."""
 import base64
 import logging
 import os
@@ -34,8 +34,39 @@ def available() -> bool:
 _spent: dict = {}  # which model ran out, and on which of Google's days
 
 
+def _second() -> list[str]:
+    """Models of another company, asked when Google's are out for the day, refuse or are slow. Any service that speaks OpenAI's format will do."""
+    return os.environ.get("SECOND_AI_MODELS", "mistral-large-latest,mistral-small-latest").split(",") if os.environ.get("SECOND_AI_KEY") else []
+
+
+def second_name() -> str:
+    """Who else may read a visitor's text. The privacy page names them as soon as the key is there."""
+    return os.environ.get("SECOND_AI_NAME", "Mistral") if _second() else ""
+
+
 def _names() -> list[str]:
-    return [model()] + os.environ.get("LLM_FALLBACK", "gemini-3.6-flash,gemini-3.8-flash").split(",")
+    return [model()] + os.environ.get("LLM_FALLBACK", "gemini-3.6-flash,gemini-3.8-flash").split(",") + _second()
+
+
+def _ask_second(name: str, prompt: str) -> str:
+    began = time.time()
+    try:
+        reply = httpx.post(os.environ.get("SECOND_AI_URL", "https://api.mistral.ai/v1/chat/completions"), headers={"Authorization": f"Bearer {os.environ['SECOND_AI_KEY']}"},
+                           json={"model": name, "temperature": 0, "messages": [{"role": "user", "content": prompt}]}, timeout=100)
+    except httpx.HTTPError as error:
+        raise Busy(type(error).__name__) from None
+    if reply.status_code in (401, 402, 403) or reply.status_code == 429 and any(w in reply.text.lower() for w in ("per day", "per month", "daily", "monthly", "quota")):
+        raise Spent(f"status {reply.status_code}")
+    if reply.status_code != 200:
+        raise Busy(f"status {reply.status_code}")
+    data = reply.json()
+    log.info("model call %s took %.1fs", name, time.time() - began)
+    with _lock:
+        usage["calls"] += 1
+        usage["tokens"] += data.get("usage", {}).get("total_tokens", 0)
+        usage["seconds"] += time.time() - began
+    said = ((data.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
+    return said if isinstance(said, str) else "".join(p.get("text", "") for p in said if isinstance(p, dict))
 
 
 def _day() -> str:
@@ -79,6 +110,8 @@ def model() -> str:
 def ask(prompt: str, name: str = "", tries: int = 4) -> str:
     """One prompt, one model. The tests use this, so a score always belongs to the model it names."""
     name = name or model()
+    if name in _second():
+        return _ask_second(name, prompt)
     body = {"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": 0, "thinkingConfig": {"thinkingLevel": "low"}}}
     try:
