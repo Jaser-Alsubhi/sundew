@@ -27,7 +27,7 @@
 <div class="acts">
 <button type="button" class="main" id="checkIt">{% if ar %}افحصها الآن{% else %}Check it now{% endif %}</button>
 <button type="button" class="line" id="copyLetter">{% if ar %}نسخ{% else %}Copy{% endif %}</button>
-<button type="button" class="line" id="word">{% if ar %}تنزيل لبرنامج Word{% else %}Download for Word{% endif %}</button>
+<span id="get" data-look="line"></span>
 </div>
 <pre id="letter"></pre>
 </div>
@@ -35,4 +35,4 @@
 <p class="quiet">{{ w.legal }}</p>
 </section>
 {% endblock %}
-{% block script %}<script src="/static/write.js" defer></script>{% endblock %}
+{% block script %}<script src="/static/paper.js" defer></script><script src="/static/write.js" defer></script>{% endblock %}

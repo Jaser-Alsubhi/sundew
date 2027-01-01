@@ -69,13 +69,5 @@ $("checkIt").onclick = () => {
   sessionStorage.setItem("go", "1");
   location.href = ar ? "/ar/policy" : "/policy";
 };
-$("word").onclick = () => {
-  // Word opens this kind of page as a normal document.
-  const page = $("letter"), escape = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-  const body = page.textContent.split("\n\n").map((p, i) => { const [head, ...rest] = p.split("\n"); return `<h${i ? 2 : 1}>${escape(head)}</h${i ? 2 : 1}>${rest.map((r) => `<p>${escape(r)}</p>`).join("")}`; }).join("");
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(new Blob([`\ufeff<html dir="${page.dir}"><meta charset="utf-8"><body style="font-family:Arial">${body}</body></html>`], { type: "application/msword" }));
-  link.download = "privacy-policy.doc";
-  link.click();
-};
+Paper.menu($("get"), ar ? "سياسة الخصوصية" : "privacy policy", () => Paper.plain($("letter").textContent, $("letter").dir, true));
 build();

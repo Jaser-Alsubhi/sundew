@@ -55,7 +55,7 @@ function write() {
 $("letterForm").addEventListener("input", write);
 $("letterForm").addEventListener("submit", (event) => event.preventDefault());
 $("copyLetter").onclick = () => copyFrom($("copyLetter"), $("letter").textContent);
-$("wordLetter").onclick = () => save("letter.doc", "application/msword", `<html dir="${$("letter").dir}"><meta charset="utf-8"><body style="font-family:Arial">${$("letter").textContent.split("\n\n").map((p) => `<p>${safe(p).replace(/\n/g, "<br>")}</p>`).join("")}</body></html>`);
+Paper.menu($("get"), t("letter", "خطاب"), () => Paper.plain($("letter").textContent, $("letter").dir));
 // A calendar file works on every phone and computer without an account.
 $("remind").onclick = () => {
   const stamp = (day) => `${day.getFullYear()}${String(day.getMonth() + 1).padStart(2, "0")}${String(day.getDate()).padStart(2, "0")}`;

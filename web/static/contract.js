@@ -62,9 +62,6 @@ function draw() {
 }
 $("f").addEventListener("input", draw);
 $("f").onsubmit = (event) => event.preventDefault();
-$("print").onclick = () => print();
-$("word").onclick = () => {
-  const cell = (d) => `<td width="50%" dir="${d.dir}" valign="top" style="padding:6pt 9pt;${d.dir === "rtl" ? "text-align:right" : ""}"><b>${safe(d.querySelector("h3").textContent)}</b><br>${safe(d.querySelector("p").textContent).replace(/\n/g, "<br><br>")}</td>`;
-  save("job-contract.doc", "application/msword", `<html><meta charset="utf-8"><body style="font-family:Arial;font-size:11pt"><table width="100%" style="border-collapse:collapse">${[...document.querySelectorAll("#sheet section")].map((s) => `<tr>${[...s.children].map(cell).join("")}</tr>`).join("")}</table></body></html>`);
-};
+const side = (d) => [{ t: "h2", x: d.querySelector("h3").textContent }, { t: "p", x: d.querySelector("p").textContent }, ...[...d.querySelectorAll("small")].map((s) => ({ t: "small", x: s.textContent }))];
+Paper.menu($("get"), t("job contract", "عقد عمل"), () => ({ dir: "ltr", blocks: [...document.querySelectorAll("#sheet section")].map((s) => ({ pair: [...s.children].map(side), dirs: ["ltr", "rtl"] })) }));
 draw();

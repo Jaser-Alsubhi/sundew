@@ -63,10 +63,18 @@ async function fix() {
         return;
       }
     }
-    let body = safe(last.text);
-    for (const c of changes) body = body.replace(safe(c.old), () => `<del style="color:#b00020">${safe(c.old)}</del> <ins style="color:#1b6b2f">${safe(c.new)}</ins>`);
-    save(t("document fixed.doc", "المستند معدّلاً.doc"), "application/msword", `<html dir="${/[\u0600-\u06ff]/.test(last.text.slice(0, 300)) ? "rtl" : "ltr"}"><meta charset="utf-8"><body style="font-family:Arial">${body.split(/\n+/).map((p) => `<p>${p}</p>`).join("")}</body></html>`);
-    $("fixSay").textContent = t("Downloaded with the old words struck out and the new ones beside them.", "تم التنزيل، والكلمات القديمة مشطوبة والجديدة بجانبها.");
+    // Not a Word file, or none of the sentences were found in it: write a new one with the changes marked.
+    let rest = last.text;
+    const runs = [];
+    for (const c of changes.filter((c) => last.text.includes(c.old)).sort((a, b) => last.text.indexOf(a.old) - last.text.indexOf(b.old))) {
+      const at = rest.indexOf(c.old);
+      if (at < 0) continue;
+      runs.push({ x: rest.slice(0, at) }, { x: c.old, del: true }, { x: c.new, ins: true });
+      rest = rest.slice(at + c.old.length);
+    }
+    runs.push({ x: rest });
+    Paper.give(Paper.docx({ dir: /[\u0600-\u06ff]/.test(last.text.slice(0, 300)) ? "rtl" : "ltr", blocks: [{ t: "p", x: runs.filter((r) => r.x) }] }), t("document fixed.docx", "المستند معدّلاً.docx"));
+    $("fixSay").textContent = t("Every change is marked in the Word file. Accept or reject each one.", "كل التعديلات مؤشّرة في ملف Word. اقبلها أو ارفضها.");
   } catch { $("fixSay").textContent = t("Something went wrong. Try again.", "حدث خطأ. حاول مرة أخرى."); }
   busy(button, false);
 }
