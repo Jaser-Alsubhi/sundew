@@ -58,6 +58,15 @@ def test_the_word_panel_may_be_framed_by_office_and_nothing_else_may():
     from web.app import app
     site = TestClient(app)
     panel, front = site.get("/word"), site.get("/")
-    assert "x-frame-options" not in panel.headers and "officeapps.live.com" in panel.headers["content-security-policy"]
+    assert "x-frame-options" not in panel.headers and "https://*.officeapps.live.com" in panel.headers["content-security-policy"].split()
     assert front.headers["x-frame-options"] == "DENY" and "frame-ancestors 'none'" in front.headers["content-security-policy"]
     assert ElementTree.fromstring(site.get("/word.xml").text).tag.endswith("OfficeApp") and 'dir="rtl"' in site.get("/ar/word").text
+
+
+def test_only_the_two_stores_are_read():
+    import pytest
+
+    from sundew.page import Unreadable
+    for bad in ("https://evil.test/?x=play.google.com", "https://apps.apple.com.evil.test/app", "https://evil.test/apps.apple.com"):
+        with pytest.raises(Unreadable, match="App Store or Google Play"):
+            app(bad)

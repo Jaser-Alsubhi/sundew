@@ -1,6 +1,7 @@
 """Compare an app's privacy label with its privacy policy. The label is what the company told the store."""
 import html as entities
 import re
+from urllib.parse import urlsplit
 
 from sundew.page import Unreadable, download, text_of, text_of_file
 from sundew.site import find_policy
@@ -36,7 +37,8 @@ def label_part(text: str) -> str:
 
 def app(url: str, transport=None) -> dict:
     """Find the label and the policy from a store address, then compare the two."""
-    google, apple = "play.google.com" in url, "apps.apple.com" in url
+    host = urlsplit(url if "://" in url else f"https://{url}").hostname or ""
+    google, apple = host == "play.google.com", host == "apps.apple.com"
     if not (google or apple):
         raise Unreadable("Use the app's address from the App Store or Google Play.")
     page = download(_google(url) if google else url, transport)
