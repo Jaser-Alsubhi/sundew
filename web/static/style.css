@@ -367,6 +367,7 @@ select.pick { width: 100%; background: var(--field); color: var(--text); border:
 .get button { display: block; width: 100%; background: none; border: 0; border-radius: 8px; color: var(--text); font-weight: 400; font-size: 1rem; text-align: start; padding: .6rem .8rem; }
 .get button:hover, .get button:focus-visible { background: #3a1624; }
 #printout { display: none; }
+.hijri { display: grid; grid-template-columns: 5rem minmax(0, 1fr) 6.5rem; }
 .part { font-size: 1.35rem; margin: 2.2rem 0 0; }
 .part + label { margin-top: .8rem; }
 .warn { color: var(--amber); margin: .5rem 0 0; font-weight: 600; }
