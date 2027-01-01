@@ -1,0 +1,207 @@
+{
+ "reward": {
+  "wage": "8000",
+  "from": "2019-03-01",
+  "to": "2026-12-31",
+  "leave": "12"
+ },
+ "pay": {
+  "basic": "9000",
+  "housing": "2250",
+  "other": "800"
+ },
+ "zakat": {
+  "silverPrice": "5",
+  "goldPrice": "500",
+  "cash": "60000",
+  "shares": "15000",
+  "gold": "90"
+ },
+ "maintenance": {
+  "food": "900",
+  "clothes": "250",
+  "home": "1500",
+  "school": "600",
+  "health": "200",
+  "travel": "300",
+  "gets": "1000",
+  "months": "6"
+ },
+ "flight": {
+  "hours": "7",
+  "price": "650",
+  "number": "SV1020",
+  "on": "2026-12-10"
+ },
+ "rent": {
+  "now": "40000",
+  "asked": "52000",
+  "ends": "2027-05-31"
+ },
+ "inheritance": {
+  "wife": "1",
+  "son": "2",
+  "daughter": "1",
+  "mother": "1",
+  "money": "400000",
+  "debts": "20000"
+ },
+ "sue": {
+  "on": "2026-06-30",
+  "money": "24000"
+ },
+ "twojobs": {
+  "basicA": "9000",
+  "housingA": "2250",
+  "otherA": "900",
+  "basicB": "10500",
+  "housingB": "0",
+  "otherB": "500",
+  "leaveA": "30",
+  "leaveB": "21",
+  "years": "4"
+ },
+ "myjob": {
+  "from": "2022-02-15",
+  "wage": "9000"
+ },
+ "fired": {
+  "who": "them",
+  "trial": "no",
+  "contract": "open",
+  "reason": "work",
+  "notice": "no",
+  "shield": "none",
+  "from": "2020-03-01",
+  "to": "2026-12-20",
+  "wage": "8000"
+ },
+ "agreement": {
+  "one": "Al Noor Trading",
+  "two": "Sara Ahmed",
+  "job": [
+   "Design a website with five pages, in Arabic and English",
+   "تصميم موقع من خمس صفحات بالعربية والإنجليزية"
+  ],
+  "start": "2027-01-10",
+  "end": "2027-02-10",
+  "price": "6000",
+  "before": "50",
+  "rounds": "2"
+ },
+ "contract": {
+  "boss": "Al Noor Trading",
+  "bossAt": [
+   "Riyadh, Olaya Street",
+   "الرياض، شارع العليا"
+  ],
+  "worker": "Sara Ahmed",
+  "job": [
+   "Accountant",
+   "محاسبة"
+  ],
+  "place": [
+   "Riyadh",
+   "الرياض"
+  ],
+  "start": "2027-02-01",
+  "trial": "90",
+  "wage": "8000",
+  "housing": "2000"
+ },
+ "check": {
+  "doc": [
+   "Employment contract between Al Noor Trading and Sara Ahmed.\nThe employee joins as an accountant in Riyadh on a salary of SAR 8,000 (eight thousand riyals) a month.\nThe trial period is 12 months.\nThe employee works ten hours a day, six days a week, with no overtime pay.\nAnnual leave is 15 days.\nAn employee who resigns gets no end of service award, whatever the years of service.\nAfter leaving, the employee may not work for any competitor for five years.\nDisputes go to the labour courts in Riyadh.",
+   "عقد عمل بين شركة النور للتجارة والموظفة سارة أحمد.\nتعمل الموظفة محاسبة في الرياض براتب 8000 ريال (ثمانية آلاف ريال) شهرياً.\nمدة التجربة 12 شهراً.\nتعمل الموظفة عشر ساعات يومياً ستة أيام في الأسبوع دون أجر إضافي.\nالإجازة السنوية 15 يوماً.\nلا يستحق من يستقيل أي مكافأة نهاية خدمة مهما بلغت سنوات خدمته.\nلا يجوز للموظفة بعد ترك العمل أن تعمل لدى أي منافس لمدة خمس سنوات.\nتختص المحاكم العمالية في الرياض بالنزاعات."
+  ]
+ },
+ "gaps": {
+  "text": [
+   "Rental contract for a flat in Riyadh.\nThe rent is SAR 45,000 a year, paid in two parts.\nThe contract runs from 1 March 2026 to 28 February 2027.\nThe tenant pays a deposit of SAR 3,000, which is not returned in any case.\nThe owner may enter the flat at any time without telling the tenant.\nThe tenant pays for every repair, including the building's main pipes.",
+   "عقد إيجار شقة في الرياض.\nالإيجار 45000 ريال سنوياً يدفع على دفعتين.\nمدة العقد من 1 مارس 2026 إلى 28 فبراير 2027.\nيدفع المستأجر تأميناً قدره 3000 ريال لا يُرد في أي حال.\nللمؤجر دخول الشقة في أي وقت دون إخبار المستأجر.\nيتحمل المستأجر كل الإصلاحات، ومنها أنابيب المبنى الرئيسة."
+  ]
+ },
+ "whatif": {
+  "text": [
+   "Employment contract between Al Noor Trading and Sara Ahmed.\nThe employee joins as an accountant in Riyadh on a salary of SAR 8,000 (eight thousand riyals) a month.\nThe trial period is 12 months.\nThe employee works ten hours a day, six days a week, with no overtime pay.\nAnnual leave is 15 days.\nAn employee who resigns gets no end of service award, whatever the years of service.\nAfter leaving, the employee may not work for any competitor for five years.\nDisputes go to the labour courts in Riyadh.",
+   "عقد عمل بين شركة النور للتجارة والموظفة سارة أحمد.\nتعمل الموظفة محاسبة في الرياض براتب 8000 ريال (ثمانية آلاف ريال) شهرياً.\nمدة التجربة 12 شهراً.\nتعمل الموظفة عشر ساعات يومياً ستة أيام في الأسبوع دون أجر إضافي.\nالإجازة السنوية 15 يوماً.\nلا يستحق من يستقيل أي مكافأة نهاية خدمة مهما بلغت سنوات خدمته.\nلا يجوز للموظفة بعد ترك العمل أن تعمل لدى أي منافس لمدة خمس سنوات.\nتختص المحاكم العمالية في الرياض بالنزاعات."
+  ]
+ },
+ "translate": {
+  "text": [
+   "Rental contract for a flat in Riyadh.\nThe rent is SAR 45,000 a year, paid in two parts.\nThe contract runs from 1 March 2026 to 28 February 2027.\nThe tenant pays a deposit of SAR 3,000, which is not returned in any case.\nThe owner may enter the flat at any time without telling the tenant.\nThe tenant pays for every repair, including the building's main pipes.",
+   "عقد إيجار شقة في الرياض.\nالإيجار 45000 ريال سنوياً يدفع على دفعتين.\nمدة العقد من 1 مارس 2026 إلى 28 فبراير 2027.\nيدفع المستأجر تأميناً قدره 3000 ريال لا يُرد في أي حال.\nللمؤجر دخول الشقة في أي وقت دون إخبار المستأجر.\nيتحمل المستأجر كل الإصلاحات، ومنها أنابيب المبنى الرئيسة."
+  ]
+ },
+ "handbook": {
+  "text": [
+   "Staff handbook\nWorking hours are 8 a day, Sunday to Thursday.\nAnnual leave is 21 days, and 25 after five years.\nSick leave is paid for 20 days a year.\nOvertime needs written approval from the manager.\nSalaries are paid on the 27th of each month.",
+   "لائحة العمل\nساعات العمل 8 يومياً من الأحد إلى الخميس.\nالإجازة السنوية 21 يوماً، و25 بعد خمس سنوات.\nالإجازة المرضية مدفوعة 20 يوماً في السنة.\nالعمل الإضافي بموافقة المدير كتابةً.\nتُصرف الرواتب يوم 27 من كل شهر."
+  ],
+  "company": [
+   "Al Noor Trading",
+   "شركة النور للتجارة"
+  ]
+ },
+ "compare": {
+  "first": [
+   "Employment contract between Al Noor Trading and Sara Ahmed.\nThe employee joins as an accountant in Riyadh on a salary of SAR 8,000 (eight thousand riyals) a month.\nThe trial period is 12 months.\nThe employee works ten hours a day, six days a week, with no overtime pay.\nAnnual leave is 15 days.\nAn employee who resigns gets no end of service award, whatever the years of service.\nAfter leaving, the employee may not work for any competitor for five years.\nDisputes go to the labour courts in Riyadh.",
+   "عقد عمل بين شركة النور للتجارة والموظفة سارة أحمد.\nتعمل الموظفة محاسبة في الرياض براتب 8000 ريال (ثمانية آلاف ريال) شهرياً.\nمدة التجربة 12 شهراً.\nتعمل الموظفة عشر ساعات يومياً ستة أيام في الأسبوع دون أجر إضافي.\nالإجازة السنوية 15 يوماً.\nلا يستحق من يستقيل أي مكافأة نهاية خدمة مهما بلغت سنوات خدمته.\nلا يجوز للموظفة بعد ترك العمل أن تعمل لدى أي منافس لمدة خمس سنوات.\nتختص المحاكم العمالية في الرياض بالنزاعات."
+  ],
+  "second": [
+   "Employment contract between Bright Retail and Sara Ahmed.\nThe employee joins as an accountant in Riyadh on a salary of SAR 7,500 a month.\nThe trial period is 90 days.\nThe employee works eight hours a day, five days a week. Overtime is paid.\nAnnual leave is 30 days.\nMedical insurance covers the family.",
+   "عقد عمل بين شركة برايت للتجزئة والموظفة سارة أحمد.\nتعمل الموظفة محاسبة في الرياض براتب 7500 ريال شهرياً.\nمدة التجربة 90 يوماً.\nتعمل الموظفة ثماني ساعات يومياً خمسة أيام في الأسبوع، ويُدفع العمل الإضافي.\nالإجازة السنوية 30 يوماً.\nيشمل التأمين الطبي الأسرة."
+  ]
+ },
+ "twins": {
+  "first": "مدة التجربة 90 يوماً.\nالإجازة السنوية 30 يوماً.\nيلتزم الموظف بإشعار مدته 30 يوماً قبل ترك العمل.",
+  "second": "The trial period is 90 days.\nAnnual leave is 21 days.\nThe employee gives 60 days of notice before leaving."
+ },
+ "scam": {
+  "text": [
+   "Dear customer, your Absher account will be suspended today. Update your details now: http://absher-sa.info/login and send the code you receive.",
+   "عزيزي العميل، سيتم إيقاف حسابك في أبشر اليوم. حدّث بياناتك الآن: http://absher-sa.info/login وأرسل الرمز الذي يصلك."
+  ]
+ },
+ "case": {
+  "text": [
+   "I paid Khalid 12,000 riyals on 3 October 2026 to fit my kitchen by 1 November. He came twice, fitted half of it and stopped answering. On 20 November he wrote: \"I will finish next week, God willing.\" I have the transfer receipt and the messages.",
+   "دفعت لخالد 12000 ريال في 3 أكتوبر 2026 لتركيب المطبخ قبل 1 نوفمبر. حضر مرتين وركّب نصفه ثم توقف عن الرد. وفي 20 نوفمبر كتب: «سأنهيه الأسبوع القادم إن شاء الله». لدي إيصال التحويل والرسائل."
+  ]
+ },
+ "court": {
+  "text": [
+   "I worked for a company for three years on 7,000 riyals a month. They ended my contract in October 2026 and have not paid my last two months or my end of service reward. I have the contract and bank statements.",
+   "عملت لدى شركة ثلاث سنوات براتب 7000 ريال. أنهوا عقدي في أكتوبر 2026 ولم يدفعوا راتب آخر شهرين ولا مكافأة نهاية الخدمة. لدي العقد وكشوف الحساب."
+  ],
+  "wants": [
+   "Order the company to pay two months of salary and the end of service reward",
+   "إلزام الشركة بدفع راتب شهرين ومكافأة نهاية الخدمة"
+  ]
+ },
+ "business": {
+  "kind": [
+   "A café",
+   "مقهى"
+  ]
+ },
+ "sign": {
+  "text": [
+   "Sara lends Noura 5,000 riyals. Noura pays it back in five equal parts, one on the first of each month, starting 1 February 2027.",
+   "أقرضت سارة نورة 5000 ريال، وتسددها نورة على خمس دفعات متساوية في أول كل شهر ابتداءً من 1 فبراير 2027."
+  ]
+ },
+ "proof": {
+  "about": [
+   "Late payment for a job",
+   "تأخر أجر عمل"
+  ],
+  "text": "03/10/2026, 10:15 - Khalid: Send me the design and I will pay 4,000 today\n03/10/2026, 18:40 - Sara: Sent. Here is the file\n05/10/2026, 09:02 - Khalid: Got it, it is perfect, thank you\n12/10/2026, 11:20 - Sara: Khalid, the 4,000 has not arrived\n12/10/2026, 21:15 - Khalid: I know I owe you, next week for sure\n30/10/2026, 08:30 - Sara: It is the end of the month"
+ },
+ "refund": {
+  "state": "here",
+  "day": "2026-12-29",
+  "price": "349",
+  "order": "100245"
+ }
+}

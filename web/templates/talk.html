@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% block title %}{{ "تحدث معه" if ar else "Talk to it" }} | Sundew{% endblock %}
 {% block main %}<svg class="t-back" viewBox="4 -10 102 102" aria-hidden="true"><g fill="url(#petal)">{{ mark | safe }}</g></svg>
 <section class="t-room" id="talk" data-state="rest">
-<button type="button" id="orb" aria-pressed="false" aria-describedby="orbSay"><svg viewBox="-6 -8 112 112" aria-hidden="true"><defs><linearGradient id="petal" x1="0" y1="1" x2="0" y2="0"><stop offset=".45" stop-color="#c5dc5c"/><stop offset=".82" stop-color="#ff4f74"/></linearGradient></defs><g fill="url(#petal)" id="petals">{{ mark | safe }}</g></svg></button>
+<button type="button" id="orb" aria-labelledby="orbSay" aria-pressed="false" aria-describedby="orbSay"><svg viewBox="-6 -8 112 112" aria-hidden="true"><defs><linearGradient id="petal" x1="0" y1="1" x2="0" y2="0"><stop offset=".45" stop-color="#c5dc5c"/><stop offset=".82" stop-color="#ff4f74"/></linearGradient></defs><g fill="url(#petal)" id="petals">{{ mark | safe }}</g></svg></button>
 <h1 id="orbSay" aria-live="polite">{{ "اضغط واسأل" if ar else "Press and ask" }}</h1>
 <p class="lead" id="lead">{{ "اسأل بصوتك كما تسأل صديقاً." if ar else "Ask out loud, the way you would ask a friend." }}</p>
 <div class="t-tries" id="tries">{% for q in (("كم يوماً إجازة الزواج؟", "هل يحق لهم خصم راتبي إذا تأخرت؟", "ما معنى المادة 77 من نظام العمل؟") if ar else ("How many days off do I get for my wedding?", "Can they cut my pay for being late?", "What does Article 77 of the Labour Law mean?")) %}<button type="button" data-try="{{ q }}">{{ q }}</button>{% endfor %}</div>

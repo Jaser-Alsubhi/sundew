@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}{{ "أسئلة يسألها الجميع" if ar else "Questions everyone asks" }} | Sundew{% endblock %}
+{% block main %}<section class="page">
+<h1>{{ "أسئلة يسألها الجميع" if ar else "Questions everyone asks" }}</h1>
+<p class="lead">{{ "أجوبة قصيرة من الأنظمة السعودية، ومع كل جواب نص المادة." if ar else "Short answers from Saudi law, each with the words of its article." }}</p>
+<ul class="shelf answers">{% for x in answers %}<li><a href="{{ base }}/answers/{{ x.slug }}">{{ x.q_ar if ar else x.q }}</a></li>{% endfor %}</ul>
+</section>{% endblock %}

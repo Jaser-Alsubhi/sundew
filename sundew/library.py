@@ -21,9 +21,9 @@ import numpy as np
 from sundew.ask import REPAIR, TERMS, _read, arabic, check, supported
 from sundew.corpus import DATA
 from sundew.kind import kind
-from sundew.safety import redact, tidy
+from sundew.safety import redact, suspicious, tidy
 from sundew.search import merge
-from sundew.sums import slips
+from sundew.sums import diary, slips
 from sundew.text import _bare, normalise, squash, tokens, within
 
 FILE = DATA / "library" / "laws.json.gz"
@@ -444,7 +444,8 @@ def review(document: str, library: Library, ask, batch: int = 20, tell=lambda st
     parts = [lines[i:i + batch] for i in range(0, len(lines), batch)]
     names, in_arabic, read_so_far = {law["id"]: law["title"] for law in library.laws}, arabic(safe[:400]), [0]
     sums = slips("\n".join(lines), in_arabic)
-    tell({"kind": kind(safe), "sentences": len(lines), "points": sums})
+    known = {"kind": kind(safe), "sentences": len(lines), "planted": suspicious(document)[:3], "dates": diary(lines)}
+    tell({**known, "points": sums})
 
     def read(job: tuple) -> list[dict]:
         part, words = job
@@ -474,7 +475,18 @@ def review(document: str, library: Library, ask, batch: int = 20, tell=lambda st
         chosen = choice.result()[1]
         tell({"laws": [names[c] for c in chosen]})
         found = [c for part in pool.map(read, jobs) for c in part] + sums
-    return {"mode": "ai", "risk": risk(found), "points": found, "laws": [names[c] for c in chosen], "sentences": len(lines), "kind": kind(safe)}
+    return {"mode": "ai", "risk": risk(found), "points": found, "laws": [names[c] for c in chosen], **known}
+
+
+def holding(law: dict, words: str) -> tuple[int, dict, str]:
+    """The article that holds these words now, its place in the law, and the whole wording or amendment around them."""
+    look = squash(words)
+    for n, article in enumerate(law["articles"], 1):
+        for text in [*reversed(article["changes"]), article["text"]]:
+            if within(look, squash(text)):
+                said = re.sub(r'^.*?(?:بالنص (?:الآتي|التالي)|كالآتي)\s*:?\s*["“]?\s*', "", text, count=1, flags=re.DOTALL).strip(' "”.') if text is not article["text"] or text.startswith("- إضافة") else text
+                return n, article, said if within(look, squash(said)) else text
+    raise LookupError(words)
 
 
 def _list(reply: str) -> list:
