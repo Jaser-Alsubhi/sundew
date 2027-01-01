@@ -44,7 +44,7 @@ HERE = Path(__file__).parent
 SITE = os.environ.get("RENDER_EXTERNAL_URL", "http://localhost:8000")
 MAX_FILE = 5_000_000
 PER_MINUTE, PER_DAY = 10, 200
-PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "changes": "changes", "app": "app", "data-map": "datamap", "risk": "risk", "watchlist": "watchlist", "end-of-service": "reward", "deadlines": "deadlines", "what-now": "whatnow", "contract": "contract", "compare": "compare", "start-a-business": "business", "laws": "laws", "time-machine": "history", "map": "map", "my-job": "myjob", "should-i-sue": "sue", "two-offers": "twojobs", "translate": "translate", "case": "case", "pay": "pay", "inheritance": "inheritance", "zakat": "zakat", "court": "court", "rent": "rent", "fines": "fines", "agreement": "agreement", "flight": "flight", "account": "account", "maintenance": "maintenance", "how-it-works": "how", "scores": "scores",
+PAGES = {"": "start", "policy": "home", "check": "check", "ask": "ask", "law": "law", "rights": "rights", "write": "write", "breach": "breach", "anywhere": "anywhere", "changes": "changes", "app": "app", "data-map": "datamap", "risk": "risk", "watchlist": "watchlist", "end-of-service": "reward", "deadlines": "deadlines", "what-now": "whatnow", "contract": "contract", "compare": "compare", "start-a-business": "business", "laws": "laws", "time-machine": "history", "map": "map", "my-job": "myjob", "company-check": "checkup", "should-i-sue": "sue", "two-offers": "twojobs", "translate": "translate", "case": "case", "pay": "pay", "inheritance": "inheritance", "zakat": "zakat", "court": "court", "rent": "rent", "fines": "fines", "agreement": "agreement", "flight": "flight", "account": "account", "maintenance": "maintenance", "how-it-works": "how", "scores": "scores",
          "about": "about", "privacy": "privacy", "terms": "terms"}
 log = logging.getLogger("uvicorn.error")
 SPENT = "Sundew has used up its free AI for today. It is back by 11 in the morning, Riyadh time. The tools that need no AI still work."
@@ -167,7 +167,7 @@ def numbers() -> dict:
 def _data(name: str) -> dict:
     """The data file behind a page, when it has one."""
     path = DATA / f"{name}.json"
-    return {name: json.loads(path.read_text(encoding="utf-8"))} if name in ("deadlines", "whatnow", "fines") else {"offers": json.loads((DATA / "offers.json").read_text(encoding="utf-8"))} if name == "start" else {"moments": json.loads((DATA / "moments.json").read_text(encoding="utf-8"))} if name == "history" else {}
+    return {name: json.loads(path.read_text(encoding="utf-8"))} if name in ("deadlines", "whatnow", "fines", "checkup") else {"offers": json.loads((DATA / "offers.json").read_text(encoding="utf-8"))} if name == "start" else {"moments": json.loads((DATA / "moments.json").read_text(encoding="utf-8"))} if name == "history" else {}
 
 
 def page(request: Request, name: str, language: str, status: int = 200, path: str | None = None, **more):

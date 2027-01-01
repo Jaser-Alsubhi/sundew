@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}{{ "فحص المنشأة" if ar else "Company health check" }} | Sundew{% endblock %}
+{% set GROUPS = (("register", "Register and accounts", "السجل والحسابات"), ("staff", "People who work for you", "العاملون لديك"), ("data", "Customers' data", "بيانات العملاء"), ("online", "Selling online", "البيع عبر الإنترنت"), ("place", "Your premises", "مقر العمل")) %}
+{% block main %}<section class="page">
+<h1>{{ "هل منشأتك في أمان نظامي؟" if ar else "How healthy is your company?" }}</h1>
+<p class="lead">{{ "أجب بنعم أو لا. في نهاية دقيقتين تعرف ما ينقصك، وما قد يكلفك، وبماذا تبدأ." if ar else "Answer yes or no. Two minutes later you know what is missing, what it could cost, and what to fix first." }}</p>
+<div class="letter"><form id="f">
+<p class="sofar" id="sofar" aria-hidden="true"></p>
+<fieldset class="about"><legend>{{ "عن منشأتك" if ar else "About you" }}</legend>
+<label for="staff" style="margin-top:0">{{ "كم موظفاً لديك؟" if ar else "How many employees?" }}</label><select id="staff">{% for v, en, a in (("0", "None yet", "لا أحد بعد"), ("1", "1 to 24", "من 1 إلى 24"), ("25", "25 or more", "25 فأكثر")) %}<option value="{{ v }}"{% if v == "1" %} selected{% endif %}>{{ a if ar else en }}</option>{% endfor %}</select>
+{% for id, en, a, on in (("foreign", "Some of them are not Saudi", "بعضهم غير سعودي", 1), ("company", "We are a company, not a sole establishment", "نحن شركة لا مؤسسة فردية", 1), ("data", "We keep customers' names, mobiles or emails", "نحتفظ بأسماء العملاء أو أرقامهم أو بريدهم", 1), ("online", "We sell online", "نبيع عبر الإنترنت", 0), ("camera", "We have security cameras", "لدينا كاميرات مراقبة", 0)) %}<label class="tick"><input type="checkbox" id="has-{{ id }}"{% if on %} checked{% endif %}>{{ a if ar else en }}</label>
+{% endfor %}</fieldset>
+{% for g, en, a in GROUPS %}<section class="ask-group" data-group="{{ g }}"><h2>{{ a if ar else en }}</h2>
+{% for q in checkup if q.group == g %}<fieldset class="yesno" data-id="{{ q.id }}" data-need="{{ q.need }}"><legend>{{ q.ar if ar else q.en }}</legend><div>{% for v, yen, ya in (("yes", "Yes", "نعم"), ("no", "No", "لا"), ("unsure", "Not sure", "لا أعرف")) %}<label><input type="radio" name="{{ q.id }}" value="{{ v }}">{{ ya if ar else yen }}</label>{% endfor %}</div></fieldset>
+{% endfor %}</section>{% endfor %}
+<p class="quiet">{{ "تبقى إجاباتك في متصفحك، ولا يصلنا شيء." if ar else "Your answers stay in your own browser. Nothing is sent to us." }}</p></form>
+<div class="stay"><p class="clock money" id="score" aria-live="polite"></p><p class="bigsay" id="say"></p><div id="keep" hidden><div id="get"></div></div><ol id="steps" class="records"></ol></div></div>
+<p class="quiet">{% if ar %}أهم الالتزامات العامة، لا كلها. ولنشاطك ترخيصه وشروطه الخاصة. ليس استشارة قانونية.{% else %}These are the main duties most companies share, not every one. Your activity has its own licence and rules. Not legal advice.{% endif %}</p>
+</section>{% endblock %}
+{% block script %}<script type="application/json" id="items">{{ checkup | tojson }}</script>{% for f in ("kit.js", "paper.js", "checkup.calc.js", "checkup.js") %}<script src="/static/{{ f }}" defer></script>{% endfor %}{% endblock %}

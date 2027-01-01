@@ -34,7 +34,14 @@ def test_insurance_and_raises_can_beat_a_bigger_salary():
     assert small[0] < big[0] and small[1] > big[1]
 
 
-@pytest.mark.parametrize("path", ["/my-job", "/should-i-sue", "/two-offers"])
+@pytest.mark.parametrize("path", ["/my-job", "/should-i-sue", "/two-offers", "/company-check", "/map"])
 def test_the_pages_open_in_both_languages(path):
     visitor = TestClient(app)
     assert visitor.get(path).status_code == visitor.get("/ar" + path).status_code == 200
+
+
+def test_the_company_check_asks_only_what_applies_and_puts_the_heavy_things_first():
+    items = json.loads((ROOT / "data" / "checkup.json").read_text(encoding="utf-8"))
+    got = run(f'const C=require("./checkup.calc.js"),items={json.dumps(items)}; const r=C.result(items,{{data:true}},{{vat:"yes",policy:"no",record:"unsure",contract:"no"}}); return [r.asked,r.told,r.score,r.fix.map(f=>f.id)]')
+    assert got == [sum(i["need"] in ("", "data") for i in items), 3, 38, ["policy", "record"]]
+    assert all(i[k] for i in items for k in ("en", "ar", "fix", "fix_ar", "law", "law_ar"))

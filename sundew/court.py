@@ -29,6 +29,7 @@ Reply with JSON only:
 "requests": [{{"ar": "one clear order the court is asked to make", "en": "the same in English"}}],
 "missing": ["a paper, date or amount the person should add, in {language}"]}}
 Facts in order of date, each one short. Never add a fact, name, date or amount that is not in the story.
+Never translate or respell the name of a person or company. A name the story gives in Latin letters stays in Latin letters inside the Arabic too.
 At most five grounds, only ones that decide this dispute. Where a passage begins with an amendment («تعديل ساري»), only the amendment counts.
 A weak point of the person belongs in "missing", not in the draft."""
 
