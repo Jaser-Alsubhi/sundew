@@ -2,6 +2,7 @@
 import base64
 import logging
 import os
+import re
 import threading
 import time
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
@@ -34,24 +35,50 @@ def available() -> bool:
 _spent: dict = {}  # which model ran out, and on which of Google's days
 
 
+def _groq() -> bool:
+    return os.environ.get("SECOND_AI_KEY", "").strip().startswith("gsk_")  # the key says which company it is
+
+
+def _setting(name: str, mistral: str, groq: str) -> str:
+    return os.environ.get(name) or (groq if _groq() else mistral)
+
+
 def _second() -> list[str]:
     """Models of another company, asked when Google's are out for the day, refuse or are slow. Any service that speaks OpenAI's format will do."""
-    return os.environ.get("SECOND_AI_MODELS", "mistral-large-latest,mistral-small-latest").split(",") if os.environ.get("SECOND_AI_KEY") else []
+    return _setting("SECOND_AI_MODELS", "mistral-large-latest,mistral-small-latest", "openai/gpt-oss-120b,openai/gpt-oss-20b").split(",") if os.environ.get("SECOND_AI_KEY") else []
 
 
 def second_name() -> str:
     """Who else may read a visitor's text. The privacy page names them as soon as the key is there."""
-    return os.environ.get("SECOND_AI_NAME", "Mistral") if _second() else ""
+    return _setting("SECOND_AI_NAME", "Mistral", "Groq") if _second() else ""
 
 
 def _names() -> list[str]:
     return [model()] + os.environ.get("LLM_FALLBACK", "gemini-3.6-flash,gemini-3.8-flash").split(",") + _second()
 
 
+ROOM = 14_000  # characters: Groq's free plan takes about 8,000 tokens a minute
+_NUMBERED = re.compile(r"^(?=\[\d+\] )", re.M)
+
+
+def _fit(prompt: str, room: int = ROOM) -> str:
+    """Shortens the numbered articles evenly when a prompt is too big. The instructions and the question stay whole."""
+    head, *blocks = _NUMBERED.split(prompt)
+    if len(prompt) <= room or not blocks:
+        return prompt
+    ends = [blocks[-1].find(mark) for mark in ("\nQuestion:", "\n<document>", "\nReply with")]
+    cut = min((at for at in ends if at >= 0), default=len(blocks[-1]))
+    blocks[-1], tail = blocks[-1][:cut], blocks[-1][cut:]
+    each = max(300, (room - len(head) - len(tail)) // len(blocks))
+    return head + "".join(b if len(b) <= each else b[:each] + " …\n" for b in blocks) + tail
+
+
 def _ask_second(name: str, prompt: str) -> str:
     began = time.time()
+    if _groq():
+        prompt = _fit(prompt)
     try:
-        reply = httpx.post(os.environ.get("SECOND_AI_URL", "https://api.mistral.ai/v1/chat/completions"), headers={"Authorization": f"Bearer {os.environ['SECOND_AI_KEY']}"},
+        reply = httpx.post(_setting("SECOND_AI_URL", "https://api.mistral.ai/v1/chat/completions", "https://api.groq.com/openai/v1/chat/completions"), headers={"Authorization": f"Bearer {os.environ['SECOND_AI_KEY']}"},
                            json={"model": name, "temperature": 0, "messages": [{"role": "user", "content": prompt}]}, timeout=100)
     except httpx.HTTPError as error:
         raise Busy(type(error).__name__) from None

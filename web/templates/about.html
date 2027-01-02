@@ -2,7 +2,7 @@
 {% block title %}{{ w.n_about }} | Sundew{% endblock %}
 {% block main %}
 <div class="doc">
-{% include "docs.html" %}<article class="page text">
+<article class="page text">
 {% if ar %}
 <h1>عن Sundew</h1>
 <p class="lead">الأنظمة السعودية منشورة للجميع، لكنها طويلة ومتفرقة، ومن يحتاجها لديه ليلة واحدة قبل أن يوقّع. يضعها Sundew بجانب ورقتك ويريك النصين معاً.</p>
@@ -27,6 +27,5 @@
 <p>It is not a lawyer and has no link to any authority. Most ministry decisions and all court rulings are not in it yet. Its mistakes are <a href="{{ base }}/prove-us-wrong">public</a>, with what we changed because of each. If you find one, <a href="mailto:sundew.sa@outlook.com">write to us</a>.</p>
 {% endif %}
 </article>
-<nav class="toc" id="toc" aria-label="{{ "في هذه الصفحة" if ar else "On this page" }}" hidden><p>{{ "في هذه الصفحة" if ar else "On this page" }}</p></nav>
 </div>
 {% endblock %}

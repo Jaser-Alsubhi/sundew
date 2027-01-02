@@ -2,7 +2,7 @@
 {% block title %}{{ w.n_terms }} | Sundew{% endblock %}
 {% block main %}
 <div class="doc">
-{% include "docs.html" %}<article class="page text">
+<article class="page text">
 {% if ar %}
 <h1>شروط الاستخدام</h1>
 <p class="lead">باختصار: استعن به، ولا تعتمد عليه وحده.</p>
@@ -21,6 +21,5 @@
 <h2>The code</h2><p>The source code is available under the MIT licence on <a href="https://github.com/Jaser-Alsubhi/sundew" rel="noopener">GitHub</a>.</p>
 {% endif %}
 </article>
-<nav class="toc" id="toc" aria-label="{{ "في هذه الصفحة" if ar else "On this page" }}" hidden><p>{{ "في هذه الصفحة" if ar else "On this page" }}</p></nav>
 </div>
 {% endblock %}

@@ -179,7 +179,8 @@ blockquote.law, blockquote.add { border-color: var(--leaf); }
 #restBox > summary { cursor: pointer; padding: .8rem 0; font-weight: 600; }
 
 /* Law reader */
-.reader { max-width: 60rem; margin-inline: 0 auto; }
+.reader { max-width: 52rem; margin-inline: auto; }
+.all { margin-top: 1rem; }
 .book { margin-top: 3rem; }
 .art { border-top: 1px solid var(--edge); }
 .art summary { cursor: pointer; padding: .85rem 0; }
@@ -928,15 +929,6 @@ blockquote ins { background: #c5dc5c; color: #210a14; text-decoration: none; bor
 .rise.below { opacity: 0; translate: 0 28px; }
 
 /* policy pages */
-.doc { display: grid; grid-template-columns: 11rem minmax(0, 44rem) 13rem; justify-content: center; gap: 3rem; max-width: 82rem; margin-inline: auto; }
-.doc .text { margin: 0; }
-.docs, .toc { position: sticky; top: 6rem; align-self: start; display: flex; flex-direction: column; gap: .15rem; font-size: .93rem; padding-top: 1.6rem; }
-.toc[hidden] { display: none; }
-.toc p { margin: 0 0 .3rem; font-weight: 600; }
-.docs a, .toc a { display: block; text-align: start; padding: .35rem .7rem; border-radius: 8px; color: var(--soft); }
-.docs a:hover, .toc a:hover { color: var(--text); background: var(--lift); }
-.docs a[aria-current] { color: var(--text); background: var(--lift); font-weight: 600; }
-.doc h2 { scroll-margin-top: 6rem; }
-@media (max-width: 68rem) { .doc { grid-template-columns: minmax(0, 44rem); gap: 0; } .toc { display: none; } .docs { position: static; flex-direction: row; flex-wrap: wrap; padding: 1rem var(--side) 0; } }
+.doc .text { max-width: 44rem; margin-inline: auto; }
 @media (max-width: 30rem) { .top.stuck { padding-inline: .7rem; } }
 .sofar:not(:empty) { top: 4.6rem; } .stay { top: 5.5rem; } .reel { top: 5.5rem; }
