@@ -136,3 +136,9 @@ def test_a_term_that_frees_one_side_brings_the_article_that_forbids_it():
     near = gather(["The supplier is not liable for any harm, even by fraud.", "The buyer has no claim for hidden defects."], [], [], [], real())
     said = " ".join(p.now for p in near)
     assert "إلا ما يكون عن غش أو خطأ جسيم" in said and "قد تعمد إخفاءه" in said
+
+
+def test_a_question_about_a_pay_cut_reaches_the_penalties_article():
+    from sundew.library import answer, load as real
+    said = " ".join(p["text"] for p in answer("Can they cut my pay for being late?", real())["passages"])
+    assert "الجزاءات التأديبية التي يجوز لصاحب العمل" in said
