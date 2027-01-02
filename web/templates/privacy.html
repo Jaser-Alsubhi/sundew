@@ -2,7 +2,7 @@
 {% block title %}{{ w.n_privacy }} | Sundew{% endblock %}
 {% block main %}
 <div class="doc">
-{% include "docs.html" %}<article class="page text">
+<article class="page text">
 {% if ar %}
 <h1>سياسة الخصوصية في Sundew</h1>
 <p class="lead">ليس من اللائق أن تفحص أداة سياسات الآخرين وتكون سياستها ضعيفة. وهذه سياستنا.</p>
@@ -31,6 +31,5 @@
 <h2>Your rights</h2><p>You can know why we handle your data, access it, get a copy, correct it and ask us to destroy it. Write to the address above and we will reply within 30 days. {% if accounts %}If you have an account, its page lets you download a copy of everything and delete it yourself. {% endif %}Because we save no other texts, there will usually be nothing to send. You can withdraw your consent at any time by not using the tool, or by closing the page during a check. You can also complain to the Saudi Data and AI Authority (SDAIA).</p>
 {% endif %}
 </article>
-<nav class="toc" id="toc" aria-label="{{ "في هذه الصفحة" if ar else "On this page" }}" hidden><p>{{ "في هذه الصفحة" if ar else "On this page" }}</p></nav>
 </div>
 {% endblock %}

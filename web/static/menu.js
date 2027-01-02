@@ -11,19 +11,6 @@ try {
   document.querySelector(".switch a[href]").addEventListener("click", () => { if (box && box.value) sessionStorage.setItem("draft", box.value); });
 } catch { /* storage is off, so the box starts empty */ }
 
-// The policy pages list their own headings at the side.
-const toc = document.getElementById("toc");
-if (toc) {
-  document.querySelectorAll(".doc article h2").forEach((head, n) => {
-    head.id = head.id || `part-${n + 1}`;
-    const link = document.createElement("a");
-    link.href = `#${head.id}`;
-    link.textContent = head.textContent;
-    toc.append(link);
-  });
-  toc.hidden = false;
-}
-
 // Once the page moves, the top bar lifts off into a floating one. Two thresholds stop it flickering at the edge.
 const top_ = document.querySelector("header.top");
 const lift = () => top_.classList.toggle("stuck", scrollY > (top_.classList.contains("stuck") ? 8 : 48));
