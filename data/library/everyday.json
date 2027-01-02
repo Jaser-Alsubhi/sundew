@@ -266,5 +266,9 @@
  {
   "said": "غرامه|\\bfine\\b|fines",
   "law": "غرامة لا تزيد على"
+ },
+ {
+  "said": "يخصمون|خصم من راتبي|خصم الراتب|تاخرت|تأخرت|cut my pay|cut my salary|dock my pay|deduct\\w*|for being late",
+  "law": "الجزاءات التأديبية الغرامة على العامل الحسم من الأجر"
  }
 ]
