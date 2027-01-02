@@ -53,6 +53,7 @@ def main() -> int:
         for c in CONTRACTS:
             reply = check(c["text"])
             traps += sum(names(reply, n) for n in c["traps"])
+            print("missed by", label, "in", c["name"], [n for n in c["traps"] if not names(reply, n)], flush=True)
         result["rows"][label] = {"right": right, "right with the article": article, "traps with the article": traps}
         OUT.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         print(label, result["rows"][label], flush=True)
