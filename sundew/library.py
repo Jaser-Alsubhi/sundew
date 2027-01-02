@@ -309,6 +309,7 @@ Find the passage that rules on the same matter before you decide. Prefer the art
 Before you choose "care", look at the passages again: when one of them forbids the term, voids it, or gives the reader what the term takes away, it is "breaks" and you quote that passage.
 Read each article to its last word. It often gives a general rule and then another for a longer service, a larger sum or a special case: apply, quote and write the one that fits the facts in the sentence. A contract that speaks of "after five years of service" is measured by the rule for five years.
 A legal minimum («لا تقل عن») is broken only by less than it, and a maximum («لا تزيد على») only by more than it. Going past a minimum is lawful.
+When a passage allows a term only on conditions, such as naming a time, a place and a type of work, a term that leaves any of them out is "breaks": say which one is missing.
 A passage about one kind of contract, such as a lease, a loan or work, says nothing about a contract of another kind.
 When two sentences of the document contradict each other, give the later one as "care" and say in "why" what the other one says.
 "good": gives the reader more than a passage requires. Only with a passage.
