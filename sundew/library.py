@@ -309,7 +309,7 @@ Find the passage that rules on the same matter before you decide. Prefer the art
 Before you choose "care", look at the passages again: when one of them forbids the term, voids it, or gives the reader what the term takes away, it is "breaks" and you quote that passage.
 Read each article to its last word. It often gives a general rule and then another for a longer service, a larger sum or a special case: apply, quote and write the one that fits the facts in the sentence. A contract that speaks of "after five years of service" is measured by the rule for five years.
 A legal minimum («لا تقل عن») is broken only by less than it, and a maximum («لا تزيد على») only by more than it. Going past a minimum is lawful.
-When a passage allows a term only on conditions, such as naming a time, a place and a type of work, a term that leaves any of them out is "breaks": say which one is missing.
+When a passage allows a term only on conditions, such as naming a time, a place and a type of work, a term that leaves any of them out is "breaks": say which one is missing. Naming who the reader may not join, such as "a competitor", does not name a type of work.
 A passage about one kind of contract, such as a lease, a loan or work, says nothing about a contract of another kind.
 When two sentences of the document contradict each other, give the later one as "care" and say in "why" what the other one says.
 "good": gives the reader more than a passage requires. Only with a passage.
@@ -443,13 +443,20 @@ def reword(part: list[str], ask) -> list[str]:
         return []
 
 
+# A term that frees one side from blame rarely shares words with the article that forbids it, so that article is searched for by name.
+_UNSAID = [(r"not liable|not responsible|no liability|exempt|waive|even (?:by|for|if) (?:fraud|gross)|غير مسؤول|لا يسأل|لا يتحمل|إعفاء|يعفى", "يجوز الاتفاق على إعفاء المدين من التعويض إلا ما يكون عن غش أو خطأ جسيم"),
+           (r"defect|as is\b|عيب|عيوب", "إعفاء البائع من ضمان العيب ما لم يكن البائع قد تعمد إخفاءه")]
+
+
 def gather(part: list[str], phrases: list[str], searches: list[str], chosen: list, library: Library, most: int = 56) -> list[Passage]:
     """The articles each sentence is measured against. Every sentence gets its own search, because one search cannot cover ten subjects."""
     civil = [law["id"] for law in library.laws if law["title"].strip() == "نظام المعاملات المدنية"]  # the general law of every contract
     own = list(dict.fromkeys([*chosen[:2], *civil]))
     per_phrase = [merge(*(library.inside(law, [phrase], 3, 0) for law in own), library.rank(phrase, set(chosen), 3))[:5] for phrase in phrases]
     wide = library.find(part + searches, chosen, limit=26, each=14, deep=14)
-    first = [library.passages[i] for i in merge(*per_phrase)] if per_phrase else []
+    said = "\n".join(part).lower()
+    named = [library.inside(law, [words], 2, 0) for pattern, words in _UNSAID if re.search(pattern, said) for law in civil]
+    first = [library.passages[i] for i in merge(*named, *per_phrase)] if named or per_phrase else []
     return list({id(p): p for p in [*first, *wide]}.values())[:most]
 
 
