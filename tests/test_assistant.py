@@ -70,3 +70,8 @@ def test_without_ai_the_right_articles_are_still_shown():
 def test_a_legal_question_is_never_answered_from_memory():
     said = say({"kind": "talk", "reply": "Employers can deduct pay."}, "Can they cut my pay for being late?")
     assert said["kind"] != "talk" and "Employers can deduct" not in said["text"]
+
+
+def test_not_found_is_said_in_the_visitors_language():
+    said = say({"kind": "law", "question": "x"}, "کیا میرا مالک میرا پاسپورٹ اپنے پاس رکھ سکتا ہے؟", answer="")
+    assert said["kind"] == "none" and "مجھے" in said["text"]

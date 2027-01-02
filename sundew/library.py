@@ -372,6 +372,8 @@ def answer(question: str, library: Library, ask=None, known: tuple | None = None
     legal = legal_words(question)
     # With no AI to translate it, an English question shares no words with Arabic laws. Only its legal wording can find anything.
     found = library.find(legal if legal and not ask and not arabic(question) else [*searches, *legal], chosen)
+    if ask and legal:  # what plain words point to is always read, however the model worded its own searches
+        found = list({id(p): p for p in [*library.find(legal, [])[:4], *found]}.values())
     passages = [_card(n, p) for n, p in enumerate(found, 1)]
     names = {law["id"]: law["title"] for law in library.laws}
     result = {"mode": "ai" if ask else "search only", "answer": "", "found": False, "passages": passages,

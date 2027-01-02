@@ -154,6 +154,11 @@ def _sources(passages: list[dict], text: str) -> list[dict]:
 
 
 _ahead = ThreadPoolExecutor(6)
+# "I did not find it, and I will not guess", for the other languages people here write in.
+_SORRY = {"Urdu": "مجھے اس کا جواب قوانین میں نہیں ملا، اور میں اندازہ نہیں لگاؤں گا۔ سوال دوسرے الفاظ میں پوچھیں یا متعلقہ ادارے سے رابطہ کریں۔",
+          "Hindi": "मुझे कानूनों में इसका जवाब नहीं मिला, और मैं अंदाज़ा नहीं लगाऊँगा। सवाल दूसरे शब्दों में पूछें या संबंधित विभाग से पूछें।",
+          "Bengali": "আমি আইনে এর উত্তর খুঁজে পাইনি, আর আমি অনুমান করব না। অন্যভাবে জিজ্ঞাসা করুন বা সংশ্লিষ্ট দপ্তরে যোগাযোগ করুন।",
+          "Filipino": "Wala akong nakitang sagot dito sa mga batas, at hindi ako manghuhula. Subukan ang ibang salita o magtanong sa kinauukulang tanggapan."}
 
 
 def _planned(guess) -> tuple | None:
@@ -212,7 +217,8 @@ def talk(messages: list[dict], page: str, language: str, index, laws, ask) -> di
         plan = json.loads(re.search(r"\{.*\}", ask(DECIDE.format(guide=GUIDE, page=page, scope=scope, talk=lines)), re.DOTALL).group(0))
     except (AttributeError, ValueError):
         plan = {}
-    arabic = data_law.arabic(said[-1]["text"]) or (language == "ar" and not re.search(r"[a-z]{3}", said[-1]["text"]))
+    spoken = tongue(said[-1]["text"])
+    arabic = spoken == "Arabic" or (language == "ar" and not re.search(r"[a-z]{3}", said[-1]["text"]))
     tool = plan.get("tool") if plan.get("tool") in TOOLS else ""
     kind, reply = plan.get("kind"), str(plan.get("reply") or "").strip()
     more = {"tool": tool, "facts": _facts(plan.get("facts"), tool), "next": [str(q).strip()[:120] for q in plan.get("next") or [] if str(q).strip()][:2] if isinstance(plan.get("next"), list) else []}
@@ -226,5 +232,5 @@ def talk(messages: list[dict], page: str, language: str, index, laws, ask) -> di
             return {"kind": "law", "text": found["answer"], "sources": _sources(found["passages"], found["answer"]), **more}
         sorry = (f"لم أجد جواباً لهذا في الأنظمة المتوفرة لدي الآن ({str(len(laws.laws)) + ' نظاماً' if laws.laws else 'نظام حماية البيانات الشخصية ولائحتاه'})، ولن أخمّن. جرّب صياغة أخرى أو اسأل الجهة المختصة."
                  if arabic else f"I could not find an answer to that in what I can search now ({scope}), and I will not guess. Try other words, or ask the authority in charge.")
-        return {"kind": "none", "text": sorry, "sources": [], **more, "next": []}
+        return {"kind": "none", "text": _SORRY.get(spoken, sorry), "sources": [], **more, "next": []}
     return {"kind": kind, "text": reply, "sources": [], **more}
