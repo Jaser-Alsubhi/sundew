@@ -129,3 +129,10 @@ def test_the_language_people_write_in():
     for text, name in (("मुझे नौकरी से निकाल दिया गया", "Hindi"), ("আমার বেতন দেরিতে আসে", "Bengali"), ("مجھے تنخواہ نہیں ملی", "Urdu"), ("لم أستلم راتبي", "Arabic"),
                        ("Ilang araw ang sahod ko kung may sakit ako?", "Filipino"), ("Can they fire me?", "English"), ("What is an LLC, po box?", "English")):
         assert tongue(text) == name, text
+
+
+def test_a_term_that_frees_one_side_brings_the_article_that_forbids_it():
+    from sundew.library import gather, load as real
+    near = gather(["The supplier is not liable for any harm, even by fraud.", "The buyer has no claim for hidden defects."], [], [], [], real())
+    said = " ".join(p.now for p in near)
+    assert "إلا ما يكون عن غش أو خطأ جسيم" in said and "قد تعمد إخفاءه" in said
