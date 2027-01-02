@@ -39,7 +39,7 @@ def tongue(text: str) -> str:
 def tongue_rule(text: str) -> str:
     """How a prompt is told to answer in it. Plain digits, because the numbers are checked against the article."""
     name = tongue(text)
-    return "English" if name == "English" else f"simple everyday {name}, with every number in the digits 0-9 and the name of the law also in Arabic"
+    return "English" if name == "English" else f"simple everyday {name}, with every number in the digits 0-9 and the name of the law also in Arabic. Apart from that name, write every word in {name}, in its own script, with no words borrowed from Arabic or another language"
 
 
 def squash(text: str) -> str:
