@@ -5,8 +5,8 @@
 <div>
 <h1>{% if ar %}اعرف موقفك.{% else %}Know where you stand.{% endif %}</h1>
 <p class="lead">{% if ar %}يقرأ Sundew {% if library %}عقودك وسياساتك{% else %}السياسات والمواقع{% endif %} ويقارن كل جملة بالأنظمة السعودية، ويريك النصين جنباً إلى جنب.{% else %}Sundew reads {% if library %}your contracts and policies{% else %}policies and websites{% endif %}, holds every sentence up against Saudi law, and shows you both.{% endif %}</p>
-<a class="main big" href="{{ base }}/check">{{ w.n_check }}</a>
-<p class="quiet">{% if library %}{% if ar %}عقد أو سياسة أو موقع. دون تسجيل.{% else %}A contract, a policy or a website. No account needed.{% endif %}{% else %}{% if ar %}سياسة أو موقع اليوم، والعقود قريباً. دون تسجيل.{% else %}A policy or a website today, contracts soon. No account needed.{% endif %}{% endif %} <a href="{{ base }}/demo">{{ "شاهد Sundew باختصار" if ar else "Watch Sundew in a nutshell" }}</a></p>
+<p class="under"><a class="main" href="{{ base }}/check">{{ w.n_check }}</a><a class="line" href="{{ base }}/demo">{{ "شاهد العرض" if ar else "Watch the demo" }}</a></p>
+<p class="quiet">{% if library %}{% if ar %}عقد أو سياسة أو موقع. دون تسجيل.{% else %}A contract, a policy or a website. No account needed.{% endif %}{% else %}{% if ar %}سياسة أو موقع اليوم، والعقود قريباً. دون تسجيل.{% else %}A policy or a website today, contracts soon. No account needed.{% endif %}{% endif %}</p>
 </div>
 <img src="/static/logo.svg" alt="" width="300" height="300">
 </section>
@@ -124,7 +124,7 @@
 <div>
 <h2>{% if ar %}جملة واحدة قد تكلفك الكثير{% else %}One sentence can cost you a lot{% endif %}</h2>
 <p>{% if ar %}تبدو هذه الجملة عادية، وهي مخالفة للنظام. لا يعرض Sundew مخالفة إلا ومعها نص النظام حرفياً.{% else %}This one looks normal, and it breaks the law. Sundew never calls something unlawful without the exact words of the law next to it.{% endif %}</p>
-<p><a href="{{ base }}/how-it-works">{% if ar %}كيف يعمل{% else %}How it works{% endif %}</a> &nbsp; <a href="{{ base }}/scores">{% if ar %}كم مرة يخطئ{% else %}How often it is wrong{% endif %}</a></p>
+<p class="under"><a class="line" href="{{ base }}/how-it-works">{% if ar %}كيف يعمل{% else %}How it works{% endif %}</a><a class="line" href="{{ base }}/scores">{% if ar %}كم مرة يخطئ{% else %}How often it is wrong{% endif %}</a></p>
 </div>
 <div class="clash">
 <p class="tag">{{ w.r_policy }}</p>
@@ -133,6 +133,5 @@
 <blockquote class="law" dir="ltr">within a period not exceeding (30) days and without delay</blockquote>
 </div>
 </section>
-<p class="api"><a href="{{ base }}/anywhere">API</a> {% if ar %}استخدم Sundew في برنامجك أو متصفحك أو مساعدك الذكي.{% else %}Use Sundew in your own app, browser or AI assistant.{% endif %}</p>
 {% endblock %}
 {% block script %}<script src="/static/start.js" defer></script>{% endblock %}

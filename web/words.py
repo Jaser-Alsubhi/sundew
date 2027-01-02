@@ -1,7 +1,7 @@
 """Every short text on the site, in English and Arabic. Long pages keep their text in their own template."""
 
 WORDS = {
-    "title": ("Sundew: check any document against Saudi law", "Sundew: افحص أي مستند وفق الأنظمة السعودية"),
+    "title": ("Sundew: the AI contract checker for Saudi law", "Sundew: مدقق العقود الذكي وفق الأنظمة السعودية"),
     "description": ("Hold a contract, a policy, a message or a question up against Saudi law and see the exact words that decide it. In Arabic and English.",
                     "اعرض عقداً أو سياسة أو رسالة أو سؤالاً على الأنظمة السعودية، وشاهد النص الذي يحسم الأمر، بالعربية والإنجليزية."),
     "skip": ("Skip to content", "انتقل إلى المحتوى"),
