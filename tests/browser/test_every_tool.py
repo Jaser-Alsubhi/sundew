@@ -121,3 +121,27 @@ def test_everyone_can_use_it(site, browser, look):
             if found:
                 wrong[f"{language}/{path}"] = found
     assert not wrong
+
+
+# A microphone that hears one sentence and then never says it has finished, which is what an iPhone does.
+DEAF_PHONE = """window.SpeechRecognition = window.webkitSpeechRecognition = class {
+  start() { setTimeout(() => this.onresult({ results: [[{ transcript: 'What does Article 77 mean' }]] }), 100); }
+  stop() {}
+  abort() {}
+};"""
+
+
+@pytest.mark.parametrize("press", [False, True])
+def test_what_was_said_is_sent_even_if_the_phone_never_stops_listening(site, browser, press):
+    page = watched(browser, 390)
+    page.add_init_script(DEAF_PHONE)
+    asked = []
+    page.on("request", lambda r: asked.append(r.post_data) if r.url.endswith("/api/chat") else None)
+    page.goto(site + "/talk")
+    page.click("#orb", force=True)
+    page.wait_for_timeout(500)
+    if press:
+        page.click("#orb", force=True)  # pressing while it listens sends, and does not throw the words away
+    page.wait_for_timeout(300 if press else 2500)
+    assert len(asked) == 1 and "Article 77" in asked[0]
+    assert not page.faults
