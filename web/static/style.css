@@ -920,8 +920,6 @@ blockquote ins { background: #c5dc5c; color: #210a14; text-decoration: none; bor
 .foot-end .social a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 10px; background: none; color: var(--soft); }
 .foot-end .social a:hover { color: var(--text); background: var(--lift); }
 .foot-end .social svg { width: 1.15rem; height: 1.15rem; fill: currentColor; }
-.wordmark { display: block; width: min(82rem, 100%); height: auto; margin: 0 auto; padding: 1.4rem var(--side) 2.4rem; }
-.wordmark text { font-family: var(--display); font-size: 220px; font-weight: 800; fill: var(--text); }
 
 /* the top bar floats once the page moves */
 .top { position: sticky; top: .5rem; z-index: 7; border-radius: 999px; border: 1px solid transparent; transition: max-width .4s var(--ease), background-color .3s, box-shadow .3s, border-color .3s; }

@@ -36,5 +36,5 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
     if (e.isIntersecting) e.target.classList.remove("below");
     else if (e.boundingClientRect.top > 0) e.target.classList.add("below");
   }), { rootMargin: "0px 0px -6% 0px" });
-  document.querySelectorAll("main > section, footer .foot > div, .wordmark").forEach((part) => { part.classList.add("rise"); watch.observe(part); });
+  document.querySelectorAll("main > section, footer .foot > div").forEach((part) => { part.classList.add("rise"); watch.observe(part); });
 }
