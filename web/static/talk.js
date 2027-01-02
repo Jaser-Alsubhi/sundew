@@ -1,7 +1,7 @@
 // A spoken conversation: listen, ask, answer out loud, then listen again until the person presses stop.
 const Ears = window.SpeechRecognition || window.webkitSpeechRecognition, voice = window.speechSynthesis;
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let on = false, ears = null, said = [], steps = 0, turn = 0, mic = null, beat = 0, loudAt = -1e9, reading = 0;
+let on = false, ears = null, said = [], steps = 0, turn = 0, mic = null, beat = 0, loudAt = -1e9, reading = 0, hearing = null;
 // Each petal moves on its own, so its turn around the centre goes to a parent and its length stays with the petal.
 const petals = [...$("petals").children].map((petal, i) => {
   const arm = document.createElementNS("http://www.w3.org/2000/svg", "g");
@@ -60,6 +60,7 @@ function rest() {
   deaf();
   clearInterval(reading);
   document.querySelectorAll(".t-word").forEach((word) => word.classList.add("read"));
+  if (hearing) hearing.drop();
   if (ears) ears.abort();
   if (voice) voice.cancel();
   if (!document.querySelector(".t-ask")?.textContent) $("now").replaceChildren();
@@ -105,18 +106,23 @@ function aloud(words, spans, then) {
   voice.cancel();
   voice.speak(speech);
 }
+// Some phones, iPhones among them, never notice that the person has stopped. So a short silence or a press ends the turn.
 function listen() {
   if (!on) return;
-  let heard = "";
-  ears = new Ears();
-  ears.lang = ar ? "ar-SA" : "en-US";
-  ears.interimResults = true;
-  ears.onresult = (event) => { heard = [...event.results].map((r) => r[0].transcript).join(""); question(heard); };
-  ears.onerror = (event) => { if (event.error === "not-allowed") { rest(); tell(t("Your browser is blocking the microphone. Allow it in the address bar, then try again.", "المتصفح يمنع الميكروفون. اسمح به من شريط العنوان ثم حاول مرة أخرى.")); } };
-  ears.onend = () => { ears = null; if (!on) return; if (heard.trim().length > 2) reply(heard.trim()); else rest(); };
+  let heard = "", quiet = 0, done = false;
+  const mine = new Ears();
+  const drop = () => { done = true; clearTimeout(quiet); if (ears === mine) ears = null; mine.abort(); };
+  const send = () => { if (done) return; drop(); if (!on) return; if (heard.trim().length > 2) reply(heard.trim()); else rest(); };
+  ears = mine;
+  hearing = { drop, send };
+  mine.lang = ar ? "ar-SA" : "en-US";
+  mine.interimResults = true;
+  mine.onresult = (event) => { if (done) return; heard = [...event.results].map((r) => r[0].transcript).join(""); question(heard); clearTimeout(quiet); quiet = setTimeout(send, 1800); };
+  mine.onerror = (event) => { if (!done && event.error === "not-allowed") { rest(); tell(t("Your browser is blocking the microphone. Allow it in the address bar, then try again.", "المتصفح يمنع الميكروفون. اسمح به من شريط العنوان ثم حاول مرة أخرى.")); } };
+  mine.onend = send;
   tell("");
   state("hearing", t("Listening", "أستمع إليك"));
-  try { ears.start(); hear(); } catch { rest(); }
+  try { mine.start(); hear(); } catch { rest(); }
 }
 // The law as it is written, whole when it is short and up to the last full word when it is long.
 function article(s) {
@@ -145,6 +151,13 @@ async function reply(text) {
   } catch (error) { if (mine !== turn) return; rest(); tell(sorry(error)); }
 }
 if (!Ears) { $("orb").disabled = true; state("rest", t("Pick a question", "اختر سؤالاً")); tell(t("This browser cannot listen. Use Chrome or Safari to speak, or press a question here.", "هذا المتصفح لا يستطيع الاستماع. استخدم Chrome أو Safari للتحدث، أو اضغط سؤالاً هنا.")); }
-$("orb").onclick = () => { if (on && $("talk").dataset.state === "speaking") { turn += 1; clearInterval(reading); voice.cancel(); document.querySelectorAll(".t-word").forEach((word) => word.classList.add("read")); listen(); return; } if ($("talk").dataset.state !== "rest") { rest(); return; } on = true; listen(); };
+$("orb").onclick = () => {
+  if (voice && !voice.speaking) voice.speak(new SpeechSynthesisUtterance(""));  // an iPhone only lets a page speak if it first did so on a press
+  if (on && $("talk").dataset.state === "hearing") { hearing.send(); return; }  // pressing while it listens sends what was heard
+  if (on && $("talk").dataset.state === "speaking") { turn += 1; clearInterval(reading); voice.cancel(); document.querySelectorAll(".t-word").forEach((word) => word.classList.add("read")); listen(); return; }
+  if ($("talk").dataset.state !== "rest") { rest(); return; }
+  on = true;
+  listen();
+};
 for (const b of document.querySelectorAll("[data-try]")) b.onclick = () => { rest(); tell(""); reply(b.dataset.try); };
 addEventListener("pagehide", rest);
