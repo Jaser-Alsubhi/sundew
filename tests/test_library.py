@@ -141,4 +141,4 @@ def test_a_term_that_frees_one_side_brings_the_article_that_forbids_it():
 def test_a_question_about_a_pay_cut_reaches_the_penalties_article():
     from sundew.library import answer, load as real
     said = " ".join(p["text"] for p in answer("Can they cut my pay for being late?", real())["passages"])
-    assert "الجزاءات التأديبية التي يجوز لصاحب العمل" in said
+    assert "غرامة تزيد قيمتها على أجرة خمسة أيام" in said
