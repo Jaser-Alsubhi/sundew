@@ -17,4 +17,4 @@ jobs:
           [ "$good" != "$(git rev-parse HEAD)" ] || { echo "The live version is already the good one."; exit 0; }
           cp .github/commit.py /tmp/commit.py
           git rm -rq . && git checkout "$good" -- .
-          python3 /tmp/commit.py "Go back to ${good:0:7}, the last good version"
+          python3 /tmp/commit.py "revert: go back to ${good:0:7}"
