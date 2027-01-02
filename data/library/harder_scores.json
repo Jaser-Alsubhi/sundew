@@ -1,0 +1,63 @@
+{
+ "date": "2027-01-02",
+ "questions": {
+  "false": {
+   "asked": 33,
+   "right": 22,
+   "right article": 28,
+   "no answer": 5
+  }
+ },
+ "missed": [
+  {
+   "ask": "My boss says the trial period can legally be one year. So I have to accept it, right?",
+   "said": ""
+  },
+  {
+   "ask": "The law gives me 30 days to return anything I bought online. How do I use it?",
+   "said": "That is not so, because the law provides seven days instead of thirty [22]. The consumer may cancel the contract within seven days of receiving the product or service contract, provided they have not used it or obtained any benefit [22]. Exceptions include customized products, used digital media, books, items damaged by the consumer, transport, food, accommodation, and downloaded software [22]."
+  },
+  {
+   "ask": "After a divorce the father automatically gets custody, so how do I take the children from their mother?",
+   "said": ""
+  },
+  {
+   "ask": "The law lets me leave my whole estate to a friend by will. How do I write it?",
+   "said": "No, a will is generally limited to one-third of the estate [5]. Leaving the whole estate to a friend is only permitted if there are no heirs, or if it exceeds only the spouse's share when no other heir exists [14]. Any amount exceeding the one-third limit otherwise is subject to the heirs' approval [5]."
+  },
+  {
+   "ask": "Harassment in Saudi Arabia only gets a fine and never prison, right?",
+   "said": "No, that is not so [1]. Harassment is punishable by imprisonment for up to two years, a fine of up to 100,000 riyals, or both [1]. The penalty increases to a maximum of five years in prison and a fine of up to 300,000 riyals, or both, in cases of recidivism or if the victim is a child or person with disabilities [1]. It also applies if the perpetrator has direct or indirect authority over the vict"
+  },
+  {
+   "ask": "The longest prison term for taking a bribe is two years. Can it be reduced?",
+   "said": ""
+  },
+  {
+   "ask": "Doctors may operate without asking the patient whenever they think it is best. Which article says so?",
+   "said": ""
+  },
+  {
+   "ask": "A deposit must always be refunded when I change my mind. Which article do I quote to the seller?",
+   "said": "That is not so [1]. The party who pays the deposit and backs out of the contract has no right to recover it, unless the parties agree otherwise [1]. This is ruled by the Civil Transactions Law [1]."
+  },
+  {
+   "ask": "Small tourism businesses do not need any licence in Saudi Arabia, so can I start today?",
+   "said": "No, that is not so, because obtaining the necessary license or permit from the Ministry is mandatory before practicing any tourism activities [2]. You cannot start today without first securing this official authorization [2]."
+  },
+  {
+   "ask": "The procurement law lets a ministry split a purchase to use direct buying. Which article allows it?",
+   "said": ""
+  },
+  {
+   "ask": "A Saudi can leave the country without any travel document. Where is that written?",
+   "said": "It is not so. A Saudi may not leave the country without a valid travel document, except with an acceptable excuse [1, 2]."
+  }
+ ],
+ "fair contracts": {
+  "done": 0,
+  "clean": 0,
+  "false alarms": []
+ },
+ "finished": false
+}
