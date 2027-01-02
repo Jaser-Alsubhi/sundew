@@ -216,6 +216,8 @@ def talk(messages: list[dict], page: str, language: str, index, laws, ask) -> di
     tool = plan.get("tool") if plan.get("tool") in TOOLS else ""
     kind, reply = plan.get("kind"), str(plan.get("reply") or "").strip()
     more = {"tool": tool, "facts": _facts(plan.get("facts"), tool), "next": [str(q).strip()[:120] for q in plan.get("next") or [] if str(q).strip()][:2] if isinstance(plan.get("next"), list) else []}
+    if kind == "talk" and not tool and re.search(r"[?؟]", said[-1]["text"]) and wider.legal_words(said[-1]["text"]):
+        kind = "law"  # the first call sometimes answers a legal question from memory, which is the one thing it must not do
     if kind not in ("law", "back", "talk") or (kind != "law" and not reply):  # an unclear plan is treated as a real question
         kind = "law"
     if kind == "law":

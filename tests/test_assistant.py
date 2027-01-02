@@ -65,3 +65,8 @@ def test_without_ai_the_right_articles_are_still_shown():
     reply = assistant.shelf([{"role": "user", "text": "How long can a probation period be?"}], "en", library.load())
     assert reply["kind"] == "shelf" and any("الثالثة والخمسون" in s["article"] for s in reply["sources"]) and "180 days" in reply["text"]
     assert assistant.shelf([{"role": "user", "text": "hello there"}], "en", library.load()) is None
+
+
+def test_a_legal_question_is_never_answered_from_memory():
+    said = say({"kind": "talk", "reply": "Employers can deduct pay."}, "Can they cut my pay for being late?")
+    assert said["kind"] != "talk" and "Employers can deduct" not in said["text"]
