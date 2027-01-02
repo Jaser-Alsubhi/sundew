@@ -320,6 +320,7 @@ Reply with JSON only: an array:
 [{{"sentence": 2, "kind": "breaks" | "care" | "good" | "fine", "passage": 7, "law_quote": "exact words from that passage, or empty for care",
 "title": "the point in under eight words", "why": "one plain sentence", "instead": "for breaks: the whole sentence rewritten so that everything in it is lawful, or empty"}}]
 In "instead", follow the ordinary rule, not the outermost limit: eight hours a day, not the most that overtime may reach. Keep the units the law uses: a limit of 180 days is written as 180 days, never as six months, which can be longer. When a sentence has two items, both carry the same full rewrite, with every fault in it repaired.
+Check which way each "instead" points. A side that cannot be excused for fraud or gross fault «IS liable» for them: write "The supplier is liable for harm caused by fraud or gross fault", never "liable except for fraud or gross fault", which says the opposite.
 Before you answer, hold every "instead" against the passages once more: it must be lawful in full. Speak to the reader about "the law", never about "passages".
 Write title, why and instead in {language}."""
 
