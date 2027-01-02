@@ -3,7 +3,7 @@
   const root = document.documentElement, ar = root.lang === "ar", t = (en, arabic) => (ar ? arabic : en);
   const get = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
   const set = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch { /* storage is off */ } };
-  const show = () => { root.dataset.look = get("look") || "dark"; root.dataset.size = get("size") || "normal"; };
+  const show = () => { root.dataset.look = get("look") || "dark"; };
   show();
 
   // A short line at the bottom of the screen.

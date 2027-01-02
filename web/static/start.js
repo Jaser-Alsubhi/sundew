@@ -53,3 +53,25 @@ function follow() {
 }
 addEventListener("hashchange", follow);
 follow();
+
+// A short list of subjects, and only the pages of the one pointed at or pressed. Without this script every list simply shows.
+const fine = matchMedia("(hover: hover) and (pointer: fine)");
+for (const section of document.querySelectorAll(".groups > section")) {
+  const subjects = [...section.children].map((box, i) => {
+    const heading = box.querySelector("h3"), button = document.createElement("button");
+    button.type = "button";
+    button.textContent = heading.textContent;
+    button.setAttribute("aria-expanded", i === 0);
+    box.classList.toggle("open", i === 0);
+    heading.replaceChildren(button);
+    return { box, button };
+  });
+  for (const one of subjects) {
+    const open = () => subjects.forEach((other) => { other.box.classList.toggle("open", other === one); other.button.setAttribute("aria-expanded", other === one); });
+    let wait = 0;  // crossing a name on the way to the list must not swap the list
+    one.button.onclick = open;
+    one.button.onmouseenter = () => { if (fine.matches) wait = setTimeout(open, 120); };
+    one.button.onmouseleave = () => clearTimeout(wait);
+  }
+  section.classList.add("drawer");
+}

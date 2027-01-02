@@ -1,0 +1,1 @@
+<nav class="docs" aria-label="{{ "الصفحات" if ar else "Documents" }}">{% for p, t in (("about", w.n_about), ("privacy", w.n_privacy), ("terms", w.n_terms)) %}<a href="{{ base }}/{{ p }}"{% if name == p %} aria-current="page"{% endif %}>{{ t }}</a>{% endfor %}</nav>

@@ -5,6 +5,7 @@ question never is: it goes through the same search, quoting and checking as the 
 """
 import json
 import re
+from concurrent.futures import ThreadPoolExecutor
 
 from sundew import ask as data_law
 from sundew import library as wider
@@ -152,12 +153,26 @@ def _sources(passages: list[dict], text: str) -> list[dict]:
     return out
 
 
-def _law(question: str, index, laws, ask) -> dict:
+_ahead = ThreadPoolExecutor(6)
+
+
+def _planned(guess) -> tuple | None:
+    """The search plan made while the first call was deciding. Without a usable one, the answer plans for itself."""
+    if not guess:
+        return None
+    try:
+        searches, chosen = guess.result()
+    except Exception:
+        return None
+    return (searches[1:], chosen) if chosen else None
+
+
+def _law(question: str, index, laws, ask, guess=None) -> dict:
     """The data protection law is known best, so it goes first for its own subject. The library takes the rest."""
     about_data = re.search(r"personal data|privacy|breach|leak|consent|marketing message|بيانات|خصوصي|تسرب|تسويق", normalise(question))
     order = [lambda: data_law.answer(question, index(), ask)] if about_data or not laws.laws else []
     if laws.laws:
-        order.append(lambda: wider.answer(question, laws, ask))
+        order.append(lambda: wider.answer(question, laws, ask, _planned(guess)))
     found = {}
     for look in order:
         found = look()
@@ -190,6 +205,9 @@ def talk(messages: list[dict], page: str, language: str, index, laws, ask) -> di
     said = [{**m, "text": redact(tidy(m["text"]))} for m in messages][-14:]
     lines = "\n".join(f"{'Visitor' if m['role'] == 'user' else 'Sundew'}: {m['text'][:9000 if m is said[-1] else 3000]}" for m in said)
     scope = f"{len(laws.laws)} Saudi laws" if laws.laws else "the Personal Data Protection Law and its two regulations only"
+    asked = " ".join([m["text"] for m in said if m["role"] == "user"][-2:])[:1500]  # the question before gives a follow-up its subject
+    # The search is planned while the first call decides, so a legal question does not wait for one after the other.
+    guess = _ahead.submit(wider.plan, asked, "Someone asks:", laws, ask) if laws.laws and len(asked) >= 20 else None
     try:
         plan = json.loads(re.search(r"\{.*\}", ask(DECIDE.format(guide=GUIDE, page=page, scope=scope, talk=lines)), re.DOTALL).group(0))
     except (AttributeError, ValueError):
@@ -201,7 +219,7 @@ def talk(messages: list[dict], page: str, language: str, index, laws, ask) -> di
     if kind not in ("law", "back", "talk") or (kind != "law" and not reply):  # an unclear plan is treated as a real question
         kind = "law"
     if kind == "law":
-        found = _law((str(plan.get("question") or "").strip() or said[-1]["text"])[:1500], index, laws, ask)
+        found = _law((str(plan.get("question") or "").strip() or said[-1]["text"])[:1500], index, laws, ask, guess)
         if found.get("found"):
             return {"kind": "law", "text": found["answer"], "sources": _sources(found["passages"], found["answer"]), **more}
         sorry = (f"لم أجد جواباً لهذا في الأنظمة المتوفرة لدي الآن ({str(len(laws.laws)) + ' نظاماً' if laws.laws else 'نظام حماية البيانات الشخصية ولائحتاه'})، ولن أخمّن. جرّب صياغة أخرى أو اسأل الجهة المختصة."
